@@ -7774,25 +7774,51 @@ class ShoppingMessagesFr extends ShoppingMessages {
   String get putAwayTitle => """Ranger""";
 
   /// ```dart
-  /// "Choisissez où vont vos achats. Chaque article part de l'endroit où il va d'habitude."
+  /// "Remplir"
   /// ```
-  String get putAwayHint =>
-      """Choisissez où vont vos achats. Chaque article part de l'endroit où il va d'habitude.""";
+  String get putAwayFill => """Remplir""";
 
   /// ```dart
-  /// "Plein"
+  /// "Remplit l'article jusqu'à son objectif. Touchez pour saisir une quantité."
   /// ```
-  String get putAwayFull => """Plein""";
+  String get putAwayFillHint =>
+      """Remplit l'article jusqu'à son objectif. Touchez pour saisir une quantité.""";
+
+  /// ```dart
+  /// "Déplacer vers"
+  /// ```
+  String get putAwayMoveTo => """Déplacer vers""";
+
+  /// ```dart
+  /// "En ranger aussi dans"
+  /// ```
+  String get putAwaySplitWith => """En ranger aussi dans""";
+
+  /// ```dart
+  /// "Ranger dans"
+  /// ```
+  String get putAwayPutIn => """Ranger dans""";
+
+  /// ```dart
+  /// "${_plural(count, one: '1 non rangé', many: '$count non rangés')}"
+  /// ```
+  String putAwayNotPutAwayCount(int count) =>
+      """${_plural(count, one: '1 non rangé', many: '$count non rangés')}""";
+
+  /// ```dart
+  /// "Où va $item"
+  /// ```
+  String putAwayItemActions(String item) => """Où va $item""";
+
+  /// ```dart
+  /// "Ranger $item"
+  /// ```
+  String putAwayPlace(String item) => """Ranger $item""";
 
   /// ```dart
   /// "Retirer de ce rangement"
   /// ```
   String get putAwayRemove => """Retirer de ce rangement""";
-
-  /// ```dart
-  /// "Ajouter à un rangement …"
-  /// ```
-  String get putAwayAdd => """Ajouter à un rangement …""";
 
   /// ```dart
   /// "Non rangé"
@@ -11124,11 +11150,13 @@ Mot de passe : pantry-rocks""",
   """shopping.editTotals""": """Modifier les totaux""",
   """shopping.doneEditing""": """Terminé""",
   """shopping.putAwayTitle""": """Ranger""",
-  """shopping.putAwayHint""":
-      """Choisissez où vont vos achats. Chaque article part de l'endroit où il va d'habitude.""",
-  """shopping.putAwayFull""": """Plein""",
+  """shopping.putAwayFill""": """Remplir""",
+  """shopping.putAwayFillHint""":
+      """Remplit l'article jusqu'à son objectif. Touchez pour saisir une quantité.""",
+  """shopping.putAwayMoveTo""": """Déplacer vers""",
+  """shopping.putAwaySplitWith""": """En ranger aussi dans""",
+  """shopping.putAwayPutIn""": """Ranger dans""",
   """shopping.putAwayRemove""": """Retirer de ce rangement""",
-  """shopping.putAwayAdd""": """Ajouter à un rangement …""",
   """shopping.notPutAway""": """Non rangé""",
   """shopping.unknownInventory""": """Inventaire inconnu""",
   """shopping.remindersTitle""": """Rappels""",

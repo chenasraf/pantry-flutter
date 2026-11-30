@@ -1470,10 +1470,15 @@ shopping:
   editTotals: Editar totales
   doneEditing: Listo
   putAwayTitle: "Guardar"
-  putAwayHint: "Elige dónde va lo que compraste. Cada elemento empieza donde suele ir."
-  putAwayFull: "Lleno"
+  putAwayFill: "Rellenar"
+  putAwayFillHint: "Rellena el elemento hasta su objetivo. Toca para introducir una cantidad."
+  putAwayMoveTo: "Mover a"
+  putAwaySplitWith: "Guardar también algo en"
+  putAwayPutIn: "Guardar en"
+  putAwayNotPutAwayCount(int count): "${_plural(count, one: '1 sin guardar', many: '$count sin guardar')}"
+  putAwayItemActions(String item): "Dónde va $item"
+  putAwayPlace(String item): "Guardar $item"
   putAwayRemove: "Quitar de este inventario"
-  putAwayAdd: "Añadir a un inventario …"
   notPutAway: "Sin guardar"
   unknownInventory: "Inventario desconocido"
   putAwayAmount(String item, String storage): "Cantidad de $item guardada en $storage"

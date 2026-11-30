@@ -274,4 +274,16 @@ extension PrefsServiceChecklistSetters on PrefsService {
     );
     notifyListeners();
   }
+
+  Future<void> setPutAwayOpen(int houseId, bool open) async {
+    final changed = open
+        ? _putAwayOpenHouseIds.add(houseId)
+        : _putAwayOpenHouseIds.remove(houseId);
+    if (!changed) return;
+    await _storage.write(
+      key: PrefsService._putAwayOpenHouseIdsKey,
+      value: _putAwayOpenHouseIds.join(','),
+    );
+    notifyListeners();
+  }
 }

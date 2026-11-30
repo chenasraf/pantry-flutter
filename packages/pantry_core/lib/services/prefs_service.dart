@@ -61,6 +61,7 @@ class PrefsService extends ChangeNotifier {
   static const _progressHeroHiddenListIdsKey = 'progress_hero_hidden_list_ids';
   static const _restockNoticeHiddenListIdsKey =
       'restock_notice_hidden_list_ids';
+  static const _putAwayOpenHouseIdsKey = 'put_away_open_house_ids';
   static const _lastSeenOnboardingVersionKey = 'last_seen_onboarding_version';
   static const _navOrderKey = 'nav_order';
   static const _navDisabledKey = 'nav_disabled';
@@ -293,6 +294,12 @@ class PrefsService extends ChangeNotifier {
   Set<int> _restockNoticeHiddenListIds = {};
   bool isRestockNoticeHidden(int id) =>
       _restockNoticeHiddenListIds.contains(id);
+
+  /// IDs of houses whose trip review opens with its Put away section
+  /// unfolded. Items mostly start where they usually go, so the section stays
+  /// folded unless the user opened it there last.
+  Set<int> _putAwayOpenHouseIds = {};
+  bool isPutAwayOpen(int houseId) => _putAwayOpenHouseIds.contains(houseId);
 
   /// The app version of the most recent onboarding the user finished or
   /// skipped. `null` means the user has never seen any onboarding (treat as
@@ -613,6 +620,15 @@ class PrefsService extends ChangeNotifier {
           .toSet();
     }
 
+    final putAwayOpenIds = all[_putAwayOpenHouseIdsKey];
+    if (putAwayOpenIds != null && putAwayOpenIds.isNotEmpty) {
+      _putAwayOpenHouseIds = putAwayOpenIds
+          .split(',')
+          .map(int.tryParse)
+          .whereType<int>()
+          .toSet();
+    }
+
     _lastSeenOnboardingVersion = all[_lastSeenOnboardingVersionKey];
 
     _navOrder = decodeNavOrder(all[_navOrderKey]);
@@ -772,6 +788,7 @@ class PrefsService extends ChangeNotifier {
     _allListsProgressHeroHidden = false;
     _progressHeroHiddenListIds = {};
     _restockNoticeHiddenListIds = {};
+    _putAwayOpenHouseIds = {};
     _lastSeenOnboardingVersion = null;
     _navOrder = List.of(kDefaultNavOrder);
     _navDisabled = {};
@@ -827,6 +844,7 @@ class PrefsService extends ChangeNotifier {
       _allListsProgressHeroHiddenKey,
       _progressHeroHiddenListIdsKey,
       _restockNoticeHiddenListIdsKey,
+      _putAwayOpenHouseIdsKey,
       _lastSeenOnboardingVersionKey,
       _navOrderKey,
       _navDisabledKey,

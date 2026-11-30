@@ -7713,25 +7713,51 @@ class ShoppingMessagesNn extends ShoppingMessages {
   String get putAwayTitle => """Rydd på plass""";
 
   /// ```dart
-  /// "Vel kvar det du kjøpte skal setjast. Kvar oppføring startar der ho vanlegvis står."
+  /// "Fyll opp"
   /// ```
-  String get putAwayHint =>
-      """Vel kvar det du kjøpte skal setjast. Kvar oppføring startar der ho vanlegvis står.""";
+  String get putAwayFill => """Fyll opp""";
 
   /// ```dart
-  /// "Full"
+  /// "Fyller oppføringa opp til målet. Trykk for å skrive inn ei mengd i staden."
   /// ```
-  String get putAwayFull => """Full""";
+  String get putAwayFillHint =>
+      """Fyller oppføringa opp til målet. Trykk for å skrive inn ei mengd i staden.""";
+
+  /// ```dart
+  /// "Flytt til"
+  /// ```
+  String get putAwayMoveTo => """Flytt til""";
+
+  /// ```dart
+  /// "Set òg noko i"
+  /// ```
+  String get putAwaySplitWith => """Set òg noko i""";
+
+  /// ```dart
+  /// "Set i"
+  /// ```
+  String get putAwayPutIn => """Set i""";
+
+  /// ```dart
+  /// "${_plural(count, one: '1 ikkje rydda på plass', many: '$count ikkje rydda på plass')}"
+  /// ```
+  String putAwayNotPutAwayCount(int count) =>
+      """${_plural(count, one: '1 ikkje rydda på plass', many: '$count ikkje rydda på plass')}""";
+
+  /// ```dart
+  /// "Kvar $item skal"
+  /// ```
+  String putAwayItemActions(String item) => """Kvar $item skal""";
+
+  /// ```dart
+  /// "Rydd $item på plass"
+  /// ```
+  String putAwayPlace(String item) => """Rydd $item på plass""";
 
   /// ```dart
   /// "Fjern frå denne lagerlista"
   /// ```
   String get putAwayRemove => """Fjern frå denne lagerlista""";
-
-  /// ```dart
-  /// "Legg til i ei lagerliste …"
-  /// ```
-  String get putAwayAdd => """Legg til i ei lagerliste …""";
 
   /// ```dart
   /// "Ikkje rydda på plass"
@@ -10995,11 +11021,13 @@ Passord: pantry""",
   """shopping.editTotals""": """Rediger summar""",
   """shopping.doneEditing""": """Ferdig""",
   """shopping.putAwayTitle""": """Rydd på plass""",
-  """shopping.putAwayHint""":
-      """Vel kvar det du kjøpte skal setjast. Kvar oppføring startar der ho vanlegvis står.""",
-  """shopping.putAwayFull""": """Full""",
+  """shopping.putAwayFill""": """Fyll opp""",
+  """shopping.putAwayFillHint""":
+      """Fyller oppføringa opp til målet. Trykk for å skrive inn ei mengd i staden.""",
+  """shopping.putAwayMoveTo""": """Flytt til""",
+  """shopping.putAwaySplitWith""": """Set òg noko i""",
+  """shopping.putAwayPutIn""": """Set i""",
   """shopping.putAwayRemove""": """Fjern frå denne lagerlista""",
-  """shopping.putAwayAdd""": """Legg til i ei lagerliste …""",
   """shopping.notPutAway""": """Ikkje rydda på plass""",
   """shopping.unknownInventory""": """Ukjend lagerliste""",
   """shopping.remindersTitle""": """Påminningar""",

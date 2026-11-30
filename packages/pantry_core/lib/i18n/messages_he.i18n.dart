@@ -7691,25 +7691,51 @@ class ShoppingMessagesHe extends ShoppingMessages {
   String get putAwayTitle => """אחסון""";
 
   /// ```dart
-  /// "יש לבחור לאן מוכנס מה שנקנה. כל פריט מתחיל במקום שבו הוא מאוחסן בדרך כלל."
+  /// "מילוי"
   /// ```
-  String get putAwayHint =>
-      """יש לבחור לאן מוכנס מה שנקנה. כל פריט מתחיל במקום שבו הוא מאוחסן בדרך כלל.""";
+  String get putAwayFill => """מילוי""";
 
   /// ```dart
-  /// "מלא"
+  /// "ממלא את הפריט עד היעד שלו. יש להקיש כדי להזין כמות במקום."
   /// ```
-  String get putAwayFull => """מלא""";
+  String get putAwayFillHint =>
+      """ממלא את הפריט עד היעד שלו. יש להקיש כדי להזין כמות במקום.""";
+
+  /// ```dart
+  /// "העברה אל"
+  /// ```
+  String get putAwayMoveTo => """העברה אל""";
+
+  /// ```dart
+  /// "לשים חלק גם ב…"
+  /// ```
+  String get putAwaySplitWith => """לשים חלק גם ב…""";
+
+  /// ```dart
+  /// "אחסון ב…"
+  /// ```
+  String get putAwayPutIn => """אחסון ב…""";
+
+  /// ```dart
+  /// "${_plural(count, one: 'פריט אחד לא אוחסן', many: '$count לא אוחסנו')}"
+  /// ```
+  String putAwayNotPutAwayCount(int count) =>
+      """${_plural(count, one: 'פריט אחד לא אוחסן', many: '$count לא אוחסנו')}""";
+
+  /// ```dart
+  /// "היכן לאחסן את $item"
+  /// ```
+  String putAwayItemActions(String item) => """היכן לאחסן את $item""";
+
+  /// ```dart
+  /// "אחסון $item"
+  /// ```
+  String putAwayPlace(String item) => """אחסון $item""";
 
   /// ```dart
   /// "הסרה מרשימת המלאי הזו"
   /// ```
   String get putAwayRemove => """הסרה מרשימת המלאי הזו""";
-
-  /// ```dart
-  /// "הוספה לרשימת מלאי …"
-  /// ```
-  String get putAwayAdd => """הוספה לרשימת מלאי …""";
 
   /// ```dart
   /// "לא אוחסן"
@@ -10912,11 +10938,13 @@ Map<String, String> get messagesHeMap => {
   """shopping.editTotals""": """עריכת סכומים""",
   """shopping.doneEditing""": """סיום""",
   """shopping.putAwayTitle""": """אחסון""",
-  """shopping.putAwayHint""":
-      """יש לבחור לאן מוכנס מה שנקנה. כל פריט מתחיל במקום שבו הוא מאוחסן בדרך כלל.""",
-  """shopping.putAwayFull""": """מלא""",
+  """shopping.putAwayFill""": """מילוי""",
+  """shopping.putAwayFillHint""":
+      """ממלא את הפריט עד היעד שלו. יש להקיש כדי להזין כמות במקום.""",
+  """shopping.putAwayMoveTo""": """העברה אל""",
+  """shopping.putAwaySplitWith""": """לשים חלק גם ב…""",
+  """shopping.putAwayPutIn""": """אחסון ב…""",
   """shopping.putAwayRemove""": """הסרה מרשימת המלאי הזו""",
-  """shopping.putAwayAdd""": """הוספה לרשימת מלאי …""",
   """shopping.notPutAway""": """לא אוחסן""",
   """shopping.unknownInventory""": """רשימת מלאי לא ידועה""",
   """shopping.remindersTitle""": """תזכורות""",

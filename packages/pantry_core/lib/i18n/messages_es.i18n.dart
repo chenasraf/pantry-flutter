@@ -7767,25 +7767,51 @@ class ShoppingMessagesEs extends ShoppingMessages {
   String get putAwayTitle => """Guardar""";
 
   /// ```dart
-  /// "Elige dónde va lo que compraste. Cada elemento empieza donde suele ir."
+  /// "Rellenar"
   /// ```
-  String get putAwayHint =>
-      """Elige dónde va lo que compraste. Cada elemento empieza donde suele ir.""";
+  String get putAwayFill => """Rellenar""";
 
   /// ```dart
-  /// "Lleno"
+  /// "Rellena el elemento hasta su objetivo. Toca para introducir una cantidad."
   /// ```
-  String get putAwayFull => """Lleno""";
+  String get putAwayFillHint =>
+      """Rellena el elemento hasta su objetivo. Toca para introducir una cantidad.""";
+
+  /// ```dart
+  /// "Mover a"
+  /// ```
+  String get putAwayMoveTo => """Mover a""";
+
+  /// ```dart
+  /// "Guardar también algo en"
+  /// ```
+  String get putAwaySplitWith => """Guardar también algo en""";
+
+  /// ```dart
+  /// "Guardar en"
+  /// ```
+  String get putAwayPutIn => """Guardar en""";
+
+  /// ```dart
+  /// "${_plural(count, one: '1 sin guardar', many: '$count sin guardar')}"
+  /// ```
+  String putAwayNotPutAwayCount(int count) =>
+      """${_plural(count, one: '1 sin guardar', many: '$count sin guardar')}""";
+
+  /// ```dart
+  /// "Dónde va $item"
+  /// ```
+  String putAwayItemActions(String item) => """Dónde va $item""";
+
+  /// ```dart
+  /// "Guardar $item"
+  /// ```
+  String putAwayPlace(String item) => """Guardar $item""";
 
   /// ```dart
   /// "Quitar de este inventario"
   /// ```
   String get putAwayRemove => """Quitar de este inventario""";
-
-  /// ```dart
-  /// "Añadir a un inventario …"
-  /// ```
-  String get putAwayAdd => """Añadir a un inventario …""";
 
   /// ```dart
   /// "Sin guardar"
@@ -11101,11 +11127,13 @@ Contraseña: pantry-rocks""",
   """shopping.editTotals""": """Editar totales""",
   """shopping.doneEditing""": """Listo""",
   """shopping.putAwayTitle""": """Guardar""",
-  """shopping.putAwayHint""":
-      """Elige dónde va lo que compraste. Cada elemento empieza donde suele ir.""",
-  """shopping.putAwayFull""": """Lleno""",
+  """shopping.putAwayFill""": """Rellenar""",
+  """shopping.putAwayFillHint""":
+      """Rellena el elemento hasta su objetivo. Toca para introducir una cantidad.""",
+  """shopping.putAwayMoveTo""": """Mover a""",
+  """shopping.putAwaySplitWith""": """Guardar también algo en""",
+  """shopping.putAwayPutIn""": """Guardar en""",
   """shopping.putAwayRemove""": """Quitar de este inventario""",
-  """shopping.putAwayAdd""": """Añadir a un inventario …""",
   """shopping.notPutAway""": """Sin guardar""",
   """shopping.unknownInventory""": """Inventario desconocido""",
   """shopping.remindersTitle""": """Recordatorios""",

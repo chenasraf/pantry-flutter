@@ -1611,10 +1611,15 @@ shopping:
   editTotals: Rediger summar
   doneEditing: Ferdig
   putAwayTitle: "Rydd på plass"
-  putAwayHint: "Vel kvar det du kjøpte skal setjast. Kvar oppføring startar der ho vanlegvis står."
-  putAwayFull: "Full"
+  putAwayFill: "Fyll opp"
+  putAwayFillHint: "Fyller oppføringa opp til målet. Trykk for å skrive inn ei mengd i staden."
+  putAwayMoveTo: "Flytt til"
+  putAwaySplitWith: "Set òg noko i"
+  putAwayPutIn: "Set i"
+  putAwayNotPutAwayCount(int count): "${_plural(count, one: '1 ikkje rydda på plass', many: '$count ikkje rydda på plass')}"
+  putAwayItemActions(String item): "Kvar $item skal"
+  putAwayPlace(String item): "Rydd $item på plass"
   putAwayRemove: "Fjern frå denne lagerlista"
-  putAwayAdd: "Legg til i ei lagerliste …"
   notPutAway: "Ikkje rydda på plass"
   unknownInventory: "Ukjend lagerliste"
   putAwayAmount(String item, String storage): "Mengd av $item i $storage"

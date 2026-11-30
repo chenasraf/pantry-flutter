@@ -7785,25 +7785,51 @@ class ShoppingMessagesDe extends ShoppingMessages {
   String get putAwayTitle => """Einräumen""";
 
   /// ```dart
-  /// "Wähle, wohin deine Einkäufe kommen. Jeder Eintrag startet dort, wo er üblicherweise hinkommt."
+  /// "Auffüllen"
   /// ```
-  String get putAwayHint =>
-      """Wähle, wohin deine Einkäufe kommen. Jeder Eintrag startet dort, wo er üblicherweise hinkommt.""";
+  String get putAwayFill => """Auffüllen""";
 
   /// ```dart
-  /// "Voll"
+  /// "Füllt den Eintrag bis zum Zielwert auf. Tippe, um stattdessen eine Menge einzugeben."
   /// ```
-  String get putAwayFull => """Voll""";
+  String get putAwayFillHint =>
+      """Füllt den Eintrag bis zum Zielwert auf. Tippe, um stattdessen eine Menge einzugeben.""";
+
+  /// ```dart
+  /// "Verschieben nach"
+  /// ```
+  String get putAwayMoveTo => """Verschieben nach""";
+
+  /// ```dart
+  /// "Auch etwas einräumen in"
+  /// ```
+  String get putAwaySplitWith => """Auch etwas einräumen in""";
+
+  /// ```dart
+  /// "Einräumen in"
+  /// ```
+  String get putAwayPutIn => """Einräumen in""";
+
+  /// ```dart
+  /// "${_plural(count, one: '1 nicht eingeräumt', many: '$count nicht eingeräumt')}"
+  /// ```
+  String putAwayNotPutAwayCount(int count) =>
+      """${_plural(count, one: '1 nicht eingeräumt', many: '$count nicht eingeräumt')}""";
+
+  /// ```dart
+  /// "Wohin $item kommt"
+  /// ```
+  String putAwayItemActions(String item) => """Wohin $item kommt""";
+
+  /// ```dart
+  /// "$item einräumen"
+  /// ```
+  String putAwayPlace(String item) => """$item einräumen""";
 
   /// ```dart
   /// "Aus dieser Bestandsliste entfernen"
   /// ```
   String get putAwayRemove => """Aus dieser Bestandsliste entfernen""";
-
-  /// ```dart
-  /// "Zu einer Bestandsliste hinzufügen …"
-  /// ```
-  String get putAwayAdd => """Zu einer Bestandsliste hinzufügen …""";
 
   /// ```dart
   /// "Nicht eingeräumt"
@@ -11142,11 +11168,13 @@ Passwort: pantry-rocks""",
   """shopping.editTotals""": """Summen bearbeiten""",
   """shopping.doneEditing""": """Fertig""",
   """shopping.putAwayTitle""": """Einräumen""",
-  """shopping.putAwayHint""":
-      """Wähle, wohin deine Einkäufe kommen. Jeder Eintrag startet dort, wo er üblicherweise hinkommt.""",
-  """shopping.putAwayFull""": """Voll""",
+  """shopping.putAwayFill""": """Auffüllen""",
+  """shopping.putAwayFillHint""":
+      """Füllt den Eintrag bis zum Zielwert auf. Tippe, um stattdessen eine Menge einzugeben.""",
+  """shopping.putAwayMoveTo""": """Verschieben nach""",
+  """shopping.putAwaySplitWith""": """Auch etwas einräumen in""",
+  """shopping.putAwayPutIn""": """Einräumen in""",
   """shopping.putAwayRemove""": """Aus dieser Bestandsliste entfernen""",
-  """shopping.putAwayAdd""": """Zu einer Bestandsliste hinzufügen …""",
   """shopping.notPutAway""": """Nicht eingeräumt""",
   """shopping.unknownInventory""": """Unbekannte Bestandsliste""",
   """shopping.remindersTitle""": """Erinnerungen""",

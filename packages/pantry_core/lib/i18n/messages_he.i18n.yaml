@@ -1470,10 +1470,15 @@ shopping:
   editTotals: עריכת סכומים
   doneEditing: סיום
   putAwayTitle: "אחסון"
-  putAwayHint: "יש לבחור לאן מוכנס מה שנקנה. כל פריט מתחיל במקום שבו הוא מאוחסן בדרך כלל."
-  putAwayFull: "מלא"
+  putAwayFill: "מילוי"
+  putAwayFillHint: "ממלא את הפריט עד היעד שלו. יש להקיש כדי להזין כמות במקום."
+  putAwayMoveTo: "העברה אל"
+  putAwaySplitWith: "לשים חלק גם ב…"
+  putAwayPutIn: "אחסון ב…"
+  putAwayNotPutAwayCount(int count): "${_plural(count, one: 'פריט אחד לא אוחסן', many: '$count לא אוחסנו')}"
+  putAwayItemActions(String item): "היכן לאחסן את $item"
+  putAwayPlace(String item): "אחסון $item"
   putAwayRemove: "הסרה מרשימת המלאי הזו"
-  putAwayAdd: "הוספה לרשימת מלאי …"
   notPutAway: "לא אוחסן"
   unknownInventory: "רשימת מלאי לא ידועה"
   putAwayAmount(String item, String storage): "הכמות של $item שאוחסנה ב־$storage"

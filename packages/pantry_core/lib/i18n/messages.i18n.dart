@@ -7688,25 +7688,51 @@ class ShoppingMessages {
   String get putAwayTitle => """Put away""";
 
   /// ```dart
-  /// "Choose where what you bought goes. Each item starts where it usually goes."
+  /// "Fill"
   /// ```
-  String get putAwayHint =>
-      """Choose where what you bought goes. Each item starts where it usually goes.""";
+  String get putAwayFill => """Fill""";
 
   /// ```dart
-  /// "Full"
+  /// "Fills the item up to its target. Tap to enter an amount instead."
   /// ```
-  String get putAwayFull => """Full""";
+  String get putAwayFillHint =>
+      """Fills the item up to its target. Tap to enter an amount instead.""";
+
+  /// ```dart
+  /// "Move to"
+  /// ```
+  String get putAwayMoveTo => """Move to""";
+
+  /// ```dart
+  /// "Also put some in"
+  /// ```
+  String get putAwaySplitWith => """Also put some in""";
+
+  /// ```dart
+  /// "Put in"
+  /// ```
+  String get putAwayPutIn => """Put in""";
+
+  /// ```dart
+  /// "${_plural(count, one: '1 not put away', many: '$count not put away')}"
+  /// ```
+  String putAwayNotPutAwayCount(int count) =>
+      """${_plural(count, one: '1 not put away', many: '$count not put away')}""";
+
+  /// ```dart
+  /// "Where $item goes"
+  /// ```
+  String putAwayItemActions(String item) => """Where $item goes""";
+
+  /// ```dart
+  /// "Put away $item"
+  /// ```
+  String putAwayPlace(String item) => """Put away $item""";
 
   /// ```dart
   /// "Remove from this storage"
   /// ```
   String get putAwayRemove => """Remove from this storage""";
-
-  /// ```dart
-  /// "Add to a storage …"
-  /// ```
-  String get putAwayAdd => """Add to a storage …""";
 
   /// ```dart
   /// "Not put away"
@@ -10942,11 +10968,13 @@ Password: pantry-rocks""",
   """shopping.editTotals""": """Edit totals""",
   """shopping.doneEditing""": """Done""",
   """shopping.putAwayTitle""": """Put away""",
-  """shopping.putAwayHint""":
-      """Choose where what you bought goes. Each item starts where it usually goes.""",
-  """shopping.putAwayFull""": """Full""",
+  """shopping.putAwayFill""": """Fill""",
+  """shopping.putAwayFillHint""":
+      """Fills the item up to its target. Tap to enter an amount instead.""",
+  """shopping.putAwayMoveTo""": """Move to""",
+  """shopping.putAwaySplitWith""": """Also put some in""",
+  """shopping.putAwayPutIn""": """Put in""",
   """shopping.putAwayRemove""": """Remove from this storage""",
-  """shopping.putAwayAdd""": """Add to a storage …""",
   """shopping.notPutAway""": """Not put away""",
   """shopping.unknownInventory""": """Unknown inventory""",
   """shopping.remindersTitle""": """Reminders""",

@@ -1470,10 +1470,15 @@ shopping:
   editTotals: Summen bearbeiten
   doneEditing: Fertig
   putAwayTitle: "Einräumen"
-  putAwayHint: "Wähle, wohin deine Einkäufe kommen. Jeder Eintrag startet dort, wo er üblicherweise hinkommt."
-  putAwayFull: "Voll"
+  putAwayFill: "Auffüllen"
+  putAwayFillHint: "Füllt den Eintrag bis zum Zielwert auf. Tippe, um stattdessen eine Menge einzugeben."
+  putAwayMoveTo: "Verschieben nach"
+  putAwaySplitWith: "Auch etwas einräumen in"
+  putAwayPutIn: "Einräumen in"
+  putAwayNotPutAwayCount(int count): "${_plural(count, one: '1 nicht eingeräumt', many: '$count nicht eingeräumt')}"
+  putAwayItemActions(String item): "Wohin $item kommt"
+  putAwayPlace(String item): "$item einräumen"
   putAwayRemove: "Aus dieser Bestandsliste entfernen"
-  putAwayAdd: "Zu einer Bestandsliste hinzufügen …"
   notPutAway: "Nicht eingeräumt"
   unknownInventory: "Unbekannte Bestandsliste"
   putAwayAmount(String item, String storage): "Menge von $item in $storage"

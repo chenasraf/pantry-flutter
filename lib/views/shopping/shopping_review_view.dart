@@ -385,15 +385,6 @@ class _ShoppingReviewViewState extends State<ShoppingReviewView> {
                   ),
                   const SizedBox(height: 16),
                 ],
-                if (_showPutAway) ...[
-                  ShoppingPutAwaySection(
-                    items: _checkedItems,
-                    inventories: _inventories,
-                    draft: _putAway,
-                    onChanged: (draft) => setState(() => _putAway = draft),
-                  ),
-                  const SizedBox(height: 16),
-                ],
                 if (widget.mode != ShoppingReviewMode.advance)
                   _GrandTotal(
                     review: review!,
@@ -401,6 +392,16 @@ class _ShoppingReviewViewState extends State<ShoppingReviewView> {
                         widget.mode == ShoppingReviewMode.close &&
                         ServerFeature.shoppingDeferredChecks,
                   ),
+                if (_showPutAway) ...[
+                  const SizedBox(height: 20),
+                  ShoppingPutAwaySection(
+                    houseId: widget.houseId,
+                    items: _checkedItems,
+                    inventories: _inventories,
+                    draft: _putAway,
+                    onChanged: (draft) => setState(() => _putAway = draft),
+                  ),
+                ],
               ],
             ),
       // A finished trip has no transition to confirm, amended or not: each

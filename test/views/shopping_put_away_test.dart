@@ -11,10 +11,12 @@ import 'package:pantry_core/models/house.dart';
 import 'package:pantry_core/models/shopping_put_away.dart';
 import 'package:pantry_core/services/auth_service.dart';
 import 'package:pantry_core/services/house_service.dart';
+import 'package:pantry_core/services/prefs_service.dart';
 import 'package:pantry_core/services/server_version_service.dart';
 import 'package:pantry_core/services/shopping_service.dart';
 import 'package:pantry_core/sync/sync_manager.dart';
 import 'package:pantry_core/utils/version.dart';
+import 'package:pantry/views/shopping/shopping_put_away_section.dart';
 import 'package:pantry/views/shopping/shopping_review_view.dart';
 
 /// Finishing a trip says where what was bought goes: each item starts in the
@@ -160,6 +162,30 @@ void main() {
     return handed;
   }
 
+  final amountField = find.descendant(
+    of: find.byType(ShoppingPutAwaySection),
+    matching: find.byType(TextField),
+  );
+
+  Future<void> settle(WidgetTester tester) async {
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+  }
+
+  Future<void> openSection(WidgetTester tester) async {
+    await tester.ensureVisible(find.text(m.shopping.putAwayTitle));
+    await tester.tap(find.text(m.shopping.putAwayTitle));
+    await settle(tester);
+  }
+
+  Future<void> openItemMenu(WidgetTester tester, String item) async {
+    await tester.ensureVisible(
+      find.byTooltip(m.shopping.putAwayItemActions(item)),
+    );
+    await tester.tap(find.byTooltip(m.shopping.putAwayItemActions(item)));
+    await settle(tester);
+  }
+
   Future<void> finish(WidgetTester tester) async {
     await tester.ensureVisible(find.text(m.shopping.finishTrip));
     await tester.tap(find.text(m.shopping.finishTrip));
@@ -182,6 +208,7 @@ void main() {
           return null;
         });
     await AuthService.instance.loadCredentials();
+    await PrefsService.instance.setPutAwayOpen(1, false);
     unawaited(manager.reset());
   });
 
@@ -192,12 +219,18 @@ void main() {
         .setMockMethodCallHandler(storageChannel, null);
   });
 
-  testWidgets('starts each item where its tick restocked it', (tester) async {
+  testWidgets('starts folded, each item where its tick restocked it', (
+    tester,
+  ) async {
     await withServer(() async {
       final handed = await pumpReview(tester);
 
       expect(find.text(m.shopping.putAwayTitle), findsOneWidget);
-      expect(find.text('Fridge'), findsOneWidget);
+      expect(find.text('Fridge 1', findRichText: true), findsOneWidget);
+      expect(amountField, findsNothing);
+
+      await openSection(tester);
+      expect(find.text('FRIDGE'), findsOneWidget);
       expect(find.widgetWithText(TextField, '2'), findsOneWidget);
 
       await finish(tester);
@@ -207,20 +240,33 @@ void main() {
     });
   });
 
-  testWidgets('a storage added from the menu is sent', (tester) async {
+  testWidgets('the section stays open once opened', (tester) async {
+    await withServer(() async {
+      await pumpReview(tester);
+      await openSection(tester);
+      await quiesce(tester);
+
+      await pumpReview(tester);
+      expect(find.text('FRIDGE'), findsOneWidget);
+
+      await quiesce(tester);
+    });
+  });
+
+  testWidgets('also putting some elsewhere is sent', (tester) async {
     await withServer(() async {
       final handed = await pumpReview(tester);
+      await openSection(tester);
 
-      await tester.ensureVisible(find.text(m.shopping.putAwayAdd));
-      await tester.tap(find.text(m.shopping.putAwayAdd));
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 400));
+      await openItemMenu(tester, 'Milk');
+      // Freezer is listed under Move to, then under Also put some in.
+      expect(find.text(m.shopping.putAwaySplitWith), findsOneWidget);
       await tester.tap(find.text('Freezer').last);
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 400));
+      await settle(tester);
 
       // The fridge already holds the whole purchase, so the freezer starts
       // with all of it again.
+      expect(find.text('FREEZER'), findsOneWidget);
       await tester.enterText(find.widgetWithText(TextField, '2').first, '1');
       await tester.pump();
       await finish(tester);
@@ -237,16 +283,118 @@ void main() {
     });
   });
 
+  testWidgets('a moved item is sent with its amount', (tester) async {
+    await withServer(() async {
+      final handed = await pumpReview(tester);
+      await openSection(tester);
+
+      await openItemMenu(tester, 'Milk');
+      await tester.tap(find.text('Freezer').first);
+      await settle(tester);
+
+      expect(find.text('FRIDGE'), findsNothing);
+      expect(find.text('FREEZER'), findsOneWidget);
+      await finish(tester);
+      expect(handed.single.single.toJson(), {
+        'itemId': 7,
+        'storages': [
+          {'listId': freezer, 'amount': 2.0},
+        ],
+      });
+
+      await quiesce(tester);
+    });
+  });
+
   testWidgets('a removed storage leaves the item not put away', (tester) async {
     await withServer(() async {
       final handed = await pumpReview(tester);
+      await openSection(tester);
 
-      await tester.tap(find.byTooltip(m.shopping.putAwayRemove));
-      await tester.pump();
-      expect(find.text(m.shopping.notPutAway), findsOneWidget);
+      await openItemMenu(tester, 'Milk');
+      await tester.tap(find.text(m.shopping.putAwayRemove));
+      await settle(tester);
+      expect(find.text(m.shopping.notPutAway.toUpperCase()), findsOneWidget);
+      expect(find.text(m.shopping.putAwayNotPutAwayCount(1)), findsOneWidget);
+      expect(find.byTooltip(m.shopping.putAwayPlace('Milk')), findsOneWidget);
 
       await finish(tester);
       expect(handed.single.single.storages, isEmpty);
+
+      await quiesce(tester);
+    });
+  });
+
+  testWidgets('an item not put away can be put in a storage', (tester) async {
+    await withServer(() async {
+      final handed = await pumpReview(tester);
+      await openSection(tester);
+
+      await openItemMenu(tester, 'Milk');
+      await tester.tap(find.text(m.shopping.putAwayRemove));
+      await settle(tester);
+      await tester.tap(find.byTooltip(m.shopping.putAwayPlace('Milk')));
+      await settle(tester);
+      await tester.tap(find.text('Freezer'));
+      await settle(tester);
+
+      expect(find.text(m.shopping.notPutAway.toUpperCase()), findsNothing);
+      await finish(tester);
+      expect(handed.single.single.toJson(), {
+        'itemId': 7,
+        'storages': [
+          {'listId': freezer, 'amount': 2.0},
+        ],
+      });
+
+      await quiesce(tester);
+    });
+  });
+
+  testWidgets('an emptied amount fills the item, 0 removes the storage', (
+    tester,
+  ) async {
+    await withServer(() async {
+      final handed = await pumpReview(tester);
+      await openSection(tester);
+
+      await tester.enterText(find.widgetWithText(TextField, '2'), '');
+      await tester.testTextInput.receiveAction(TextInputAction.done);
+      await settle(tester);
+      expect(amountField, findsNothing);
+      expect(find.text(m.shopping.putAwayFill), findsOneWidget);
+
+      await tester.tap(find.text(m.shopping.putAwayFill));
+      await settle(tester);
+      expect(amountField, findsOneWidget);
+      await tester.enterText(amountField, '0');
+      await tester.testTextInput.receiveAction(TextInputAction.done);
+      await settle(tester);
+      expect(find.text(m.shopping.notPutAway.toUpperCase()), findsOneWidget);
+
+      await finish(tester);
+      expect(handed.single.single.storages, isEmpty);
+
+      await quiesce(tester);
+    });
+  });
+
+  testWidgets('an emptied amount is sent as a fill', (tester) async {
+    await withServer(() async {
+      final handed = await pumpReview(tester);
+      await openSection(tester);
+
+      await tester.enterText(find.widgetWithText(TextField, '2'), '');
+      await tester.testTextInput.receiveAction(TextInputAction.done);
+      await settle(tester);
+      await finish(tester);
+
+      expect(handed.single.single.toJson(), {
+        'itemId': 7,
+        'storages': [
+          {'listId': fridge, 'amount': null},
+        ],
+      });
 
       await quiesce(tester);
     });

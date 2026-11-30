@@ -1477,10 +1477,15 @@ shopping:
   editTotals: Edit totals
   doneEditing: Done
   putAwayTitle: "Put away"
-  putAwayHint: "Choose where what you bought goes. Each item starts where it usually goes."
-  putAwayFull: "Full"
+  putAwayFill: "Fill"
+  putAwayFillHint: "Fills the item up to its target. Tap to enter an amount instead."
+  putAwayMoveTo: "Move to"
+  putAwaySplitWith: "Also put some in"
+  putAwayPutIn: "Put in"
+  putAwayNotPutAwayCount(int count): "${_plural(count, one: '1 not put away', many: '$count not put away')}"
+  putAwayItemActions(String item): "Where $item goes"
+  putAwayPlace(String item): "Put away $item"
   putAwayRemove: "Remove from this storage"
-  putAwayAdd: "Add to a storage …"
   notPutAway: "Not put away"
   unknownInventory: "Unknown inventory"
   putAwayAmount(String item, String storage): "Amount of $item put away in $storage"
