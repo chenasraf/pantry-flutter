@@ -387,6 +387,12 @@ class LoginMessagesHe extends LoginMessages {
       """השרת לא הגיב בזמן. בדקו את חיבור הרשת או ה‑VPN שלכם ונסו שוב.""";
 
   /// ```dart
+  /// "ההתחברות הצליחה, אבל המכשיר לא הצליח לשמור אותה. נקו את האחסון של Pantry בהגדרות המכשיר והתחברו שוב."
+  /// ```
+  String get couldNotSaveSignIn =>
+      """ההתחברות הצליחה, אבל המכשיר לא הצליח לשמור אותה. נקו את האחסון של Pantry בהגדרות המכשיר והתחברו שוב.""";
+
+  /// ```dart
   /// "לא ניתן היה לקרוא את אישור השרת כדי לאמת אותו. ייתכן שהחיבור אינו יציב או שהשרת אינו זמין."
   /// ```
   String get certProbeFailed =>
@@ -8985,6 +8991,11 @@ class WearMessagesHe extends WearMessages {
   String get qrExpired => """הקוד פג""";
 
   /// ```dart
+  /// "לא ניתן לשמור את ההתחברות בשעון הזה"
+  /// ```
+  String get qrNotSaved => """לא ניתן לשמור את ההתחברות בשעון הזה""";
+
+  /// ```dart
   /// "להתחיל מחדש"
   /// ```
   String get qrStartOver => """להתחיל מחדש""";
@@ -9577,6 +9588,8 @@ Map<String, String> get messagesHeMap => {
       """לא ניתן להגיע לשרת. בדקו את הכתובת ואת חיבור הרשת או ה‑VPN שלכם.""",
   """login.connectionTimeout""":
       """השרת לא הגיב בזמן. בדקו את חיבור הרשת או ה‑VPN שלכם ונסו שוב.""",
+  """login.couldNotSaveSignIn""":
+      """ההתחברות הצליחה, אבל המכשיר לא הצליח לשמור אותה. נקו את האחסון של Pantry בהגדרות המכשיר והתחברו שוב.""",
   """login.certProbeFailed""":
       """לא ניתן היה לקרוא את אישור השרת כדי לאמת אותו. ייתכן שהחיבור אינו יציב או שהשרת אינו זמין.""",
   """home.noHouses""": """אין בתים עדיין.""",
@@ -11112,6 +11125,7 @@ Map<String, String> get messagesHeMap => {
   """wear.qrShowCode""": """הצגת הקוד""",
   """wear.qrUnreachable""": """לא הצלחנו להגיע לשרת הזה""",
   """wear.qrExpired""": """הקוד פג""",
+  """wear.qrNotSaved""": """לא ניתן לשמור את ההתחברות בשעון הזה""",
   """wear.qrStartOver""": """להתחיל מחדש""",
   """wear.certUntrustedShort""": """השרת לא מאומת""",
   """wear.serverMovedShort""": """כתובת השרת השתנתה""",

@@ -255,7 +255,9 @@ class LoginController extends ChangeNotifier {
     _isLoading = false;
     _isPolling = false;
     final text = e.toString();
-    if (e is TimeoutException || text.contains('TimeoutException')) {
+    if (e is CredentialStorageException) {
+      _error = m.login.couldNotSaveSignIn;
+    } else if (e is TimeoutException || text.contains('TimeoutException')) {
       _error = m.login.connectionTimeout;
     } else if (e is SocketException ||
         text.contains('SocketException') ||
@@ -305,6 +307,12 @@ class LoginController extends ChangeNotifier {
           }
           _onLoginSuccess?.call();
         }
+      } on CredentialStorageException catch (e, st) {
+        timer.cancel();
+        if (PlatformInfo.isMacOS) {
+          unawaited(AuthSessionMacOS.cancel());
+        }
+        _failWith(e, st);
       } catch (e, st) {
         debugPrint('[LoginController] Poll error: $e\n$st');
       }

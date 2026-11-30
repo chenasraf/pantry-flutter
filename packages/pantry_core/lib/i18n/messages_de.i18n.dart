@@ -390,6 +390,12 @@ Bitte melde dich in deinem Browser an.""";
       """Der Server hat zu lange nicht geantwortet. Prüfe deine Netzwerk- oder VPN-Verbindung und versuche es erneut.""";
 
   /// ```dart
+  /// "Angemeldet, aber dieses Gerät konnte deine Anmeldung nicht speichern. Lösche den Speicher von Pantry in den Geräteeinstellungen und melde dich erneut an."
+  /// ```
+  String get couldNotSaveSignIn =>
+      """Angemeldet, aber dieses Gerät konnte deine Anmeldung nicht speichern. Lösche den Speicher von Pantry in den Geräteeinstellungen und melde dich erneut an.""";
+
+  /// ```dart
   /// "Das Zertifikat des Servers konnte nicht zur Überprüfung gelesen werden. Die Verbindung ist möglicherweise instabil oder der Server nicht erreichbar."
   /// ```
   String get certProbeFailed =>
@@ -9096,6 +9102,12 @@ class WearMessagesDe extends WearMessages {
   String get qrExpired => """Der Code ist abgelaufen""";
 
   /// ```dart
+  /// "Anmeldung konnte auf dieser Uhr nicht gespeichert werden"
+  /// ```
+  String get qrNotSaved =>
+      """Anmeldung konnte auf dieser Uhr nicht gespeichert werden""";
+
+  /// ```dart
   /// "Neu beginnen"
   /// ```
   String get qrStartOver => """Neu beginnen""";
@@ -9701,6 +9713,8 @@ Bitte melde dich in deinem Browser an.""",
       """Server nicht erreichbar. Prüfe die Adresse sowie deine Netzwerk- oder VPN-Verbindung.""",
   """login.connectionTimeout""":
       """Der Server hat zu lange nicht geantwortet. Prüfe deine Netzwerk- oder VPN-Verbindung und versuche es erneut.""",
+  """login.couldNotSaveSignIn""":
+      """Angemeldet, aber dieses Gerät konnte deine Anmeldung nicht speichern. Lösche den Speicher von Pantry in den Geräteeinstellungen und melde dich erneut an.""",
   """login.certProbeFailed""":
       """Das Zertifikat des Servers konnte nicht zur Überprüfung gelesen werden. Die Verbindung ist möglicherweise instabil oder der Server nicht erreichbar.""",
   """home.noHouses""": """Noch keine Häuser.""",
@@ -11357,6 +11371,8 @@ Passwort: pantry-rocks""",
   """wear.qrShowCode""": """Code zeigen""",
   """wear.qrUnreachable""": """Server nicht erreichbar""",
   """wear.qrExpired""": """Der Code ist abgelaufen""",
+  """wear.qrNotSaved""":
+      """Anmeldung konnte auf dieser Uhr nicht gespeichert werden""",
   """wear.qrStartOver""": """Neu beginnen""",
   """wear.certUntrustedShort""": """Server nicht geprüft""",
   """wear.serverMovedShort""": """Serveradresse geändert""",

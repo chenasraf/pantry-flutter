@@ -55,6 +55,7 @@ login:
   signIn: Anmelden
   couldNotReachServer: Server nicht erreichbar. Prüfe die Adresse sowie deine Netzwerk- oder VPN-Verbindung.
   connectionTimeout: Der Server hat zu lange nicht geantwortet. Prüfe deine Netzwerk- oder VPN-Verbindung und versuche es erneut.
+  couldNotSaveSignIn: "Angemeldet, aber dieses Gerät konnte deine Anmeldung nicht speichern. Lösche den Speicher von Pantry in den Geräteeinstellungen und melde dich erneut an."
   certProbeFailed: Das Zertifikat des Servers konnte nicht zur Überprüfung gelesen werden. Die Verbindung ist möglicherweise instabil oder der Server nicht erreichbar.
 
 home:
@@ -1725,6 +1726,7 @@ wear:
   qrShowCode: Code zeigen
   qrUnreachable: Server nicht erreichbar
   qrExpired: Der Code ist abgelaufen
+  qrNotSaved: "Anmeldung konnte auf dieser Uhr nicht gespeichert werden"
   qrStartOver: Neu beginnen
   certUntrustedBody(String host): "${host} sendet ein Zertifikat, das diese Uhr nicht prüfen kann. Vertraue ihm nur, wenn der Fingerabdruck der erwartete ist."
   certUntrustedShort: Server nicht geprüft

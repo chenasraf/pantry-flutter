@@ -388,6 +388,12 @@ Fullfør innlogginga i nettlesaren din.""";
       """Tenaren tok for lang tid til å svare. Sjekk adressa og nettverk- eller VPN-tilkoblinga di.""";
 
   /// ```dart
+  /// "Du er logga inn, men denne eininga klarte ikkje å lagre innlogginga. Tøm lagringa til Pantry i innstillingane på eininga, og logg inn på nytt."
+  /// ```
+  String get couldNotSaveSignIn =>
+      """Du er logga inn, men denne eininga klarte ikkje å lagre innlogginga. Tøm lagringa til Pantry i innstillingane på eininga, og logg inn på nytt.""";
+
+  /// ```dart
   /// "Klarte ikkje å lese sertifikatet til tenaren for å bekrefte det. Tilkoblinga kan vere ustabil, eller tenaren kan vere utilgjengeleg."
   /// ```
   String get certProbeFailed =>
@@ -9015,6 +9021,12 @@ class WearMessagesNn extends WearMessages {
   String get qrExpired => """Koden gjekk ut""";
 
   /// ```dart
+  /// "Klarte ikkje å lagre innlogginga på denne klokka"
+  /// ```
+  String get qrNotSaved =>
+      """Klarte ikkje å lagre innlogginga på denne klokka""";
+
+  /// ```dart
   /// "Byrj på nytt"
   /// ```
   String get qrStartOver => """Byrj på nytt""";
@@ -9616,6 +9628,8 @@ Fullfør innlogginga i nettlesaren din.""",
       """Kunne ikkje kople til tenaren. Sjekk adressa og nettverk- eller VPN-tilkoblinga di.""",
   """login.connectionTimeout""":
       """Tenaren tok for lang tid til å svare. Sjekk adressa og nettverk- eller VPN-tilkoblinga di.""",
+  """login.couldNotSaveSignIn""":
+      """Du er logga inn, men denne eininga klarte ikkje å lagre innlogginga. Tøm lagringa til Pantry i innstillingane på eininga, og logg inn på nytt.""",
   """login.certProbeFailed""":
       """Klarte ikkje å lese sertifikatet til tenaren for å bekrefte det. Tilkoblinga kan vere ustabil, eller tenaren kan vere utilgjengeleg.""",
   """home.noHouses""": """Ingen hus enno.""",
@@ -11203,6 +11217,7 @@ Passord: pantry""",
   """wear.qrShowCode""": """Vis kode""",
   """wear.qrUnreachable""": """Fekk ikkje kontakt med tenaren""",
   """wear.qrExpired""": """Koden gjekk ut""",
+  """wear.qrNotSaved""": """Klarte ikkje å lagre innlogginga på denne klokka""",
   """wear.qrStartOver""": """Byrj på nytt""",
   """wear.certUntrustedShort""": """Tenaren er ikkje stadfesta""",
   """wear.serverMovedShort""": """Tenaradressa er endra""",

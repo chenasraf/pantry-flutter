@@ -206,6 +206,10 @@ class _QrSignInPageState extends State<QrSignInPage> {
       credentials = await AuthService.instance
           .pollLoginFlow(_server, flow)
           .timeout(_pollTimeout);
+    } on CredentialStorageException catch (e) {
+      debugPrint('[QrSignInPage] sign-in not saved: $e');
+      if (mounted) _fail(m.wear.qrNotSaved);
+      return;
     } catch (e) {
       // A round that fails is not a flow that has: the phone approving it may
       // be a minute away, and the radio drops in and out on a wrist.

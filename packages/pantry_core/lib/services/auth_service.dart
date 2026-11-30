@@ -70,6 +70,17 @@ class LoginFlowResult {
   });
 }
 
+/// A sign-in the server granted that this device could not store. A Login Flow
+/// v2 grant is handed out once, so polling again cannot recover it.
+class CredentialStorageException implements Exception {
+  final Object cause;
+
+  const CredentialStorageException(this.cause);
+
+  @override
+  String toString() => 'CredentialStorageException: $cause';
+}
+
 /// A write the server answered by sending it somewhere else.
 class ServerRedirect {
   /// Where the server pointed, or null when it sent no usable `Location`.
@@ -542,7 +553,7 @@ class AuthService {
         )
         .timeout(_requestTimeout);
     if (response.statusCode != 200) return null;
-    await _saveCredentials(creds);
+    await _saveSignIn(creds);
     return creds;
   }
 
@@ -580,8 +591,30 @@ class AuthService {
     );
 
     debugPrint('[AuthService] Got credentials for ${creds.loginName}');
-    await _saveCredentials(creds);
+    await _saveSignIn(creds);
     return creds;
+  }
+
+  /// Saves a fresh sign-in, recovering a secure store that can no longer be
+  /// decrypted, and throws [CredentialStorageException] if it still fails —
+  /// leaving the device signed out rather than signed in for one run only.
+  Future<void> _saveSignIn(NextcloudCredentials creds) async {
+    try {
+      await _saveCredentials(creds);
+      return;
+    } catch (e) {
+      debugPrint('[AuthService] Failed to save sign-in: $e');
+      if (!await resetUnreadableSecureStorage()) {
+        _credentials = null;
+        throw CredentialStorageException(e);
+      }
+    }
+    try {
+      await _saveCredentials(creds);
+    } catch (e) {
+      _credentials = null;
+      throw CredentialStorageException(e);
+    }
   }
 
   Future<void> _saveCredentials(NextcloudCredentials creds) async {

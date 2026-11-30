@@ -55,6 +55,7 @@ login:
   signIn: התחברות
   couldNotReachServer: לא ניתן להגיע לשרת. בדקו את הכתובת ואת חיבור הרשת או ה‑VPN שלכם.
   connectionTimeout: השרת לא הגיב בזמן. בדקו את חיבור הרשת או ה‑VPN שלכם ונסו שוב.
+  couldNotSaveSignIn: "ההתחברות הצליחה, אבל המכשיר לא הצליח לשמור אותה. נקו את האחסון של Pantry בהגדרות המכשיר והתחברו שוב."
   certProbeFailed: לא ניתן היה לקרוא את אישור השרת כדי לאמת אותו. ייתכן שהחיבור אינו יציב או שהשרת אינו זמין.
 
 home:
@@ -1725,6 +1726,7 @@ wear:
   qrShowCode: הצגת הקוד
   qrUnreachable: לא הצלחנו להגיע לשרת הזה
   qrExpired: הקוד פג
+  qrNotSaved: "לא ניתן לשמור את ההתחברות בשעון הזה"
   qrStartOver: להתחיל מחדש
   certUntrustedBody(String host): "‏${host} שלח אישור שהשעון הזה לא יכול לאמת. תנו בו אמון רק אם טביעת האצבע היא זו שציפיתם לה."
   certUntrustedShort: השרת לא מאומת

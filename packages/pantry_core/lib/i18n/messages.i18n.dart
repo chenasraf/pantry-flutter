@@ -388,6 +388,12 @@ Please complete login in your browser.""";
       """The server took too long to respond. Check your network or VPN connection and try again.""";
 
   /// ```dart
+  /// "Signed in, but this device couldn't save your sign-in. Clear Pantry's storage in your device settings, then sign in again."
+  /// ```
+  String get couldNotSaveSignIn =>
+      """Signed in, but this device couldn't save your sign-in. Clear Pantry's storage in your device settings, then sign in again.""";
+
+  /// ```dart
   /// "Couldn't read the server's certificate to verify it. The connection may be unstable, or the server may be unreachable."
   /// ```
   String get certProbeFailed =>
@@ -8987,6 +8993,11 @@ class WearMessages {
   String get qrExpired => """The code expired""";
 
   /// ```dart
+  /// "Couldn't save the sign-in on this watch"
+  /// ```
+  String get qrNotSaved => """Couldn't save the sign-in on this watch""";
+
+  /// ```dart
   /// "Start over"
   /// ```
   String get qrStartOver => """Start over""";
@@ -9587,6 +9598,8 @@ Please complete login in your browser.""",
       """Couldn't reach the server. Check the address, and your network or VPN connection.""",
   """login.connectionTimeout""":
       """The server took too long to respond. Check your network or VPN connection and try again.""",
+  """login.couldNotSaveSignIn""":
+      """Signed in, but this device couldn't save your sign-in. Clear Pantry's storage in your device settings, then sign in again.""",
   """login.certProbeFailed""":
       """Couldn't read the server's certificate to verify it. The connection may be unstable, or the server may be unreachable.""",
   """home.noHouses""": """No houses yet.""",
@@ -11148,6 +11161,7 @@ Password: pantry-rocks""",
   """wear.qrShowCode""": """Show code""",
   """wear.qrUnreachable""": """Couldn't reach that server""",
   """wear.qrExpired""": """The code expired""",
+  """wear.qrNotSaved""": """Couldn't save the sign-in on this watch""",
   """wear.qrStartOver""": """Start over""",
   """wear.certUntrustedShort""": """Server not verified""",
   """wear.serverMovedShort""": """Server address moved""",

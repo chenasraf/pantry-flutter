@@ -55,6 +55,7 @@ login:
   signIn: Iniciar sesión
   couldNotReachServer: No se pudo conectar con el servidor. Comprueba la dirección y tu conexión de red o VPN.
   connectionTimeout: El servidor tardó demasiado en responder. Comprueba tu conexión de red o VPN e inténtalo de nuevo.
+  couldNotSaveSignIn: "Has iniciado sesión, pero este dispositivo no pudo guardarla. Borra el almacenamiento de Pantry en los ajustes del dispositivo y vuelve a iniciar sesión."
   certProbeFailed: No se pudo leer el certificado del servidor para verificarlo. La conexión puede ser inestable o el servidor no estar disponible.
 
 home:
@@ -1725,6 +1726,7 @@ wear:
   qrShowCode: Mostrar código
   qrUnreachable: No se pudo contactar con ese servidor
   qrExpired: El código ha caducado
+  qrNotSaved: "No se pudo guardar el inicio de sesión en este reloj"
   qrStartOver: Empezar de nuevo
   certUntrustedBody(String host): "${host} envía un certificado que este reloj no puede verificar. Confía en él solo si la huella es la que esperas."
   certUntrustedShort: Servidor sin verificar

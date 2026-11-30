@@ -73,6 +73,7 @@ login:
   connectionTimeout:
     Tenaren tok for lang tid til å svare. Sjekk adressa og nettverk-
     eller VPN-tilkoblinga di.
+  couldNotSaveSignIn: "Du er logga inn, men denne eininga klarte ikkje å lagre innlogginga. Tøm lagringa til Pantry i innstillingane på eininga, og logg inn på nytt."
   certProbeFailed:
     Klarte ikkje å lese sertifikatet til tenaren for å bekrefte det.
     Tilkoblinga kan vere ustabil, eller tenaren kan vere utilgjengeleg.
@@ -1871,6 +1872,7 @@ wear:
   qrShowCode: Vis kode
   qrUnreachable: Fekk ikkje kontakt med tenaren
   qrExpired: Koden gjekk ut
+  qrNotSaved: "Klarte ikkje å lagre innlogginga på denne klokka"
   qrStartOver: Byrj på nytt
   certUntrustedBody(String host): "${host} sender eit sertifikat denne klokka ikkje kan stadfeste. Stol på det berre om fingeravtrykket er det du ventar."
   certUntrustedShort: Tenaren er ikkje stadfesta

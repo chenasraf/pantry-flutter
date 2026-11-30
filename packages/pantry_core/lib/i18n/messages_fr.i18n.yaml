@@ -55,6 +55,7 @@ login:
   signIn: Se connecter
   couldNotReachServer: Impossible de joindre le serveur. Vérifiez l'adresse ainsi que votre connexion réseau ou VPN.
   connectionTimeout: Le serveur a mis trop de temps à répondre. Vérifiez votre connexion réseau ou VPN et réessayez.
+  couldNotSaveSignIn: "Connexion réussie, mais cet appareil n'a pas pu l'enregistrer. Effacez le stockage de Pantry dans les réglages de l'appareil, puis reconnectez-vous."
   certProbeFailed: Impossible de lire le certificat du serveur pour le vérifier. La connexion est peut-être instable ou le serveur injoignable.
 
 home:
@@ -1725,6 +1726,7 @@ wear:
   qrShowCode: Afficher le code
   qrUnreachable: Serveur injoignable
   qrExpired: Le code a expiré
+  qrNotSaved: "Impossible d'enregistrer la connexion sur cette montre"
   qrStartOver: Recommencer
   certUntrustedBody(String host): "${host} envoie un certificat que cette montre ne peut pas vérifier. Ne l'acceptez que si l'empreinte est celle attendue."
   certUntrustedShort: Serveur non vérifié

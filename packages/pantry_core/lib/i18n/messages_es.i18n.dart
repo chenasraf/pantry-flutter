@@ -391,6 +391,12 @@ Por favor, completa el inicio de sesión en tu navegador.""";
       """El servidor tardó demasiado en responder. Comprueba tu conexión de red o VPN e inténtalo de nuevo.""";
 
   /// ```dart
+  /// "Has iniciado sesión, pero este dispositivo no pudo guardarla. Borra el almacenamiento de Pantry en los ajustes del dispositivo y vuelve a iniciar sesión."
+  /// ```
+  String get couldNotSaveSignIn =>
+      """Has iniciado sesión, pero este dispositivo no pudo guardarla. Borra el almacenamiento de Pantry en los ajustes del dispositivo y vuelve a iniciar sesión.""";
+
+  /// ```dart
   /// "No se pudo leer el certificado del servidor para verificarlo. La conexión puede ser inestable o el servidor no estar disponible."
   /// ```
   String get certProbeFailed =>
@@ -9071,6 +9077,12 @@ class WearMessagesEs extends WearMessages {
   String get qrExpired => """El código ha caducado""";
 
   /// ```dart
+  /// "No se pudo guardar el inicio de sesión en este reloj"
+  /// ```
+  String get qrNotSaved =>
+      """No se pudo guardar el inicio de sesión en este reloj""";
+
+  /// ```dart
   /// "Empezar de nuevo"
   /// ```
   String get qrStartOver => """Empezar de nuevo""";
@@ -9679,6 +9691,8 @@ Por favor, completa el inicio de sesión en tu navegador.""",
       """No se pudo conectar con el servidor. Comprueba la dirección y tu conexión de red o VPN.""",
   """login.connectionTimeout""":
       """El servidor tardó demasiado en responder. Comprueba tu conexión de red o VPN e inténtalo de nuevo.""",
+  """login.couldNotSaveSignIn""":
+      """Has iniciado sesión, pero este dispositivo no pudo guardarla. Borra el almacenamiento de Pantry en los ajustes del dispositivo y vuelve a iniciar sesión.""",
   """login.certProbeFailed""":
       """No se pudo leer el certificado del servidor para verificarlo. La conexión puede ser inestable o el servidor no estar disponible.""",
   """home.noHouses""": """Aún no hay casas.""",
@@ -11312,6 +11326,8 @@ Contraseña: pantry-rocks""",
   """wear.qrShowCode""": """Mostrar código""",
   """wear.qrUnreachable""": """No se pudo contactar con ese servidor""",
   """wear.qrExpired""": """El código ha caducado""",
+  """wear.qrNotSaved""":
+      """No se pudo guardar el inicio de sesión en este reloj""",
   """wear.qrStartOver""": """Empezar de nuevo""",
   """wear.certUntrustedShort""": """Servidor sin verificar""",
   """wear.serverMovedShort""": """Dirección del servidor cambiada""",

@@ -392,6 +392,12 @@ Veuillez terminer la connexion dans votre navigateur.""";
       """Le serveur a mis trop de temps à répondre. Vérifiez votre connexion réseau ou VPN et réessayez.""";
 
   /// ```dart
+  /// "Connexion réussie, mais cet appareil n'a pas pu l'enregistrer. Effacez le stockage de Pantry dans les réglages de l'appareil, puis reconnectez-vous."
+  /// ```
+  String get couldNotSaveSignIn =>
+      """Connexion réussie, mais cet appareil n'a pas pu l'enregistrer. Effacez le stockage de Pantry dans les réglages de l'appareil, puis reconnectez-vous.""";
+
+  /// ```dart
   /// "Impossible de lire le certificat du serveur pour le vérifier. La connexion est peut-être instable ou le serveur injoignable."
   /// ```
   String get certProbeFailed =>
@@ -9081,6 +9087,12 @@ class WearMessagesFr extends WearMessages {
   String get qrExpired => """Le code a expiré""";
 
   /// ```dart
+  /// "Impossible d'enregistrer la connexion sur cette montre"
+  /// ```
+  String get qrNotSaved =>
+      """Impossible d'enregistrer la connexion sur cette montre""";
+
+  /// ```dart
   /// "Recommencer"
   /// ```
   String get qrStartOver => """Recommencer""";
@@ -9689,6 +9701,8 @@ Veuillez terminer la connexion dans votre navigateur.""",
       """Impossible de joindre le serveur. Vérifiez l'adresse ainsi que votre connexion réseau ou VPN.""",
   """login.connectionTimeout""":
       """Le serveur a mis trop de temps à répondre. Vérifiez votre connexion réseau ou VPN et réessayez.""",
+  """login.couldNotSaveSignIn""":
+      """Connexion réussie, mais cet appareil n'a pas pu l'enregistrer. Effacez le stockage de Pantry dans les réglages de l'appareil, puis reconnectez-vous.""",
   """login.certProbeFailed""":
       """Impossible de lire le certificat du serveur pour le vérifier. La connexion est peut-être instable ou le serveur injoignable.""",
   """home.noHouses""": """Aucune maison pour le moment.""",
@@ -11338,6 +11352,8 @@ Mot de passe : pantry-rocks""",
   """wear.qrShowCode""": """Afficher le code""",
   """wear.qrUnreachable""": """Serveur injoignable""",
   """wear.qrExpired""": """Le code a expiré""",
+  """wear.qrNotSaved""":
+      """Impossible d'enregistrer la connexion sur cette montre""",
   """wear.qrStartOver""": """Recommencer""",
   """wear.certUntrustedShort""": """Serveur non vérifié""",
   """wear.serverMovedShort""": """Adresse du serveur modifiée""",
