@@ -1,5 +1,4 @@
 import 'dart:convert';
-import 'dart:io';
 
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
@@ -208,20 +207,13 @@ class _MarkdownImportDialogState extends State<MarkdownImportDialog> {
   }
 
   Future<void> _pickFile() async {
-    final result = await FilePicker.pickFiles(
+    final file = await FilePicker.pickFile(
       type: FileType.custom,
       allowedExtensions: ['md', 'markdown', 'txt'],
-      withData: true,
     );
-    if (result == null || result.files.isEmpty) return;
-    final file = result.files.first;
-    String? text;
-    if (file.bytes != null) {
-      text = utf8.decode(file.bytes!, allowMalformed: true);
-    } else if (file.path != null) {
-      text = await File(file.path!).readAsString();
-    }
-    if (text == null || !mounted) return;
+    if (file == null) return;
+    final text = utf8.decode(await file.readAsBytes(), allowMalformed: true);
+    if (!mounted) return;
     _textController.text = text;
     _recompute();
   }

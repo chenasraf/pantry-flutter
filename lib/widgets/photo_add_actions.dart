@@ -49,13 +49,9 @@ class _PhotoAddActionsState extends State<PhotoAddActions> {
   Future<void> _pickPhotos() async {
     final useFilePicker = PlatformInfo.isMacOS || await isiOSAppOnMac();
     if (useFilePicker) {
-      final result = await FilePicker.pickFiles(
-        allowMultiple: true,
-        type: FileType.image,
-      );
-      if (result == null) return;
+      final picked = await FilePicker.pickFiles(type: FileType.image);
       final files = [
-        for (final f in result.files)
+        for (final f in picked)
           if (f.path != null) XFile(f.path!, name: f.name),
       ];
       if (files.isNotEmpty) {
