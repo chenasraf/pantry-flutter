@@ -3866,6 +3866,11 @@ class FiltersChecklistsMessagesHe extends FiltersChecklistsMessages {
   const FiltersChecklistsMessagesHe(this._parent) : super(_parent);
 
   /// ```dart
+  /// "נקה מסננים"
+  /// ```
+  String get clear => """נקה מסננים""";
+
+  /// ```dart
   /// "רשימות"
   /// ```
   String get lists => """רשימות""";
@@ -10416,6 +10421,7 @@ Map<String, String> get messagesHeMap => {
   """checklists.allListsChip""": """הכל""",
   """checklists.filterByList""": """סינון לפי רשימה""",
   """checklists.filterByCategory""": """סינון לפי קטגוריה""",
+  """checklists.filters.clear""": """נקה מסננים""",
   """checklists.filters.lists""": """רשימות""",
   """checklists.filters.categories""": """קטגוריות""",
   """checklists.filters.stores""": """חנויות""",

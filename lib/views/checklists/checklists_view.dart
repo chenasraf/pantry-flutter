@@ -870,6 +870,9 @@ class _BodyState extends State<_Body> {
                 search: searchField,
                 fieldFilters: body.fieldFilters,
                 onRemoveFieldFilter: body.removeFieldFilter,
+                onClearFilters: body.filtersActive(selectedListIds)
+                    ? () => body.clearFilters(kindListIds)
+                    : null,
               );
               final composeScrim = Positioned.fill(
                 child: IgnorePointer(

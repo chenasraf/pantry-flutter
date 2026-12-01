@@ -3861,6 +3861,11 @@ class FiltersChecklistsMessagesNn extends FiltersChecklistsMessages {
   const FiltersChecklistsMessagesNn(this._parent) : super(_parent);
 
   /// ```dart
+  /// "Tøm filtera"
+  /// ```
+  String get clear => """Tøm filtera""";
+
+  /// ```dart
   /// "Lister"
   /// ```
   String get lists => """Lister""";
@@ -10468,6 +10473,7 @@ Passord: pantry""",
   """checklists.allListsChip""": """Alle""",
   """checklists.filterByList""": """Filter etter liste""",
   """checklists.filterByCategory""": """Filter etter kategori""",
+  """checklists.filters.clear""": """Tøm filtera""",
   """checklists.filters.lists""": """Lister""",
   """checklists.filters.categories""": """Kategoriar""",
   """checklists.filters.stores""": """Butikkar""",

@@ -210,15 +210,25 @@ class SearchOperators {
     return _token(text, start, text.length);
   }
 
-  /// The operator just finished by the space at the end of [text]: what a
-  /// space resolves. Null when there is none, or a quote is still open.
-  OperatorToken? completed(String text) {
-    if (!text.endsWith(' ')) return null;
-    final body = text.substring(0, text.length - 1);
-    if (_openQuote(body)) return null;
-    final start = _lastWordStart(body);
-    if (start == null) return null;
-    return _token(body, start, body.length);
+  /// Every finished operator in [text], first to last: each one followed by a
+  /// space, so not the one still being typed. Pasting a whole search settles
+  /// all of its operators at once, not only the last.
+  List<OperatorToken> settled(String text) {
+    final tokens = <OperatorToken>[];
+    var inQuote = false;
+    var start = 0;
+    for (var i = 0; i < text.length; i++) {
+      final c = text[i];
+      if (c == '"') inQuote = !inQuote;
+      if (c == ' ' && !inQuote) {
+        if (i > start) {
+          final token = _token(text, start, i);
+          if (token != null) tokens.add(token);
+        }
+        start = i + 1;
+      }
+    }
+    return tokens;
   }
 
   /// What [token] resolves to on its own: an exact name, or the one name its
@@ -352,6 +362,4 @@ class SearchOperators {
     }
     return start;
   }
-
-  static bool _openQuote(String text) => '"'.allMatches(text).length.isOdd;
 }

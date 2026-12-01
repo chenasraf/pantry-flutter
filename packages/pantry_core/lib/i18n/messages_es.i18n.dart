@@ -3897,6 +3897,11 @@ class FiltersChecklistsMessagesEs extends FiltersChecklistsMessages {
   const FiltersChecklistsMessagesEs(this._parent) : super(_parent);
 
   /// ```dart
+  /// "Borrar filtros"
+  /// ```
+  String get clear => """Borrar filtros""";
+
+  /// ```dart
   /// "Listas"
   /// ```
   String get lists => """Listas""";
@@ -10550,6 +10555,7 @@ Contraseña: pantry-rocks""",
   """checklists.allListsChip""": """Todos""",
   """checklists.filterByList""": """Filtrar por lista""",
   """checklists.filterByCategory""": """Filtrar por categoría""",
+  """checklists.filters.clear""": """Borrar filtros""",
   """checklists.filters.lists""": """Listas""",
   """checklists.filters.categories""": """Categorías""",
   """checklists.filters.stores""": """Tiendas""",

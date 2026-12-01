@@ -331,6 +331,40 @@ class ChecklistsBodyController extends ChangeNotifier
     return false;
   }
 
+  /// Whether any filter narrows the list, with [selectedListIds] the All lists
+  /// view's list filter. The search text isn't a filter: it has its own ✕.
+  bool filtersActive(Set<int> selectedListIds) =>
+      selectedCategoryIds.isNotEmpty ||
+      noCategorySelected ||
+      selectedStoreIds.isNotEmpty ||
+      noStoreSelected ||
+      selectedLabelIds.isNotEmpty ||
+      noLabelSelected ||
+      priceFilter.isActive ||
+      (domain.isInventoryKind && stockFilterActive) ||
+      selectedListIds.isNotEmpty ||
+      fieldFilters.isNotEmpty;
+
+  /// Turns every filter off at once, leaving the search text. [listIdsInView]
+  /// scopes the list filter, which is saved per section, to this one.
+  void clearFilters(Set<int> listIdsInView) {
+    selectedCategoryIds.clear();
+    noCategorySelected = false;
+    selectedStoreIds.clear();
+    noStoreSelected = false;
+    selectedLabelIds.clear();
+    noLabelSelected = false;
+    priceFilter = PriceFilter.empty;
+    stockNeedsRestockSelected = false;
+    stockInStockSelected = false;
+    fieldFilters.clear();
+    final prefs = PrefsService.instance;
+    prefs.setChecklistListFilter(
+      prefs.checklistListFilter.difference(listIdsInView),
+    );
+    _safeNotify();
+  }
+
   void toggleCategory(int id) {
     if (selectedCategoryIds.contains(id)) {
       selectedCategoryIds.remove(id);
@@ -425,10 +459,11 @@ class ChecklistsBodyController extends ChangeNotifier
   /// first keystroke, or restore it once the query is cleared back to empty.
   void handleSearchChanged() {
     final ops = operators;
-    final completed = ops.completed(searchCtrl.text);
-    final resolved = completed == null ? null : ops.resolve(completed);
-    if (completed != null && resolved != null) {
-      _removeToken(completed, trailingSpace: true);
+    // Last to first, so taking one out leaves the others' offsets intact.
+    for (final token in ops.settled(searchCtrl.text).reversed) {
+      final resolved = ops.resolve(token);
+      if (resolved == null) continue;
+      _removeToken(token, trailingSpace: true);
       applyOperatorFilter(resolved);
     }
     _parseSearch();

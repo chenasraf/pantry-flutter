@@ -598,6 +598,7 @@ checklists:
   filterByList: Filtrar por lista
   filterByCategory: Filtrar por categoría
   filters:
+    clear: Borrar filtros
     lists: Listas
     categories: Categorías
     stores: Tiendas

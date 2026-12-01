@@ -3856,6 +3856,11 @@ class FiltersChecklistsMessages {
   const FiltersChecklistsMessages(this._parent);
 
   /// ```dart
+  /// "Clear filters"
+  /// ```
+  String get clear => """Clear filters""";
+
+  /// ```dart
   /// "Lists"
   /// ```
   String get lists => """Lists""";
@@ -10431,6 +10436,7 @@ Password: pantry-rocks""",
   """checklists.allListsChip""": """All""",
   """checklists.filterByList""": """Filter by list""",
   """checklists.filterByCategory""": """Filter by category""",
+  """checklists.filters.clear""": """Clear filters""",
   """checklists.filters.lists""": """Lists""",
   """checklists.filters.categories""": """Categories""",
   """checklists.filters.stores""": """Stores""",

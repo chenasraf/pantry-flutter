@@ -598,6 +598,7 @@ checklists:
   filterByList: סינון לפי רשימה
   filterByCategory: סינון לפי קטגוריה
   filters:
+    clear: נקה מסננים
     lists: רשימות
     categories: קטגוריות
     stores: חנויות

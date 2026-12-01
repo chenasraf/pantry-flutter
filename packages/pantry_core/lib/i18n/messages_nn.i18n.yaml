@@ -692,6 +692,7 @@ checklists:
   filterByList: Filter etter liste
   filterByCategory: Filter etter kategori
   filters:
+    clear: Tøm filtera
     lists: Lister
     categories: Kategoriar
     stores: Butikkar

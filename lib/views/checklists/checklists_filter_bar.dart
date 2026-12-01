@@ -246,6 +246,9 @@ class ChecklistsFiltersSection extends StatefulWidget {
   final List<FieldFilter> fieldFilters;
   final ValueChanged<FieldFilter>? onRemoveFieldFilter;
 
+  /// Turns every filter off. Null while none is on, which hides the button.
+  final VoidCallback? onClearFilters;
+
   const ChecklistsFiltersSection({
     super.key,
     required this.categories,
@@ -292,6 +295,7 @@ class ChecklistsFiltersSection extends StatefulWidget {
     this.search,
     this.fieldFilters = const [],
     this.onRemoveFieldFilter,
+    this.onClearFilters,
   });
 
   @override
@@ -510,6 +514,17 @@ class _ChecklistsFiltersSectionState extends State<ChecklistsFiltersSection> {
         if (search != null && wide) ...[
           SizedBox(width: 280, child: search),
           const SizedBox(width: 10),
+        ],
+        if (widget.onClearFilters case final onClear?) ...[
+          // Outside the scrolling row, so it stays in reach however far the
+          // filters have been scrolled.
+          IconButton(
+            icon: const Icon(Icons.filter_alt_off_outlined, size: 20),
+            tooltip: m.checklists.filters.clear,
+            visualDensity: VisualDensity.compact,
+            onPressed: onClear,
+          ),
+          const SizedBox(width: 4),
         ],
         Expanded(
           child: SizedBox(

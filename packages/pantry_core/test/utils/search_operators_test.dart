@@ -74,28 +74,41 @@ final _ops = SearchOperators(
   ),
 );
 
+/// The last finished operator in [text].
+OperatorToken? _last(SearchOperators ops, String text) =>
+    ops.settled(text).lastOrNull;
+
 OperatorFilter? _resolve(String text) {
-  final token = _ops.completed(text);
+  final token = _last(_ops, text);
   return token == null ? null : _ops.resolve(token);
 }
 
 void main() {
-  group('completed', () {
+  group('settled operator', () {
     test('needs the space after the operator', () {
-      expect(_ops.completed('label:urgent'), isNull);
-      expect(_ops.completed('label:urgent ')?.value, 'urgent');
+      expect(_last(_ops, 'label:urgent'), isNull);
+      expect(_last(_ops, 'label:urgent ')?.value, 'urgent');
     });
 
     test('ignores words that are not operators', () {
-      expect(_ops.completed('milk '), isNull);
-      expect(_ops.completed('http://x '), isNull);
+      expect(_last(_ops, 'milk '), isNull);
+      expect(_last(_ops, 'http://x '), isNull);
     });
 
     test('waits for a quote to close', () {
-      expect(_ops.completed('store:"whole '), isNull);
-      final token = _ops.completed('milk store:"whole foods" ');
+      expect(_last(_ops, 'store:"whole '), isNull);
+      final token = _last(_ops, 'milk store:"whole foods" ');
       expect(token?.value, 'whole foods');
       expect(token?.start, 5);
+    });
+  });
+
+  group('settled', () {
+    test('finds every finished operator, not the one being typed', () {
+      final tokens = _ops.settled(
+        'label:urgent milk store:"whole foods" cat:da',
+      );
+      expect(tokens.map((t) => t.value), ['urgent', 'whole foods']);
     });
   });
 
@@ -125,7 +138,7 @@ void main() {
           stores: [NamedEntry(1, 'Shop'), NamedEntry(2, 'Shopright')],
         ),
       );
-      final token = ops.completed('store:shop ')!;
+      final token = _last(ops, 'store:shop ')!;
       expect((ops.resolve(token) as EntryFilter).id, 1);
     });
 
@@ -202,7 +215,7 @@ void main() {
     });
 
     test('a date field is not an operator', () {
-      expect(_ops.completed('bestbefore:today '), isNull);
+      expect(_last(_ops, 'bestbefore:today '), isNull);
     });
   });
 
