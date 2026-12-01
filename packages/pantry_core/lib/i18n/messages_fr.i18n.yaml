@@ -608,6 +608,35 @@ checklists:
   itemRemoved: "Article supprimé"
   undo: Annuler
   selectItems: Sélectionner
+  tasksSync:
+    menuAction: "Synchroniser avec Tâches …"
+    title: "Synchroniser avec Tâches"
+    hint: "Les articles de cette liste apparaissent dans Nextcloud Tâches et dans toute app de tâches reliée à votre compte. Vous seul les voyez ; les autres membres peuvent l'activer pour eux-mêmes."
+    taskListGone: "La liste de tâches synchronisée avec cette liste n'existe plus ou ne peut plus être modifiée. Choisissez-en une autre."
+    taskList: "Liste de tâches"
+    newTaskList: "Nouvelle liste de tâches"
+    newName: "Nom de la nouvelle liste de tâches"
+    scope: "Articles à synchroniser"
+    scopeAll: "Tous les articles"
+    scopeScheduled: "Seulement les articles planifiés"
+    turnOn: "Activer"
+    save: "Enregistrer"
+    cancel: "Annuler"
+    turnOff: "Désactiver"
+    back: "Retour"
+    offQuestion: "Que faire des tâches synchronisées ?"
+    removeTasks: "Supprimer les tâches synchronisées"
+    keepTasks: "Les garder comme tâches normales"
+    removeTasksHint: "Les tâches sont supprimées de Tâches. Une liste de tâches créée par Pantry est aussi supprimée une fois vide."
+    keepTasksHint: "Les tâches restent dans Tâches comme les vôtres. Les changements dans Pantry ne les atteignent plus, et leurs changements n'atteignent plus Pantry."
+    turnedOn: "La synchronisation avec Tâches est activée"
+    turnedOff: "La synchronisation avec Tâches est désactivée"
+    loadFailed: "Impossible de charger vos listes de tâches."
+    saveFailed: "Impossible de modifier la synchronisation avec Tâches."
+    syncToTasks: "Synchroniser avec Tâches"
+    swipeSyncToTasks: "Vers Tâches"
+    relinked(String name): "« $name » est de retour dans vos Tâches"
+    relinkFailed: "Impossible de synchroniser l'article avec Tâches."
   menu:
     sortAndView: Tri et affichage
     manage: Gérer

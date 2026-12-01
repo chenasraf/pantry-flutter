@@ -608,6 +608,35 @@ checklists:
   itemRemoved: "Artículo eliminado"
   undo: Deshacer
   selectItems: Seleccionar
+  tasksSync:
+    menuAction: "Sincronizar con Tareas …"
+    title: "Sincronizar con Tareas"
+    hint: "Los elementos de esta lista aparecen en Nextcloud Tareas y en cualquier app de tareas conectada a tu cuenta. Solo tú los ves; otros miembros pueden activarlo para sí mismos."
+    taskListGone: "La lista de tareas con la que se sincronizaba esta lista ya no existe o no se puede modificar. Elige otra."
+    taskList: "Lista de tareas"
+    newTaskList: "Nueva lista de tareas"
+    newName: "Nombre de la nueva lista de tareas"
+    scope: "Elementos a sincronizar"
+    scopeAll: "Todos los elementos"
+    scopeScheduled: "Solo elementos programados"
+    turnOn: "Activar"
+    save: "Guardar"
+    cancel: "Cancelar"
+    turnOff: "Desactivar"
+    back: "Atrás"
+    offQuestion: "¿Qué debe pasar con las tareas sincronizadas?"
+    removeTasks: "Quitar las tareas sincronizadas"
+    keepTasks: "Conservarlas como tareas normales"
+    removeTasksHint: "Las tareas se quitan de Tareas. Una lista de tareas creada por Pantry también se quita cuando queda vacía."
+    keepTasksHint: "Las tareas se quedan en Tareas como tuyas. Los cambios en Pantry ya no les llegan, y sus cambios ya no llegan a Pantry."
+    turnedOn: "La sincronización con Tareas está activada"
+    turnedOff: "La sincronización con Tareas está desactivada"
+    loadFailed: "No se pudieron cargar tus listas de tareas."
+    saveFailed: "No se pudo actualizar la sincronización con Tareas."
+    syncToTasks: "Sincronizar con Tareas"
+    swipeSyncToTasks: "A Tareas"
+    relinked(String name): "«$name» vuelve a estar en tus Tareas"
+    relinkFailed: "No se pudo sincronizar el elemento con Tareas."
   menu:
     sortAndView: Orden y vista
     manage: Gestionar

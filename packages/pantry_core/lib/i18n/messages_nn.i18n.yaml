@@ -702,6 +702,35 @@ checklists:
   itemRemoved: Oppføring fjerna
   undo: Angre
   selectItems: Vel oppføringar
+  tasksSync:
+    menuAction: "Synkroniser med Oppgåver …"
+    title: "Synkroniser med Oppgåver"
+    hint: "Oppføringane på denne lista dukkar opp i Nextcloud Oppgåver og i alle gjeremålsappar som er kopla til kontoen din. Berre du ser dei; andre medlemmer kan slå dette på for seg sjølve."
+    taskListGone: "Oppgåvelista denne lista vart synkronisert til, er borte eller kan ikkje endrast lenger. Vel ei anna."
+    taskList: "Oppgåveliste"
+    newTaskList: "Ny oppgåveliste"
+    newName: "Namnet på den nye oppgåvelista"
+    scope: "Oppføringar som skal synkroniserast"
+    scopeAll: "Alle oppføringar"
+    scopeScheduled: "Berre planlagde oppføringar"
+    turnOn: "Slå på"
+    save: "Lagre"
+    cancel: "Avbryt"
+    turnOff: "Slå av"
+    back: "Tilbake"
+    offQuestion: "Kva skal skje med dei synkroniserte oppgåvene?"
+    removeTasks: "Fjern dei synkroniserte oppgåvene"
+    keepTasks: "Behald dei som vanlege oppgåver"
+    removeTasksHint: "Oppgåvene vert fjerna frå Oppgåver. Ei oppgåveliste Pantry laga, vert òg fjerna når ho er tom."
+    keepTasksHint: "Oppgåvene vert verande i Oppgåver som dine eigne. Endringar i Pantry når dei ikkje lenger, og endringar i dei når ikkje Pantry lenger."
+    turnedOn: "Synkronisering med Oppgåver er på"
+    turnedOff: "Synkronisering med Oppgåver er av"
+    loadFailed: "Klarte ikkje å laste oppgåvelistene dine."
+    saveFailed: "Klarte ikkje å endre synkroniseringa med Oppgåver."
+    syncToTasks: "Synkroniser til Oppgåver"
+    swipeSyncToTasks: "Til Oppgåver"
+    relinked(String name): "«$name» er tilbake i Oppgåver"
+    relinkFailed: "Klarte ikkje å synkronisere oppføringa til Oppgåver."
   menu:
     sortAndView: Sortering og vising
     manage: Administrer

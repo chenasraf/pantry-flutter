@@ -721,6 +721,9 @@ class _ChecklistItemListState extends State<ChecklistItemList> {
               controller.permissions.canEditLists
           ? (i) => _onUnarchive(context, controller, i)
           : null,
+      onSyncToTasks: controller.canSyncToTasks(item)
+          ? controller.syncItemToTasks
+          : null,
       onPermanentDelete:
           writable &&
               controller.isSoftView &&

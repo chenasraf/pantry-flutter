@@ -18,6 +18,7 @@ import 'package:pantry_core/models/list_template.dart';
 import 'package:pantry_core/models/member.dart';
 import 'package:pantry_core/models/stock.dart';
 import 'package:pantry_core/models/suggestion_rejected.dart';
+import 'package:pantry_core/models/task_sync.dart';
 import 'package:pantry_core/models/store.dart' as models;
 import 'package:pantry_core/services/api_client.dart';
 import 'package:pantry_core/services/auth_service.dart';
@@ -28,6 +29,7 @@ import 'package:pantry_core/services/item_memory_service.dart';
 import 'package:pantry_core/services/label_service.dart';
 import 'package:pantry_core/services/pending_upload_store.dart';
 import 'package:pantry_core/services/store_service.dart';
+import 'package:pantry_core/services/task_sync_service.dart';
 import 'package:pantry_core/services/house_service.dart';
 import 'package:pantry/services/image_cache_service.dart';
 import 'package:pantry/services/list_link_service.dart';
@@ -50,6 +52,7 @@ part 'checklists_controller.item_crud.dart';
 part 'checklists_controller.list_crud.dart';
 part 'checklists_controller.sort.dart';
 part 'checklists_controller.stock.dart';
+part 'checklists_controller.tasks_sync.dart';
 part 'checklists_controller.templates.dart';
 
 class ChecklistsController extends ChangeNotifier {
@@ -168,6 +171,11 @@ class ChecklistsController extends ChangeNotifier {
   /// Items whose expiry may be renewed after a raise, and the date it would
   /// take. See [renewOfferFor].
   final Map<int, int> _renewOffers = {};
+
+  /// This member's Tasks sync for the current list, and the list it is for.
+  /// See [canSyncToTasks].
+  TaskSync _taskSync = TaskSync.off;
+  int? _taskSyncListId;
 
   static const _stockWriteDelay = Duration(milliseconds: 800);
 
@@ -1017,6 +1025,7 @@ class ChecklistsController extends ChangeNotifier {
       _resetTemplateSuggestions();
       _renewOffers.clear();
     }
+    unawaited(_loadTaskSync(list));
     _currentList = list;
     _kind = list.kind;
     _savedListId = list.id;

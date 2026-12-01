@@ -409,4 +409,6 @@ abstract final class ServerFeature {
   static bool get shoppingUndoTrip => _since('0.40.0');
   static bool get imagesFromFiles => _since('0.40.0');
   static bool get templateLearnItems => _since('0.40.0');
+
+  static bool get tasksSync => _since('0.41.0');
 }

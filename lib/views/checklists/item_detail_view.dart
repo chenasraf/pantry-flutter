@@ -146,7 +146,11 @@ class ItemDetailView extends StatelessWidget {
         !controller.isSoftView &&
         perms.canEditLists &&
         ServerFeature.itemArchive;
-    return canMove || canCopy || canArchive || perms.canDeleteItems;
+    return canMove ||
+        canCopy ||
+        canArchive ||
+        perms.canDeleteItems ||
+        controller.canSyncToTasks(item);
   }
 
   void _openEdit(BuildContext context) {
@@ -182,6 +186,12 @@ class ItemDetailView extends StatelessWidget {
           value: 'copy',
           icon: Icons.copy_outlined,
           label: m.checklists.copyItem,
+        ),
+      if (controller.canSyncToTasks(item))
+        OverflowAction(
+          value: 'sync_to_tasks',
+          icon: Icons.event_repeat,
+          label: m.checklists.tasksSync.syncToTasks,
         ),
       if (canArchive)
         OverflowAction(
@@ -256,6 +266,8 @@ class ItemDetailView extends StatelessWidget {
         await _onMove(context);
       case 'copy':
         await _onCopy(context);
+      case 'sync_to_tasks':
+        await controller.syncItemToTasks(item);
       case 'archive':
         await _onArchive(context);
       case 'delete':

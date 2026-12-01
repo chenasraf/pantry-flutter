@@ -56,6 +56,7 @@ import 'package:pantry/views/home/home_app_bar_spec.dart';
 import 'item_compose_bar.dart';
 import 'markdown_export_dialog.dart';
 import 'markdown_import_dialog.dart';
+import 'tasks_sync_view.dart';
 
 part 'checklists_body_controller.menus.dart';
 part 'checklists_body_controller.dialogs.dart';

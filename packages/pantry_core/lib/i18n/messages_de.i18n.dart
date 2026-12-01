@@ -3122,6 +3122,8 @@ class ChecklistsMessagesDe extends ChecklistsMessages {
   /// "Auswählen"
   /// ```
   String get selectItems => """Auswählen""";
+  TasksSyncChecklistsMessagesDe get tasksSync =>
+      TasksSyncChecklistsMessagesDe(this);
   MenuChecklistsMessagesDe get menu => MenuChecklistsMessagesDe(this);
   BatchChecklistsMessagesDe get batch => BatchChecklistsMessagesDe(this);
 
@@ -3876,6 +3878,159 @@ class FiltersChecklistsMessagesDe extends FiltersChecklistsMessages {
   /// "Beliebige Währung"
   /// ```
   String get anyCurrency => """Beliebige Währung""";
+}
+
+class TasksSyncChecklistsMessagesDe extends TasksSyncChecklistsMessages {
+  final ChecklistsMessagesDe _parent;
+  const TasksSyncChecklistsMessagesDe(this._parent) : super(_parent);
+
+  /// ```dart
+  /// "Mit Aufgaben synchronisieren …"
+  /// ```
+  String get menuAction => """Mit Aufgaben synchronisieren …""";
+
+  /// ```dart
+  /// "Mit Aufgaben synchronisieren"
+  /// ```
+  String get title => """Mit Aufgaben synchronisieren""";
+
+  /// ```dart
+  /// "Einträge dieser Liste erscheinen in Nextcloud Aufgaben und in jeder To-do-App, die mit deinem Konto verbunden ist. Nur du siehst sie; andere Mitglieder können das für sich selbst einschalten."
+  /// ```
+  String get hint =>
+      """Einträge dieser Liste erscheinen in Nextcloud Aufgaben und in jeder To-do-App, die mit deinem Konto verbunden ist. Nur du siehst sie; andere Mitglieder können das für sich selbst einschalten.""";
+
+  /// ```dart
+  /// "Die Aufgabenliste, in die diese Liste synchronisiert wurde, ist weg oder kann nicht mehr geändert werden. Wähle eine andere."
+  /// ```
+  String get taskListGone =>
+      """Die Aufgabenliste, in die diese Liste synchronisiert wurde, ist weg oder kann nicht mehr geändert werden. Wähle eine andere.""";
+
+  /// ```dart
+  /// "Aufgabenliste"
+  /// ```
+  String get taskList => """Aufgabenliste""";
+
+  /// ```dart
+  /// "Neue Aufgabenliste"
+  /// ```
+  String get newTaskList => """Neue Aufgabenliste""";
+
+  /// ```dart
+  /// "Name der neuen Aufgabenliste"
+  /// ```
+  String get newName => """Name der neuen Aufgabenliste""";
+
+  /// ```dart
+  /// "Zu synchronisierende Einträge"
+  /// ```
+  String get scope => """Zu synchronisierende Einträge""";
+
+  /// ```dart
+  /// "Alle Einträge"
+  /// ```
+  String get scopeAll => """Alle Einträge""";
+
+  /// ```dart
+  /// "Nur geplante Einträge"
+  /// ```
+  String get scopeScheduled => """Nur geplante Einträge""";
+
+  /// ```dart
+  /// "Einschalten"
+  /// ```
+  String get turnOn => """Einschalten""";
+
+  /// ```dart
+  /// "Speichern"
+  /// ```
+  String get save => """Speichern""";
+
+  /// ```dart
+  /// "Abbrechen"
+  /// ```
+  String get cancel => """Abbrechen""";
+
+  /// ```dart
+  /// "Ausschalten"
+  /// ```
+  String get turnOff => """Ausschalten""";
+
+  /// ```dart
+  /// "Zurück"
+  /// ```
+  String get back => """Zurück""";
+
+  /// ```dart
+  /// "Was soll mit den synchronisierten Aufgaben passieren?"
+  /// ```
+  String get offQuestion =>
+      """Was soll mit den synchronisierten Aufgaben passieren?""";
+
+  /// ```dart
+  /// "Synchronisierte Aufgaben entfernen"
+  /// ```
+  String get removeTasks => """Synchronisierte Aufgaben entfernen""";
+
+  /// ```dart
+  /// "Als normale Aufgaben behalten"
+  /// ```
+  String get keepTasks => """Als normale Aufgaben behalten""";
+
+  /// ```dart
+  /// "Die Aufgaben werden aus Aufgaben entfernt. Eine von Pantry erstellte Aufgabenliste wird ebenfalls entfernt, sobald sie leer ist."
+  /// ```
+  String get removeTasksHint =>
+      """Die Aufgaben werden aus Aufgaben entfernt. Eine von Pantry erstellte Aufgabenliste wird ebenfalls entfernt, sobald sie leer ist.""";
+
+  /// ```dart
+  /// "Die Aufgaben bleiben als deine eigenen in Aufgaben. Änderungen in Pantry erreichen sie nicht mehr, und Änderungen an ihnen erreichen Pantry nicht mehr."
+  /// ```
+  String get keepTasksHint =>
+      """Die Aufgaben bleiben als deine eigenen in Aufgaben. Änderungen in Pantry erreichen sie nicht mehr, und Änderungen an ihnen erreichen Pantry nicht mehr.""";
+
+  /// ```dart
+  /// "Aufgaben-Synchronisierung ist an"
+  /// ```
+  String get turnedOn => """Aufgaben-Synchronisierung ist an""";
+
+  /// ```dart
+  /// "Aufgaben-Synchronisierung ist aus"
+  /// ```
+  String get turnedOff => """Aufgaben-Synchronisierung ist aus""";
+
+  /// ```dart
+  /// "Deine Aufgabenlisten konnten nicht geladen werden."
+  /// ```
+  String get loadFailed =>
+      """Deine Aufgabenlisten konnten nicht geladen werden.""";
+
+  /// ```dart
+  /// "Die Aufgaben-Synchronisierung konnte nicht geändert werden."
+  /// ```
+  String get saveFailed =>
+      """Die Aufgaben-Synchronisierung konnte nicht geändert werden.""";
+
+  /// ```dart
+  /// "Mit Aufgaben synchronisieren"
+  /// ```
+  String get syncToTasks => """Mit Aufgaben synchronisieren""";
+
+  /// ```dart
+  /// "Zu Aufgaben"
+  /// ```
+  String get swipeSyncToTasks => """Zu Aufgaben""";
+
+  /// ```dart
+  /// "„$name“ ist wieder in deinen Aufgaben"
+  /// ```
+  String relinked(String name) => """„$name“ ist wieder in deinen Aufgaben""";
+
+  /// ```dart
+  /// "Der Eintrag konnte nicht mit Aufgaben synchronisiert werden."
+  /// ```
+  String get relinkFailed =>
+      """Der Eintrag konnte nicht mit Aufgaben synchronisiert werden.""";
 }
 
 class MenuChecklistsMessagesDe extends MenuChecklistsMessages {
@@ -10344,6 +10499,42 @@ Passwort: pantry-rocks""",
   """checklists.itemRemoved""": """Eintrag entfernt""",
   """checklists.undo""": """Rückgängig""",
   """checklists.selectItems""": """Auswählen""",
+  """checklists.tasksSync.menuAction""": """Mit Aufgaben synchronisieren …""",
+  """checklists.tasksSync.title""": """Mit Aufgaben synchronisieren""",
+  """checklists.tasksSync.hint""":
+      """Einträge dieser Liste erscheinen in Nextcloud Aufgaben und in jeder To-do-App, die mit deinem Konto verbunden ist. Nur du siehst sie; andere Mitglieder können das für sich selbst einschalten.""",
+  """checklists.tasksSync.taskListGone""":
+      """Die Aufgabenliste, in die diese Liste synchronisiert wurde, ist weg oder kann nicht mehr geändert werden. Wähle eine andere.""",
+  """checklists.tasksSync.taskList""": """Aufgabenliste""",
+  """checklists.tasksSync.newTaskList""": """Neue Aufgabenliste""",
+  """checklists.tasksSync.newName""": """Name der neuen Aufgabenliste""",
+  """checklists.tasksSync.scope""": """Zu synchronisierende Einträge""",
+  """checklists.tasksSync.scopeAll""": """Alle Einträge""",
+  """checklists.tasksSync.scopeScheduled""": """Nur geplante Einträge""",
+  """checklists.tasksSync.turnOn""": """Einschalten""",
+  """checklists.tasksSync.save""": """Speichern""",
+  """checklists.tasksSync.cancel""": """Abbrechen""",
+  """checklists.tasksSync.turnOff""": """Ausschalten""",
+  """checklists.tasksSync.back""": """Zurück""",
+  """checklists.tasksSync.offQuestion""":
+      """Was soll mit den synchronisierten Aufgaben passieren?""",
+  """checklists.tasksSync.removeTasks""":
+      """Synchronisierte Aufgaben entfernen""",
+  """checklists.tasksSync.keepTasks""": """Als normale Aufgaben behalten""",
+  """checklists.tasksSync.removeTasksHint""":
+      """Die Aufgaben werden aus Aufgaben entfernt. Eine von Pantry erstellte Aufgabenliste wird ebenfalls entfernt, sobald sie leer ist.""",
+  """checklists.tasksSync.keepTasksHint""":
+      """Die Aufgaben bleiben als deine eigenen in Aufgaben. Änderungen in Pantry erreichen sie nicht mehr, und Änderungen an ihnen erreichen Pantry nicht mehr.""",
+  """checklists.tasksSync.turnedOn""": """Aufgaben-Synchronisierung ist an""",
+  """checklists.tasksSync.turnedOff""": """Aufgaben-Synchronisierung ist aus""",
+  """checklists.tasksSync.loadFailed""":
+      """Deine Aufgabenlisten konnten nicht geladen werden.""",
+  """checklists.tasksSync.saveFailed""":
+      """Die Aufgaben-Synchronisierung konnte nicht geändert werden.""",
+  """checklists.tasksSync.syncToTasks""": """Mit Aufgaben synchronisieren""",
+  """checklists.tasksSync.swipeSyncToTasks""": """Zu Aufgaben""",
+  """checklists.tasksSync.relinkFailed""":
+      """Der Eintrag konnte nicht mit Aufgaben synchronisiert werden.""",
   """checklists.menu.sortAndView""": """Sortierung & Ansicht""",
   """checklists.menu.manage""": """Verwalten""",
   """checklists.menu.list""": """Liste""",

@@ -3123,6 +3123,8 @@ class ChecklistsMessagesEs extends ChecklistsMessages {
   /// "Seleccionar"
   /// ```
   String get selectItems => """Seleccionar""";
+  TasksSyncChecklistsMessagesEs get tasksSync =>
+      TasksSyncChecklistsMessagesEs(this);
   MenuChecklistsMessagesEs get menu => MenuChecklistsMessagesEs(this);
   BatchChecklistsMessagesEs get batch => BatchChecklistsMessagesEs(this);
 
@@ -3869,6 +3871,157 @@ class FiltersChecklistsMessagesEs extends FiltersChecklistsMessages {
   /// "Cualquier moneda"
   /// ```
   String get anyCurrency => """Cualquier moneda""";
+}
+
+class TasksSyncChecklistsMessagesEs extends TasksSyncChecklistsMessages {
+  final ChecklistsMessagesEs _parent;
+  const TasksSyncChecklistsMessagesEs(this._parent) : super(_parent);
+
+  /// ```dart
+  /// "Sincronizar con Tareas …"
+  /// ```
+  String get menuAction => """Sincronizar con Tareas …""";
+
+  /// ```dart
+  /// "Sincronizar con Tareas"
+  /// ```
+  String get title => """Sincronizar con Tareas""";
+
+  /// ```dart
+  /// "Los elementos de esta lista aparecen en Nextcloud Tareas y en cualquier app de tareas conectada a tu cuenta. Solo tú los ves; otros miembros pueden activarlo para sí mismos."
+  /// ```
+  String get hint =>
+      """Los elementos de esta lista aparecen en Nextcloud Tareas y en cualquier app de tareas conectada a tu cuenta. Solo tú los ves; otros miembros pueden activarlo para sí mismos.""";
+
+  /// ```dart
+  /// "La lista de tareas con la que se sincronizaba esta lista ya no existe o no se puede modificar. Elige otra."
+  /// ```
+  String get taskListGone =>
+      """La lista de tareas con la que se sincronizaba esta lista ya no existe o no se puede modificar. Elige otra.""";
+
+  /// ```dart
+  /// "Lista de tareas"
+  /// ```
+  String get taskList => """Lista de tareas""";
+
+  /// ```dart
+  /// "Nueva lista de tareas"
+  /// ```
+  String get newTaskList => """Nueva lista de tareas""";
+
+  /// ```dart
+  /// "Nombre de la nueva lista de tareas"
+  /// ```
+  String get newName => """Nombre de la nueva lista de tareas""";
+
+  /// ```dart
+  /// "Elementos a sincronizar"
+  /// ```
+  String get scope => """Elementos a sincronizar""";
+
+  /// ```dart
+  /// "Todos los elementos"
+  /// ```
+  String get scopeAll => """Todos los elementos""";
+
+  /// ```dart
+  /// "Solo elementos programados"
+  /// ```
+  String get scopeScheduled => """Solo elementos programados""";
+
+  /// ```dart
+  /// "Activar"
+  /// ```
+  String get turnOn => """Activar""";
+
+  /// ```dart
+  /// "Guardar"
+  /// ```
+  String get save => """Guardar""";
+
+  /// ```dart
+  /// "Cancelar"
+  /// ```
+  String get cancel => """Cancelar""";
+
+  /// ```dart
+  /// "Desactivar"
+  /// ```
+  String get turnOff => """Desactivar""";
+
+  /// ```dart
+  /// "Atrás"
+  /// ```
+  String get back => """Atrás""";
+
+  /// ```dart
+  /// "¿Qué debe pasar con las tareas sincronizadas?"
+  /// ```
+  String get offQuestion => """¿Qué debe pasar con las tareas sincronizadas?""";
+
+  /// ```dart
+  /// "Quitar las tareas sincronizadas"
+  /// ```
+  String get removeTasks => """Quitar las tareas sincronizadas""";
+
+  /// ```dart
+  /// "Conservarlas como tareas normales"
+  /// ```
+  String get keepTasks => """Conservarlas como tareas normales""";
+
+  /// ```dart
+  /// "Las tareas se quitan de Tareas. Una lista de tareas creada por Pantry también se quita cuando queda vacía."
+  /// ```
+  String get removeTasksHint =>
+      """Las tareas se quitan de Tareas. Una lista de tareas creada por Pantry también se quita cuando queda vacía.""";
+
+  /// ```dart
+  /// "Las tareas se quedan en Tareas como tuyas. Los cambios en Pantry ya no les llegan, y sus cambios ya no llegan a Pantry."
+  /// ```
+  String get keepTasksHint =>
+      """Las tareas se quedan en Tareas como tuyas. Los cambios en Pantry ya no les llegan, y sus cambios ya no llegan a Pantry.""";
+
+  /// ```dart
+  /// "La sincronización con Tareas está activada"
+  /// ```
+  String get turnedOn => """La sincronización con Tareas está activada""";
+
+  /// ```dart
+  /// "La sincronización con Tareas está desactivada"
+  /// ```
+  String get turnedOff => """La sincronización con Tareas está desactivada""";
+
+  /// ```dart
+  /// "No se pudieron cargar tus listas de tareas."
+  /// ```
+  String get loadFailed => """No se pudieron cargar tus listas de tareas.""";
+
+  /// ```dart
+  /// "No se pudo actualizar la sincronización con Tareas."
+  /// ```
+  String get saveFailed =>
+      """No se pudo actualizar la sincronización con Tareas.""";
+
+  /// ```dart
+  /// "Sincronizar con Tareas"
+  /// ```
+  String get syncToTasks => """Sincronizar con Tareas""";
+
+  /// ```dart
+  /// "A Tareas"
+  /// ```
+  String get swipeSyncToTasks => """A Tareas""";
+
+  /// ```dart
+  /// "«$name» vuelve a estar en tus Tareas"
+  /// ```
+  String relinked(String name) => """«$name» vuelve a estar en tus Tareas""";
+
+  /// ```dart
+  /// "No se pudo sincronizar el elemento con Tareas."
+  /// ```
+  String get relinkFailed =>
+      """No se pudo sincronizar el elemento con Tareas.""";
 }
 
 class MenuChecklistsMessagesEs extends MenuChecklistsMessages {
@@ -10321,6 +10474,43 @@ Contraseña: pantry-rocks""",
   """checklists.itemRemoved""": """Artículo eliminado""",
   """checklists.undo""": """Deshacer""",
   """checklists.selectItems""": """Seleccionar""",
+  """checklists.tasksSync.menuAction""": """Sincronizar con Tareas …""",
+  """checklists.tasksSync.title""": """Sincronizar con Tareas""",
+  """checklists.tasksSync.hint""":
+      """Los elementos de esta lista aparecen en Nextcloud Tareas y en cualquier app de tareas conectada a tu cuenta. Solo tú los ves; otros miembros pueden activarlo para sí mismos.""",
+  """checklists.tasksSync.taskListGone""":
+      """La lista de tareas con la que se sincronizaba esta lista ya no existe o no se puede modificar. Elige otra.""",
+  """checklists.tasksSync.taskList""": """Lista de tareas""",
+  """checklists.tasksSync.newTaskList""": """Nueva lista de tareas""",
+  """checklists.tasksSync.newName""": """Nombre de la nueva lista de tareas""",
+  """checklists.tasksSync.scope""": """Elementos a sincronizar""",
+  """checklists.tasksSync.scopeAll""": """Todos los elementos""",
+  """checklists.tasksSync.scopeScheduled""": """Solo elementos programados""",
+  """checklists.tasksSync.turnOn""": """Activar""",
+  """checklists.tasksSync.save""": """Guardar""",
+  """checklists.tasksSync.cancel""": """Cancelar""",
+  """checklists.tasksSync.turnOff""": """Desactivar""",
+  """checklists.tasksSync.back""": """Atrás""",
+  """checklists.tasksSync.offQuestion""":
+      """¿Qué debe pasar con las tareas sincronizadas?""",
+  """checklists.tasksSync.removeTasks""": """Quitar las tareas sincronizadas""",
+  """checklists.tasksSync.keepTasks""": """Conservarlas como tareas normales""",
+  """checklists.tasksSync.removeTasksHint""":
+      """Las tareas se quitan de Tareas. Una lista de tareas creada por Pantry también se quita cuando queda vacía.""",
+  """checklists.tasksSync.keepTasksHint""":
+      """Las tareas se quedan en Tareas como tuyas. Los cambios en Pantry ya no les llegan, y sus cambios ya no llegan a Pantry.""",
+  """checklists.tasksSync.turnedOn""":
+      """La sincronización con Tareas está activada""",
+  """checklists.tasksSync.turnedOff""":
+      """La sincronización con Tareas está desactivada""",
+  """checklists.tasksSync.loadFailed""":
+      """No se pudieron cargar tus listas de tareas.""",
+  """checklists.tasksSync.saveFailed""":
+      """No se pudo actualizar la sincronización con Tareas.""",
+  """checklists.tasksSync.syncToTasks""": """Sincronizar con Tareas""",
+  """checklists.tasksSync.swipeSyncToTasks""": """A Tareas""",
+  """checklists.tasksSync.relinkFailed""":
+      """No se pudo sincronizar el elemento con Tareas.""",
   """checklists.menu.sortAndView""": """Orden y vista""",
   """checklists.menu.manage""": """Gestionar""",
   """checklists.menu.list""": """Lista""",
