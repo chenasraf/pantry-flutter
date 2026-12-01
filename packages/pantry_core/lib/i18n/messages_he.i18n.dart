@@ -5109,9 +5109,9 @@ class ChecklistListKindsMessagesHe extends ChecklistListKindsMessages {
   String get editTitle => """ערוךרשימת סימון""";
 
   /// ```dart
-  /// "שכפלרשימת סימון"
+  /// "שכפל רשימת סימון"
   /// ```
-  String get duplicateTitle => """שכפלרשימת סימון""";
+  String get duplicateTitle => """שכפל רשימת סימון""";
 
   /// ```dart
   /// "לא ניתן היה לשכפל את רשימת הסימון"
@@ -10511,7 +10511,7 @@ Map<String, String> get messagesHeMap => {
   """listKinds.checklist.newList""": """רשימת סימון חדשה""",
   """listKinds.checklist.createTitle""": """צוררשימת סימון""",
   """listKinds.checklist.editTitle""": """ערוךרשימת סימון""",
-  """listKinds.checklist.duplicateTitle""": """שכפלרשימת סימון""",
+  """listKinds.checklist.duplicateTitle""": """שכפל רשימת סימון""",
   """listKinds.checklist.duplicateFailed""":
       """לא ניתן היה לשכפל את רשימת הסימון""",
   """listKinds.checklist.listMenu""": """פעולות רשימת סימון""",
