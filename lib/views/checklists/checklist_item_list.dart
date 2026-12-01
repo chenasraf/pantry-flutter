@@ -58,6 +58,10 @@ class ChecklistItemList extends StatefulWidget {
   /// to the top of the list instead.
   final double topInset;
 
+  /// Slivers after the last item, ahead of the trailing padding: what a search
+  /// adds below its results.
+  final List<Widget> footer;
+
   const ChecklistItemList({
     super.key,
     required this.controller,
@@ -74,6 +78,7 @@ class ChecklistItemList extends StatefulWidget {
     this.scrollController,
     this.bottomInset = 0,
     this.topInset = 0,
+    this.footer = const [],
   });
 
   @override
@@ -234,6 +239,8 @@ class _ChecklistItemListState extends State<ChecklistItemList> {
         );
       }
     }
+
+    slivers.addAll(widget.footer);
 
     slivers.add(
       SliverPadding(

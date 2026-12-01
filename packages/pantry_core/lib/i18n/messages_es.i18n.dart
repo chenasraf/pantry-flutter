@@ -3031,6 +3031,7 @@ class ChecklistsMessagesEs extends ChecklistsMessages {
   /// "Escribe para filtrar..."
   /// ```
   String get searchHint => """Escribe para filtrar...""";
+  SearchChecklistsMessagesEs get search => SearchChecklistsMessagesEs(this);
   BarcodeChecklistsMessagesEs get barcode => BarcodeChecklistsMessagesEs(this);
 
   /// ```dart
@@ -3743,6 +3744,41 @@ class ChecklistsMessagesEs extends ChecklistsMessages {
   String get pickListTitle => """¿A qué lista añadir?""";
   MarkdownChecklistsMessagesEs get markdown =>
       MarkdownChecklistsMessagesEs(this);
+}
+
+class SearchChecklistsMessagesEs extends SearchChecklistsMessages {
+  final ChecklistsMessagesEs _parent;
+  const SearchChecklistsMessagesEs(this._parent) : super(_parent);
+
+  /// ```dart
+  /// "Borrar búsqueda"
+  /// ```
+  String get clear => """Borrar búsqueda""";
+
+  /// ```dart
+  /// "Opciones de búsqueda"
+  /// ```
+  String get options => """Opciones de búsqueda""";
+
+  /// ```dart
+  /// "Incluir archivados"
+  /// ```
+  String get includeArchived => """Incluir archivados""";
+
+  /// ```dart
+  /// "Buscar en todas las listas"
+  /// ```
+  String get allLists => """Buscar en todas las listas""";
+
+  /// ```dart
+  /// "Buscar en todos los inventarios"
+  /// ```
+  String get allInventories => """Buscar en todos los inventarios""";
+
+  /// ```dart
+  /// "Archivados"
+  /// ```
+  String get archived => """Archivados""";
 }
 
 class BarcodeChecklistsMessagesEs extends BarcodeChecklistsMessages {
@@ -10431,6 +10467,12 @@ Contraseña: pantry-rocks""",
   """checklists.noSearchResults""":
       """Ningún artículo coincide con tu búsqueda.""",
   """checklists.searchHint""": """Escribe para filtrar...""",
+  """checklists.search.clear""": """Borrar búsqueda""",
+  """checklists.search.options""": """Opciones de búsqueda""",
+  """checklists.search.includeArchived""": """Incluir archivados""",
+  """checklists.search.allLists""": """Buscar en todas las listas""",
+  """checklists.search.allInventories""": """Buscar en todos los inventarios""",
+  """checklists.search.archived""": """Archivados""",
   """checklists.barcode.scan""": """Escanear código de barras""",
   """checklists.barcode.scanTitle""": """Escanear código de barras""",
   """checklists.barcode.scanInstructions""":

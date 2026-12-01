@@ -659,6 +659,13 @@ checklists:
   noItems: Ingen oppføringar i denne lista.
   noSearchResults: Ingen oppføringar samsvarer med søket.
   searchHint: Skriv for å filtrere…
+  search:
+    clear: Tøm søket
+    options: Søkjeval
+    includeArchived: Ta med arkiverte
+    allLists: Søk i alle listene
+    allInventories: Søk i alle lagerlistene
+    archived: Arkivert
   barcode:
     scan: Skann strekkode
     scanTitle: Skann strekkode

@@ -565,6 +565,13 @@ checklists:
   noItems: אין פריטים ברשימה.
   noSearchResults: אין פריטים תואמים לחיפוש.
   searchHint: הקלד לסינון...
+  search:
+    clear: נקה חיפוש
+    options: אפשרויות חיפוש
+    includeArchived: כלול פריטים מהארכיון
+    allLists: חפש בכל הרשימות
+    allInventories: חפש בכל רשימות המלאי
+    archived: בארכיון
   barcode:
     scan: סרוק ברקוד
     scanTitle: סריקת ברקוד

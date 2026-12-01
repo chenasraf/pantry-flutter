@@ -28,6 +28,7 @@ import 'package:pantry/widgets/description_detail_dialog.dart';
 import 'package:pantry/widgets/item_description.dart';
 import 'package:pantry/widgets/item_thumb.dart';
 import 'package:pantry/widgets/member_avatar.dart';
+import 'package:pantry/widgets/search_highlight.dart';
 import 'inventory_row_parts.dart';
 import 'item_stores_chip.dart';
 import 'restock_markers.dart';
@@ -291,7 +292,7 @@ class ChecklistTileRowContent extends StatelessWidget {
                             if (item.restocks.isNotEmpty)
                               RestocksMarker(sources: item.restocks),
                             Flexible(
-                              child: Text(
+                              child: HighlightedText(
                                 item.name,
                                 style: nameStyle,
                                 maxLines: prefs.truncateItemNames ? 1 : null,

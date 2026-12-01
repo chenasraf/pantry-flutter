@@ -22,6 +22,7 @@ import 'package:pantry/widgets/auto_refresh.dart';
 import 'package:pantry/views/home/home_app_bar_spec.dart';
 import 'package:pantry/views/home/home_floating_nav.dart';
 import 'package:pantry/views/home/home_nav_rail.dart';
+import 'package:pantry/widgets/search_highlight.dart';
 import 'checklist_item_list.dart';
 import 'checklist_item_tile.dart';
 import 'checklists_banners.dart';
@@ -29,6 +30,7 @@ import 'checklists_body_controller.dart';
 import 'checklists_controller.dart';
 import 'checklists_empty_states.dart';
 import 'checklists_filter_bar.dart';
+import 'checklists_search_footer.dart';
 import 'checklists_selection_bar.dart';
 import 'item_compose_bar.dart';
 import 'item_defaults_view.dart';
@@ -354,6 +356,11 @@ class _BodyState extends State<_Body> {
           );
           final activeItems = filteredItems.where((i) => !i.done).toList();
           final doneItems = filteredItems.where((i) => i.done).toList();
+          final archivedMatches = body.archivedMatches(selectedListIds);
+          final searchAllLists =
+              body.search.isNotEmpty && body.canSearchAllLists
+              ? body.searchAllLists
+              : null;
           // Inventories are left out: their quantity is what's on hand, not
           // what to buy. With a single store filtered, prices resolve against
           // that store as they do on a trip there.
@@ -391,7 +398,7 @@ class _BodyState extends State<_Body> {
               !body.noLabelSelected &&
               !body.priceFilter.isActive &&
               !(controller.isInventoryKind && body.stockFilterActive) &&
-              body.query.isEmpty &&
+              body.search.isEmpty &&
               controller.isCurrentListWritable;
           final canReorder =
               controller.effectiveSortBy == 'custom' && baseReorderable;
@@ -780,6 +787,66 @@ class _BodyState extends State<_Body> {
               // Scrim — fades in/out with compose-active state, always present
               // so AnimatedOpacity has something to interpolate. IgnorePointer
               // prevents the invisible scrim from eating taps when inactive.
+              final searchField = ChecklistsSearchField(
+                controller: body.searchCtrl,
+                focusNode: body.searchFocus,
+                onChanged: body.handleSearchChanged,
+                onClear: body.clearSearch,
+                includeArchived: body.searchIncludesArchived,
+                onIncludeArchivedChanged: controller.isSoftView
+                    ? null
+                    : body.setSearchIncludesArchived,
+              );
+              final filtersSection = ChecklistsFiltersSection(
+                categories: filterCategories,
+                selectedCategoryIds: body.selectedCategoryIds,
+                onToggleCategory: body.toggleCategory,
+                onClearCategories: body.clearCategories,
+                showNoCategory: hasUncategorized,
+                noCategorySelected: body.noCategorySelected,
+                onToggleNoCategory: body.toggleNoCategory,
+                showListFilter: isMeta,
+                lists: filterLists,
+                selectedListIds: selectedListIds,
+                onToggleList: (id) {
+                  final next = {...prefs.checklistListFilter};
+                  if (!next.remove(id)) next.add(id);
+                  prefs.setChecklistListFilter(next);
+                },
+                onClearLists: () => prefs.setChecklistListFilter(
+                  prefs.checklistListFilter.difference(kindListIds),
+                ),
+                showStoreFilter: showStoreFilter,
+                stores: filterStores,
+                selectedStoreIds: body.selectedStoreIds,
+                onToggleStore: body.toggleStore,
+                onClearStores: body.clearStores,
+                showNoStore: hasNoStoreItems,
+                noStoreSelected: body.noStoreSelected,
+                onToggleNoStore: body.toggleNoStore,
+                showLabelFilter: showLabelFilter,
+                labels: filterLabels,
+                selectedLabelIds: body.selectedLabelIds,
+                onToggleLabel: body.toggleLabel,
+                onClearLabels: body.clearLabels,
+                showNoLabel: hasNoLabelItems,
+                noLabelSelected: body.noLabelSelected,
+                onToggleNoLabel: body.toggleNoLabel,
+                showPriceFilter: showPriceFilter,
+                priceFilter: body.priceFilter,
+                onPriceFilterChanged: body.setPriceFilter,
+                showStockFilter: showStockFilter,
+                stockNeedsRestockSelected: body.stockNeedsRestockSelected,
+                stockInStockSelected: body.stockInStockSelected,
+                stockNeedsRestockCount: stockNeedsRestockCount,
+                stockInStockCount: stockInStockCount,
+                onToggleStockNeedsRestock: body.toggleStockNeedsRestock,
+                onToggleStockInStock: body.toggleStockInStock,
+                onClearStock: body.clearStockFilter,
+                view: prefs.checklistView,
+                onViewChanged: (v) => prefs.setChecklistView(v),
+                search: searchField,
+              );
               final composeScrim = Positioned.fill(
                 child: IgnorePointer(
                   ignoring: !body.composeActive,
@@ -831,28 +898,6 @@ class _BodyState extends State<_Body> {
                       if (body.joinableTrip != null &&
                           ServerFeature.shoppingJoinSession)
                         body.buildJoinBanner(context),
-                      // Animate the search row sliding/fading in and out below
-                      // the AppBar instead of popping in instantly.
-                      AnimatedSize(
-                        duration: const Duration(milliseconds: 220),
-                        curve: Curves.easeOutCubic,
-                        alignment: Alignment.topCenter,
-                        child: AnimatedSwitcher(
-                          duration: const Duration(milliseconds: 180),
-                          switchInCurve: Curves.easeOut,
-                          switchOutCurve: Curves.easeIn,
-                          child: body.searchOpen
-                              ? ChecklistsSearchField(
-                                  key: const ValueKey('search-open'),
-                                  controller: body.searchCtrl,
-                                  onChanged: body.handleSearchChanged,
-                                )
-                              : const SizedBox(
-                                  key: ValueKey('search-closed'),
-                                  width: double.infinity,
-                                ),
-                        ),
-                      ),
                       if (!isEmptyList &&
                           !controller.isSoftView &&
                           controller.isChecklistKind &&
@@ -881,57 +926,38 @@ class _BodyState extends State<_Body> {
                                 : null,
                           ),
                         ),
-                      if (!isEmptyList && !controller.isSoftView)
-                        ChecklistsFiltersSection(
-                          categories: filterCategories,
-                          selectedCategoryIds: body.selectedCategoryIds,
-                          onToggleCategory: body.toggleCategory,
-                          onClearCategories: body.clearCategories,
-                          showNoCategory: hasUncategorized,
-                          noCategorySelected: body.noCategorySelected,
-                          onToggleNoCategory: body.toggleNoCategory,
-                          showListFilter: isMeta,
-                          lists: filterLists,
-                          selectedListIds: selectedListIds,
-                          onToggleList: (id) {
-                            final next = {...prefs.checklistListFilter};
-                            if (!next.remove(id)) next.add(id);
-                            prefs.setChecklistListFilter(next);
-                          },
-                          onClearLists: () => prefs.setChecklistListFilter(
-                            prefs.checklistListFilter.difference(kindListIds),
+                      if (!isEmptyList)
+                        ClipRect(
+                          child: AnimatedAlign(
+                            duration: const Duration(milliseconds: 200),
+                            curve: Curves.easeOutCubic,
+                            alignment: Alignment.bottomCenter,
+                            heightFactor:
+                                body.filterBarShown || body.filterBarPinned
+                                ? 1
+                                : 0,
+                            child: controller.isSoftView
+                                ? Padding(
+                                    padding:
+                                        const EdgeInsetsDirectional.fromSTEB(
+                                          20,
+                                          12,
+                                          20,
+                                          4,
+                                        ),
+                                    child: Align(
+                                      alignment:
+                                          AlignmentDirectional.centerStart,
+                                      child: ConstrainedBox(
+                                        constraints: const BoxConstraints(
+                                          maxWidth: 480,
+                                        ),
+                                        child: searchField,
+                                      ),
+                                    ),
+                                  )
+                                : filtersSection,
                           ),
-                          showStoreFilter: showStoreFilter,
-                          stores: filterStores,
-                          selectedStoreIds: body.selectedStoreIds,
-                          onToggleStore: body.toggleStore,
-                          onClearStores: body.clearStores,
-                          showNoStore: hasNoStoreItems,
-                          noStoreSelected: body.noStoreSelected,
-                          onToggleNoStore: body.toggleNoStore,
-                          showLabelFilter: showLabelFilter,
-                          labels: filterLabels,
-                          selectedLabelIds: body.selectedLabelIds,
-                          onToggleLabel: body.toggleLabel,
-                          onClearLabels: body.clearLabels,
-                          showNoLabel: hasNoLabelItems,
-                          noLabelSelected: body.noLabelSelected,
-                          onToggleNoLabel: body.toggleNoLabel,
-                          showPriceFilter: showPriceFilter,
-                          priceFilter: body.priceFilter,
-                          onPriceFilterChanged: body.setPriceFilter,
-                          showStockFilter: showStockFilter,
-                          stockNeedsRestockSelected:
-                              body.stockNeedsRestockSelected,
-                          stockInStockSelected: body.stockInStockSelected,
-                          stockNeedsRestockCount: stockNeedsRestockCount,
-                          stockInStockCount: stockInStockCount,
-                          onToggleStockNeedsRestock:
-                              body.toggleStockNeedsRestock,
-                          onToggleStockInStock: body.toggleStockInStock,
-                          onClearStock: body.clearStockFilter,
-                          view: prefs.checklistView,
-                          onViewChanged: (v) => prefs.setChecklistView(v),
                         ),
                       if (controller.isTrashMode)
                         ChecklistsTrashBanner(
@@ -959,76 +985,129 @@ class _BodyState extends State<_Body> {
                         // screen, in-place reloads (e.g. a sort change) keep
                         // them visible and overlay a thin refresh bar instead of
                         // flashing empty.
-                        child: wrapListArea(
-                          controller.isLoading
-                              ? const Center(child: CircularProgressIndicator())
-                              : controller.itemsUnavailable
-                              // Fetch failed with nothing cached (typically
-                              // offline) — show a retry affordance rather than the
-                              // empty state, which otherwise reads as "my data is
-                              // gone".
-                              ? ChecklistsErrorView(
-                                  message: m.checklists.failedToLoadItems,
-                                  onRetry: () {
-                                    final cur = controller.currentList;
-                                    if (cur != null) controller.selectList(cur);
-                                  },
-                                )
-                              : isEmptyList
-                              ? ChecklistsNoItemsEmptyState()
-                              : (filteredItems.isEmpty
-                                    ? ChecklistsNoMatchesEmptyState()
-                                    : Stack(
-                                        children: [
-                                          // The room for the resting compose bar
-                                          // and the floating shopping FAB is
-                                          // reserved as trailing scroll padding
-                                          // *inside* the list (not an outer gap),
-                                          // so items use the full viewport and are
-                                          // never clipped mid-list — the extra
-                                          // space only appears once scrolled to
-                                          // the bottom.
-                                          ChecklistItemList(
-                                            controller: controller,
-                                            activeItems: activeItems,
-                                            doneItems: doneItems,
-                                            estimate: estimate,
-                                            canReorder: canReorder,
-                                            canReorderGroups: canReorderGroups,
-                                            isCards: isCards,
-                                            doneCollapsed: doneCollapsed,
-                                            groupByCategory:
-                                                controller.sortBy == 'category',
-                                            groupByStore:
-                                                controller.sortBy == 'store',
-                                            onToggleDoneCollapsed: () =>
-                                                prefs.setChecklistDoneCollapsed(
-                                                  !doneCollapsed,
-                                                ),
-                                            scrollController:
-                                                widget.scrollController,
-                                            bottomInset:
-                                                body.listBottomInset(list) +
-                                                MediaQuery.paddingOf(
-                                                  context,
-                                                ).bottom,
-                                            topInset: body.listTopInset(list),
-                                          ),
-                                          if (controller.isRefreshing)
-                                            PositionedDirectional(
-                                              // Clears a top-anchored compose
-                                              // bar, which would otherwise cover
-                                              // it.
-                                              top: body.listTopInset(list),
-                                              start: 0,
-                                              end: 0,
-                                              child:
-                                                  const LinearProgressIndicator(
-                                                    minHeight: 2,
+                        child: NotificationListener<ScrollUpdateNotification>(
+                          onNotification: body.onListScroll,
+                          child: SearchHighlightScope(
+                            query: body.search,
+                            child: wrapListArea(
+                              controller.isLoading
+                                  ? const Center(
+                                      child: CircularProgressIndicator(),
+                                    )
+                                  : controller.itemsUnavailable
+                                  // Fetch failed with nothing cached (typically
+                                  // offline) — show a retry affordance rather than the
+                                  // empty state, which otherwise reads as "my data is
+                                  // gone".
+                                  ? ChecklistsErrorView(
+                                      message: m.checklists.failedToLoadItems,
+                                      onRetry: () {
+                                        final cur = controller.currentList;
+                                        if (cur != null) {
+                                          controller.selectList(cur);
+                                        }
+                                      },
+                                    )
+                                  : isEmptyList
+                                  ? ChecklistsNoItemsEmptyState()
+                                  : (filteredItems.isEmpty &&
+                                            archivedMatches.isEmpty
+                                        ? ChecklistsNoMatchesEmptyState(
+                                            action: searchAllLists == null
+                                                ? null
+                                                : SearchAllListsButton(
+                                                    kind: controller.kind,
+                                                    onPressed: searchAllLists,
+                                                    prominent: true,
                                                   ),
-                                            ),
-                                        ],
-                                      )),
+                                          )
+                                        : Stack(
+                                            children: [
+                                              // The room for the resting compose bar
+                                              // and the floating shopping FAB is
+                                              // reserved as trailing scroll padding
+                                              // *inside* the list (not an outer gap),
+                                              // so items use the full viewport and are
+                                              // never clipped mid-list — the extra
+                                              // space only appears once scrolled to
+                                              // the bottom.
+                                              ChecklistItemList(
+                                                controller: controller,
+                                                activeItems: activeItems,
+                                                doneItems: doneItems,
+                                                estimate: estimate,
+                                                canReorder: canReorder,
+                                                canReorderGroups:
+                                                    canReorderGroups,
+                                                isCards: isCards,
+                                                doneCollapsed: doneCollapsed,
+                                                groupByCategory:
+                                                    controller.sortBy ==
+                                                    'category',
+                                                groupByStore:
+                                                    controller.sortBy ==
+                                                    'store',
+                                                onToggleDoneCollapsed: () => prefs
+                                                    .setChecklistDoneCollapsed(
+                                                      !doneCollapsed,
+                                                    ),
+                                                scrollController:
+                                                    widget.scrollController,
+                                                bottomInset:
+                                                    body.listBottomInset(list) +
+                                                    MediaQuery.paddingOf(
+                                                      context,
+                                                    ).bottom,
+                                                topInset: body.listTopInset(
+                                                  list,
+                                                ),
+                                                footer: [
+                                                  if (archivedMatches
+                                                          .isNotEmpty ||
+                                                      searchAllLists != null)
+                                                    SliverToBoxAdapter(
+                                                      child: ChecklistsSearchFooter(
+                                                        archived:
+                                                            archivedMatches,
+                                                        listNameOf: isMeta
+                                                            ? (
+                                                                item,
+                                                              ) => controller
+                                                                  .lists
+                                                                  .where(
+                                                                    (l) =>
+                                                                        l.id ==
+                                                                        item.listId,
+                                                                  )
+                                                                  .firstOrNull
+                                                                  ?.name
+                                                            : null,
+                                                        onOpenArchived: body
+                                                            .openArchivedMatch,
+                                                        onSearchAllLists:
+                                                            searchAllLists,
+                                                        kind: controller.kind,
+                                                      ),
+                                                    ),
+                                                ],
+                                              ),
+                                              if (controller.isRefreshing)
+                                                PositionedDirectional(
+                                                  // Clears a top-anchored compose
+                                                  // bar, which would otherwise cover
+                                                  // it.
+                                                  top: body.listTopInset(list),
+                                                  start: 0,
+                                                  end: 0,
+                                                  child:
+                                                      const LinearProgressIndicator(
+                                                        minHeight: 2,
+                                                      ),
+                                                ),
+                                            ],
+                                          )),
+                            ),
+                          ),
                         ),
                       ),
                     ],

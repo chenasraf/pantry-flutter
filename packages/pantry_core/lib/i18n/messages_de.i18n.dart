@@ -3030,6 +3030,7 @@ class ChecklistsMessagesDe extends ChecklistsMessages {
   /// "Zum Filtern tippen..."
   /// ```
   String get searchHint => """Zum Filtern tippen...""";
+  SearchChecklistsMessagesDe get search => SearchChecklistsMessagesDe(this);
   BarcodeChecklistsMessagesDe get barcode => BarcodeChecklistsMessagesDe(this);
 
   /// ```dart
@@ -3749,6 +3750,41 @@ class ChecklistsMessagesDe extends ChecklistsMessages {
   String get pickListTitle => """Zu welcher Liste hinzufügen?""";
   MarkdownChecklistsMessagesDe get markdown =>
       MarkdownChecklistsMessagesDe(this);
+}
+
+class SearchChecklistsMessagesDe extends SearchChecklistsMessages {
+  final ChecklistsMessagesDe _parent;
+  const SearchChecklistsMessagesDe(this._parent) : super(_parent);
+
+  /// ```dart
+  /// "Suche leeren"
+  /// ```
+  String get clear => """Suche leeren""";
+
+  /// ```dart
+  /// "Suchoptionen"
+  /// ```
+  String get options => """Suchoptionen""";
+
+  /// ```dart
+  /// "Archivierte einbeziehen"
+  /// ```
+  String get includeArchived => """Archivierte einbeziehen""";
+
+  /// ```dart
+  /// "Alle Listen durchsuchen"
+  /// ```
+  String get allLists => """Alle Listen durchsuchen""";
+
+  /// ```dart
+  /// "Alle Bestandslisten durchsuchen"
+  /// ```
+  String get allInventories => """Alle Bestandslisten durchsuchen""";
+
+  /// ```dart
+  /// "Archiviert"
+  /// ```
+  String get archived => """Archiviert""";
 }
 
 class BarcodeChecklistsMessagesDe extends BarcodeChecklistsMessages {
@@ -10455,6 +10491,12 @@ Passwort: pantry-rocks""",
   """checklists.noSearchResults""":
       """Keine Einträge entsprechen Ihrer Suche.""",
   """checklists.searchHint""": """Zum Filtern tippen...""",
+  """checklists.search.clear""": """Suche leeren""",
+  """checklists.search.options""": """Suchoptionen""",
+  """checklists.search.includeArchived""": """Archivierte einbeziehen""",
+  """checklists.search.allLists""": """Alle Listen durchsuchen""",
+  """checklists.search.allInventories""": """Alle Bestandslisten durchsuchen""",
+  """checklists.search.archived""": """Archiviert""",
   """checklists.barcode.scan""": """Barcode scannen""",
   """checklists.barcode.scanTitle""": """Barcode scannen""",
   """checklists.barcode.scanInstructions""":

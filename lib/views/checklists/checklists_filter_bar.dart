@@ -12,47 +12,101 @@ import 'package:pantry_core/utils/entity_icons.dart';
 import 'package:pantry_core/utils/label_icons.dart';
 import 'package:pantry_core/utils/price.dart';
 import 'package:pantry_core/utils/store_icons.dart';
+import 'package:pantry_core/utils/text_direction.dart';
 import 'package:pantry/theme/app_theme.dart';
+import 'package:pantry/utils/form_factor.dart';
 import 'package:pantry/widgets/entity_icon.dart';
 import 'checklists_price_filter.dart';
 import 'checklists_view_toggle.dart';
 
+/// The list's search field. Once it holds text it offers a clear ✕, which
+/// leaves the filter chips alone, and a menu of search options.
 class ChecklistsSearchField extends StatelessWidget {
   final TextEditingController controller;
+  final FocusNode focusNode;
   final VoidCallback onChanged;
+  final VoidCallback onClear;
+  final bool includeArchived;
+
+  /// Null hides the search options, where the archive is already what is
+  /// being searched.
+  final ValueChanged<bool>? onIncludeArchivedChanged;
 
   const ChecklistsSearchField({
     super.key,
     required this.controller,
+    required this.focusNode,
     required this.onChanged,
+    required this.onClear,
+    required this.includeArchived,
+    this.onIncludeArchivedChanged,
   });
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsetsDirectional.fromSTEB(20, 0, 20, 8),
-      child: TextField(
-        controller: controller,
-        autofocus: true,
-        decoration: InputDecoration(
-          hintText: m.checklists.searchHint,
-          prefixIcon: const Icon(Icons.search, size: 20),
-          isDense: true,
-          contentPadding: const EdgeInsets.symmetric(
-            horizontal: 12,
-            vertical: 10,
+    return SizedBox(
+      height: 40,
+      child: ValueListenableBuilder<TextEditingValue>(
+        valueListenable: controller,
+        builder: (context, value, _) => TextField(
+          controller: controller,
+          focusNode: focusNode,
+          textDirection: detectTextDirection(value.text),
+          textInputAction: TextInputAction.search,
+          decoration: InputDecoration(
+            hintText: m.checklists.searchHint,
+            prefixIcon: const Icon(Icons.search, size: 20),
+            suffixIcon: value.text.isEmpty
+                ? null
+                : Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      if (onIncludeArchivedChanged != null)
+                        _optionsButton(context),
+                      IconButton(
+                        icon: const Icon(Icons.close, size: 20),
+                        tooltip: m.checklists.search.clear,
+                        visualDensity: VisualDensity.compact,
+                        onPressed: onClear,
+                      ),
+                    ],
+                  ),
+            isDense: true,
+            contentPadding: const EdgeInsets.symmetric(
+              horizontal: 12,
+              vertical: 10,
+            ),
           ),
+          onChanged: (_) => onChanged(),
         ),
-        onChanged: (_) => onChanged(),
       ),
     );
   }
+
+  Widget _optionsButton(BuildContext context) => PopupMenuButton<String>(
+    icon: Icon(
+      Icons.tune,
+      size: 20,
+      // Lit while an option widens the search, so it isn't forgotten.
+      color: includeArchived ? Theme.of(context).colorScheme.primary : null,
+    ),
+    tooltip: m.checklists.search.options,
+    onSelected: (value) {
+      if (value == 'archived') onIncludeArchivedChanged!(!includeArchived);
+    },
+    itemBuilder: (_) => [
+      CheckedPopupMenuItem(
+        value: 'archived',
+        checked: includeArchived,
+        child: Text(m.checklists.search.includeArchived),
+      ),
+    ],
+  );
 }
 
-/// The filter header above the item list: a category filter, plus — in the
-/// All-lists view — a parallel per-list filter. Desktop stacks both filters
-/// in their own rows; mobile shows one at a time and lets the user swap which
-/// fills the row via a pair of icon buttons, keeping the header compact.
+/// The search and filter header above the item list: the [search] field and one
+/// dropdown per filter dimension. A wide window fits them on one row; a narrow
+/// one gives the field a row of its own above the filters.
 class ChecklistsFiltersSection extends StatefulWidget {
   final List<models.Category> categories;
   final Set<int> selectedCategoryIds;
@@ -113,6 +167,8 @@ class ChecklistsFiltersSection extends StatefulWidget {
   final String view;
   final ValueChanged<String> onViewChanged;
 
+  final Widget? search;
+
   const ChecklistsFiltersSection({
     super.key,
     required this.categories,
@@ -156,6 +212,7 @@ class ChecklistsFiltersSection extends StatefulWidget {
     this.onClearStock,
     required this.view,
     required this.onViewChanged,
+    this.search,
   });
 
   @override
@@ -355,33 +412,46 @@ class _ChecklistsFiltersSectionState extends State<ChecklistsFiltersSection> {
         ),
     ];
 
-    return Padding(
-      padding: const EdgeInsetsDirectional.fromSTEB(20, 15, 20, 4),
-      child: Row(
-        children: [
-          Expanded(
-            child: SizedBox(
-              height: 36,
-              child: SingleChildScrollView(
-                scrollDirection: Axis.horizontal,
-                child: Row(
-                  children: [
-                    for (var i = 0; i < buttons.length; i++) ...[
-                      if (i > 0) const SizedBox(width: 8),
-                      buttons[i],
-                    ],
+    final search = widget.search;
+    final wide = isWideWindow(context);
+    final filterRow = Row(
+      children: [
+        if (search != null && wide) ...[
+          SizedBox(width: 280, child: search),
+          const SizedBox(width: 10),
+        ],
+        Expanded(
+          child: SizedBox(
+            height: 36,
+            child: SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: Row(
+                children: [
+                  for (var i = 0; i < buttons.length; i++) ...[
+                    if (i > 0) const SizedBox(width: 8),
+                    buttons[i],
                   ],
-                ),
+                ],
               ),
             ),
           ),
-          const SizedBox(width: 10),
-          ChecklistsViewToggle(
-            view: widget.view,
-            onChanged: widget.onViewChanged,
-          ),
-        ],
-      ),
+        ),
+        const SizedBox(width: 10),
+        ChecklistsViewToggle(
+          view: widget.view,
+          onChanged: widget.onViewChanged,
+        ),
+      ],
+    );
+
+    return Padding(
+      padding: const EdgeInsetsDirectional.fromSTEB(20, 12, 20, 4),
+      child: search == null || wide
+          ? filterRow
+          : Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [search, const SizedBox(height: 8), filterRow],
+            ),
     );
   }
 }

@@ -565,6 +565,13 @@ checklists:
   noItems: No hay artículos en esta lista.
   noSearchResults: Ningún artículo coincide con tu búsqueda.
   searchHint: Escribe para filtrar...
+  search:
+    clear: Borrar búsqueda
+    options: Opciones de búsqueda
+    includeArchived: Incluir archivados
+    allLists: Buscar en todas las listas
+    allInventories: Buscar en todos los inventarios
+    archived: Archivados
   barcode:
     scan: Escanear código de barras
     scanTitle: Escanear código de barras

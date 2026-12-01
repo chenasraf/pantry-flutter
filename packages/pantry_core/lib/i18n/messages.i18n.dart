@@ -3001,6 +3001,7 @@ class ChecklistsMessages {
   /// "Type to filter..."
   /// ```
   String get searchHint => """Type to filter...""";
+  SearchChecklistsMessages get search => SearchChecklistsMessages(this);
   BarcodeChecklistsMessages get barcode => BarcodeChecklistsMessages(this);
 
   /// ```dart
@@ -3705,6 +3706,41 @@ class ChecklistsMessages {
   /// ```
   String get pickListTitle => """Add to which list?""";
   MarkdownChecklistsMessages get markdown => MarkdownChecklistsMessages(this);
+}
+
+class SearchChecklistsMessages {
+  final ChecklistsMessages _parent;
+  const SearchChecklistsMessages(this._parent);
+
+  /// ```dart
+  /// "Clear search"
+  /// ```
+  String get clear => """Clear search""";
+
+  /// ```dart
+  /// "Search options"
+  /// ```
+  String get options => """Search options""";
+
+  /// ```dart
+  /// "Include archived"
+  /// ```
+  String get includeArchived => """Include archived""";
+
+  /// ```dart
+  /// "Search all lists"
+  /// ```
+  String get allLists => """Search all lists""";
+
+  /// ```dart
+  /// "Search all inventories"
+  /// ```
+  String get allInventories => """Search all inventories""";
+
+  /// ```dart
+  /// "Archived"
+  /// ```
+  String get archived => """Archived""";
 }
 
 class BarcodeChecklistsMessages {
@@ -10313,6 +10349,12 @@ Password: pantry-rocks""",
   """checklists.noItems""": """No items in this list.""",
   """checklists.noSearchResults""": """No items match your search.""",
   """checklists.searchHint""": """Type to filter...""",
+  """checklists.search.clear""": """Clear search""",
+  """checklists.search.options""": """Search options""",
+  """checklists.search.includeArchived""": """Include archived""",
+  """checklists.search.allLists""": """Search all lists""",
+  """checklists.search.allInventories""": """Search all inventories""",
+  """checklists.search.archived""": """Archived""",
   """checklists.barcode.scan""": """Scan barcode""",
   """checklists.barcode.scanTitle""": """Scan barcode""",
   """checklists.barcode.scanInstructions""":

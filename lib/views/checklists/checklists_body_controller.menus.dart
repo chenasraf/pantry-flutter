@@ -106,11 +106,6 @@ extension ChecklistsBodyMenus on ChecklistsBodyController {
               ),
             ),
       actions: [
-        IconButton(
-          icon: Icon(searchOpen ? Icons.close : Icons.search),
-          tooltip: searchOpen ? m.common.cancel : m.checklists.searchHint,
-          onPressed: toggleSearch,
-        ),
         // Reads the window width, so resizing re-decides which groups earn a
         // toolbar button and which fold into the overflow.
         Builder(builder: _toolbarActions),
@@ -182,9 +177,9 @@ extension ChecklistsBodyMenus on ChecklistsBodyController {
   /// many of [_toolbarPriority] as the window has room for.
   Set<String> promotedGroupIds(BuildContext context) {
     if (!PlatformInfo.isDesktop || domain.isSoftView) return const {};
-    // Room left once the nav rail, the list's icon and name, and the search
-    // and overflow buttons have theirs.
-    var slots = ((MediaQuery.sizeOf(context).width - 560) / 48).floor();
+    // Room left once the nav rail, the list's icon and name, and the overflow
+    // button have theirs.
+    var slots = ((MediaQuery.sizeOf(context).width - 512) / 48).floor();
     final available = {for (final g in overflowGroups()) g.id};
     final promoted = <String>{};
     for (final id in _toolbarPriority) {
