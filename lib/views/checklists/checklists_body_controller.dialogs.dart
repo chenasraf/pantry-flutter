@@ -401,6 +401,11 @@ extension ChecklistsBodyDialogs on ChecklistsBodyController {
       case 'item_defaults':
         final current = domain.currentList;
         if (current != null) await showItemDefaults(context, domain, current);
+      case 'tasks_sync':
+        final current = domain.currentList;
+        if (current != null) {
+          await showTasksSync(context, houseId: domain.houseId, list: current);
+        }
       case 'export_markdown':
         await openExport(context);
       case 'import_markdown':

@@ -458,6 +458,15 @@ extension ChecklistsBodyMenus on ChecklistsBodyController {
                   ? m.templates.applyToList
                   : m.templates.applyTemplate,
             ),
+          if (list != null &&
+              !isMeta &&
+              list.kind.isChecklist &&
+              ServerFeature.tasksSync)
+            OverflowAction(
+              value: 'tasks_sync',
+              icon: Icons.event_repeat,
+              label: m.checklists.tasksSync.menuAction,
+            ),
           // List links and home screen widgets open checklists.
           if (list != null &&
               !isMeta &&

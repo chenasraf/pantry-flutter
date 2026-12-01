@@ -3100,6 +3100,8 @@ class ChecklistsMessagesHe extends ChecklistsMessages {
   /// "בחירה"
   /// ```
   String get selectItems => """בחירה""";
+  TasksSyncChecklistsMessagesHe get tasksSync =>
+      TasksSyncChecklistsMessagesHe(this);
   MenuChecklistsMessagesHe get menu => MenuChecklistsMessagesHe(this);
   BatchChecklistsMessagesHe get batch => BatchChecklistsMessagesHe(this);
 
@@ -3838,6 +3840,135 @@ class FiltersChecklistsMessagesHe extends FiltersChecklistsMessages {
   /// "כל מטבע"
   /// ```
   String get anyCurrency => """כל מטבע""";
+}
+
+class TasksSyncChecklistsMessagesHe extends TasksSyncChecklistsMessages {
+  final ChecklistsMessagesHe _parent;
+  const TasksSyncChecklistsMessagesHe(this._parent) : super(_parent);
+
+  /// ```dart
+  /// "סנכרון עם משימות …"
+  /// ```
+  String get menuAction => """סנכרון עם משימות …""";
+
+  /// ```dart
+  /// "סנכרון עם משימות"
+  /// ```
+  String get title => """סנכרון עם משימות""";
+
+  /// ```dart
+  /// "פריטים מהרשימה הזו יופיעו ב־Nextcloud משימות ובכל אפליקציית משימות שמחוברת לחשבון שלך. הם גלויים רק לך; חברים אחרים יכולים להפעיל זאת לעצמם."
+  /// ```
+  String get hint =>
+      """פריטים מהרשימה הזו יופיעו ב־Nextcloud משימות ובכל אפליקציית משימות שמחוברת לחשבון שלך. הם גלויים רק לך; חברים אחרים יכולים להפעיל זאת לעצמם.""";
+
+  /// ```dart
+  /// "רשימת המשימות שהרשימה הזו סונכרנה אליה נמחקה או שכבר אי אפשר לשנות אותה. יש לבחור רשימה אחרת."
+  /// ```
+  String get taskListGone =>
+      """רשימת המשימות שהרשימה הזו סונכרנה אליה נמחקה או שכבר אי אפשר לשנות אותה. יש לבחור רשימה אחרת.""";
+
+  /// ```dart
+  /// "רשימת משימות"
+  /// ```
+  String get taskList => """רשימת משימות""";
+
+  /// ```dart
+  /// "רשימת משימות חדשה"
+  /// ```
+  String get newTaskList => """רשימת משימות חדשה""";
+
+  /// ```dart
+  /// "שם רשימת המשימות החדשה"
+  /// ```
+  String get newName => """שם רשימת המשימות החדשה""";
+
+  /// ```dart
+  /// "פריטים לסנכרון"
+  /// ```
+  String get scope => """פריטים לסנכרון""";
+
+  /// ```dart
+  /// "כל הפריטים"
+  /// ```
+  String get scopeAll => """כל הפריטים""";
+
+  /// ```dart
+  /// "רק פריטים מתוזמנים"
+  /// ```
+  String get scopeScheduled => """רק פריטים מתוזמנים""";
+
+  /// ```dart
+  /// "הפעלה"
+  /// ```
+  String get turnOn => """הפעלה""";
+
+  /// ```dart
+  /// "שמירה"
+  /// ```
+  String get save => """שמירה""";
+
+  /// ```dart
+  /// "ביטול"
+  /// ```
+  String get cancel => """ביטול""";
+
+  /// ```dart
+  /// "כיבוי"
+  /// ```
+  String get turnOff => """כיבוי""";
+
+  /// ```dart
+  /// "חזרה"
+  /// ```
+  String get back => """חזרה""";
+
+  /// ```dart
+  /// "מה לעשות עם המשימות המסונכרנות?"
+  /// ```
+  String get offQuestion => """מה לעשות עם המשימות המסונכרנות?""";
+
+  /// ```dart
+  /// "הסרת המשימות המסונכרנות"
+  /// ```
+  String get removeTasks => """הסרת המשימות המסונכרנות""";
+
+  /// ```dart
+  /// "השארתן כמשימות רגילות"
+  /// ```
+  String get keepTasks => """השארתן כמשימות רגילות""";
+
+  /// ```dart
+  /// "המשימות יוסרו ממשימות. רשימת משימות ש־Pantry יצרה תוסר גם היא כשתתרוקן."
+  /// ```
+  String get removeTasksHint =>
+      """המשימות יוסרו ממשימות. רשימת משימות ש־Pantry יצרה תוסר גם היא כשתתרוקן.""";
+
+  /// ```dart
+  /// "המשימות יישארו במשימות כמשימות שלך. שינויים ב־Pantry כבר לא יגיעו אליהן, ושינויים בהן כבר לא יגיעו ל־Pantry."
+  /// ```
+  String get keepTasksHint =>
+      """המשימות יישארו במשימות כמשימות שלך. שינויים ב־Pantry כבר לא יגיעו אליהן, ושינויים בהן כבר לא יגיעו ל־Pantry.""";
+
+  /// ```dart
+  /// "הסנכרון עם משימות פעיל"
+  /// ```
+  String get turnedOn => """הסנכרון עם משימות פעיל""";
+
+  /// ```dart
+  /// "הסנכרון עם משימות כבוי"
+  /// ```
+  String get turnedOff => """הסנכרון עם משימות כבוי""";
+
+  /// ```dart
+  /// "לא ניתן לטעון את רשימות המשימות שלך."
+  /// ```
+  String get loadFailed => """לא ניתן לטעון את רשימות המשימות שלך.""";
+
+  /// ```dart
+  /// "לא ניתן לעדכן את הסנכרון עם משימות."
+  /// ```
+  String get saveFailed => """לא ניתן לעדכן את הסנכרון עם משימות.""";
 }
 
 class MenuChecklistsMessagesHe extends MenuChecklistsMessages {
@@ -10188,6 +10319,36 @@ Map<String, String> get messagesHeMap => {
   """checklists.itemRemoved""": """הפריט הוסר""",
   """checklists.undo""": """בטל""",
   """checklists.selectItems""": """בחירה""",
+  """checklists.tasksSync.menuAction""": """סנכרון עם משימות …""",
+  """checklists.tasksSync.title""": """סנכרון עם משימות""",
+  """checklists.tasksSync.hint""":
+      """פריטים מהרשימה הזו יופיעו ב־Nextcloud משימות ובכל אפליקציית משימות שמחוברת לחשבון שלך. הם גלויים רק לך; חברים אחרים יכולים להפעיל זאת לעצמם.""",
+  """checklists.tasksSync.taskListGone""":
+      """רשימת המשימות שהרשימה הזו סונכרנה אליה נמחקה או שכבר אי אפשר לשנות אותה. יש לבחור רשימה אחרת.""",
+  """checklists.tasksSync.taskList""": """רשימת משימות""",
+  """checklists.tasksSync.newTaskList""": """רשימת משימות חדשה""",
+  """checklists.tasksSync.newName""": """שם רשימת המשימות החדשה""",
+  """checklists.tasksSync.scope""": """פריטים לסנכרון""",
+  """checklists.tasksSync.scopeAll""": """כל הפריטים""",
+  """checklists.tasksSync.scopeScheduled""": """רק פריטים מתוזמנים""",
+  """checklists.tasksSync.turnOn""": """הפעלה""",
+  """checklists.tasksSync.save""": """שמירה""",
+  """checklists.tasksSync.cancel""": """ביטול""",
+  """checklists.tasksSync.turnOff""": """כיבוי""",
+  """checklists.tasksSync.back""": """חזרה""",
+  """checklists.tasksSync.offQuestion""": """מה לעשות עם המשימות המסונכרנות?""",
+  """checklists.tasksSync.removeTasks""": """הסרת המשימות המסונכרנות""",
+  """checklists.tasksSync.keepTasks""": """השארתן כמשימות רגילות""",
+  """checklists.tasksSync.removeTasksHint""":
+      """המשימות יוסרו ממשימות. רשימת משימות ש־Pantry יצרה תוסר גם היא כשתתרוקן.""",
+  """checklists.tasksSync.keepTasksHint""":
+      """המשימות יישארו במשימות כמשימות שלך. שינויים ב־Pantry כבר לא יגיעו אליהן, ושינויים בהן כבר לא יגיעו ל־Pantry.""",
+  """checklists.tasksSync.turnedOn""": """הסנכרון עם משימות פעיל""",
+  """checklists.tasksSync.turnedOff""": """הסנכרון עם משימות כבוי""",
+  """checklists.tasksSync.loadFailed""":
+      """לא ניתן לטעון את רשימות המשימות שלך.""",
+  """checklists.tasksSync.saveFailed""":
+      """לא ניתן לעדכן את הסנכרון עם משימות.""",
   """checklists.menu.sortAndView""": """מיון ותצוגה""",
   """checklists.menu.manage""": """ניהול""",
   """checklists.menu.list""": """רשימה""",

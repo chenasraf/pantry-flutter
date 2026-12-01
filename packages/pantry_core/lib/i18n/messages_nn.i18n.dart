@@ -3089,6 +3089,8 @@ class ChecklistsMessagesNn extends ChecklistsMessages {
   /// "Vel oppføringar"
   /// ```
   String get selectItems => """Vel oppføringar""";
+  TasksSyncChecklistsMessagesNn get tasksSync =>
+      TasksSyncChecklistsMessagesNn(this);
   MenuChecklistsMessagesNn get menu => MenuChecklistsMessagesNn(this);
   BatchChecklistsMessagesNn get batch => BatchChecklistsMessagesNn(this);
 
@@ -3833,6 +3835,137 @@ class FiltersChecklistsMessagesNn extends FiltersChecklistsMessages {
   /// "Kva som helst valuta"
   /// ```
   String get anyCurrency => """Kva som helst valuta""";
+}
+
+class TasksSyncChecklistsMessagesNn extends TasksSyncChecklistsMessages {
+  final ChecklistsMessagesNn _parent;
+  const TasksSyncChecklistsMessagesNn(this._parent) : super(_parent);
+
+  /// ```dart
+  /// "Synkroniser med Oppgåver …"
+  /// ```
+  String get menuAction => """Synkroniser med Oppgåver …""";
+
+  /// ```dart
+  /// "Synkroniser med Oppgåver"
+  /// ```
+  String get title => """Synkroniser med Oppgåver""";
+
+  /// ```dart
+  /// "Oppføringane på denne lista dukkar opp i Nextcloud Oppgåver og i alle gjeremålsappar som er kopla til kontoen din. Berre du ser dei; andre medlemmer kan slå dette på for seg sjølve."
+  /// ```
+  String get hint =>
+      """Oppføringane på denne lista dukkar opp i Nextcloud Oppgåver og i alle gjeremålsappar som er kopla til kontoen din. Berre du ser dei; andre medlemmer kan slå dette på for seg sjølve.""";
+
+  /// ```dart
+  /// "Oppgåvelista denne lista vart synkronisert til, er borte eller kan ikkje endrast lenger. Vel ei anna."
+  /// ```
+  String get taskListGone =>
+      """Oppgåvelista denne lista vart synkronisert til, er borte eller kan ikkje endrast lenger. Vel ei anna.""";
+
+  /// ```dart
+  /// "Oppgåveliste"
+  /// ```
+  String get taskList => """Oppgåveliste""";
+
+  /// ```dart
+  /// "Ny oppgåveliste"
+  /// ```
+  String get newTaskList => """Ny oppgåveliste""";
+
+  /// ```dart
+  /// "Namnet på den nye oppgåvelista"
+  /// ```
+  String get newName => """Namnet på den nye oppgåvelista""";
+
+  /// ```dart
+  /// "Oppføringar som skal synkroniserast"
+  /// ```
+  String get scope => """Oppføringar som skal synkroniserast""";
+
+  /// ```dart
+  /// "Alle oppføringar"
+  /// ```
+  String get scopeAll => """Alle oppføringar""";
+
+  /// ```dart
+  /// "Berre planlagde oppføringar"
+  /// ```
+  String get scopeScheduled => """Berre planlagde oppføringar""";
+
+  /// ```dart
+  /// "Slå på"
+  /// ```
+  String get turnOn => """Slå på""";
+
+  /// ```dart
+  /// "Lagre"
+  /// ```
+  String get save => """Lagre""";
+
+  /// ```dart
+  /// "Avbryt"
+  /// ```
+  String get cancel => """Avbryt""";
+
+  /// ```dart
+  /// "Slå av"
+  /// ```
+  String get turnOff => """Slå av""";
+
+  /// ```dart
+  /// "Tilbake"
+  /// ```
+  String get back => """Tilbake""";
+
+  /// ```dart
+  /// "Kva skal skje med dei synkroniserte oppgåvene?"
+  /// ```
+  String get offQuestion =>
+      """Kva skal skje med dei synkroniserte oppgåvene?""";
+
+  /// ```dart
+  /// "Fjern dei synkroniserte oppgåvene"
+  /// ```
+  String get removeTasks => """Fjern dei synkroniserte oppgåvene""";
+
+  /// ```dart
+  /// "Behald dei som vanlege oppgåver"
+  /// ```
+  String get keepTasks => """Behald dei som vanlege oppgåver""";
+
+  /// ```dart
+  /// "Oppgåvene vert fjerna frå Oppgåver. Ei oppgåveliste Pantry laga, vert òg fjerna når ho er tom."
+  /// ```
+  String get removeTasksHint =>
+      """Oppgåvene vert fjerna frå Oppgåver. Ei oppgåveliste Pantry laga, vert òg fjerna når ho er tom.""";
+
+  /// ```dart
+  /// "Oppgåvene vert verande i Oppgåver som dine eigne. Endringar i Pantry når dei ikkje lenger, og endringar i dei når ikkje Pantry lenger."
+  /// ```
+  String get keepTasksHint =>
+      """Oppgåvene vert verande i Oppgåver som dine eigne. Endringar i Pantry når dei ikkje lenger, og endringar i dei når ikkje Pantry lenger.""";
+
+  /// ```dart
+  /// "Synkronisering med Oppgåver er på"
+  /// ```
+  String get turnedOn => """Synkronisering med Oppgåver er på""";
+
+  /// ```dart
+  /// "Synkronisering med Oppgåver er av"
+  /// ```
+  String get turnedOff => """Synkronisering med Oppgåver er av""";
+
+  /// ```dart
+  /// "Klarte ikkje å laste oppgåvelistene dine."
+  /// ```
+  String get loadFailed => """Klarte ikkje å laste oppgåvelistene dine.""";
+
+  /// ```dart
+  /// "Klarte ikkje å endre synkroniseringa med Oppgåver."
+  /// ```
+  String get saveFailed =>
+      """Klarte ikkje å endre synkroniseringa med Oppgåver.""";
 }
 
 class MenuChecklistsMessagesNn extends MenuChecklistsMessages {
@@ -10237,6 +10370,38 @@ Passord: pantry""",
   """checklists.itemRemoved""": """Oppføring fjerna""",
   """checklists.undo""": """Angre""",
   """checklists.selectItems""": """Vel oppføringar""",
+  """checklists.tasksSync.menuAction""": """Synkroniser med Oppgåver …""",
+  """checklists.tasksSync.title""": """Synkroniser med Oppgåver""",
+  """checklists.tasksSync.hint""":
+      """Oppføringane på denne lista dukkar opp i Nextcloud Oppgåver og i alle gjeremålsappar som er kopla til kontoen din. Berre du ser dei; andre medlemmer kan slå dette på for seg sjølve.""",
+  """checklists.tasksSync.taskListGone""":
+      """Oppgåvelista denne lista vart synkronisert til, er borte eller kan ikkje endrast lenger. Vel ei anna.""",
+  """checklists.tasksSync.taskList""": """Oppgåveliste""",
+  """checklists.tasksSync.newTaskList""": """Ny oppgåveliste""",
+  """checklists.tasksSync.newName""": """Namnet på den nye oppgåvelista""",
+  """checklists.tasksSync.scope""": """Oppføringar som skal synkroniserast""",
+  """checklists.tasksSync.scopeAll""": """Alle oppføringar""",
+  """checklists.tasksSync.scopeScheduled""": """Berre planlagde oppføringar""",
+  """checklists.tasksSync.turnOn""": """Slå på""",
+  """checklists.tasksSync.save""": """Lagre""",
+  """checklists.tasksSync.cancel""": """Avbryt""",
+  """checklists.tasksSync.turnOff""": """Slå av""",
+  """checklists.tasksSync.back""": """Tilbake""",
+  """checklists.tasksSync.offQuestion""":
+      """Kva skal skje med dei synkroniserte oppgåvene?""",
+  """checklists.tasksSync.removeTasks""":
+      """Fjern dei synkroniserte oppgåvene""",
+  """checklists.tasksSync.keepTasks""": """Behald dei som vanlege oppgåver""",
+  """checklists.tasksSync.removeTasksHint""":
+      """Oppgåvene vert fjerna frå Oppgåver. Ei oppgåveliste Pantry laga, vert òg fjerna når ho er tom.""",
+  """checklists.tasksSync.keepTasksHint""":
+      """Oppgåvene vert verande i Oppgåver som dine eigne. Endringar i Pantry når dei ikkje lenger, og endringar i dei når ikkje Pantry lenger.""",
+  """checklists.tasksSync.turnedOn""": """Synkronisering med Oppgåver er på""",
+  """checklists.tasksSync.turnedOff""": """Synkronisering med Oppgåver er av""",
+  """checklists.tasksSync.loadFailed""":
+      """Klarte ikkje å laste oppgåvelistene dine.""",
+  """checklists.tasksSync.saveFailed""":
+      """Klarte ikkje å endre synkroniseringa med Oppgåver.""",
   """checklists.menu.sortAndView""": """Sortering og vising""",
   """checklists.menu.manage""": """Administrer""",
   """checklists.menu.list""": """Liste""",

@@ -608,6 +608,31 @@ checklists:
   itemRemoved: Item removed
   undo: Undo
   selectItems: Select items
+  tasksSync:
+    menuAction: "Sync with Tasks …"
+    title: "Sync with Tasks"
+    hint: "Items on this list show up in Nextcloud Tasks and any to-do app connected to your account. Only you see them; other members can turn this on for themselves."
+    taskListGone: "The task list this list synced into is gone or can no longer be changed. Pick another one."
+    taskList: "Task list"
+    newTaskList: "New task list"
+    newName: "Name of the new task list"
+    scope: "Items to sync"
+    scopeAll: "All items"
+    scopeScheduled: "Only scheduled items"
+    turnOn: "Turn on"
+    save: "Save"
+    cancel: "Cancel"
+    turnOff: "Turn off"
+    back: "Back"
+    offQuestion: "What should happen to the synced tasks?"
+    removeTasks: "Remove the synced tasks"
+    keepTasks: "Keep them as normal tasks"
+    removeTasksHint: "The tasks are removed from Tasks. A task list Pantry created is removed too once it is empty."
+    keepTasksHint: "The tasks stay in Tasks as your own. Changes in Pantry no longer reach them, and changes to them no longer reach Pantry."
+    turnedOn: "Tasks sync is on"
+    turnedOff: "Tasks sync is off"
+    loadFailed: "Couldn't load your task lists."
+    saveFailed: "Couldn't update Tasks sync."
   menu:
     sortAndView: "Sort & view"
     manage: Manage
