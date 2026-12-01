@@ -1393,6 +1393,19 @@ class SettingsMessages {
       ComposeBarPositionNamesSettingsMessages(this);
 
   /// ```dart
+  /// "Item view"
+  /// ```
+  String get itemView => """Item view""";
+
+  /// ```dart
+  /// "Show list items as rows, or as a grid of cards."
+  /// ```
+  String get itemViewBody =>
+      """Show list items as rows, or as a grid of cards.""";
+  ItemViewNamesSettingsMessages get itemViewNames =>
+      ItemViewNamesSettingsMessages(this);
+
+  /// ```dart
   /// "List density"
   /// ```
   String get density => """List density""";
@@ -2002,6 +2015,21 @@ class ComposeBarPositionNamesSettingsMessages {
   /// "Top"
   /// ```
   String get top => """Top""";
+}
+
+class ItemViewNamesSettingsMessages {
+  final SettingsMessages _parent;
+  const ItemViewNamesSettingsMessages(this._parent);
+
+  /// ```dart
+  /// "List"
+  /// ```
+  String get list => """List""";
+
+  /// ```dart
+  /// "Cards"
+  /// ```
+  String get cards => """Cards""";
 }
 
 class DensityNamesSettingsMessages {
@@ -3661,16 +3689,6 @@ class ChecklistsMessages {
   /// "More actions"
   /// ```
   String get moreActions => """More actions""";
-
-  /// ```dart
-  /// "List view"
-  /// ```
-  String get viewList => """List view""";
-
-  /// ```dart
-  /// "Cards view"
-  /// ```
-  String get viewCards => """Cards view""";
 
   /// ```dart
   /// "Color"
@@ -10094,6 +10112,11 @@ Password: pantry-rocks""",
       """Which edge of the checklist the bar for adding items sits against.""",
   """settings.composeBarPositionNames.bottom""": """Bottom""",
   """settings.composeBarPositionNames.top""": """Top""",
+  """settings.itemView""": """Item view""",
+  """settings.itemViewBody""":
+      """Show list items as rows, or as a grid of cards.""",
+  """settings.itemViewNames.list""": """List""",
+  """settings.itemViewNames.cards""": """Cards""",
   """settings.density""": """List density""",
   """settings.densityBody""":
       """How much space each item takes up in your lists.""",
@@ -10708,8 +10731,6 @@ Password: pantry-rocks""",
   """checklists.swipeDelete""": """Remove""",
   """checklists.swipeArchive""": """Archive""",
   """checklists.moreActions""": """More actions""",
-  """checklists.viewList""": """List view""",
-  """checklists.viewCards""": """Cards view""",
   """checklists.listColor""": """Color""",
   """checklists.listRecurrence.label""": """Default recurrence""",
   """checklists.listRecurrence.remember""": """Remember last""",

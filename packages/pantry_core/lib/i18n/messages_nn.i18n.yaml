@@ -339,6 +339,11 @@ settings:
   composeBarPositionNames:
     bottom: Nedst
     top: Øvst
+  itemView: Vising av element
+  itemViewBody: Vis elementa som rader eller som eit rutenett av kort.
+  itemViewNames:
+    list: Liste
+    cards: Kort
   density: Listetettleik
   densityBody: Kor mykje plass kvar oppføring får i listene.
   densityNames:
@@ -1019,8 +1024,6 @@ checklists:
   swipeDelete: Fjern
   swipeArchive: Arkiver
   moreActions: Fleire handlingar
-  viewList: Listevisning
-  viewCards: Kortvisning
   listColor: Farge
   listRecurrence:
     label: Standard gjentaking

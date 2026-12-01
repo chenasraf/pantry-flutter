@@ -24,6 +24,7 @@ class InterfaceSettingsView extends StatelessWidget {
   static const _checkboxPositionOptions = ['start', 'end'];
   static const _composeBarPositionOptions = ['bottom', 'top'];
   static const _densityOptions = ['normal', 'dense', 'compact'];
+  static const _itemViewOptions = ['list', 'cards'];
   static const _itemDescriptionOptions = ['off', 'line', 'chip'];
   static const _listMenuStyleOptions = ['grid', 'list'];
   static const _itemTapActionOptions = ['done', 'view', 'edit', 'none'];
@@ -100,6 +101,11 @@ class InterfaceSettingsView extends StatelessWidget {
   static String _composeBarPositionLabel(String value) => switch (value) {
     'top' => m.settings.composeBarPositionNames.top,
     _ => m.settings.composeBarPositionNames.bottom,
+  };
+
+  static String _itemViewLabel(String value) => switch (value) {
+    'cards' => m.settings.itemViewNames.cards,
+    _ => m.settings.itemViewNames.list,
   };
 
   static Future<void> _setDensity(BuildContext context, String? value) async {
@@ -183,6 +189,19 @@ class InterfaceSettingsView extends StatelessWidget {
     ];
 
     final lists = <Widget>[
+      DropdownSettingTile<String>(
+        icon: Icons.view_agenda_outlined,
+        title: m.settings.itemView,
+        subtitle: m.settings.itemViewBody,
+        value: prefs.checklistView,
+        options: _itemViewOptions,
+        labelOf: _itemViewLabel,
+        onChanged: (value) {
+          if (value != null) {
+            context.read<PrefsService>().setChecklistView(value);
+          }
+        },
+      ),
       DropdownSettingTile<String>(
         icon: Icons.density_medium,
         title: m.settings.density,

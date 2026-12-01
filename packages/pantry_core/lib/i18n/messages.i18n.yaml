@@ -268,6 +268,11 @@ settings:
   composeBarPositionNames:
     bottom: Bottom
     top: Top
+  itemView: Item view
+  itemViewBody: Show list items as rows, or as a grid of cards.
+  itemViewNames:
+    list: List
+    cards: Cards
   density: List density
   densityBody: How much space each item takes up in your lists.
   densityNames:
@@ -892,8 +897,6 @@ checklists:
   swipeDelete: Remove
   swipeArchive: Archive
   moreActions: More actions
-  viewList: List view
-  viewCards: Cards view
   listColor: Color
   listRecurrence:
     label: Default recurrence

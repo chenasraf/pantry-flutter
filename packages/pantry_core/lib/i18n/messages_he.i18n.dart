@@ -1392,6 +1392,18 @@ class SettingsMessagesHe extends SettingsMessages {
       ComposeBarPositionNamesSettingsMessagesHe(this);
 
   /// ```dart
+  /// "תצוגת פריטים"
+  /// ```
+  String get itemView => """תצוגת פריטים""";
+
+  /// ```dart
+  /// "הצג את הפריטים בשורות או ברשת של כרטיסים."
+  /// ```
+  String get itemViewBody => """הצג את הפריטים בשורות או ברשת של כרטיסים.""";
+  ItemViewNamesSettingsMessagesHe get itemViewNames =>
+      ItemViewNamesSettingsMessagesHe(this);
+
+  /// ```dart
   /// "צפיפות הרשימה"
   /// ```
   String get density => """צפיפות הרשימה""";
@@ -2006,6 +2018,21 @@ class ComposeBarPositionNamesSettingsMessagesHe
   /// "למעלה"
   /// ```
   String get top => """למעלה""";
+}
+
+class ItemViewNamesSettingsMessagesHe extends ItemViewNamesSettingsMessages {
+  final SettingsMessagesHe _parent;
+  const ItemViewNamesSettingsMessagesHe(this._parent) : super(_parent);
+
+  /// ```dart
+  /// "רשימה"
+  /// ```
+  String get list => """רשימה""";
+
+  /// ```dart
+  /// "כרטיסים"
+  /// ```
+  String get cards => """כרטיסים""";
 }
 
 class DensityNamesSettingsMessagesHe extends DensityNamesSettingsMessages {
@@ -3669,16 +3696,6 @@ class ChecklistsMessagesHe extends ChecklistsMessages {
   /// "פעולות נוספות"
   /// ```
   String get moreActions => """פעולות נוספות""";
-
-  /// ```dart
-  /// "תצוגת רשימה"
-  /// ```
-  String get viewList => """תצוגת רשימה""";
-
-  /// ```dart
-  /// "תצוגת כרטיסים"
-  /// ```
-  String get viewCards => """תצוגת כרטיסים""";
 
   /// ```dart
   /// "צבע"
@@ -10085,6 +10102,10 @@ Map<String, String> get messagesHeMap => {
       """באיזה צד של הרשימה תמוקם השורה להוספת פריטים.""",
   """settings.composeBarPositionNames.bottom""": """למטה""",
   """settings.composeBarPositionNames.top""": """למעלה""",
+  """settings.itemView""": """תצוגת פריטים""",
+  """settings.itemViewBody""": """הצג את הפריטים בשורות או ברשת של כרטיסים.""",
+  """settings.itemViewNames.list""": """רשימה""",
+  """settings.itemViewNames.cards""": """כרטיסים""",
   """settings.density""": """צפיפות הרשימה""",
   """settings.densityBody""": """כמה מקום כל פריט תופס ברשימות שלך.""",
   """settings.densityNames.normal""": """רגילה""",
@@ -10691,8 +10712,6 @@ Map<String, String> get messagesHeMap => {
   """checklists.swipeDelete""": """הסר""",
   """checklists.swipeArchive""": """העבר לארכיון""",
   """checklists.moreActions""": """פעולות נוספות""",
-  """checklists.viewList""": """תצוגת רשימה""",
-  """checklists.viewCards""": """תצוגת כרטיסים""",
   """checklists.listColor""": """צבע""",
   """checklists.listRecurrence.label""": """חזרתיות ברירת מחדל""",
   """checklists.listRecurrence.remember""": """לזכור את האחרון""",

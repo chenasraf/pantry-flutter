@@ -1395,6 +1395,19 @@ class SettingsMessagesNn extends SettingsMessages {
       ComposeBarPositionNamesSettingsMessagesNn(this);
 
   /// ```dart
+  /// "Vising av element"
+  /// ```
+  String get itemView => """Vising av element""";
+
+  /// ```dart
+  /// "Vis elementa som rader eller som eit rutenett av kort."
+  /// ```
+  String get itemViewBody =>
+      """Vis elementa som rader eller som eit rutenett av kort.""";
+  ItemViewNamesSettingsMessagesNn get itemViewNames =>
+      ItemViewNamesSettingsMessagesNn(this);
+
+  /// ```dart
   /// "Listetettleik"
   /// ```
   String get density => """Listetettleik""";
@@ -1992,6 +2005,21 @@ class ComposeBarPositionNamesSettingsMessagesNn
   /// "Øvst"
   /// ```
   String get top => """Øvst""";
+}
+
+class ItemViewNamesSettingsMessagesNn extends ItemViewNamesSettingsMessages {
+  final SettingsMessagesNn _parent;
+  const ItemViewNamesSettingsMessagesNn(this._parent) : super(_parent);
+
+  /// ```dart
+  /// "Liste"
+  /// ```
+  String get list => """Liste""";
+
+  /// ```dart
+  /// "Kort"
+  /// ```
+  String get cards => """Kort""";
 }
 
 class DensityNamesSettingsMessagesNn extends DensityNamesSettingsMessages {
@@ -3664,16 +3692,6 @@ class ChecklistsMessagesNn extends ChecklistsMessages {
   /// "Fleire handlingar"
   /// ```
   String get moreActions => """Fleire handlingar""";
-
-  /// ```dart
-  /// "Listevisning"
-  /// ```
-  String get viewList => """Listevisning""";
-
-  /// ```dart
-  /// "Kortvisning"
-  /// ```
-  String get viewCards => """Kortvisning""";
 
   /// ```dart
   /// "Farge"
@@ -10134,6 +10152,11 @@ Passord: pantry""",
       """Kva kant av lista feltet for å leggja til oppføringar ligg mot""",
   """settings.composeBarPositionNames.bottom""": """Nedst""",
   """settings.composeBarPositionNames.top""": """Øvst""",
+  """settings.itemView""": """Vising av element""",
+  """settings.itemViewBody""":
+      """Vis elementa som rader eller som eit rutenett av kort.""",
+  """settings.itemViewNames.list""": """Liste""",
+  """settings.itemViewNames.cards""": """Kort""",
   """settings.density""": """Listetettleik""",
   """settings.densityBody""":
       """Kor mykje plass kvar oppføring får i listene.""",
@@ -10755,8 +10778,6 @@ Passord: pantry""",
   """checklists.swipeDelete""": """Fjern""",
   """checklists.swipeArchive""": """Arkiver""",
   """checklists.moreActions""": """Fleire handlingar""",
-  """checklists.viewList""": """Listevisning""",
-  """checklists.viewCards""": """Kortvisning""",
   """checklists.listColor""": """Farge""",
   """checklists.listRecurrence.label""": """Standard gjentaking""",
   """checklists.listRecurrence.remember""": """Hugs den siste""",

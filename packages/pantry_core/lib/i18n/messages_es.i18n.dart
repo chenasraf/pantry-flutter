@@ -1401,6 +1401,19 @@ class SettingsMessagesEs extends SettingsMessages {
       ComposeBarPositionNamesSettingsMessagesEs(this);
 
   /// ```dart
+  /// "Vista de elementos"
+  /// ```
+  String get itemView => """Vista de elementos""";
+
+  /// ```dart
+  /// "Muestra los elementos como filas o como una cuadrícula de tarjetas."
+  /// ```
+  String get itemViewBody =>
+      """Muestra los elementos como filas o como una cuadrícula de tarjetas.""";
+  ItemViewNamesSettingsMessagesEs get itemViewNames =>
+      ItemViewNamesSettingsMessagesEs(this);
+
+  /// ```dart
   /// "Densidad de la lista"
   /// ```
   String get density => """Densidad de la lista""";
@@ -2024,6 +2037,21 @@ class ComposeBarPositionNamesSettingsMessagesEs
   /// "Arriba"
   /// ```
   String get top => """Arriba""";
+}
+
+class ItemViewNamesSettingsMessagesEs extends ItemViewNamesSettingsMessages {
+  final SettingsMessagesEs _parent;
+  const ItemViewNamesSettingsMessagesEs(this._parent) : super(_parent);
+
+  /// ```dart
+  /// "Lista"
+  /// ```
+  String get list => """Lista""";
+
+  /// ```dart
+  /// "Tarjetas"
+  /// ```
+  String get cards => """Tarjetas""";
 }
 
 class DensityNamesSettingsMessagesEs extends DensityNamesSettingsMessages {
@@ -3698,16 +3726,6 @@ class ChecklistsMessagesEs extends ChecklistsMessages {
   /// "Más acciones"
   /// ```
   String get moreActions => """Más acciones""";
-
-  /// ```dart
-  /// "Vista de lista"
-  /// ```
-  String get viewList => """Vista de lista""";
-
-  /// ```dart
-  /// "Vista de tarjetas"
-  /// ```
-  String get viewCards => """Vista de tarjetas""";
 
   /// ```dart
   /// "Color"
@@ -10198,6 +10216,11 @@ Contraseña: pantry-rocks""",
       """En qué borde de la lista se sitúa la barra para añadir artículos.""",
   """settings.composeBarPositionNames.bottom""": """Abajo""",
   """settings.composeBarPositionNames.top""": """Arriba""",
+  """settings.itemView""": """Vista de elementos""",
+  """settings.itemViewBody""":
+      """Muestra los elementos como filas o como una cuadrícula de tarjetas.""",
+  """settings.itemViewNames.list""": """Lista""",
+  """settings.itemViewNames.cards""": """Tarjetas""",
   """settings.density""": """Densidad de la lista""",
   """settings.densityBody""":
       """Cuánto espacio ocupa cada artículo en tus listas.""",
@@ -10842,8 +10865,6 @@ Contraseña: pantry-rocks""",
   """checklists.swipeDelete""": """Quitar""",
   """checklists.swipeArchive""": """Archivar""",
   """checklists.moreActions""": """Más acciones""",
-  """checklists.viewList""": """Vista de lista""",
-  """checklists.viewCards""": """Vista de tarjetas""",
   """checklists.listColor""": """Color""",
   """checklists.listRecurrence.label""": """Recurrencia predeterminada""",
   """checklists.listRecurrence.remember""": """Recordar la última""",

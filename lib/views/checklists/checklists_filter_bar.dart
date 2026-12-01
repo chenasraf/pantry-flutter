@@ -18,7 +18,6 @@ import 'package:pantry/theme/app_theme.dart';
 import 'package:pantry/utils/form_factor.dart';
 import 'package:pantry/widgets/entity_icon.dart';
 import 'checklists_price_filter.dart';
-import 'checklists_view_toggle.dart';
 
 /// The list's search field. Once it holds text it offers a clear ✕, which
 /// leaves the filter chips alone, and a menu of search options.
@@ -237,9 +236,6 @@ class ChecklistsFiltersSection extends StatefulWidget {
   final VoidCallback? onToggleStockInStock;
   final VoidCallback? onClearStock;
 
-  final String view;
-  final ValueChanged<String> onViewChanged;
-
   final Widget? search;
 
   /// Custom-field filters a search created, each shown as a chip to remove.
@@ -290,8 +286,6 @@ class ChecklistsFiltersSection extends StatefulWidget {
     this.onToggleStockNeedsRestock,
     this.onToggleStockInStock,
     this.onClearStock,
-    required this.view,
-    required this.onViewChanged,
     this.search,
     this.fieldFilters = const [],
     this.onRemoveFieldFilter,
@@ -541,11 +535,6 @@ class _ChecklistsFiltersSectionState extends State<ChecklistsFiltersSection> {
               ),
             ),
           ),
-        ),
-        const SizedBox(width: 10),
-        ChecklistsViewToggle(
-          view: widget.view,
-          onChanged: widget.onViewChanged,
         ),
       ],
     );

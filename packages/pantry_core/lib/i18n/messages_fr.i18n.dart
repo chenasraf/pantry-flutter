@@ -1405,6 +1405,19 @@ class SettingsMessagesFr extends SettingsMessages {
       ComposeBarPositionNamesSettingsMessagesFr(this);
 
   /// ```dart
+  /// "Affichage des éléments"
+  /// ```
+  String get itemView => """Affichage des éléments""";
+
+  /// ```dart
+  /// "Afficher les éléments en lignes ou en grille de cartes."
+  /// ```
+  String get itemViewBody =>
+      """Afficher les éléments en lignes ou en grille de cartes.""";
+  ItemViewNamesSettingsMessagesFr get itemViewNames =>
+      ItemViewNamesSettingsMessagesFr(this);
+
+  /// ```dart
   /// "Densité de la liste"
   /// ```
   String get density => """Densité de la liste""";
@@ -2027,6 +2040,21 @@ class ComposeBarPositionNamesSettingsMessagesFr
   /// "Haut"
   /// ```
   String get top => """Haut""";
+}
+
+class ItemViewNamesSettingsMessagesFr extends ItemViewNamesSettingsMessages {
+  final SettingsMessagesFr _parent;
+  const ItemViewNamesSettingsMessagesFr(this._parent) : super(_parent);
+
+  /// ```dart
+  /// "Liste"
+  /// ```
+  String get list => """Liste""";
+
+  /// ```dart
+  /// "Cartes"
+  /// ```
+  String get cards => """Cartes""";
 }
 
 class DensityNamesSettingsMessagesFr extends DensityNamesSettingsMessages {
@@ -3701,16 +3729,6 @@ class ChecklistsMessagesFr extends ChecklistsMessages {
   /// "Plus d'actions"
   /// ```
   String get moreActions => """Plus d'actions""";
-
-  /// ```dart
-  /// "Vue liste"
-  /// ```
-  String get viewList => """Vue liste""";
-
-  /// ```dart
-  /// "Vue cartes"
-  /// ```
-  String get viewCards => """Vue cartes""";
 
   /// ```dart
   /// "Couleur"
@@ -10215,6 +10233,11 @@ Mot de passe : pantry-rocks""",
       """Sur quel bord de la liste se place la barre d'ajout d'articles.""",
   """settings.composeBarPositionNames.bottom""": """Bas""",
   """settings.composeBarPositionNames.top""": """Haut""",
+  """settings.itemView""": """Affichage des éléments""",
+  """settings.itemViewBody""":
+      """Afficher les éléments en lignes ou en grille de cartes.""",
+  """settings.itemViewNames.list""": """Liste""",
+  """settings.itemViewNames.cards""": """Cartes""",
   """settings.density""": """Densité de la liste""",
   """settings.densityBody""":
       """L'espace occupé par chaque article dans vos listes.""",
@@ -10865,8 +10888,6 @@ Mot de passe : pantry-rocks""",
   """checklists.swipeDelete""": """Retirer""",
   """checklists.swipeArchive""": """Archiver""",
   """checklists.moreActions""": """Plus d'actions""",
-  """checklists.viewList""": """Vue liste""",
-  """checklists.viewCards""": """Vue cartes""",
   """checklists.listColor""": """Couleur""",
   """checklists.listRecurrence.label""": """Récurrence par défaut""",
   """checklists.listRecurrence.remember""": """Mémoriser la dernière""",

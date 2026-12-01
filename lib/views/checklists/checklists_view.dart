@@ -865,8 +865,6 @@ class _BodyState extends State<_Body> {
                 onToggleStockNeedsRestock: body.toggleStockNeedsRestock,
                 onToggleStockInStock: body.toggleStockInStock,
                 onClearStock: body.clearStockFilter,
-                view: prefs.checklistView,
-                onViewChanged: (v) => prefs.setChecklistView(v),
                 search: searchField,
                 fieldFilters: body.fieldFilters,
                 onRemoveFieldFilter: body.removeFieldFilter,

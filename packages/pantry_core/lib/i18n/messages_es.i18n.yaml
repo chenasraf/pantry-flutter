@@ -268,6 +268,11 @@ settings:
   composeBarPositionNames:
     bottom: Abajo
     top: Arriba
+  itemView: Vista de elementos
+  itemViewBody: Muestra los elementos como filas o como una cuadrícula de tarjetas.
+  itemViewNames:
+    list: Lista
+    cards: Tarjetas
   density: Densidad de la lista
   densityBody: Cuánto espacio ocupa cada artículo en tus listas.
   densityNames:
@@ -892,8 +897,6 @@ checklists:
   swipeDelete: Quitar
   swipeArchive: Archivar
   moreActions: Más acciones
-  viewList: Vista de lista
-  viewCards: Vista de tarjetas
   listColor: Color
   listRecurrence:
     label: Recurrencia predeterminada

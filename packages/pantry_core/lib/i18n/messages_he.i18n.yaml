@@ -268,6 +268,11 @@ settings:
   composeBarPositionNames:
     bottom: למטה
     top: למעלה
+  itemView: תצוגת פריטים
+  itemViewBody: הצג את הפריטים בשורות או ברשת של כרטיסים.
+  itemViewNames:
+    list: רשימה
+    cards: כרטיסים
   density: צפיפות הרשימה
   densityBody: כמה מקום כל פריט תופס ברשימות שלך.
   densityNames:
@@ -892,8 +897,6 @@ checklists:
   swipeDelete: הסר
   swipeArchive: העבר לארכיון
   moreActions: פעולות נוספות
-  viewList: תצוגת רשימה
-  viewCards: תצוגת כרטיסים
   listColor: צבע
   listRecurrence:
     label: חזרתיות ברירת מחדל
