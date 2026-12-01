@@ -18,6 +18,7 @@ import 'package:pantry/widgets/search_field.dart';
 import 'package:pantry/widgets/search_highlight.dart';
 import 'package:pantry/views/home/home_app_bar_spec.dart';
 import 'package:pantry/views/home/home_floating_nav.dart';
+import 'package:pantry/widgets/selection_bar.dart';
 import 'package:provider/provider.dart';
 import 'note_detail_view.dart';
 import 'note_file_sync_actions.dart';
@@ -39,6 +40,10 @@ class NotesWallView extends StatefulWidget {
   /// trailing button.
   final ValueNotifier<NavPrimaryAction?>? navActionHolder;
 
+  /// Slot for how much of the bottom edge this tab claims, so the floating
+  /// nav steps aside for the selection bar.
+  final ValueNotifier<NavEdgeClaim>? edgeClaimHolder;
+
   const NotesWallView({
     super.key,
     required this.houseId,
@@ -46,6 +51,7 @@ class NotesWallView extends StatefulWidget {
     this.scrollController,
     this.appBarSpecHolder,
     this.navActionHolder,
+    this.edgeClaimHolder,
   });
 
   @override
@@ -136,6 +142,7 @@ class _NotesWallViewState extends State<NotesWallView> {
         scrollController: widget.scrollController,
         appBarSpecHolder: widget.appBarSpecHolder,
         navActionHolder: widget.navActionHolder,
+        edgeClaimHolder: widget.edgeClaimHolder,
       ),
     );
   }
@@ -145,11 +152,13 @@ class _NotesWallBody extends StatelessWidget {
   final ScrollController? scrollController;
   final ValueNotifier<HomeAppBarSpec?>? appBarSpecHolder;
   final ValueNotifier<NavPrimaryAction?>? navActionHolder;
+  final ValueNotifier<NavEdgeClaim>? edgeClaimHolder;
 
   const _NotesWallBody({
     this.scrollController,
     this.appBarSpecHolder,
     this.navActionHolder,
+    this.edgeClaimHolder,
   });
 
   /// Hand the shared home AppBar the wall's own actions. Deferred a frame so a
@@ -169,14 +178,20 @@ class _NotesWallBody extends StatelessWidget {
     if (controller.isTrashMode) return const HomeAppBarSpec();
 
     if (controller.selectMode) {
+      final parts = SelectionAppBarParts(
+        context: context,
+        countLabel: m.notesWall.selected(controller.selected.length),
+        onClose: controller.clearSelection,
+        onSelectAll: () => controller.selectAll([
+          for (final x in controller.visibleNotes) x.id,
+        ]),
+        onClear: controller.clearSelection,
+        actions: NoteSelection(controller).actions(context),
+      );
       return HomeAppBarSpec(
-        leading: IconButton(
-          icon: const Icon(Icons.close),
-          tooltip: m.common.cancel,
-          onPressed: controller.clearSelection,
-        ),
-        title: Text(m.notesWall.selected(controller.selected.length)),
-        actions: [NoteSelectionActions(controller: controller)],
+        leading: parts.leading,
+        title: parts.title,
+        actions: parts.actions,
         hostRefresh: false,
       );
     }
@@ -261,6 +276,15 @@ class _NotesWallBody extends StatelessWidget {
     final controller = context.watch<NotesController>();
     final prefs = context.watch<PrefsService>();
     _publishAppBarSpec(context, controller);
+    final selectionBar =
+        controller.selectMode && selectionActionsAtBottom(context);
+    final claimHolder = edgeClaimHolder;
+    if (claimHolder != null) {
+      final claim = selectionBar ? NavEdgeClaim.whole : NavEdgeClaim.none;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (context.mounted) claimHolder.value = claim;
+      });
+    }
     return NavActionOffer(
       holder: navActionHolder,
       actions: _addActions(context, controller),
@@ -340,6 +364,15 @@ class _NotesWallBody extends StatelessWidget {
                 ),
               ],
             ),
+            if (controller.selectMode && selectionActionsAtBottom(context))
+              PositionedDirectional(
+                start: 0,
+                end: 0,
+                bottom: 0,
+                child: SelectionBar(
+                  actions: NoteSelection(controller).actions(context),
+                ),
+              ),
           ],
         ),
       ),

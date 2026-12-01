@@ -23,6 +23,7 @@ import 'package:pantry/views/home/home_app_bar_spec.dart';
 import 'package:pantry/views/home/home_floating_nav.dart';
 import 'package:pantry/views/home/home_nav_rail.dart';
 import 'package:pantry/widgets/search_highlight.dart';
+import 'package:pantry/widgets/selection_bar.dart';
 import 'checklist_item_list.dart';
 import 'checklist_item_tile.dart';
 import 'checklists_banners.dart';
@@ -358,6 +359,9 @@ class _BodyState extends State<_Body> {
           final activeItems = filteredItems.where((i) => !i.done).toList();
           final doneItems = filteredItems.where((i) => i.done).toList();
           final archivedMatches = body.archivedMatches(selectedListIds);
+          body.visibleItemIds = [for (final i in filteredItems) i.id];
+          final selectionBarShown =
+              controller.selectionMode && selectionActionsAtBottom(context);
           final searchAllLists =
               body.search.isNotEmpty && body.canSearchAllLists
               ? body.searchAllLists
@@ -550,7 +554,7 @@ class _BodyState extends State<_Body> {
           // A focused compose bar and the selection bar each take the whole
           // bottom edge, and the nav gets out of the way rather than stacking.
           // A resting compose bar only asks the nav not to stack on top of it.
-          final edgeClaim = body.composeActive || controller.selectionMode
+          final edgeClaim = body.composeActive || selectionBarShown
               ? NavEdgeClaim.whole
               : showCompose && !composeOnTop
               ? NavEdgeClaim.shared
@@ -1157,12 +1161,16 @@ class _BodyState extends State<_Body> {
                       bottom: MediaQuery.paddingOf(context).bottom,
                       child: composeBar(list, constraints.maxHeight),
                     ),
-                  if (controller.selectionMode)
+                  if (selectionBarShown)
                     PositionedDirectional(
                       start: 0,
                       end: 0,
                       bottom: 0,
-                      child: SelectionActionBar(controller: controller),
+                      child: SelectionBar(
+                        actions: ChecklistSelection(
+                          controller,
+                        ).actions(context),
+                      ),
                     ),
                 ],
               );

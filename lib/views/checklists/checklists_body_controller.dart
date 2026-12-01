@@ -51,10 +51,12 @@ import 'apply_template_view.dart';
 import 'checklist_switcher_sheet.dart';
 import 'checklists_controller.dart';
 import 'checklists_dev_dialogs.dart';
+import 'checklists_selection_bar.dart';
 import 'item_defaults_view.dart';
 import 'inventory_settings_view.dart';
 import 'package:pantry/widgets/overflow_grid.dart';
 import 'package:pantry/widgets/overflow_menu.dart';
+import 'package:pantry/widgets/selection_bar.dart';
 import 'package:pantry/views/home/home_app_bar_spec.dart';
 import 'item_compose_bar.dart';
 import 'markdown_export_dialog.dart';
@@ -87,6 +89,10 @@ class ChecklistsBodyController extends ChangeNotifier
   final ValueNotifier<HomeAppBarSpec?>? appBarSpecHolder;
 
   bool composeActive = false;
+
+  /// Ids of the items on screen after search and filters, which Select all
+  /// selects. Set by the view as it builds.
+  List<int> visibleItemIds = const [];
   final searchCtrl = TextEditingController();
   final searchFocus = FocusNode();
 

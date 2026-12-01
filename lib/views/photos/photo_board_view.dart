@@ -17,6 +17,7 @@ import 'package:pantry/widgets/folder_tile.dart';
 import 'package:pantry/widgets/photo_add_actions.dart';
 import 'package:pantry/views/home/home_app_bar_spec.dart';
 import 'package:pantry/views/home/home_floating_nav.dart';
+import 'package:pantry/widgets/selection_bar.dart';
 import 'package:pantry/widgets/photo_selection_actions.dart';
 import 'package:pantry/widgets/photo_tile.dart';
 import 'package:pantry/widgets/search_field.dart';
@@ -42,6 +43,10 @@ class PhotoBoardView extends StatefulWidget {
   /// trailing button.
   final ValueNotifier<NavPrimaryAction?>? navActionHolder;
 
+  /// Slot for how much of the bottom edge this tab claims, so the floating
+  /// nav steps aside for the selection bar.
+  final ValueNotifier<NavEdgeClaim>? edgeClaimHolder;
+
   const PhotoBoardView({
     super.key,
     required this.houseId,
@@ -49,6 +54,7 @@ class PhotoBoardView extends StatefulWidget {
     this.scrollController,
     this.appBarSpecHolder,
     this.navActionHolder,
+    this.edgeClaimHolder,
   });
 
   @override
@@ -130,6 +136,7 @@ class _PhotoBoardViewState extends State<PhotoBoardView> {
         scrollController: widget.scrollController,
         appBarSpecHolder: widget.appBarSpecHolder,
         navActionHolder: widget.navActionHolder,
+        edgeClaimHolder: widget.edgeClaimHolder,
       ),
     );
   }
@@ -139,11 +146,13 @@ class _PhotoBoardBody extends StatelessWidget {
   final ScrollController? scrollController;
   final ValueNotifier<HomeAppBarSpec?>? appBarSpecHolder;
   final ValueNotifier<NavPrimaryAction?>? navActionHolder;
+  final ValueNotifier<NavEdgeClaim>? edgeClaimHolder;
 
   const _PhotoBoardBody({
     this.scrollController,
     this.appBarSpecHolder,
     this.navActionHolder,
+    this.edgeClaimHolder,
   });
 
   /// Hand the shared home AppBar the folder the board is standing in and the
@@ -170,14 +179,20 @@ class _PhotoBoardBody extends StatelessWidget {
     if (controller.isTrashMode) return const HomeAppBarSpec();
 
     if (controller.selectMode) {
+      final parts = SelectionAppBarParts(
+        context: context,
+        countLabel: m.photoBoard.selected(controller.selected.length),
+        onClose: controller.clearSelection,
+        onSelectAll: () => controller.selectAll([
+          for (final x in controller.visiblePhotos) x.id,
+        ]),
+        onClear: controller.clearSelection,
+        actions: PhotoSelection(controller).actions(context),
+      );
       return HomeAppBarSpec(
-        leading: IconButton(
-          icon: const Icon(Icons.close),
-          tooltip: m.common.cancel,
-          onPressed: controller.clearSelection,
-        ),
-        title: Text(m.photoBoard.selected(controller.selected.length)),
-        actions: [PhotoSelectionActions(controller: controller)],
+        leading: parts.leading,
+        title: parts.title,
+        actions: parts.actions,
         hostRefresh: false,
       );
     }
@@ -264,6 +279,15 @@ class _PhotoBoardBody extends StatelessWidget {
     final controller = context.watch<PhotoBoardController>();
     final prefs = context.watch<PrefsService>();
     _publishAppBarSpec(context, controller);
+    final selectionBar =
+        controller.selectMode && selectionActionsAtBottom(context);
+    final claimHolder = edgeClaimHolder;
+    if (claimHolder != null) {
+      final claim = selectionBar ? NavEdgeClaim.whole : NavEdgeClaim.none;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (context.mounted) claimHolder.value = claim;
+      });
+    }
 
     // A board that couldn't be fetched still has to show what the user just
     // added: offline is exactly when the fetch fails and exactly when an upload
@@ -350,6 +374,15 @@ class _PhotoBoardBody extends StatelessWidget {
               holder: navActionHolder,
               enabled: !inTrash,
             ),
+            if (selectionBar)
+              PositionedDirectional(
+                start: 0,
+                end: 0,
+                bottom: 0,
+                child: SelectionBar(
+                  actions: PhotoSelection(controller).actions(context),
+                ),
+              ),
           ],
         ),
       ),

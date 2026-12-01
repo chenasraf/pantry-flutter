@@ -5,26 +5,24 @@ extension ChecklistsBodyMenus on ChecklistsBodyController {
     final cs = Theme.of(context).colorScheme;
 
     // While selecting, the shared AppBar becomes a contextual bar: close to
-    // exit, and a live count. The group actions live in the bottom bar.
+    // exit, the live count, Select all and Clear, and with a pointer the
+    // group actions, which touch has in the bottom bar.
     if (domain.selectionMode) {
+      final parts = SelectionAppBarParts(
+        context: context,
+        countLabel: m.checklists.batch.selected(domain.selectedCount),
+        onClose: domain.exitSelection,
+        onSelectAll: () => domain.selectAllVisible(visibleItemIds),
+        onClear: domain.exitSelection,
+        actions: ChecklistSelection(domain).actions(context),
+      );
       return HomeAppBarSpec(
         hostRefresh: false,
         titleSpacing: 4,
         leadingWidth: 56,
-        leading: IconButton(
-          icon: const Icon(Icons.close),
-          tooltip: m.common.cancel,
-          onPressed: domain.exitSelection,
-        ),
-        title: Text(
-          m.checklists.batch.selected(domain.selectedCount),
-          style: TextStyle(
-            fontSize: 20,
-            fontWeight: FontWeight.w800,
-            letterSpacing: -0.3,
-            color: cs.onSurface,
-          ),
-        ),
+        leading: parts.leading,
+        title: parts.title,
+        actions: parts.actions,
       );
     }
 

@@ -4,30 +4,31 @@ import 'package:pantry_core/i18n.dart';
 import 'package:pantry_core/services/server_version_service.dart';
 import 'package:pantry/utils/app_toast.dart';
 import 'package:pantry/views/photos/photo_board_controller.dart';
+import 'package:pantry/widgets/selection_bar.dart';
 
-class PhotoSelectionActions extends StatelessWidget {
+/// What selected photos can be acted on with, for [SelectionBar] and the
+/// selection AppBar to lay out.
+class PhotoSelection {
   final PhotoBoardController controller;
 
-  const PhotoSelectionActions({super.key, required this.controller});
+  const PhotoSelection(this.controller);
 
-  @override
-  Widget build(BuildContext context) {
-    final count = controller.selected.length;
+  SelectionActions actions(BuildContext context) {
+    final none = controller.selected.isEmpty;
     final perms = controller.permissions;
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
+    return SelectionActions(
+      primary: [
         if (perms.canMovePhotos)
-          IconButton(
-            icon: const Icon(Icons.drive_file_move_outlined),
-            tooltip: '',
-            onPressed: count > 0 ? () => _showMoveDialog(context) : null,
+          SelectionAction(
+            icon: Icons.drive_file_move_outlined,
+            label: m.checklists.batch.move,
+            onTap: none ? null : () => _showMoveDialog(context),
           ),
         if (perms.canDeletePhotos)
-          IconButton(
-            icon: const Icon(Icons.delete_outlined),
-            tooltip: '',
-            onPressed: count > 0 ? () => _confirmDelete(context) : null,
+          SelectionAction(
+            icon: Icons.delete_outlined,
+            label: ServerFeature.photoTrash ? m.common.remove : m.common.delete,
+            onTap: none ? null : () => _confirmDelete(context),
           ),
       ],
     );

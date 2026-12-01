@@ -15,6 +15,10 @@ common:
   dismiss: סגור
   remove: הסר
   noSearchResults: אין תוצאות לחיפוש.
+  selectAll: בחר הכל
+  clearSelection: נקה בחירה
+  select: בחירה
+  selected(int count): "${_plural(count, one: 'נבחר 1', many: 'נבחרו $count')}"
   clear: נקה
   more: עוד
   sort: מיון

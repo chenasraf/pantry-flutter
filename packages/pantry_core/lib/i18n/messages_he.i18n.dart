@@ -179,6 +179,27 @@ class CommonMessagesHe extends CommonMessages {
   String get noSearchResults => """אין תוצאות לחיפוש.""";
 
   /// ```dart
+  /// "בחר הכל"
+  /// ```
+  String get selectAll => """בחר הכל""";
+
+  /// ```dart
+  /// "נקה בחירה"
+  /// ```
+  String get clearSelection => """נקה בחירה""";
+
+  /// ```dart
+  /// "בחירה"
+  /// ```
+  String get select => """בחירה""";
+
+  /// ```dart
+  /// "${_plural(count, one: 'נבחר 1', many: 'נבחרו $count')}"
+  /// ```
+  String selected(int count) =>
+      """${_plural(count, one: 'נבחר 1', many: 'נבחרו $count')}""";
+
+  /// ```dart
   /// "נקה"
   /// ```
   String get clear => """נקה""";
@@ -9842,6 +9863,9 @@ Map<String, String> get messagesHeMap => {
   """common.dismiss""": """סגור""",
   """common.remove""": """הסר""",
   """common.noSearchResults""": """אין תוצאות לחיפוש.""",
+  """common.selectAll""": """בחר הכל""",
+  """common.clearSelection""": """נקה בחירה""",
+  """common.select""": """בחירה""",
   """common.clear""": """נקה""",
   """common.more""": """עוד""",
   """common.sort""": """מיון""",

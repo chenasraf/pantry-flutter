@@ -179,6 +179,27 @@ class CommonMessagesFr extends CommonMessages {
   String get noSearchResults => """Rien ne correspond à votre recherche.""";
 
   /// ```dart
+  /// "Tout sélectionner"
+  /// ```
+  String get selectAll => """Tout sélectionner""";
+
+  /// ```dart
+  /// "Effacer la sélection"
+  /// ```
+  String get clearSelection => """Effacer la sélection""";
+
+  /// ```dart
+  /// "Sélectionner"
+  /// ```
+  String get select => """Sélectionner""";
+
+  /// ```dart
+  /// "${_plural(count, one: '1 sélectionné', many: '$count sélectionnés')}"
+  /// ```
+  String selected(int count) =>
+      """${_plural(count, one: '1 sélectionné', many: '$count sélectionnés')}""";
+
+  /// ```dart
   /// "Effacer"
   /// ```
   String get clear => """Effacer""";
@@ -9953,6 +9974,9 @@ Map<String, String> get messagesFrMap => {
   """common.dismiss""": """Masquer""",
   """common.remove""": """Retirer""",
   """common.noSearchResults""": """Rien ne correspond à votre recherche.""",
+  """common.selectAll""": """Tout sélectionner""",
+  """common.clearSelection""": """Effacer la sélection""",
+  """common.select""": """Sélectionner""",
   """common.clear""": """Effacer""",
   """common.more""": """Plus""",
   """common.sort""": """Trier""",

@@ -178,6 +178,27 @@ class CommonMessages {
   String get noSearchResults => """Nothing matches your search.""";
 
   /// ```dart
+  /// "Select all"
+  /// ```
+  String get selectAll => """Select all""";
+
+  /// ```dart
+  /// "Clear selection"
+  /// ```
+  String get clearSelection => """Clear selection""";
+
+  /// ```dart
+  /// "Select"
+  /// ```
+  String get select => """Select""";
+
+  /// ```dart
+  /// "${_plural(count, one: '1 selected', many: '$count selected')}"
+  /// ```
+  String selected(int count) =>
+      """${_plural(count, one: '1 selected', many: '$count selected')}""";
+
+  /// ```dart
   /// "Clear"
   /// ```
   String get clear => """Clear""";
@@ -9850,6 +9871,9 @@ Map<String, String> get messagesMap => {
   """common.dismiss""": """Dismiss""",
   """common.remove""": """Remove""",
   """common.noSearchResults""": """Nothing matches your search.""",
+  """common.selectAll""": """Select all""",
+  """common.clearSelection""": """Clear selection""",
+  """common.select""": """Select""",
   """common.clear""": """Clear""",
   """common.more""": """More""",
   """common.sort""": """Sort""",

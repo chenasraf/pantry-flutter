@@ -16,6 +16,10 @@ common:
   dismiss: Lukk
   remove: Fjern
   noSearchResults: Ingenting passar med søket.
+  selectAll: Vel alle
+  clearSelection: Fjern utvalet
+  select: Vel
+  selected(int count): "${_plural(count, one: '1 vald', many: '$count vald')}"
   clear: Tøm
   more: Meir
   sort: Sorter

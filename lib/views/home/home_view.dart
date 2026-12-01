@@ -885,6 +885,7 @@ class _HomeViewBodyState extends State<_HomeViewBody>
         appBarSpecHolder: _tabAppBarSpecs[NavSection.photoBoard]!,
         scrollController: _tabScrollers[NavSection.photoBoard]!,
         navActionHolder: _tabActions[NavSection.photoBoard]!,
+        edgeClaimHolder: _tabEdgeClaim[NavSection.photoBoard]!,
       ),
       NavSection.notesWall => NotesWallView(
         key: ValueKey('notes-$houseId'),
@@ -893,6 +894,7 @@ class _HomeViewBodyState extends State<_HomeViewBody>
         appBarSpecHolder: _tabAppBarSpecs[NavSection.notesWall]!,
         scrollController: _tabScrollers[NavSection.notesWall]!,
         navActionHolder: _tabActions[NavSection.notesWall]!,
+        edgeClaimHolder: _tabEdgeClaim[NavSection.notesWall]!,
       ),
     };
     final pages = [for (final s in order) pageFor(s)];

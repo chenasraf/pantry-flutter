@@ -179,6 +179,27 @@ class CommonMessagesEs extends CommonMessages {
   String get noSearchResults => """Nada coincide con tu búsqueda.""";
 
   /// ```dart
+  /// "Seleccionar todo"
+  /// ```
+  String get selectAll => """Seleccionar todo""";
+
+  /// ```dart
+  /// "Borrar selección"
+  /// ```
+  String get clearSelection => """Borrar selección""";
+
+  /// ```dart
+  /// "Seleccionar"
+  /// ```
+  String get select => """Seleccionar""";
+
+  /// ```dart
+  /// "${_plural(count, one: '1 seleccionado', many: '$count seleccionados')}"
+  /// ```
+  String selected(int count) =>
+      """${_plural(count, one: '1 seleccionado', many: '$count seleccionados')}""";
+
+  /// ```dart
   /// "Borrar"
   /// ```
   String get clear => """Borrar""";
@@ -9944,6 +9965,9 @@ Map<String, String> get messagesEsMap => {
   """common.dismiss""": """Descartar""",
   """common.remove""": """Quitar""",
   """common.noSearchResults""": """Nada coincide con tu búsqueda.""",
+  """common.selectAll""": """Seleccionar todo""",
+  """common.clearSelection""": """Borrar selección""",
+  """common.select""": """Seleccionar""",
   """common.clear""": """Borrar""",
   """common.more""": """Más""",
   """common.sort""": """Ordenar""",

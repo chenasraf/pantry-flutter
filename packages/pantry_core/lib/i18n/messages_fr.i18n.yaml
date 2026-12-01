@@ -15,6 +15,10 @@ common:
   dismiss: Masquer
   remove: Retirer
   noSearchResults: Rien ne correspond à votre recherche.
+  selectAll: Tout sélectionner
+  clearSelection: Effacer la sélection
+  select: Sélectionner
+  selected(int count): "${_plural(count, one: '1 sélectionné', many: '$count sélectionnés')}"
   clear: Effacer
   more: Plus
   sort: Trier

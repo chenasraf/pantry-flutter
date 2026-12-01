@@ -4,27 +4,27 @@ import 'package:pantry_core/i18n.dart';
 import 'package:pantry_core/services/server_version_service.dart';
 import 'package:pantry/utils/app_toast.dart';
 import 'package:pantry/views/notes/notes_controller.dart';
+import 'package:pantry/widgets/selection_bar.dart';
 
-class NoteSelectionActions extends StatelessWidget {
+/// What selected notes can be acted on with, for [SelectionBar] and the
+/// selection AppBar to lay out.
+class NoteSelection {
   final NotesController controller;
 
-  const NoteSelectionActions({super.key, required this.controller});
+  const NoteSelection(this.controller);
 
-  @override
-  Widget build(BuildContext context) {
-    final count = controller.selected.length;
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        if (controller.permissions.canDeleteNotes)
-          IconButton(
-            icon: const Icon(Icons.delete_outlined),
-            tooltip: '',
-            onPressed: count > 0 ? () => _confirmDelete(context) : null,
-          ),
-      ],
-    );
-  }
+  SelectionActions actions(BuildContext context) => SelectionActions(
+    primary: [
+      if (controller.permissions.canDeleteNotes)
+        SelectionAction(
+          icon: Icons.delete_outlined,
+          label: ServerFeature.noteTrash ? m.common.remove : m.common.delete,
+          onTap: controller.selected.isEmpty
+              ? null
+              : () => _confirmDelete(context),
+        ),
+    ],
+  );
 
   void _confirmDelete(BuildContext context) {
     final count = controller.selected.length;

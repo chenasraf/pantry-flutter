@@ -179,6 +179,27 @@ class CommonMessagesNn extends CommonMessages {
   String get noSearchResults => """Ingenting passar med søket.""";
 
   /// ```dart
+  /// "Vel alle"
+  /// ```
+  String get selectAll => """Vel alle""";
+
+  /// ```dart
+  /// "Fjern utvalet"
+  /// ```
+  String get clearSelection => """Fjern utvalet""";
+
+  /// ```dart
+  /// "Vel"
+  /// ```
+  String get select => """Vel""";
+
+  /// ```dart
+  /// "${_plural(count, one: '1 vald', many: '$count vald')}"
+  /// ```
+  String selected(int count) =>
+      """${_plural(count, one: '1 vald', many: '$count vald')}""";
+
+  /// ```dart
   /// "Tøm"
   /// ```
   String get clear => """Tøm""";
@@ -9885,6 +9906,9 @@ Map<String, String> get messagesNnMap => {
   """common.dismiss""": """Lukk""",
   """common.remove""": """Fjern""",
   """common.noSearchResults""": """Ingenting passar med søket.""",
+  """common.selectAll""": """Vel alle""",
+  """common.clearSelection""": """Fjern utvalet""",
+  """common.select""": """Vel""",
   """common.clear""": """Tøm""",
   """common.more""": """Meir""",
   """common.sort""": """Sorter""",

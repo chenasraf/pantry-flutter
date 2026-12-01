@@ -27,6 +27,7 @@ import 'package:pantry/widgets/context_menu_region.dart';
 import 'package:pantry/widgets/member_avatar.dart';
 import 'package:pantry/widgets/search_field.dart';
 import 'package:pantry/widgets/search_highlight.dart';
+import 'package:pantry/widgets/selection_bar.dart';
 
 /// List of closed trips. A Mine/House scope toggle selects which trips are
 /// shown; tapping a row opens its per-store summary, which the shopper who
@@ -236,6 +237,55 @@ class _ShoppingHistoryViewState extends State<ShoppingHistoryView> {
     setState(() => _rows.removeWhere((r) => r.id == sessionId));
   }
 
+  /// Selecting trips works as it does for list items: entered from a trip's
+  /// menu, then a tap adds or removes a trip.
+  bool _selecting = false;
+  final Set<int> _selectedIds = {};
+
+  void _startSelection(ShoppingHistoryRow row) => setState(() {
+    _selecting = true;
+    _selectedIds.add(row.id);
+  });
+
+  void _toggleSelected(ShoppingHistoryRow row) => setState(() {
+    if (!_selectedIds.remove(row.id)) _selectedIds.add(row.id);
+    if (_selectedIds.isEmpty) _selecting = false;
+  });
+
+  void _exitSelection() => setState(() {
+    _selecting = false;
+    _selectedIds.clear();
+  });
+
+  void _selectAll() => setState(() {
+    _selectedIds.addAll([
+      for (final r in _shownRows)
+        if (_canDelete(r)) r.id,
+    ]);
+  });
+
+  SelectionActions _selectionActions() => SelectionActions(
+    primary: [
+      SelectionAction(
+        icon: Icons.delete_outline,
+        label: m.common.delete,
+        onTap: _selectedIds.isEmpty ? null : _deleteSelected,
+      ),
+    ],
+  );
+
+  Future<void> _deleteSelected() async {
+    if (!await confirmDeleteTrip(context)) return;
+    final rows = [
+      for (final r in _rows)
+        if (_selectedIds.contains(r.id)) r,
+    ];
+    _exitSelection();
+    for (final row in rows) {
+      await _deleteAndRemove(row);
+    }
+  }
+
   Future<bool> _deleteAndRemove(ShoppingHistoryRow row) async {
     final deleted = await _delete(row);
     if (deleted) _removeRow(row.id);
@@ -315,35 +365,60 @@ class _ShoppingHistoryViewState extends State<ShoppingHistoryView> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: Text(m.shopping.historyTitle)),
-      body: Column(
-        children: [
-          Padding(
-            padding: const EdgeInsets.all(12),
-            child: SegmentedButton<ShoppingHistoryScope>(
-              segments: [
-                ButtonSegment(
-                  value: ShoppingHistoryScope.mine,
-                  label: Text(m.shopping.scopeMine),
-                ),
-                ButtonSegment(
-                  value: ShoppingHistoryScope.house,
-                  label: Text(m.shopping.scopeHouse),
-                ),
-              ],
-              selected: {_scope},
-              onSelectionChanged: (s) => _setScope(s.first),
+    final selectionParts = _selecting
+        ? SelectionAppBarParts(
+            context: context,
+            countLabel: m.common.selected(_selectedIds.length),
+            onClose: _exitSelection,
+            onSelectAll: _selectAll,
+            onClear: _exitSelection,
+            actions: _selectionActions(),
+          )
+        : null;
+    return PopScope(
+      canPop: !_selecting,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) _exitSelection();
+      },
+      child: Scaffold(
+        appBar: selectionParts == null
+            ? AppBar(title: Text(m.shopping.historyTitle))
+            : AppBar(
+                leading: selectionParts.leading,
+                title: selectionParts.title,
+                actions: selectionParts.actions,
+              ),
+        bottomNavigationBar: _selecting && selectionActionsAtBottom(context)
+            ? SelectionBar(actions: _selectionActions())
+            : null,
+        body: Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.all(12),
+              child: SegmentedButton<ShoppingHistoryScope>(
+                segments: [
+                  ButtonSegment(
+                    value: ShoppingHistoryScope.mine,
+                    label: Text(m.shopping.scopeMine),
+                  ),
+                  ButtonSegment(
+                    value: ShoppingHistoryScope.house,
+                    label: Text(m.shopping.scopeHouse),
+                  ),
+                ],
+                selected: {_scope},
+                onSelectionChanged: (s) => _setScope(s.first),
+              ),
             ),
-          ),
-          Padding(
-            padding: const EdgeInsetsDirectional.fromSTEB(12, 0, 12, 4),
-            child: SearchField(onChanged: _setSearch),
-          ),
-          Expanded(
-            child: SearchHighlightScope(query: _search, child: _buildBody()),
-          ),
-        ],
+            Padding(
+              padding: const EdgeInsetsDirectional.fromSTEB(12, 0, 12, 4),
+              child: SearchField(onChanged: _setSearch),
+            ),
+            Expanded(
+              child: SearchHighlightScope(query: _search, child: _buildBody()),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -399,13 +474,19 @@ class _ShoppingHistoryViewState extends State<ShoppingHistoryView> {
           final card = _HistoryCard(
             row: row,
             memberName: _memberNames[row.userId],
-            onTap: () => _openSummary(row),
+            selected: _selecting ? _selectedIds.contains(row.id) : null,
+            onTap: _selecting
+                ? (canDelete ? () => _toggleSelected(row) : null)
+                : () => _openSummary(row),
+            onSelect: canDelete && !_selecting
+                ? () => _startSelection(row)
+                : null,
             onDelete: canDelete ? () => _confirmAndDelete(row) : null,
             onUndo: _canUndo(row) ? () => _confirmAndUndo(row) : null,
           );
           // A swipe is awkward with a mouse or trackpad; a pointer reaches the
           // same action through the card's menu instead.
-          if (!canDelete || usesPointer(context)) return card;
+          if (!canDelete || usesPointer(context) || _selecting) return card;
           return Dismissible(
             key: ValueKey('trip-${row.id}'),
             direction: DismissDirection.endToStart,
@@ -424,7 +505,16 @@ class _ShoppingHistoryViewState extends State<ShoppingHistoryView> {
 class _HistoryCard extends StatelessWidget {
   final ShoppingHistoryRow row;
   final String? memberName;
-  final VoidCallback onTap;
+
+  /// Null while the trip can't be acted on, such as another shopper's trip
+  /// during a selection.
+  final VoidCallback? onTap;
+
+  /// Whether the trip is picked, while selecting; null otherwise.
+  final bool? selected;
+
+  /// Starts a selection with this trip; null when it can't be selected.
+  final VoidCallback? onSelect;
 
   /// Asks to delete the trip; null when the viewer may not.
   final VoidCallback? onDelete;
@@ -436,15 +526,29 @@ class _HistoryCard extends StatelessWidget {
     required this.row,
     required this.memberName,
     required this.onTap,
+    this.selected,
+    this.onSelect,
     this.onDelete,
     this.onUndo,
   });
 
-  bool get _hasActions => onDelete != null || onUndo != null;
+  bool get _hasActions =>
+      onSelect != null || onDelete != null || onUndo != null;
 
   List<PopupMenuEntry<String>> _menuItems(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
     return [
+      if (onSelect != null)
+        PopupMenuItem(
+          value: 'select',
+          child: Row(
+            children: [
+              const Icon(Icons.check_circle_outline, size: 20),
+              const SizedBox(width: 12),
+              Text(m.common.select),
+            ],
+          ),
+        ),
       if (onUndo != null)
         PopupMenuItem(
           value: 'undo',
@@ -472,6 +576,8 @@ class _HistoryCard extends StatelessWidget {
 
   void _onMenuSelected(String value) {
     switch (value) {
+      case 'select':
+        onSelect?.call();
       case 'undo':
         onUndo?.call();
       case 'delete':
@@ -489,6 +595,12 @@ class _HistoryCard extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
+            if (onSelect != null)
+              ListTile(
+                leading: const Icon(Icons.check_circle_outline),
+                title: Text(m.common.select),
+                onTap: () => Navigator.pop(ctx, 'select'),
+              ),
             if (onUndo != null)
               ListTile(
                 leading: const Icon(Icons.undo),
@@ -533,14 +645,18 @@ class _HistoryCard extends StatelessWidget {
     final timeLabel = duration == null
         ? formatDate(when)
         : '${formatDate(when)} · $duration';
-    final pointerMenu = _hasActions && usesPointer(context);
+    final selecting = selected != null;
+    final pointerMenu = _hasActions && usesPointer(context) && !selecting;
     final showTotal = !row.isCancelled && !row.isUndone;
 
     final card = Card(
       margin: const EdgeInsets.symmetric(vertical: 4),
+      color: selected == true ? theme.colorScheme.primaryContainer : null,
       child: InkWell(
         onTap: onTap,
-        onLongPress: _hasActions && !pointerMenu
+        onLongPress: selecting
+            ? onTap
+            : _hasActions && !pointerMenu
             ? () => _showActionSheet(context)
             : null,
         borderRadius: BorderRadius.circular(SurfaceRadius.card),
@@ -549,11 +665,24 @@ class _HistoryCard extends StatelessWidget {
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              MemberAvatar(
-                userId: row.userId,
-                displayName: memberName ?? row.userId,
-                size: 32,
-              ),
+              if (selecting)
+                SizedBox.square(
+                  dimension: 32,
+                  child: Icon(
+                    selected!
+                        ? Icons.check_circle
+                        : Icons.radio_button_unchecked,
+                    color: selected!
+                        ? theme.colorScheme.primary
+                        : theme.colorScheme.onSurfaceVariant,
+                  ),
+                )
+              else
+                MemberAvatar(
+                  userId: row.userId,
+                  displayName: memberName ?? row.userId,
+                  size: 32,
+                ),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(

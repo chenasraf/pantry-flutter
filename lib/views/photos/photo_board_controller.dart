@@ -162,6 +162,12 @@ class PhotoBoardController extends ChangeNotifier {
     notifyListeners();
   }
 
+  void selectAll(Iterable<int> ids) {
+    _selected.addAll(ids);
+    _selectMode = true;
+    notifyListeners();
+  }
+
   void clearSelection() {
     _selected.clear();
     _selectMode = false;

@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
@@ -14,6 +15,7 @@ import 'package:pantry_core/sync/sync_manager.dart';
 import 'package:pantry_core/utils/version.dart';
 import 'package:pantry/views/checklists/checklists_controller.dart';
 import 'package:pantry/views/checklists/checklists_selection_bar.dart';
+import 'package:pantry/widgets/selection_bar.dart';
 
 import '../helpers/test_app.dart';
 
@@ -206,7 +208,14 @@ void main() {
       for (final name in names) {
         c.toggleSelected(named(c, name).id);
       }
-      await tester.pumpWidget(wrapForTest(SelectionActionBar(controller: c)));
+      await tester.pumpWidget(
+        wrapForTest(
+          Builder(
+            builder: (context) =>
+                SelectionBar(actions: ChecklistSelection(c).actions(context)),
+          ),
+        ),
+      );
       await tester.pump();
       return c;
     }
