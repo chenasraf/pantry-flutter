@@ -18,6 +18,7 @@ import 'package:pantry/widgets/search_field.dart';
 import 'package:pantry/widgets/search_highlight.dart';
 import 'package:pantry/views/home/home_app_bar_spec.dart';
 import 'package:pantry/views/home/home_floating_nav.dart';
+import 'package:pantry/views/home/nav_slots.dart';
 import 'package:pantry/widgets/selection_bar.dart';
 import 'package:provider/provider.dart';
 import 'note_detail_view.dart';
@@ -40,6 +41,9 @@ class NotesWallView extends StatefulWidget {
   /// trailing button.
   final ValueNotifier<NavPrimaryAction?>? navActionHolder;
 
+  /// Slot for the side button stacked above that one.
+  final ValueNotifier<NavPrimaryAction?>? sideActionHolder;
+
   /// Slot for how much of the bottom edge this tab claims, so the floating
   /// nav steps aside for the selection bar.
   final ValueNotifier<NavEdgeClaim>? edgeClaimHolder;
@@ -51,6 +55,7 @@ class NotesWallView extends StatefulWidget {
     this.scrollController,
     this.appBarSpecHolder,
     this.navActionHolder,
+    this.sideActionHolder,
     this.edgeClaimHolder,
   });
 
@@ -142,6 +147,7 @@ class _NotesWallViewState extends State<NotesWallView> {
         scrollController: widget.scrollController,
         appBarSpecHolder: widget.appBarSpecHolder,
         navActionHolder: widget.navActionHolder,
+        sideActionHolder: widget.sideActionHolder,
         edgeClaimHolder: widget.edgeClaimHolder,
       ),
     );
@@ -152,12 +158,14 @@ class _NotesWallBody extends StatelessWidget {
   final ScrollController? scrollController;
   final ValueNotifier<HomeAppBarSpec?>? appBarSpecHolder;
   final ValueNotifier<NavPrimaryAction?>? navActionHolder;
+  final ValueNotifier<NavPrimaryAction?>? sideActionHolder;
   final ValueNotifier<NavEdgeClaim>? edgeClaimHolder;
 
   const _NotesWallBody({
     this.scrollController,
     this.appBarSpecHolder,
     this.navActionHolder,
+    this.sideActionHolder,
     this.edgeClaimHolder,
   });
 
@@ -199,15 +207,29 @@ class _NotesWallBody extends StatelessWidget {
     return HomeAppBarSpec(
       actions: [
         OverflowButton(
-          entries: _overflowEntries(controller),
+          entries: _overflowEntries(context, controller),
           onSelected: (value) => _onOverflow(context, controller, value),
         ),
       ],
     );
   }
 
-  List<OverflowEntry> _overflowEntries(NotesController controller) {
+  List<OverflowEntry> _overflowEntries(
+    BuildContext context,
+    NotesController controller,
+  ) {
+    final adds = tabActionInNavButton(PrefsService.instance, 'notes')
+        ? const <NavMenuAction>[]
+        : _addActions(context, controller);
     return normalizeOverflow([
+      // In neither bottom button, adding a note lives here.
+      for (var i = 0; i < adds.length; i++)
+        OverflowAction(
+          value: 'add:$i',
+          icon: adds[i].icon,
+          label: adds[i].label,
+        ),
+      if (adds.isNotEmpty) const OverflowDivider(),
       // Selection mode only enables bulk delete.
       if (controller.permissions.canDeleteNotes)
         OverflowAction(
@@ -237,6 +259,12 @@ class _NotesWallBody extends StatelessWidget {
     NotesController controller,
     String value,
   ) async {
+    if (value.startsWith('add:')) {
+      final adds = _addActions(context, controller);
+      final i = int.parse(value.substring(4));
+      if (i < adds.length) adds[i].onTap();
+      return;
+    }
     switch (value) {
       case 'select':
         controller.toggleSelectMode();
@@ -278,15 +306,26 @@ class _NotesWallBody extends StatelessWidget {
     _publishAppBarSpec(context, controller);
     final selectionBar =
         controller.selectMode && selectionActionsAtBottom(context);
+    final bottomSearch =
+        controller.bottomSearchOpen &&
+        searchInNavButton(context, 'notes') &&
+        !selectionBar &&
+        !controller.isTrashMode;
     final claimHolder = edgeClaimHolder;
     if (claimHolder != null) {
-      final claim = selectionBar ? NavEdgeClaim.whole : NavEdgeClaim.none;
+      final claim = selectionBar || bottomSearch
+          ? NavEdgeClaim.whole
+          : NavEdgeClaim.none;
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (context.mounted) claimHolder.value = claim;
       });
     }
     return NavActionOffer(
       holder: navActionHolder,
+      sideHolder: sideActionHolder,
+      tab: 'notes',
+      onSearch: controller.isTrashMode ? null : controller.openBottomSearch,
+      searchActive: controller.search.isNotEmpty,
       actions: _addActions(context, controller),
       child: _content(context, controller, prefs),
     );
@@ -327,10 +366,14 @@ class _NotesWallBody extends StatelessWidget {
       onRefresh: () =>
           inTrash ? controller.refreshTrash() : controller.refresh(),
       child: PopScope(
-        canPop: !inTrash,
+        canPop: !inTrash && !controller.bottomSearchOpen,
         onPopInvokedWithResult: (didPop, _) {
           if (didPop) return;
-          if (controller.isTrashMode) controller.setTrashMode(false);
+          if (controller.bottomSearchOpen) {
+            controller.closeBottomSearch();
+          } else if (controller.isTrashMode) {
+            controller.setTrashMode(false);
+          }
         },
         child: Stack(
           children: [
@@ -338,10 +381,13 @@ class _NotesWallBody extends StatelessWidget {
               children: [
                 if (inTrash)
                   _TrashBanner(controller: controller)
-                else
+                else if (!searchInNavButton(context, 'notes'))
                   Padding(
                     padding: const EdgeInsetsDirectional.fromSTEB(12, 8, 12, 0),
-                    child: SearchField(onChanged: controller.setSearch),
+                    child: SearchField(
+                      controller: controller.searchText,
+                      onChanged: controller.setSearch,
+                    ),
                   ),
                 Expanded(
                   child: RefreshIndicator(
@@ -353,17 +399,43 @@ class _NotesWallBody extends StatelessWidget {
                             controller: controller,
                             scrollController: scrollController,
                           )
-                        : SearchHighlightScope(
-                            query: controller.search,
-                            child: _NotesGrid(
-                              controller: controller,
-                              scrollController: scrollController,
+                        : NotificationListener<ScrollUpdateNotification>(
+                            // Dragging the results puts the keyboard away.
+                            onNotification: (n) {
+                              if (n.dragDetails != null) {
+                                FocusManager.instance.primaryFocus?.unfocus();
+                              }
+                              return false;
+                            },
+                            child: SearchHighlightScope(
+                              query: controller.search,
+                              child: _NotesGrid(
+                                controller: controller,
+                                scrollController: scrollController,
+                              ),
                             ),
                           ),
                   ),
                 ),
               ],
             ),
+            if (controller.bottomSearchOpen &&
+                searchInNavButton(context, 'notes') &&
+                !inTrash &&
+                !(controller.selectMode && selectionActionsAtBottom(context)))
+              PositionedDirectional(
+                start: 0,
+                end: 0,
+                bottom: MediaQuery.paddingOf(context).bottom,
+                child: BottomSearchBar(
+                  onDone: controller.closeBottomSearch,
+                  field: SearchField(
+                    controller: controller.searchText,
+                    onChanged: controller.setSearch,
+                    autofocus: true,
+                  ),
+                ),
+              ),
             if (controller.selectMode && selectionActionsAtBottom(context))
               PositionedDirectional(
                 start: 0,

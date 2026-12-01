@@ -199,6 +199,11 @@ class CommonMessages {
       """${_plural(count, one: '1 selected', many: '$count selected')}""";
 
   /// ```dart
+  /// "Search"
+  /// ```
+  String get search => """Search""";
+
+  /// ```dart
   /// "Clear"
   /// ```
   String get clear => """Clear""";
@@ -1183,6 +1188,11 @@ class DevOnboardingMessages {
   /// "Send test notification"
   /// ```
   String get sendTestNotification => """Send test notification""";
+
+  /// ```dart
+  /// "Pretend to use touch"
+  /// ```
+  String get pretendTouch => """Pretend to use touch""";
 }
 
 class NotificationsIntroMessages {
@@ -1357,6 +1367,35 @@ class SettingsMessages {
   String get interfaceNotesSection => """Notes""";
 
   /// ```dart
+  /// "Photos"
+  /// ```
+  String get interfacePhotosSection => """Photos""";
+
+  /// ```dart
+  /// "Main button"
+  /// ```
+  String get mainButton => """Main button""";
+
+  /// ```dart
+  /// "The big button at the bottom of the screen."
+  /// ```
+  String get mainButtonBody =>
+      """The big button at the bottom of the screen.""";
+
+  /// ```dart
+  /// "Side button"
+  /// ```
+  String get sideButton => """Side button""";
+
+  /// ```dart
+  /// "The small button above it, within thumb reach."
+  /// ```
+  String get sideButtonBody =>
+      """The small button above it, within thumb reach.""";
+  NavButtonNamesSettingsMessages get navButtonNames =>
+      NavButtonNamesSettingsMessages(this);
+
+  /// ```dart
   /// "Barcode scanning"
   /// ```
   String get interfaceBarcodeSection => """Barcode scanning""";
@@ -1465,17 +1504,6 @@ class SettingsMessages {
   /// ```
   String get itemActionsBody =>
       """Show quick actions on each item. When off, actions move to a menu button on each item.""";
-
-  /// ```dart
-  /// "Start shopping button"
-  /// ```
-  String get startShoppingButton => """Start shopping button""";
-
-  /// ```dart
-  /// "Show the floating "Start shopping" button on the checklists screen. When off, it moves to the menu."
-  /// ```
-  String get startShoppingButtonBody =>
-      """Show the floating "Start shopping" button on the checklists screen. When off, it moves to the menu.""";
 
   /// ```dart
   /// "List menu style"
@@ -1956,6 +1984,31 @@ class SettingsMessages {
   String get watchSubtitle => """Pair a Wear OS watch and sign it in""";
   DiagnosticsSettingsMessages get diagnostics =>
       DiagnosticsSettingsMessages(this);
+}
+
+class NavButtonNamesSettingsMessages {
+  final SettingsMessages _parent;
+  const NavButtonNamesSettingsMessages(this._parent);
+
+  /// ```dart
+  /// "Search"
+  /// ```
+  String get search => """Search""";
+
+  /// ```dart
+  /// "Nothing"
+  /// ```
+  String get none => """Nothing""";
+
+  /// ```dart
+  /// "New note"
+  /// ```
+  String get addNote => """New note""";
+
+  /// ```dart
+  /// "Add photo"
+  /// ```
+  String get addPhoto => """Add photo""";
 }
 
 class ItemTapActionNamesSettingsMessages {
@@ -9874,6 +9927,7 @@ Map<String, String> get messagesMap => {
   """common.selectAll""": """Select all""",
   """common.clearSelection""": """Clear selection""",
   """common.select""": """Select""",
+  """common.search""": """Search""",
   """common.clear""": """Clear""",
   """common.more""": """More""",
   """common.sort""": """Sort""",
@@ -10085,6 +10139,7 @@ Password: pantry-rocks""",
   """onboarding.dev.neverSeen""": """Never seen (new user)""",
   """onboarding.dev.forceAllFeatures""": """Force-enable all features""",
   """onboarding.dev.sendTestNotification""": """Send test notification""",
+  """onboarding.dev.pretendTouch""": """Pretend to use touch""",
   """notificationsIntro.title""": """Stay in the loop""",
   """notificationsIntro.body""":
       """Pantry can notify you when household members add items to lists, upload photos, or leave notes. Notifications are fetched from your own Nextcloud server — nothing goes through Google or third parties.""",
@@ -10118,6 +10173,17 @@ Password: pantry-rocks""",
   """settings.interfaceItemActionsSection""": """Item actions""",
   """settings.interfaceAddingSection""": """Adding items""",
   """settings.interfaceNotesSection""": """Notes""",
+  """settings.interfacePhotosSection""": """Photos""",
+  """settings.mainButton""": """Main button""",
+  """settings.mainButtonBody""":
+      """The big button at the bottom of the screen.""",
+  """settings.sideButton""": """Side button""",
+  """settings.sideButtonBody""":
+      """The small button above it, within thumb reach.""",
+  """settings.navButtonNames.search""": """Search""",
+  """settings.navButtonNames.none""": """Nothing""",
+  """settings.navButtonNames.addNote""": """New note""",
+  """settings.navButtonNames.addPhoto""": """Add photo""",
   """settings.interfaceBarcodeSection""": """Barcode scanning""",
   """settings.interfaceShoppingSection""": """Shopping""",
   """settings.defaultItemTapAction""": """Default item tap action""",
@@ -10164,9 +10230,6 @@ Password: pantry-rocks""",
   """settings.itemActions""": """Item actions""",
   """settings.itemActionsBody""":
       """Show quick actions on each item. When off, actions move to a menu button on each item.""",
-  """settings.startShoppingButton""": """Start shopping button""",
-  """settings.startShoppingButtonBody""":
-      """Show the floating "Start shopping" button on the checklists screen. When off, it moves to the menu.""",
   """settings.listMenuStyle""": """List menu style""",
   """settings.listMenuStyleBody""":
       """How the list menu presents its actions: a grid of categories, or one list with every action.""",

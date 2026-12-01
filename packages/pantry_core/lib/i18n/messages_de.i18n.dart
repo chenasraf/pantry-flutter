@@ -200,6 +200,11 @@ class CommonMessagesDe extends CommonMessages {
       """${_plural(count, one: '1 ausgewählt', many: '$count ausgewählt')}""";
 
   /// ```dart
+  /// "Suchen"
+  /// ```
+  String get search => """Suchen""";
+
+  /// ```dart
   /// "Leeren"
   /// ```
   String get clear => """Leeren""";
@@ -1189,6 +1194,11 @@ class DevOnboardingMessagesDe extends DevOnboardingMessages {
   /// "Testbenachrichtigung senden"
   /// ```
   String get sendTestNotification => """Testbenachrichtigung senden""";
+
+  /// ```dart
+  /// "Touch-Bedienung vortäuschen"
+  /// ```
+  String get pretendTouch => """Touch-Bedienung vortäuschen""";
 }
 
 class NotificationsIntroMessagesDe extends NotificationsIntroMessages {
@@ -1364,6 +1374,34 @@ class SettingsMessagesDe extends SettingsMessages {
   String get interfaceNotesSection => """Notizen""";
 
   /// ```dart
+  /// "Fotos"
+  /// ```
+  String get interfacePhotosSection => """Fotos""";
+
+  /// ```dart
+  /// "Haupttaste"
+  /// ```
+  String get mainButton => """Haupttaste""";
+
+  /// ```dart
+  /// "Die große Taste unten am Bildschirm."
+  /// ```
+  String get mainButtonBody => """Die große Taste unten am Bildschirm.""";
+
+  /// ```dart
+  /// "Seitentaste"
+  /// ```
+  String get sideButton => """Seitentaste""";
+
+  /// ```dart
+  /// "Die kleine Taste darüber, gut mit dem Daumen erreichbar."
+  /// ```
+  String get sideButtonBody =>
+      """Die kleine Taste darüber, gut mit dem Daumen erreichbar.""";
+  NavButtonNamesSettingsMessagesDe get navButtonNames =>
+      NavButtonNamesSettingsMessagesDe(this);
+
+  /// ```dart
   /// "Barcode-Scan"
   /// ```
   String get interfaceBarcodeSection => """Barcode-Scan""";
@@ -1473,17 +1511,6 @@ class SettingsMessagesDe extends SettingsMessages {
   /// ```
   String get itemActionsBody =>
       """Schnellaktionen an jedem Eintrag anzeigen. Wenn aus, erscheinen die Aktionen über eine Menütaste an jedem Eintrag.""";
-
-  /// ```dart
-  /// "„Einkaufen starten“-Schaltfläche"
-  /// ```
-  String get startShoppingButton => """„Einkaufen starten“-Schaltfläche""";
-
-  /// ```dart
-  /// "Die schwebende Schaltfläche „Einkaufen starten“ auf dem Listen-Bildschirm anzeigen. Wenn aus, wandert sie ins Menü."
-  /// ```
-  String get startShoppingButtonBody =>
-      """Die schwebende Schaltfläche „Einkaufen starten“ auf dem Listen-Bildschirm anzeigen. Wenn aus, wandert sie ins Menü.""";
 
   /// ```dart
   /// "Stil des Listenmenüs"
@@ -1970,6 +1997,31 @@ class SettingsMessagesDe extends SettingsMessages {
   String get watchSubtitle => """Eine Wear OS Uhr koppeln und anmelden""";
   DiagnosticsSettingsMessagesDe get diagnostics =>
       DiagnosticsSettingsMessagesDe(this);
+}
+
+class NavButtonNamesSettingsMessagesDe extends NavButtonNamesSettingsMessages {
+  final SettingsMessagesDe _parent;
+  const NavButtonNamesSettingsMessagesDe(this._parent) : super(_parent);
+
+  /// ```dart
+  /// "Suchen"
+  /// ```
+  String get search => """Suchen""";
+
+  /// ```dart
+  /// "Nichts"
+  /// ```
+  String get none => """Nichts""";
+
+  /// ```dart
+  /// "Neue Notiz"
+  /// ```
+  String get addNote => """Neue Notiz""";
+
+  /// ```dart
+  /// "Foto hinzufügen"
+  /// ```
+  String get addPhoto => """Foto hinzufügen""";
 }
 
 class ItemTapActionNamesSettingsMessagesDe
@@ -9993,6 +10045,7 @@ Map<String, String> get messagesDeMap => {
   """common.selectAll""": """Alle auswählen""",
   """common.clearSelection""": """Auswahl aufheben""",
   """common.select""": """Auswählen""",
+  """common.search""": """Suchen""",
   """common.clear""": """Leeren""",
   """common.more""": """Mehr""",
   """common.sort""": """Sortieren""",
@@ -10210,6 +10263,7 @@ Passwort: pantry-rocks""",
   """onboarding.dev.neverSeen""": """Noch nie gesehen (neuer Benutzer)""",
   """onboarding.dev.forceAllFeatures""": """Alle Funktionen erzwingen""",
   """onboarding.dev.sendTestNotification""": """Testbenachrichtigung senden""",
+  """onboarding.dev.pretendTouch""": """Touch-Bedienung vortäuschen""",
   """notificationsIntro.title""": """Bleib auf dem Laufenden""",
   """notificationsIntro.body""":
       """Pantry kann dich benachrichtigen, wenn Haushaltsmitglieder Einträge zu Listen hinzufügen, Fotos hochladen oder Notizen hinterlassen. Benachrichtigungen werden direkt von deinem Nextcloud-Server abgerufen — nichts geht über Google oder Drittanbieter.""",
@@ -10246,6 +10300,16 @@ Passwort: pantry-rocks""",
   """settings.interfaceItemActionsSection""": """Eintragsaktionen""",
   """settings.interfaceAddingSection""": """Einträge hinzufügen""",
   """settings.interfaceNotesSection""": """Notizen""",
+  """settings.interfacePhotosSection""": """Fotos""",
+  """settings.mainButton""": """Haupttaste""",
+  """settings.mainButtonBody""": """Die große Taste unten am Bildschirm.""",
+  """settings.sideButton""": """Seitentaste""",
+  """settings.sideButtonBody""":
+      """Die kleine Taste darüber, gut mit dem Daumen erreichbar.""",
+  """settings.navButtonNames.search""": """Suchen""",
+  """settings.navButtonNames.none""": """Nichts""",
+  """settings.navButtonNames.addNote""": """Neue Notiz""",
+  """settings.navButtonNames.addPhoto""": """Foto hinzufügen""",
   """settings.interfaceBarcodeSection""": """Barcode-Scan""",
   """settings.interfaceShoppingSection""": """Einkaufen""",
   """settings.defaultItemTapAction""": """Standardaktion beim Tippen""",
@@ -10292,9 +10356,6 @@ Passwort: pantry-rocks""",
   """settings.itemActions""": """Eintragsaktionen""",
   """settings.itemActionsBody""":
       """Schnellaktionen an jedem Eintrag anzeigen. Wenn aus, erscheinen die Aktionen über eine Menütaste an jedem Eintrag.""",
-  """settings.startShoppingButton""": """„Einkaufen starten“-Schaltfläche""",
-  """settings.startShoppingButtonBody""":
-      """Die schwebende Schaltfläche „Einkaufen starten“ auf dem Listen-Bildschirm anzeigen. Wenn aus, wandert sie ins Menü.""",
   """settings.listMenuStyle""": """Stil des Listenmenüs""",
   """settings.listMenuStyleBody""":
       """Wie das Listenmenü seine Aktionen zeigt: als Raster aus Kategorien oder als eine Liste mit allen Aktionen.""",

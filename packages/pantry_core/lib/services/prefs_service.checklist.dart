@@ -131,13 +131,31 @@ extension PrefsServiceChecklistSetters on PrefsService {
     notifyListeners();
   }
 
-  Future<void> setStartShoppingFabEnabled(bool value) async {
-    if (_startShoppingFabEnabled == value) return;
-    _startShoppingFabEnabled = value;
-    await _storage.write(
-      key: PrefsService._startShoppingFabEnabledKey,
-      value: value.toString(),
-    );
+  /// Puts [value] in [tab]'s main button (or its side button when [main] is
+  /// false). Picking what the other button already holds swaps the two, so the
+  /// same thing is never offered twice.
+  Future<void> setNavButton(
+    String tab, {
+    required bool main,
+    required String value,
+  }) async {
+    if (!PrefsService.navButtonTabs.contains(tab) ||
+        !PrefsService.navButtonChoices.contains(value)) {
+      return;
+    }
+    var mainValue = navMainButton(tab);
+    var sideValue = navSideButton(tab);
+    if (main) {
+      if (value != 'none' && sideValue == value) sideValue = mainValue;
+      mainValue = value;
+    } else {
+      if (value != 'none' && mainValue == value) mainValue = sideValue;
+      sideValue = value;
+    }
+    _navMain[tab] = mainValue;
+    _navSide[tab] = sideValue;
+    await _storage.write(key: PrefsService._navMainKey(tab), value: mainValue);
+    await _storage.write(key: PrefsService._navSideKey(tab), value: sideValue);
     notifyListeners();
   }
 

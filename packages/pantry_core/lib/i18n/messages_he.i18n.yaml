@@ -19,6 +19,7 @@ common:
   clearSelection: נקה בחירה
   select: בחירה
   selected(int count): "${_plural(count, one: 'נבחר 1', many: 'נבחרו $count')}"
+  search: חיפוש
   clear: נקה
   more: עוד
   sort: מיון
@@ -209,6 +210,7 @@ onboarding:
     neverSeen: "מעולם לא נצפה (משתמש חדש)"
     forceAllFeatures: "הפעל את כל התכונות"
     sendTestNotification: "שלח התראת בדיקה"
+    pretendTouch: "הדמיית מגע"
 
 notificationsIntro:
   title: הישאר מעודכן
@@ -246,6 +248,16 @@ settings:
   interfaceItemActionsSection: פעולות על פריטים
   interfaceAddingSection: הוספת פריטים
   interfaceNotesSection: פתקים
+  interfacePhotosSection: תמונות
+  mainButton: כפתור ראשי
+  mainButtonBody: הכפתור הגדול בתחתית המסך.
+  sideButton: כפתור צדדי
+  sideButtonBody: הכפתור הקטן שמעליו, בהישג האגודל.
+  navButtonNames:
+    search: חיפוש
+    none: כלום
+    addNote: פתק חדש
+    addPhoto: הוספת תמונה
   interfaceBarcodeSection: "סריקת ברקוד"
   interfaceShoppingSection: "קניות"
   defaultItemTapAction: פעולת ברירת מחדל בלחיצה
@@ -288,8 +300,6 @@ settings:
   swipeActionsBody: החליקו פריטים כדי לחשוף פעולות מהירות. כשמכובה, הפעולות עוברות לכפתור תפריט בכל פריט.
   itemActions: פעולות פריט
   itemActionsBody: הצגת פעולות מהירות בכל פריט. כשמכובה, הפעולות עוברות לכפתור תפריט בכל פריט.
-  startShoppingButton: כפתור «התחלת קניות»
-  startShoppingButtonBody: הצגת הכפתור הצף «התחלת קניות» במסך הרשימות. כשמכובה, הוא עובר לתפריט.
   listMenuStyle: סגנון תפריט הרשימה
   listMenuStyleBody: "איך תפריט הרשימה מציג את הפעולות שלו: רשת של קטגוריות, או רשימה אחת עם כל הפעולות."
   listMenuStyleNames:

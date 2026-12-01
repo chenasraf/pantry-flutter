@@ -82,8 +82,13 @@ void main() {
   });
 
   test('the list style heads its groups', () async {
-    // With the FAB off its action joins history, making a two-row group.
-    await PrefsService.instance.setStartShoppingFabEnabled(false);
+    // With Start shopping in neither bottom button it joins history, making a
+    // two-row group.
+    await PrefsService.instance.setNavButton(
+      'lists',
+      main: true,
+      value: 'none',
+    );
     final headers = body.overflowItems().whereType<OverflowHeader>().map(
       (h) => h.label,
     );

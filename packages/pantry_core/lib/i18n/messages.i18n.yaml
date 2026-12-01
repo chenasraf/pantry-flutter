@@ -19,6 +19,7 @@ common:
   clearSelection: Clear selection
   select: Select
   selected(int count): "${_plural(count, one: '1 selected', many: '$count selected')}"
+  search: Search
   clear: Clear
   more: More
   sort: Sort
@@ -209,6 +210,7 @@ onboarding:
     neverSeen: "Never seen (new user)"
     forceAllFeatures: "Force-enable all features"
     sendTestNotification: "Send test notification"
+    pretendTouch: "Pretend to use touch"
 
 notificationsIntro:
   title: Stay in the loop
@@ -246,6 +248,16 @@ settings:
   interfaceItemActionsSection: Item actions
   interfaceAddingSection: Adding items
   interfaceNotesSection: Notes
+  interfacePhotosSection: Photos
+  mainButton: Main button
+  mainButtonBody: The big button at the bottom of the screen.
+  sideButton: Side button
+  sideButtonBody: The small button above it, within thumb reach.
+  navButtonNames:
+    search: Search
+    none: Nothing
+    addNote: New note
+    addPhoto: Add photo
   interfaceBarcodeSection: Barcode scanning
   interfaceShoppingSection: "Shopping"
   defaultItemTapAction: Default item tap action
@@ -288,8 +300,6 @@ settings:
   swipeActionsBody: Swipe items left to reveal quick actions. When off, actions move to a menu button on each item.
   itemActions: Item actions
   itemActionsBody: Show quick actions on each item. When off, actions move to a menu button on each item.
-  startShoppingButton: Start shopping button
-  startShoppingButtonBody: Show the floating "Start shopping" button on the checklists screen. When off, it moves to the menu.
   listMenuStyle: List menu style
   listMenuStyleBody: "How the list menu presents its actions: a grid of categories, or one list with every action."
   listMenuStyleNames:

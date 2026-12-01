@@ -19,6 +19,7 @@ common:
   clearSelection: Auswahl aufheben
   select: Auswählen
   selected(int count): "${_plural(count, one: '1 ausgewählt', many: '$count ausgewählt')}"
+  search: Suchen
   clear: Leeren
   more: Mehr
   sort: Sortieren
@@ -209,6 +210,7 @@ onboarding:
     neverSeen: "Noch nie gesehen (neuer Benutzer)"
     forceAllFeatures: "Alle Funktionen erzwingen"
     sendTestNotification: "Testbenachrichtigung senden"
+    pretendTouch: "Touch-Bedienung vortäuschen"
 
 notificationsIntro:
   title: Bleib auf dem Laufenden
@@ -246,6 +248,16 @@ settings:
   interfaceItemActionsSection: Eintragsaktionen
   interfaceAddingSection: Einträge hinzufügen
   interfaceNotesSection: Notizen
+  interfacePhotosSection: Fotos
+  mainButton: Haupttaste
+  mainButtonBody: Die große Taste unten am Bildschirm.
+  sideButton: Seitentaste
+  sideButtonBody: Die kleine Taste darüber, gut mit dem Daumen erreichbar.
+  navButtonNames:
+    search: Suchen
+    none: Nichts
+    addNote: Neue Notiz
+    addPhoto: Foto hinzufügen
   interfaceBarcodeSection: "Barcode-Scan"
   interfaceShoppingSection: "Einkaufen"
   defaultItemTapAction: Standardaktion beim Tippen
@@ -288,8 +300,6 @@ settings:
   swipeActionsBody: Wische Einträge nach links, um Schnellaktionen anzuzeigen. Wenn aus, erscheinen die Aktionen über eine Menütaste an jedem Eintrag.
   itemActions: Eintragsaktionen
   itemActionsBody: Schnellaktionen an jedem Eintrag anzeigen. Wenn aus, erscheinen die Aktionen über eine Menütaste an jedem Eintrag.
-  startShoppingButton: „Einkaufen starten“-Schaltfläche
-  startShoppingButtonBody: Die schwebende Schaltfläche „Einkaufen starten“ auf dem Listen-Bildschirm anzeigen. Wenn aus, wandert sie ins Menü.
   listMenuStyle: Stil des Listenmenüs
   listMenuStyleBody: "Wie das Listenmenü seine Aktionen zeigt: als Raster aus Kategorien oder als eine Liste mit allen Aktionen."
   listMenuStyleNames:

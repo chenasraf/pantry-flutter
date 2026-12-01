@@ -421,6 +421,11 @@ extension ChecklistsBodyDialogs on ChecklistsBodyController {
         await devShowOnboarding(context);
       case 'dev_force_all_features':
         await prefs.setDevForceAllFeatures(!prefs.devForceAllFeatures);
+      case 'dev_pretend_touch':
+        final service = InputKindService.instance;
+        service.debugForced = service.debugForced == InputKind.touch
+            ? null
+            : InputKind.touch;
       case 'dev_test_notification':
         await LocalNotificationsService.instance.show(
           id: 999999,

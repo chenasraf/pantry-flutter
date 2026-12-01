@@ -200,6 +200,11 @@ class CommonMessagesHe extends CommonMessages {
       """${_plural(count, one: 'נבחר 1', many: 'נבחרו $count')}""";
 
   /// ```dart
+  /// "חיפוש"
+  /// ```
+  String get search => """חיפוש""";
+
+  /// ```dart
   /// "נקה"
   /// ```
   String get clear => """נקה""";
@@ -1183,6 +1188,11 @@ class DevOnboardingMessagesHe extends DevOnboardingMessages {
   /// "שלח התראת בדיקה"
   /// ```
   String get sendTestNotification => """שלח התראת בדיקה""";
+
+  /// ```dart
+  /// "הדמיית מגע"
+  /// ```
+  String get pretendTouch => """הדמיית מגע""";
 }
 
 class NotificationsIntroMessagesHe extends NotificationsIntroMessages {
@@ -1357,6 +1367,33 @@ class SettingsMessagesHe extends SettingsMessages {
   String get interfaceNotesSection => """פתקים""";
 
   /// ```dart
+  /// "תמונות"
+  /// ```
+  String get interfacePhotosSection => """תמונות""";
+
+  /// ```dart
+  /// "כפתור ראשי"
+  /// ```
+  String get mainButton => """כפתור ראשי""";
+
+  /// ```dart
+  /// "הכפתור הגדול בתחתית המסך."
+  /// ```
+  String get mainButtonBody => """הכפתור הגדול בתחתית המסך.""";
+
+  /// ```dart
+  /// "כפתור צדדי"
+  /// ```
+  String get sideButton => """כפתור צדדי""";
+
+  /// ```dart
+  /// "הכפתור הקטן שמעליו, בהישג האגודל."
+  /// ```
+  String get sideButtonBody => """הכפתור הקטן שמעליו, בהישג האגודל.""";
+  NavButtonNamesSettingsMessagesHe get navButtonNames =>
+      NavButtonNamesSettingsMessagesHe(this);
+
+  /// ```dart
   /// "סריקת ברקוד"
   /// ```
   String get interfaceBarcodeSection => """סריקת ברקוד""";
@@ -1462,17 +1499,6 @@ class SettingsMessagesHe extends SettingsMessages {
   /// ```
   String get itemActionsBody =>
       """הצגת פעולות מהירות בכל פריט. כשמכובה, הפעולות עוברות לכפתור תפריט בכל פריט.""";
-
-  /// ```dart
-  /// "כפתור «התחלת קניות»"
-  /// ```
-  String get startShoppingButton => """כפתור «התחלת קניות»""";
-
-  /// ```dart
-  /// "הצגת הכפתור הצף «התחלת קניות» במסך הרשימות. כשמכובה, הוא עובר לתפריט."
-  /// ```
-  String get startShoppingButtonBody =>
-      """הצגת הכפתור הצף «התחלת קניות» במסך הרשימות. כשמכובה, הוא עובר לתפריט.""";
 
   /// ```dart
   /// "סגנון תפריט הרשימה"
@@ -1953,6 +1979,31 @@ class SettingsMessagesHe extends SettingsMessages {
   String get watchSubtitle => """חיבור שעון Wear OS והתחברות בו""";
   DiagnosticsSettingsMessagesHe get diagnostics =>
       DiagnosticsSettingsMessagesHe(this);
+}
+
+class NavButtonNamesSettingsMessagesHe extends NavButtonNamesSettingsMessages {
+  final SettingsMessagesHe _parent;
+  const NavButtonNamesSettingsMessagesHe(this._parent) : super(_parent);
+
+  /// ```dart
+  /// "חיפוש"
+  /// ```
+  String get search => """חיפוש""";
+
+  /// ```dart
+  /// "כלום"
+  /// ```
+  String get none => """כלום""";
+
+  /// ```dart
+  /// "פתק חדש"
+  /// ```
+  String get addNote => """פתק חדש""";
+
+  /// ```dart
+  /// "הוספת תמונה"
+  /// ```
+  String get addPhoto => """הוספת תמונה""";
 }
 
 class ItemTapActionNamesSettingsMessagesHe
@@ -9866,6 +9917,7 @@ Map<String, String> get messagesHeMap => {
   """common.selectAll""": """בחר הכל""",
   """common.clearSelection""": """נקה בחירה""",
   """common.select""": """בחירה""",
+  """common.search""": """חיפוש""",
   """common.clear""": """נקה""",
   """common.more""": """עוד""",
   """common.sort""": """מיון""",
@@ -10075,6 +10127,7 @@ Map<String, String> get messagesHeMap => {
   """onboarding.dev.neverSeen""": """מעולם לא נצפה (משתמש חדש)""",
   """onboarding.dev.forceAllFeatures""": """הפעל את כל התכונות""",
   """onboarding.dev.sendTestNotification""": """שלח התראת בדיקה""",
+  """onboarding.dev.pretendTouch""": """הדמיית מגע""",
   """notificationsIntro.title""": """הישאר מעודכן""",
   """notificationsIntro.body""":
       """Pantry יכול להודיע לך כשבני משק הבית מוסיפים פריטים לרשימות, מעלים תמונות או משאירים הערות. ההתראות נשלפות מהשרת שלך — שום דבר לא עובר דרך Google או צדדים שלישיים.""",
@@ -10108,6 +10161,15 @@ Map<String, String> get messagesHeMap => {
   """settings.interfaceItemActionsSection""": """פעולות על פריטים""",
   """settings.interfaceAddingSection""": """הוספת פריטים""",
   """settings.interfaceNotesSection""": """פתקים""",
+  """settings.interfacePhotosSection""": """תמונות""",
+  """settings.mainButton""": """כפתור ראשי""",
+  """settings.mainButtonBody""": """הכפתור הגדול בתחתית המסך.""",
+  """settings.sideButton""": """כפתור צדדי""",
+  """settings.sideButtonBody""": """הכפתור הקטן שמעליו, בהישג האגודל.""",
+  """settings.navButtonNames.search""": """חיפוש""",
+  """settings.navButtonNames.none""": """כלום""",
+  """settings.navButtonNames.addNote""": """פתק חדש""",
+  """settings.navButtonNames.addPhoto""": """הוספת תמונה""",
   """settings.interfaceBarcodeSection""": """סריקת ברקוד""",
   """settings.interfaceShoppingSection""": """קניות""",
   """settings.defaultItemTapAction""": """פעולת ברירת מחדל בלחיצה""",
@@ -10152,9 +10214,6 @@ Map<String, String> get messagesHeMap => {
   """settings.itemActions""": """פעולות פריט""",
   """settings.itemActionsBody""":
       """הצגת פעולות מהירות בכל פריט. כשמכובה, הפעולות עוברות לכפתור תפריט בכל פריט.""",
-  """settings.startShoppingButton""": """כפתור «התחלת קניות»""",
-  """settings.startShoppingButtonBody""":
-      """הצגת הכפתור הצף «התחלת קניות» במסך הרשימות. כשמכובה, הוא עובר לתפריט.""",
   """settings.listMenuStyle""": """סגנון תפריט הרשימה""",
   """settings.listMenuStyleBody""":
       """איך תפריט הרשימה מציג את הפעולות שלו: רשת של קטגוריות, או רשימה אחת עם כל הפעולות.""",

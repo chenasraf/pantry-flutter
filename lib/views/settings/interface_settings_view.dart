@@ -159,6 +159,69 @@ class InterfaceSettingsView extends StatelessWidget {
     _ => m.settings.listMenuStyleNames.grid,
   };
 
+  /// [tab]'s two bottom buttons, each offering the tab's own action (labelled
+  /// [actionLabel]; null where the tab has none), Search or nothing. Picking
+  /// what the other holds swaps them. With a pointer, search stays at the top
+  /// and the side button only ever held it, so only the main button's own
+  /// action is left to choose.
+  static List<Widget> _navButtonTiles(
+    BuildContext context,
+    PrefsService prefs, {
+    required String tab,
+    required String? actionLabel,
+  }) {
+    final pointer = usesPointer(context);
+    if (pointer && actionLabel == null) return const [];
+    final options = [
+      if (actionLabel != null) 'action',
+      if (!pointer) 'search',
+      'none',
+    ];
+    String labelOf(String value) => switch (value) {
+      'action' => actionLabel ?? '',
+      'search' => m.settings.navButtonNames.search,
+      _ => m.settings.navButtonNames.none,
+    };
+    String shown(String value) => options.contains(value) ? value : 'none';
+    return [
+      DropdownSettingTile<String>(
+        icon: Icons.radio_button_checked,
+        title: m.settings.mainButton,
+        subtitle: m.settings.mainButtonBody,
+        value: shown(prefs.navMainButton(tab)),
+        options: options,
+        labelOf: labelOf,
+        onChanged: (value) {
+          if (value != null) {
+            context.read<PrefsService>().setNavButton(
+              tab,
+              main: true,
+              value: value,
+            );
+          }
+        },
+      ),
+      if (!pointer)
+        DropdownSettingTile<String>(
+          icon: Icons.radio_button_unchecked,
+          title: m.settings.sideButton,
+          subtitle: m.settings.sideButtonBody,
+          value: shown(prefs.navSideButton(tab)),
+          options: options,
+          labelOf: labelOf,
+          onChanged: (value) {
+            if (value != null) {
+              context.read<PrefsService>().setNavButton(
+                tab,
+                main: false,
+                value: value,
+              );
+            }
+          },
+        ),
+    ];
+  }
+
   /// A header plus its rows, or nothing at all when the server or platform
   /// leaves the section without a single row.
   static List<Widget> _section(String title, List<Widget> rows) =>
@@ -177,18 +240,15 @@ class InterfaceSettingsView extends StatelessWidget {
           context,
         ).push(MaterialPageRoute(builder: (_) => const NavOrderView())),
       ),
-      if (ServerFeature.shopping)
-        SwitchListTile(
-          secondary: const Icon(Icons.shopping_cart_outlined),
-          title: Text(m.settings.startShoppingButton),
-          subtitle: Text(m.settings.startShoppingButtonBody),
-          value: prefs.startShoppingFabEnabled,
-          onChanged: (value) =>
-              context.read<PrefsService>().setStartShoppingFabEnabled(value),
-        ),
     ];
 
     final lists = <Widget>[
+      ..._navButtonTiles(
+        context,
+        prefs,
+        tab: 'lists',
+        actionLabel: ServerFeature.shopping ? m.shopping.startShopping : null,
+      ),
       DropdownSettingTile<String>(
         icon: Icons.view_agenda_outlined,
         title: m.settings.itemView,
@@ -359,6 +419,12 @@ class InterfaceSettingsView extends StatelessWidget {
     ];
 
     final notes = <Widget>[
+      ..._navButtonTiles(
+        context,
+        prefs,
+        tab: 'notes',
+        actionLabel: m.settings.navButtonNames.addNote,
+      ),
       SwitchListTile(
         secondary: const Icon(Icons.checklist),
         title: Text(m.settings.notesCheckedToBottom),
@@ -410,6 +476,15 @@ class InterfaceSettingsView extends StatelessWidget {
           ..._section(m.settings.interfaceAddingSection, adding),
           ..._section(m.settings.interfaceShoppingSection, shopping),
           ..._section(m.settings.interfaceNotesSection, notes),
+          ..._section(
+            m.settings.interfacePhotosSection,
+            _navButtonTiles(
+              context,
+              prefs,
+              tab: 'photos',
+              actionLabel: m.settings.navButtonNames.addPhoto,
+            ),
+          ),
           ..._section(m.settings.interfaceBarcodeSection, barcode),
         ],
       ),

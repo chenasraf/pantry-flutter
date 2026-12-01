@@ -116,6 +116,10 @@ class _HomeViewBodyState extends State<_HomeViewBody>
   final Map<NavSection, ValueNotifier<NavPrimaryAction?>> _tabActions = {
     for (final s in NavSection.values) s: ValueNotifier(null),
   };
+  // What each section offers the side button stacked above the trailing one.
+  final Map<NavSection, ValueNotifier<NavPrimaryAction?>> _tabSideActions = {
+    for (final s in NavSection.values) s: ValueNotifier(null),
+  };
   final Map<NavSection, ValueNotifier<NavEdgeClaim>> _tabEdgeClaim = {
     for (final s in NavSection.values) s: ValueNotifier(NavEdgeClaim.none),
   };
@@ -516,50 +520,66 @@ class _HomeViewBodyState extends State<_HomeViewBody>
   }) {
     return ValueListenableBuilder<NavPrimaryAction?>(
       valueListenable: _tabActions[section]!,
-      builder: (context, action, _) => ValueListenableBuilder<NavEdgeClaim>(
-        valueListenable: _tabEdgeClaim[section]!,
-        builder: (context, claim, _) {
-          final drawsBar = destinations.length > 1 || action != null;
-          final visible = drawsBar && claim != NavEdgeClaim.whole;
-          final shareRow = visible && wide && claim == NavEdgeClaim.shared;
-          final mq = MediaQuery.of(context);
-          return Stack(
-            children: [
-              Positioned.fill(
-                child: MediaQuery(
-                  data: mq.copyWith(
-                    padding: mq.padding.copyWith(
-                      bottom:
-                          mq.padding.bottom +
-                          (visible && !shareRow ? kFloatingNavReserve : 0),
-                    ),
-                  ),
-                  child: ValueListenableBuilder<double>(
-                    valueListenable: _navFootprint,
-                    builder: (context, footprint, child) => FloatingNavEdge(
-                      end: shareRow ? footprint : 0,
-                      child: child!,
-                    ),
-                    child: child,
-                  ),
-                ),
-              ),
-              if (drawsBar)
+      builder: (context, action, _) => ValueListenableBuilder<NavPrimaryAction?>(
+        valueListenable: _tabSideActions[section]!,
+        builder: (context, side, _) => ValueListenableBuilder<NavEdgeClaim>(
+          valueListenable: _tabEdgeClaim[section]!,
+          builder: (context, claim, _) {
+            final drawsBar =
+                destinations.length > 1 || action != null || side != null;
+            final visible = drawsBar && claim != NavEdgeClaim.whole;
+            final shareRow = visible && wide && claim == NavEdgeClaim.shared;
+            // Above the full bar, the side button sits at the end of a resting
+            // bar's row, which stops short of it.
+            final sideBeside =
+                visible &&
+                !shareRow &&
+                side != null &&
+                claim == NavEdgeClaim.shared;
+            final mq = MediaQuery.of(context);
+            return Stack(
+              children: [
                 Positioned.fill(
-                  child: HomeFloatingNav(
-                    pageController: _pageController,
-                    jump: _navJump,
-                    currentIndex: tabIndex,
-                    onTap: _goToTab,
-                    destinations: destinations,
-                    action: action,
-                    visible: visible,
-                    footprintHolder: _navFootprint,
+                  child: MediaQuery(
+                    data: mq.copyWith(
+                      padding: mq.padding.copyWith(
+                        bottom:
+                            mq.padding.bottom +
+                            (visible && !shareRow ? kFloatingNavReserve : 0),
+                      ),
+                    ),
+                    child: ValueListenableBuilder<double>(
+                      valueListenable: _navFootprint,
+                      builder: (context, footprint, child) => FloatingNavEdge(
+                        end: shareRow
+                            ? footprint
+                            : sideBeside
+                            ? kNavSideButtonFootprint
+                            : 0,
+                        child: child!,
+                      ),
+                      child: child,
+                    ),
                   ),
                 ),
-            ],
-          );
-        },
+                if (drawsBar)
+                  Positioned.fill(
+                    child: HomeFloatingNav(
+                      pageController: _pageController,
+                      jump: _navJump,
+                      currentIndex: tabIndex,
+                      onTap: _goToTab,
+                      destinations: destinations,
+                      action: action,
+                      sideAction: side,
+                      visible: visible,
+                      footprintHolder: _navFootprint,
+                    ),
+                  ),
+              ],
+            );
+          },
+        ),
       ),
     );
   }
@@ -860,6 +880,7 @@ class _HomeViewBodyState extends State<_HomeViewBody>
         appBarSpecHolder: _tabAppBarSpecs[NavSection.checklists]!,
         scrollController: _tabScrollers[NavSection.checklists]!,
         navActionHolder: _tabActions[NavSection.checklists]!,
+        sideActionHolder: _tabSideActions[NavSection.checklists]!,
         edgeClaimHolder: _tabEdgeClaim[NavSection.checklists]!,
         navListsHolder: _navLists[NavSection.checklists]!,
         // Inventories open in their own tab while it is shown.
@@ -875,6 +896,7 @@ class _HomeViewBodyState extends State<_HomeViewBody>
         appBarSpecHolder: _tabAppBarSpecs[NavSection.inventories]!,
         scrollController: _tabScrollers[NavSection.inventories]!,
         navActionHolder: _tabActions[NavSection.inventories]!,
+        sideActionHolder: _tabSideActions[NavSection.inventories]!,
         edgeClaimHolder: _tabEdgeClaim[NavSection.inventories]!,
         navListsHolder: _navLists[NavSection.inventories]!,
       ),
@@ -885,6 +907,7 @@ class _HomeViewBodyState extends State<_HomeViewBody>
         appBarSpecHolder: _tabAppBarSpecs[NavSection.photoBoard]!,
         scrollController: _tabScrollers[NavSection.photoBoard]!,
         navActionHolder: _tabActions[NavSection.photoBoard]!,
+        sideActionHolder: _tabSideActions[NavSection.photoBoard]!,
         edgeClaimHolder: _tabEdgeClaim[NavSection.photoBoard]!,
       ),
       NavSection.notesWall => NotesWallView(
@@ -894,6 +917,7 @@ class _HomeViewBodyState extends State<_HomeViewBody>
         appBarSpecHolder: _tabAppBarSpecs[NavSection.notesWall]!,
         scrollController: _tabScrollers[NavSection.notesWall]!,
         navActionHolder: _tabActions[NavSection.notesWall]!,
+        sideActionHolder: _tabSideActions[NavSection.notesWall]!,
         edgeClaimHolder: _tabEdgeClaim[NavSection.notesWall]!,
       ),
     };

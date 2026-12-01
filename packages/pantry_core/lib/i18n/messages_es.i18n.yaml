@@ -19,6 +19,7 @@ common:
   clearSelection: Borrar selección
   select: Seleccionar
   selected(int count): "${_plural(count, one: '1 seleccionado', many: '$count seleccionados')}"
+  search: Buscar
   clear: Borrar
   more: Más
   sort: Ordenar
@@ -209,6 +210,7 @@ onboarding:
     neverSeen: "Nunca vista (usuario nuevo)"
     forceAllFeatures: "Forzar todas las funciones"
     sendTestNotification: "Enviar notificación de prueba"
+    pretendTouch: "Simular pantalla táctil"
 
 notificationsIntro:
   title: "Mantente al día"
@@ -246,6 +248,16 @@ settings:
   interfaceItemActionsSection: Acciones de elementos
   interfaceAddingSection: Añadir elementos
   interfaceNotesSection: Notas
+  interfacePhotosSection: Fotos
+  mainButton: Botón principal
+  mainButtonBody: El botón grande de la parte inferior de la pantalla.
+  sideButton: Botón lateral
+  sideButtonBody: El botón pequeño de encima, al alcance del pulgar.
+  navButtonNames:
+    search: Buscar
+    none: Nada
+    addNote: Nueva nota
+    addPhoto: Añadir foto
   interfaceBarcodeSection: "Escaneo de códigos de barras"
   interfaceShoppingSection: "Compras"
   defaultItemTapAction: Acción al tocar un elemento
@@ -288,8 +300,6 @@ settings:
   swipeActionsBody: Desliza los elementos hacia la izquierda para ver acciones rápidas. Si se desactiva, las acciones pasan a un botón de menú en cada elemento.
   itemActions: Acciones de elementos
   itemActionsBody: Muestra acciones rápidas en cada elemento. Si se desactiva, las acciones pasan a un botón de menú en cada elemento.
-  startShoppingButton: Botón «Empezar a comprar»
-  startShoppingButtonBody: Muestra el botón flotante «Empezar a comprar» en la pantalla de listas. Si se desactiva, pasa al menú.
   listMenuStyle: Estilo del menú de lista
   listMenuStyleBody: "Cómo muestra el menú de lista sus acciones: una cuadrícula de categorías o una lista con todas las acciones."
   listMenuStyleNames:

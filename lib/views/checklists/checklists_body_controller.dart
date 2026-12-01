@@ -58,6 +58,7 @@ import 'package:pantry/widgets/overflow_grid.dart';
 import 'package:pantry/widgets/overflow_menu.dart';
 import 'package:pantry/widgets/selection_bar.dart';
 import 'package:pantry/views/home/home_app_bar_spec.dart';
+import 'package:pantry/views/home/nav_slots.dart';
 import 'item_compose_bar.dart';
 import 'markdown_export_dialog.dart';
 import 'markdown_import_dialog.dart';
@@ -106,6 +107,29 @@ class ChecklistsBodyController extends ChangeNotifier
   /// Archived items of the lists in view, fetched while
   /// [searchIncludesArchived] is on. Null until they arrive.
   List<ListItem>? archivedForSearch;
+
+  /// Whether search sits in a bottom button rather than the top bar. Set by
+  /// the view as it builds, from the settings and the input type.
+  bool searchAtBottom = false;
+
+  /// Whether the bottom search bar is open, in place of the add-item bar.
+  bool bottomSearchOpen = false;
+
+  void openBottomSearch() {
+    bottomSearchOpen = true;
+    _safeNotify();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!_disposed) searchFocus.requestFocus();
+    });
+  }
+
+  /// Closes the bottom search bar. What was typed and the chips stay applied,
+  /// and the button that opened it shows a dot while they do.
+  void closeBottomSearch() {
+    searchFocus.unfocus();
+    bottomSearchOpen = false;
+    _safeNotify();
+  }
 
   /// False while the search and filter bar is scrolled out of view. It comes
   /// back on any upward scroll, and stays put while a search is in progress.
@@ -319,6 +343,8 @@ class ChecklistsBodyController extends ChangeNotifier
   /// being more than a flick away.
   bool onListScroll(ScrollUpdateNotification n) {
     if (n.depth != 0 || n.metrics.axis != Axis.vertical) return false;
+    // Dragging the results puts the keyboard away; the bar stays open.
+    if (bottomSearchOpen && n.dragDetails != null) searchFocus.unfocus();
     final delta = n.scrollDelta ?? 0;
     final bool shown;
     if (n.metrics.pixels <= n.metrics.minScrollExtent) {

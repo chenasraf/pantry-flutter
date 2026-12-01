@@ -503,8 +503,8 @@ extension ChecklistsBodyMenus on ChecklistsBodyController {
         label: m.checklists.menu.shopping,
         entries: [
           if (ServerFeature.shopping) ...[
-            // When the FAB is turned off, its action lives here, above history.
-            if (!prefs.startShoppingFabEnabled && domain.isChecklistKind)
+            // In neither bottom button, Start shopping lives here, above history.
+            if (!tabActionInNavButton(prefs, 'lists') && domain.isChecklistKind)
               OverflowAction(
                 value: 'start_shopping',
                 icon: shoppingSession != null
@@ -583,6 +583,11 @@ extension ChecklistsBodyMenus on ChecklistsBodyController {
               value: 'dev_force_all_features',
               label: m.onboarding.dev.forceAllFeatures,
               checked: prefs.devForceAllFeatures,
+            ),
+            OverflowCheckboxAction(
+              value: 'dev_pretend_touch',
+              label: m.onboarding.dev.pretendTouch,
+              checked: InputKindService.instance.debugForced == InputKind.touch,
             ),
             OverflowAction(
               value: 'dev_test_notification',

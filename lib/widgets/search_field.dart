@@ -13,18 +13,31 @@ class SearchField extends StatefulWidget {
   final ValueChanged<SearchQuery> onChanged;
   final String? hintText;
 
-  const SearchField({super.key, required this.onChanged, this.hintText});
+  /// Holds the text for a screen that shows the field in more than one place,
+  /// so it reads the same in each. The field keeps its own otherwise.
+  final TextEditingController? controller;
+  final bool autofocus;
+
+  const SearchField({
+    super.key,
+    required this.onChanged,
+    this.hintText,
+    this.controller,
+    this.autofocus = false,
+  });
 
   @override
   State<SearchField> createState() => _SearchFieldState();
 }
 
 class _SearchFieldState extends State<SearchField> {
-  final _controller = TextEditingController();
+  TextEditingController? _owned;
+  TextEditingController get _controller =>
+      widget.controller ?? (_owned ??= TextEditingController());
 
   @override
   void dispose() {
-    _controller.dispose();
+    _owned?.dispose();
     super.dispose();
   }
 
@@ -41,6 +54,7 @@ class _SearchFieldState extends State<SearchField> {
         valueListenable: _controller,
         builder: (context, value, _) => TextField(
           controller: _controller,
+          autofocus: widget.autofocus,
           textDirection: detectTextDirection(value.text),
           textInputAction: TextInputAction.search,
           decoration: InputDecoration(
@@ -93,6 +107,37 @@ class SearchableBody extends StatelessWidget {
           child: SearchHighlightScope(query: query, child: child),
         ),
       ],
+    );
+  }
+}
+
+/// Search along the bottom edge, within thumb reach, in place of whatever bar
+/// rests there. "Done" puts it away; what was typed stays applied.
+class BottomSearchBar extends StatelessWidget {
+  final Widget field;
+  final VoidCallback onDone;
+
+  const BottomSearchBar({super.key, required this.field, required this.onDone});
+
+  @override
+  Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
+    return Material(
+      elevation: 8,
+      color: cs.surfaceContainerHigh,
+      child: Padding(
+        padding: const EdgeInsetsDirectional.fromSTEB(4, 8, 12, 8),
+        child: Row(
+          children: [
+            IconButton(
+              icon: const BackButtonIcon(),
+              tooltip: m.common.closeDialog,
+              onPressed: onDone,
+            ),
+            Expanded(child: field),
+          ],
+        ),
+      ),
     );
   }
 }

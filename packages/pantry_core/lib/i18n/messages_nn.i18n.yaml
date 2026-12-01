@@ -20,6 +20,7 @@ common:
   clearSelection: Fjern utvalet
   select: Vel
   selected(int count): "${_plural(count, one: '1 vald', many: '$count vald')}"
+  search: Søk
   clear: Tøm
   more: Meir
   sort: Sorter
@@ -275,6 +276,7 @@ onboarding:
     neverSeen: Aldri sett (ny brukar)
     forceAllFeatures: Tving alle funksjonar på
     sendTestNotification: Send ein testvarsling
+    pretendTouch: "Lat som det er berøring"
 notificationsIntro:
   title: Hald deg oppdatert
   body:
@@ -315,6 +317,16 @@ settings:
   interfaceItemActionsSection: Handlingar på oppføringar
   interfaceAddingSection: Leggja til oppføringar
   interfaceNotesSection: Notat
+  interfacePhotosSection: Bilete
+  mainButton: Hovudknapp
+  mainButtonBody: Den store knappen nedst på skjermen.
+  sideButton: Sideknapp
+  sideButtonBody: Den vesle knappen over han, innanfor rekkjevidd for tommelen.
+  navButtonNames:
+    search: Søk
+    none: Ingenting
+    addNote: Nytt notat
+    addPhoto: Legg til bilete
   interfaceBarcodeSection:
   interfaceShoppingSection: "Handel"
   defaultItemTapAction: Standardhandling for rad
@@ -363,10 +375,6 @@ settings:
   itemActionsBody:
     Vis hurtighandlingar på kvar oppføring. Når slått av vil handlingane
     bli flytta til ein menyknapp på kvar oppføring.
-  startShoppingButton: Knapp for «Start handel»
-  startShoppingButtonBody:
-    Vis den flytande «Start handel»-knappen på sjekklistesida. Når
-    slått av blir han flytta til menyen.
   listMenuStyle: Stil på listemenyen
   listMenuStyleBody: "Korleis listemenyen viser handlingane sine: eit rutenett av kategoriar, eller éi liste med alle handlingane."
   listMenuStyleNames:

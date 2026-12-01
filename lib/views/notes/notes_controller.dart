@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart' show TextEditingController;
 import 'package:pantry_core/i18n.dart';
 import 'package:pantry_core/models/house.dart';
 import 'package:pantry_core/models/note.dart';
@@ -31,6 +32,7 @@ class NotesController extends ChangeNotifier {
   void dispose() {
     _disposed = true;
     _appliedSub?.cancel();
+    searchText.dispose();
     super.dispose();
   }
 
@@ -51,6 +53,25 @@ class NotesController extends ChangeNotifier {
 
   void setSearch(SearchQuery query) {
     _search = query;
+    notifyListeners();
+  }
+
+  /// The search text, shared by the field at the top and the one at the
+  /// bottom so either shows what was typed.
+  final searchText = TextEditingController();
+
+  /// Whether the bottom search bar is open.
+  bool _bottomSearchOpen = false;
+  bool get bottomSearchOpen => _bottomSearchOpen;
+
+  void openBottomSearch() {
+    _bottomSearchOpen = true;
+    notifyListeners();
+  }
+
+  /// Puts the bottom search bar away; what was typed stays applied.
+  void closeBottomSearch() {
+    _bottomSearchOpen = false;
     notifyListeners();
   }
 

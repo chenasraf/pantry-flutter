@@ -200,6 +200,11 @@ class CommonMessagesNn extends CommonMessages {
       """${_plural(count, one: '1 vald', many: '$count vald')}""";
 
   /// ```dart
+  /// "Søk"
+  /// ```
+  String get search => """Søk""";
+
+  /// ```dart
   /// "Tøm"
   /// ```
   String get clear => """Tøm""";
@@ -1186,6 +1191,11 @@ class DevOnboardingMessagesNn extends DevOnboardingMessages {
   /// "Send ein testvarsling"
   /// ```
   String get sendTestNotification => """Send ein testvarsling""";
+
+  /// ```dart
+  /// "Lat som det er berøring"
+  /// ```
+  String get pretendTouch => """Lat som det er berøring""";
 }
 
 class NotificationsIntroMessagesNn extends NotificationsIntroMessages {
@@ -1360,6 +1370,34 @@ class SettingsMessagesNn extends SettingsMessages {
   /// ```
   String get interfaceNotesSection => """Notat""";
 
+  /// ```dart
+  /// "Bilete"
+  /// ```
+  String get interfacePhotosSection => """Bilete""";
+
+  /// ```dart
+  /// "Hovudknapp"
+  /// ```
+  String get mainButton => """Hovudknapp""";
+
+  /// ```dart
+  /// "Den store knappen nedst på skjermen."
+  /// ```
+  String get mainButtonBody => """Den store knappen nedst på skjermen.""";
+
+  /// ```dart
+  /// "Sideknapp"
+  /// ```
+  String get sideButton => """Sideknapp""";
+
+  /// ```dart
+  /// "Den vesle knappen over han, innanfor rekkjevidd for tommelen."
+  /// ```
+  String get sideButtonBody =>
+      """Den vesle knappen over han, innanfor rekkjevidd for tommelen.""";
+  NavButtonNamesSettingsMessagesNn get navButtonNames =>
+      NavButtonNamesSettingsMessagesNn(this);
+
   String get interfaceBarcodeSection => """null""";
 
   /// ```dart
@@ -1466,17 +1504,6 @@ class SettingsMessagesNn extends SettingsMessages {
   /// ```
   String get itemActionsBody =>
       """Vis hurtighandlingar på kvar oppføring. Når slått av vil handlingane bli flytta til ein menyknapp på kvar oppføring.""";
-
-  /// ```dart
-  /// "Knapp for «Start handel»"
-  /// ```
-  String get startShoppingButton => """Knapp for «Start handel»""";
-
-  /// ```dart
-  /// "Vis den flytande «Start handel»-knappen på sjekklistesida. Når slått av blir han flytta til menyen."
-  /// ```
-  String get startShoppingButtonBody =>
-      """Vis den flytande «Start handel»-knappen på sjekklistesida. Når slått av blir han flytta til menyen.""";
 
   /// ```dart
   /// "Stil på listemenyen"
@@ -1940,6 +1967,31 @@ class SettingsMessagesNn extends SettingsMessages {
       """Kople til ei Wear OS-klokke og logg henne inn""";
   DiagnosticsSettingsMessagesNn get diagnostics =>
       DiagnosticsSettingsMessagesNn(this);
+}
+
+class NavButtonNamesSettingsMessagesNn extends NavButtonNamesSettingsMessages {
+  final SettingsMessagesNn _parent;
+  const NavButtonNamesSettingsMessagesNn(this._parent) : super(_parent);
+
+  /// ```dart
+  /// "Søk"
+  /// ```
+  String get search => """Søk""";
+
+  /// ```dart
+  /// "Ingenting"
+  /// ```
+  String get none => """Ingenting""";
+
+  /// ```dart
+  /// "Nytt notat"
+  /// ```
+  String get addNote => """Nytt notat""";
+
+  /// ```dart
+  /// "Legg til bilete"
+  /// ```
+  String get addPhoto => """Legg til bilete""";
 }
 
 class ItemTapActionNamesSettingsMessagesNn
@@ -9909,6 +9961,7 @@ Map<String, String> get messagesNnMap => {
   """common.selectAll""": """Vel alle""",
   """common.clearSelection""": """Fjern utvalet""",
   """common.select""": """Vel""",
+  """common.search""": """Søk""",
   """common.clear""": """Tøm""",
   """common.more""": """Meir""",
   """common.sort""": """Sorter""",
@@ -10125,6 +10178,7 @@ Passord: pantry""",
   """onboarding.dev.neverSeen""": """Aldri sett (ny brukar)""",
   """onboarding.dev.forceAllFeatures""": """Tving alle funksjonar på""",
   """onboarding.dev.sendTestNotification""": """Send ein testvarsling""",
+  """onboarding.dev.pretendTouch""": """Lat som det er berøring""",
   """notificationsIntro.title""": """Hald deg oppdatert""",
   """notificationsIntro.body""":
       """Pantry kan varsle deg når nokon legg oppføringar til på lister, lastar opp bilete eller legg igjen notat. Varslingar vert henta frå din Nextcloud-tenar - ingenting blir sendt via Google eller andre tredjepartar.""",
@@ -10159,6 +10213,16 @@ Passord: pantry""",
   """settings.interfaceItemActionsSection""": """Handlingar på oppføringar""",
   """settings.interfaceAddingSection""": """Leggja til oppføringar""",
   """settings.interfaceNotesSection""": """Notat""",
+  """settings.interfacePhotosSection""": """Bilete""",
+  """settings.mainButton""": """Hovudknapp""",
+  """settings.mainButtonBody""": """Den store knappen nedst på skjermen.""",
+  """settings.sideButton""": """Sideknapp""",
+  """settings.sideButtonBody""":
+      """Den vesle knappen over han, innanfor rekkjevidd for tommelen.""",
+  """settings.navButtonNames.search""": """Søk""",
+  """settings.navButtonNames.none""": """Ingenting""",
+  """settings.navButtonNames.addNote""": """Nytt notat""",
+  """settings.navButtonNames.addPhoto""": """Legg til bilete""",
   """settings.interfaceShoppingSection""": """Handel""",
   """settings.defaultItemTapAction""": """Standardhandling for rad""",
   """settings.defaultItemTapActionBody""":
@@ -10204,9 +10268,6 @@ Passord: pantry""",
   """settings.itemActions""": """Handlingar""",
   """settings.itemActionsBody""":
       """Vis hurtighandlingar på kvar oppføring. Når slått av vil handlingane bli flytta til ein menyknapp på kvar oppføring.""",
-  """settings.startShoppingButton""": """Knapp for «Start handel»""",
-  """settings.startShoppingButtonBody""":
-      """Vis den flytande «Start handel»-knappen på sjekklistesida. Når slått av blir han flytta til menyen.""",
   """settings.listMenuStyle""": """Stil på listemenyen""",
   """settings.listMenuStyleBody""":
       """Korleis listemenyen viser handlingane sine: eit rutenett av kategoriar, eller éi liste med alle handlingane.""",

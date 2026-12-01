@@ -29,6 +29,7 @@ class InputKindService extends ValueNotifier<InputKind> {
 
   bool _attached = false;
   InputKind? _debugForced;
+  InputKind? get debugForced => _debugForced;
 
   /// Pins the input kind regardless of what the user touches, so the touch
   /// layout can be checked from a desktop build. Null follows the user again.

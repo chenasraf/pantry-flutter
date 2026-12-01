@@ -40,6 +40,10 @@ class ChecklistsSearchField extends StatelessWidget {
   final String Function(OperatorSuggestion suggestion) textAfterPicking;
   final ValueChanged<OperatorSuggestion> onPickSuggestion;
 
+  /// Opens the suggestions above the field, for a field at the bottom of the
+  /// screen.
+  final bool suggestionsAbove;
+
   const ChecklistsSearchField({
     super.key,
     required this.controller,
@@ -51,6 +55,7 @@ class ChecklistsSearchField extends StatelessWidget {
     required this.suggestionsFor,
     required this.textAfterPicking,
     required this.onPickSuggestion,
+    this.suggestionsAbove = false,
   });
 
   @override
@@ -59,10 +64,16 @@ class ChecklistsSearchField extends StatelessWidget {
       textEditingController: controller,
       focusNode: focusNode,
       optionsBuilder: (value) => suggestionsFor(value.text),
+      optionsViewOpenDirection: suggestionsAbove
+          ? OptionsViewOpenDirection.up
+          : OptionsViewOpenDirection.down,
       displayStringForOption: textAfterPicking,
       onSelected: onPickSuggestion,
-      optionsViewBuilder: (context, onSelected, options) =>
-          _SuggestionsView(options: options.toList(), onSelected: onSelected),
+      optionsViewBuilder: (context, onSelected, options) => _SuggestionsView(
+        options: options.toList(),
+        onSelected: onSelected,
+        above: suggestionsAbove,
+      ),
       fieldViewBuilder: (context, controller, focusNode, onSubmitted) =>
           _field(context, onSubmitted),
     );
@@ -136,7 +147,14 @@ class _SuggestionsView extends StatelessWidget {
   final List<OperatorSuggestion> options;
   final ValueChanged<OperatorSuggestion> onSelected;
 
-  const _SuggestionsView({required this.options, required this.onSelected});
+  /// Whether the list opens above the field, so it hangs from its bottom.
+  final bool above;
+
+  const _SuggestionsView({
+    required this.options,
+    required this.onSelected,
+    required this.above,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -145,7 +163,9 @@ class _SuggestionsView extends StatelessWidget {
     // count as tapping away from the field and close the list mid-tap.
     return TextFieldTapRegion(
       child: Align(
-        alignment: AlignmentDirectional.topStart,
+        alignment: above
+            ? AlignmentDirectional.bottomStart
+            : AlignmentDirectional.topStart,
         child: Material(
           elevation: 6,
           borderRadius: BorderRadius.circular(SurfaceRadius.menu),

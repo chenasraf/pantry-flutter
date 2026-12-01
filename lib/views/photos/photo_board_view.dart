@@ -17,6 +17,7 @@ import 'package:pantry/widgets/folder_tile.dart';
 import 'package:pantry/widgets/photo_add_actions.dart';
 import 'package:pantry/views/home/home_app_bar_spec.dart';
 import 'package:pantry/views/home/home_floating_nav.dart';
+import 'package:pantry/views/home/nav_slots.dart';
 import 'package:pantry/widgets/selection_bar.dart';
 import 'package:pantry/widgets/photo_selection_actions.dart';
 import 'package:pantry/widgets/photo_tile.dart';
@@ -43,6 +44,9 @@ class PhotoBoardView extends StatefulWidget {
   /// trailing button.
   final ValueNotifier<NavPrimaryAction?>? navActionHolder;
 
+  /// Slot for the side button stacked above that one.
+  final ValueNotifier<NavPrimaryAction?>? sideActionHolder;
+
   /// Slot for how much of the bottom edge this tab claims, so the floating
   /// nav steps aside for the selection bar.
   final ValueNotifier<NavEdgeClaim>? edgeClaimHolder;
@@ -54,6 +58,7 @@ class PhotoBoardView extends StatefulWidget {
     this.scrollController,
     this.appBarSpecHolder,
     this.navActionHolder,
+    this.sideActionHolder,
     this.edgeClaimHolder,
   });
 
@@ -136,6 +141,7 @@ class _PhotoBoardViewState extends State<PhotoBoardView> {
         scrollController: widget.scrollController,
         appBarSpecHolder: widget.appBarSpecHolder,
         navActionHolder: widget.navActionHolder,
+        sideActionHolder: widget.sideActionHolder,
         edgeClaimHolder: widget.edgeClaimHolder,
       ),
     );
@@ -146,12 +152,14 @@ class _PhotoBoardBody extends StatelessWidget {
   final ScrollController? scrollController;
   final ValueNotifier<HomeAppBarSpec?>? appBarSpecHolder;
   final ValueNotifier<NavPrimaryAction?>? navActionHolder;
+  final ValueNotifier<NavPrimaryAction?>? sideActionHolder;
   final ValueNotifier<NavEdgeClaim>? edgeClaimHolder;
 
   const _PhotoBoardBody({
     this.scrollController,
     this.appBarSpecHolder,
     this.navActionHolder,
+    this.sideActionHolder,
     this.edgeClaimHolder,
   });
 
@@ -220,7 +228,18 @@ class _PhotoBoardBody extends StatelessWidget {
 
   List<OverflowEntry> _overflowEntries(PhotoBoardController controller) {
     final perms = controller.permissions;
+    final adds = tabActionInNavButton(PrefsService.instance, 'photos')
+        ? const <NavMenuAction>[]
+        : controller.addActions;
     return normalizeOverflow([
+      // In neither bottom button, adding to the board lives here.
+      for (var i = 0; i < adds.length; i++)
+        OverflowAction(
+          value: 'add:$i',
+          icon: adds[i].icon,
+          label: adds[i].label,
+        ),
+      if (adds.isNotEmpty) const OverflowDivider(),
       // Selection mode only enables bulk move/delete — hide it when the user
       // can do neither.
       if (perms.canMovePhotos || perms.canDeletePhotos)
@@ -256,6 +275,12 @@ class _PhotoBoardBody extends StatelessWidget {
     PhotoBoardController controller,
     String value,
   ) async {
+    if (value.startsWith('add:')) {
+      final adds = controller.addActions;
+      final i = int.parse(value.substring(4));
+      if (i < adds.length) adds[i].onTap();
+      return;
+    }
     switch (value) {
       case 'select':
         controller.toggleSelectMode();
@@ -281,9 +306,16 @@ class _PhotoBoardBody extends StatelessWidget {
     _publishAppBarSpec(context, controller);
     final selectionBar =
         controller.selectMode && selectionActionsAtBottom(context);
+    final bottomSearch =
+        controller.bottomSearchOpen &&
+        searchInNavButton(context, 'photos') &&
+        !selectionBar &&
+        !controller.isTrashMode;
     final claimHolder = edgeClaimHolder;
     if (claimHolder != null) {
-      final claim = selectionBar ? NavEdgeClaim.whole : NavEdgeClaim.none;
+      final claim = selectionBar || bottomSearch
+          ? NavEdgeClaim.whole
+          : NavEdgeClaim.none;
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (context.mounted) claimHolder.value = claim;
       });
@@ -326,9 +358,13 @@ class _PhotoBoardBody extends StatelessWidget {
       onRefresh: () =>
           inTrash ? controller.refreshTrash() : controller.refresh(),
       child: PopScope(
-        canPop: !inFolder && !inTrash,
+        canPop: !inFolder && !inTrash && !bottomSearch,
         onPopInvokedWithResult: (didPop, _) {
           if (didPop) return;
+          if (bottomSearch) {
+            controller.closeBottomSearch();
+            return;
+          }
           if (controller.isTrashMode) {
             controller.setTrashMode(false);
             return;
@@ -343,10 +379,13 @@ class _PhotoBoardBody extends StatelessWidget {
               children: [
                 if (inTrash)
                   _TrashBanner(controller: controller)
-                else
+                else if (!searchInNavButton(context, 'photos'))
                   Padding(
                     padding: const EdgeInsetsDirectional.fromSTEB(12, 8, 12, 0),
-                    child: SearchField(onChanged: controller.setSearch),
+                    child: SearchField(
+                      controller: controller.searchText,
+                      onChanged: controller.setSearch,
+                    ),
                   ),
                 Expanded(
                   child: RefreshIndicator(
@@ -358,11 +397,20 @@ class _PhotoBoardBody extends StatelessWidget {
                             controller: controller,
                             scrollController: scrollController,
                           )
-                        : SearchHighlightScope(
-                            query: controller.search,
-                            child: _PhotoGrid(
-                              controller: controller,
-                              scrollController: scrollController,
+                        : NotificationListener<ScrollUpdateNotification>(
+                            // Dragging the results puts the keyboard away.
+                            onNotification: (n) {
+                              if (n.dragDetails != null) {
+                                FocusManager.instance.primaryFocus?.unfocus();
+                              }
+                              return false;
+                            },
+                            child: SearchHighlightScope(
+                              query: controller.search,
+                              child: _PhotoGrid(
+                                controller: controller,
+                                scrollController: scrollController,
+                              ),
                             ),
                           ),
                   ),
@@ -372,8 +420,23 @@ class _PhotoBoardBody extends StatelessWidget {
             PhotoAddActions(
               controller: controller,
               holder: navActionHolder,
+              sideHolder: sideActionHolder,
               enabled: !inTrash,
             ),
+            if (bottomSearch)
+              PositionedDirectional(
+                start: 0,
+                end: 0,
+                bottom: MediaQuery.paddingOf(context).bottom,
+                child: BottomSearchBar(
+                  onDone: controller.closeBottomSearch,
+                  field: SearchField(
+                    controller: controller.searchText,
+                    onChanged: controller.setSearch,
+                    autofocus: true,
+                  ),
+                ),
+              ),
             if (selectionBar)
               PositionedDirectional(
                 start: 0,

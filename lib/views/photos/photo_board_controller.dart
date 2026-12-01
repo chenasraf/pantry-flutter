@@ -2,6 +2,9 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart' show TextEditingController;
+
+import 'package:pantry/views/home/home_floating_nav.dart' show NavMenuAction;
 import 'package:image_picker/image_picker.dart';
 import 'package:pantry_core/i18n.dart';
 import 'package:pantry_core/models/file_attach.dart';
@@ -89,6 +92,7 @@ class PhotoBoardController extends ChangeNotifier {
     _disposed = true;
     _appliedSub?.cancel();
     _skippedSub?.cancel();
+    searchText.dispose();
     PendingPhotoShareService.instance.removeListener(_consumePendingShares);
     super.dispose();
   }
@@ -217,6 +221,30 @@ class PhotoBoardController extends ChangeNotifier {
 
   void setSearch(SearchQuery query) {
     _search = query;
+    notifyListeners();
+  }
+
+  /// The search text, shared by the field at the top and the one at the
+  /// bottom so either shows what was typed.
+  final searchText = TextEditingController();
+
+  /// The board's ways of adding a photo, as last offered by
+  /// [PhotoAddActions]: the overflow offers them when neither bottom button
+  /// holds them.
+  List<NavMenuAction> addActions = const [];
+
+  /// Whether the bottom search bar is open.
+  bool _bottomSearchOpen = false;
+  bool get bottomSearchOpen => _bottomSearchOpen;
+
+  void openBottomSearch() {
+    _bottomSearchOpen = true;
+    notifyListeners();
+  }
+
+  /// Puts the bottom search bar away; what was typed stays applied.
+  void closeBottomSearch() {
+    _bottomSearchOpen = false;
     notifyListeners();
   }
 

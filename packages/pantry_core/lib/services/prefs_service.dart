@@ -47,6 +47,10 @@ class PrefsService extends ChangeNotifier {
   static const _swipeActionsEnabledKey = 'swipe_actions_enabled';
   static const _startShoppingFabEnabledKey = 'start_shopping_fab_enabled';
   static const _keepScreenOnWhileShoppingKey = 'keep_screen_on_while_shopping';
+  static const navButtonTabs = {'lists', 'notes', 'photos'};
+  static const navButtonChoices = {'action', 'search', 'none'};
+  static String _navMainKey(String tab) => 'nav_main_button_$tab';
+  static String _navSideKey(String tab) => 'nav_side_button_$tab';
   static const _listMenuStyleKey = 'list_menu_style';
   static const _validListMenuStyles = {'grid', 'list'};
   static const _truncateItemNamesKey = 'truncate_item_names';
@@ -222,8 +226,24 @@ class PrefsService extends ChangeNotifier {
   /// When true (default), the "Start shopping" floating action button shows on
   /// the checklists screen. When false, the button is hidden and the action
   /// moves into the overflow menu instead.
+  ///
+  /// Superseded by the Lists tab's [navMainButton]; read only to carry a
+  /// choice made with it over to that setting.
   bool _startShoppingFabEnabled = true;
-  bool get startShoppingFabEnabled => _startShoppingFabEnabled;
+
+  final Map<String, String> _navMain = {};
+  final Map<String, String> _navSide = {};
+
+  /// What [tab]'s bottom main button holds: "action" (the tab's own, such as
+  /// Start shopping or New note), "search", or "none". Someone who had turned
+  /// the Start shopping button off starts with Lists on "none".
+  String navMainButton(String tab) =>
+      _navMain[tab] ??
+      (tab == 'lists' && !_startShoppingFabEnabled ? 'none' : 'action');
+
+  /// What [tab]'s side button holds, from the same choices as
+  /// [navMainButton]. Search by default, within thumb reach.
+  String navSideButton(String tab) => _navSide[tab] ?? 'search';
 
   /// When true, the screen stays awake while a shopping trip is open. Off by
   /// default since a screen that never dims costs battery.
@@ -549,6 +569,13 @@ class PrefsService extends ChangeNotifier {
       _startShoppingFabEnabled = startShoppingFab == 'true';
     }
 
+    for (final tab in navButtonTabs) {
+      final main = all[_navMainKey(tab)];
+      if (main != null && navButtonChoices.contains(main)) _navMain[tab] = main;
+      final side = all[_navSideKey(tab)];
+      if (side != null && navButtonChoices.contains(side)) _navSide[tab] = side;
+    }
+
     _keepScreenOnWhileShopping = all[_keepScreenOnWhileShoppingKey] == 'true';
 
     final listMenuStyle = all[_listMenuStyleKey];
@@ -776,6 +803,8 @@ class PrefsService extends ChangeNotifier {
     _checklistDensity = 'normal';
     _swipeActionsEnabled = true;
     _startShoppingFabEnabled = true;
+    _navMain.clear();
+    _navSide.clear();
     _keepScreenOnWhileShopping = false;
     _listMenuStyle = 'grid';
     _truncateItemNames = false;

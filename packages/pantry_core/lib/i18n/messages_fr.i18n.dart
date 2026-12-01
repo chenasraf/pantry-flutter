@@ -200,6 +200,11 @@ class CommonMessagesFr extends CommonMessages {
       """${_plural(count, one: '1 sélectionné', many: '$count sélectionnés')}""";
 
   /// ```dart
+  /// "Rechercher"
+  /// ```
+  String get search => """Rechercher""";
+
+  /// ```dart
   /// "Effacer"
   /// ```
   String get clear => """Effacer""";
@@ -1193,6 +1198,11 @@ class DevOnboardingMessagesFr extends DevOnboardingMessages {
   /// "Envoyer une notification de test"
   /// ```
   String get sendTestNotification => """Envoyer une notification de test""";
+
+  /// ```dart
+  /// "Simuler l’écran tactile"
+  /// ```
+  String get pretendTouch => """Simuler l’écran tactile""";
 }
 
 class NotificationsIntroMessagesFr extends NotificationsIntroMessages {
@@ -1368,6 +1378,34 @@ class SettingsMessagesFr extends SettingsMessages {
   String get interfaceNotesSection => """Notes""";
 
   /// ```dart
+  /// "Photos"
+  /// ```
+  String get interfacePhotosSection => """Photos""";
+
+  /// ```dart
+  /// "Bouton principal"
+  /// ```
+  String get mainButton => """Bouton principal""";
+
+  /// ```dart
+  /// "Le grand bouton en bas de l’écran."
+  /// ```
+  String get mainButtonBody => """Le grand bouton en bas de l’écran.""";
+
+  /// ```dart
+  /// "Bouton secondaire"
+  /// ```
+  String get sideButton => """Bouton secondaire""";
+
+  /// ```dart
+  /// "Le petit bouton au-dessus, à portée de pouce."
+  /// ```
+  String get sideButtonBody =>
+      """Le petit bouton au-dessus, à portée de pouce.""";
+  NavButtonNamesSettingsMessagesFr get navButtonNames =>
+      NavButtonNamesSettingsMessagesFr(this);
+
+  /// ```dart
   /// "Lecture de codes-barres"
   /// ```
   String get interfaceBarcodeSection => """Lecture de codes-barres""";
@@ -1477,17 +1515,6 @@ class SettingsMessagesFr extends SettingsMessages {
   /// ```
   String get itemActionsBody =>
       """Affiche des actions rapides sur chaque élément. Désactivé, les actions passent dans un menu sur chaque élément.""";
-
-  /// ```dart
-  /// "Bouton « Commencer les courses »"
-  /// ```
-  String get startShoppingButton => """Bouton « Commencer les courses »""";
-
-  /// ```dart
-  /// "Affiche le bouton flottant « Commencer les courses » sur l'écran des listes. Désactivé, il passe dans le menu."
-  /// ```
-  String get startShoppingButtonBody =>
-      """Affiche le bouton flottant « Commencer les courses » sur l'écran des listes. Désactivé, il passe dans le menu.""";
 
   /// ```dart
   /// "Style du menu de liste"
@@ -1975,6 +2002,31 @@ class SettingsMessagesFr extends SettingsMessages {
   String get watchSubtitle => """Associer une montre Wear OS et la connecter""";
   DiagnosticsSettingsMessagesFr get diagnostics =>
       DiagnosticsSettingsMessagesFr(this);
+}
+
+class NavButtonNamesSettingsMessagesFr extends NavButtonNamesSettingsMessages {
+  final SettingsMessagesFr _parent;
+  const NavButtonNamesSettingsMessagesFr(this._parent) : super(_parent);
+
+  /// ```dart
+  /// "Rechercher"
+  /// ```
+  String get search => """Rechercher""";
+
+  /// ```dart
+  /// "Rien"
+  /// ```
+  String get none => """Rien""";
+
+  /// ```dart
+  /// "Nouvelle note"
+  /// ```
+  String get addNote => """Nouvelle note""";
+
+  /// ```dart
+  /// "Ajouter une photo"
+  /// ```
+  String get addPhoto => """Ajouter une photo""";
 }
 
 class ItemTapActionNamesSettingsMessagesFr
@@ -9977,6 +10029,7 @@ Map<String, String> get messagesFrMap => {
   """common.selectAll""": """Tout sélectionner""",
   """common.clearSelection""": """Effacer la sélection""",
   """common.select""": """Sélectionner""",
+  """common.search""": """Rechercher""",
   """common.clear""": """Effacer""",
   """common.more""": """Plus""",
   """common.sort""": """Trier""",
@@ -10203,6 +10256,7 @@ Mot de passe : pantry-rocks""",
       """Forcer toutes les fonctionnalités""",
   """onboarding.dev.sendTestNotification""":
       """Envoyer une notification de test""",
+  """onboarding.dev.pretendTouch""": """Simuler l’écran tactile""",
   """notificationsIntro.title""": """Restez informé""",
   """notificationsIntro.body""":
       """Pantry peut vous notifier lorsque les membres du foyer ajoutent des articles aux listes, téléchargent des photos ou laissent des notes. Les notifications sont récupérées depuis votre propre serveur Nextcloud — rien ne passe par Google ou des tiers.""",
@@ -10239,6 +10293,16 @@ Mot de passe : pantry-rocks""",
   """settings.interfaceItemActionsSection""": """Actions sur les éléments""",
   """settings.interfaceAddingSection""": """Ajout d'éléments""",
   """settings.interfaceNotesSection""": """Notes""",
+  """settings.interfacePhotosSection""": """Photos""",
+  """settings.mainButton""": """Bouton principal""",
+  """settings.mainButtonBody""": """Le grand bouton en bas de l’écran.""",
+  """settings.sideButton""": """Bouton secondaire""",
+  """settings.sideButtonBody""":
+      """Le petit bouton au-dessus, à portée de pouce.""",
+  """settings.navButtonNames.search""": """Rechercher""",
+  """settings.navButtonNames.none""": """Rien""",
+  """settings.navButtonNames.addNote""": """Nouvelle note""",
+  """settings.navButtonNames.addPhoto""": """Ajouter une photo""",
   """settings.interfaceBarcodeSection""": """Lecture de codes-barres""",
   """settings.interfaceShoppingSection""": """Courses""",
   """settings.defaultItemTapAction""": """Action par défaut au toucher""",
@@ -10285,9 +10349,6 @@ Mot de passe : pantry-rocks""",
   """settings.itemActions""": """Actions des éléments""",
   """settings.itemActionsBody""":
       """Affiche des actions rapides sur chaque élément. Désactivé, les actions passent dans un menu sur chaque élément.""",
-  """settings.startShoppingButton""": """Bouton « Commencer les courses »""",
-  """settings.startShoppingButtonBody""":
-      """Affiche le bouton flottant « Commencer les courses » sur l'écran des listes. Désactivé, il passe dans le menu.""",
   """settings.listMenuStyle""": """Style du menu de liste""",
   """settings.listMenuStyleBody""":
       """Comment le menu de liste présente ses actions : une grille de catégories, ou une seule liste avec toutes les actions.""",

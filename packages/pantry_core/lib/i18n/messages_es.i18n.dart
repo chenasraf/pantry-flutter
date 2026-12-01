@@ -200,6 +200,11 @@ class CommonMessagesEs extends CommonMessages {
       """${_plural(count, one: '1 seleccionado', many: '$count seleccionados')}""";
 
   /// ```dart
+  /// "Buscar"
+  /// ```
+  String get search => """Buscar""";
+
+  /// ```dart
   /// "Borrar"
   /// ```
   String get clear => """Borrar""";
@@ -1189,6 +1194,11 @@ class DevOnboardingMessagesEs extends DevOnboardingMessages {
   /// "Enviar notificación de prueba"
   /// ```
   String get sendTestNotification => """Enviar notificación de prueba""";
+
+  /// ```dart
+  /// "Simular pantalla táctil"
+  /// ```
+  String get pretendTouch => """Simular pantalla táctil""";
 }
 
 class NotificationsIntroMessagesEs extends NotificationsIntroMessages {
@@ -1364,6 +1374,35 @@ class SettingsMessagesEs extends SettingsMessages {
   String get interfaceNotesSection => """Notas""";
 
   /// ```dart
+  /// "Fotos"
+  /// ```
+  String get interfacePhotosSection => """Fotos""";
+
+  /// ```dart
+  /// "Botón principal"
+  /// ```
+  String get mainButton => """Botón principal""";
+
+  /// ```dart
+  /// "El botón grande de la parte inferior de la pantalla."
+  /// ```
+  String get mainButtonBody =>
+      """El botón grande de la parte inferior de la pantalla.""";
+
+  /// ```dart
+  /// "Botón lateral"
+  /// ```
+  String get sideButton => """Botón lateral""";
+
+  /// ```dart
+  /// "El botón pequeño de encima, al alcance del pulgar."
+  /// ```
+  String get sideButtonBody =>
+      """El botón pequeño de encima, al alcance del pulgar.""";
+  NavButtonNamesSettingsMessagesEs get navButtonNames =>
+      NavButtonNamesSettingsMessagesEs(this);
+
+  /// ```dart
   /// "Escaneo de códigos de barras"
   /// ```
   String get interfaceBarcodeSection => """Escaneo de códigos de barras""";
@@ -1473,17 +1512,6 @@ class SettingsMessagesEs extends SettingsMessages {
   /// ```
   String get itemActionsBody =>
       """Muestra acciones rápidas en cada elemento. Si se desactiva, las acciones pasan a un botón de menú en cada elemento.""";
-
-  /// ```dart
-  /// "Botón «Empezar a comprar»"
-  /// ```
-  String get startShoppingButton => """Botón «Empezar a comprar»""";
-
-  /// ```dart
-  /// "Muestra el botón flotante «Empezar a comprar» en la pantalla de listas. Si se desactiva, pasa al menú."
-  /// ```
-  String get startShoppingButtonBody =>
-      """Muestra el botón flotante «Empezar a comprar» en la pantalla de listas. Si se desactiva, pasa al menú.""";
 
   /// ```dart
   /// "Estilo del menú de lista"
@@ -1972,6 +2000,31 @@ class SettingsMessagesEs extends SettingsMessages {
       """Vincula un reloj Wear OS e inicia sesión en él""";
   DiagnosticsSettingsMessagesEs get diagnostics =>
       DiagnosticsSettingsMessagesEs(this);
+}
+
+class NavButtonNamesSettingsMessagesEs extends NavButtonNamesSettingsMessages {
+  final SettingsMessagesEs _parent;
+  const NavButtonNamesSettingsMessagesEs(this._parent) : super(_parent);
+
+  /// ```dart
+  /// "Buscar"
+  /// ```
+  String get search => """Buscar""";
+
+  /// ```dart
+  /// "Nada"
+  /// ```
+  String get none => """Nada""";
+
+  /// ```dart
+  /// "Nueva nota"
+  /// ```
+  String get addNote => """Nueva nota""";
+
+  /// ```dart
+  /// "Añadir foto"
+  /// ```
+  String get addPhoto => """Añadir foto""";
 }
 
 class ItemTapActionNamesSettingsMessagesEs
@@ -9968,6 +10021,7 @@ Map<String, String> get messagesEsMap => {
   """common.selectAll""": """Seleccionar todo""",
   """common.clearSelection""": """Borrar selección""",
   """common.select""": """Seleccionar""",
+  """common.search""": """Buscar""",
   """common.clear""": """Borrar""",
   """common.more""": """Más""",
   """common.sort""": """Ordenar""",
@@ -10188,6 +10242,7 @@ Contraseña: pantry-rocks""",
   """onboarding.dev.forceAllFeatures""": """Forzar todas las funciones""",
   """onboarding.dev.sendTestNotification""":
       """Enviar notificación de prueba""",
+  """onboarding.dev.pretendTouch""": """Simular pantalla táctil""",
   """notificationsIntro.title""": """Mantente al día""",
   """notificationsIntro.body""":
       """Pantry puede notificarte cuando los miembros del hogar agreguen artículos a las listas, suban fotos o dejen notas. Las notificaciones se obtienen de tu propio servidor Nextcloud — nada pasa por Google ni terceros.""",
@@ -10222,6 +10277,17 @@ Contraseña: pantry-rocks""",
   """settings.interfaceItemActionsSection""": """Acciones de elementos""",
   """settings.interfaceAddingSection""": """Añadir elementos""",
   """settings.interfaceNotesSection""": """Notas""",
+  """settings.interfacePhotosSection""": """Fotos""",
+  """settings.mainButton""": """Botón principal""",
+  """settings.mainButtonBody""":
+      """El botón grande de la parte inferior de la pantalla.""",
+  """settings.sideButton""": """Botón lateral""",
+  """settings.sideButtonBody""":
+      """El botón pequeño de encima, al alcance del pulgar.""",
+  """settings.navButtonNames.search""": """Buscar""",
+  """settings.navButtonNames.none""": """Nada""",
+  """settings.navButtonNames.addNote""": """Nueva nota""",
+  """settings.navButtonNames.addPhoto""": """Añadir foto""",
   """settings.interfaceBarcodeSection""": """Escaneo de códigos de barras""",
   """settings.interfaceShoppingSection""": """Compras""",
   """settings.defaultItemTapAction""": """Acción al tocar un elemento""",
@@ -10268,9 +10334,6 @@ Contraseña: pantry-rocks""",
   """settings.itemActions""": """Acciones de elementos""",
   """settings.itemActionsBody""":
       """Muestra acciones rápidas en cada elemento. Si se desactiva, las acciones pasan a un botón de menú en cada elemento.""",
-  """settings.startShoppingButton""": """Botón «Empezar a comprar»""",
-  """settings.startShoppingButtonBody""":
-      """Muestra el botón flotante «Empezar a comprar» en la pantalla de listas. Si se desactiva, pasa al menú.""",
   """settings.listMenuStyle""": """Estilo del menú de lista""",
   """settings.listMenuStyleBody""":
       """Cómo muestra el menú de lista sus acciones: una cuadrícula de categorías o una lista con todas las acciones.""",
