@@ -14,6 +14,8 @@ import 'package:pantry_core/utils/note_sort.dart';
 import 'package:pantry/widgets/note_selection_actions.dart';
 import 'package:pantry/widgets/note_tile.dart';
 import 'package:pantry/widgets/overflow_menu.dart';
+import 'package:pantry/widgets/search_field.dart';
+import 'package:pantry/widgets/search_highlight.dart';
 import 'package:pantry/views/home/home_app_bar_spec.dart';
 import 'package:pantry/views/home/home_floating_nav.dart';
 import 'package:provider/provider.dart';
@@ -310,7 +312,13 @@ class _NotesWallBody extends StatelessWidget {
           children: [
             Column(
               children: [
-                if (inTrash) _TrashBanner(controller: controller),
+                if (inTrash)
+                  _TrashBanner(controller: controller)
+                else
+                  Padding(
+                    padding: const EdgeInsetsDirectional.fromSTEB(12, 8, 12, 0),
+                    child: SearchField(onChanged: controller.setSearch),
+                  ),
                 Expanded(
                   child: RefreshIndicator(
                     onRefresh: inTrash
@@ -321,9 +329,12 @@ class _NotesWallBody extends StatelessWidget {
                             controller: controller,
                             scrollController: scrollController,
                           )
-                        : _NotesGrid(
-                            controller: controller,
-                            scrollController: scrollController,
+                        : SearchHighlightScope(
+                            query: controller.search,
+                            child: _NotesGrid(
+                              controller: controller,
+                              scrollController: scrollController,
+                            ),
                           ),
                   ),
                 ),
@@ -350,7 +361,7 @@ class _NotesGrid extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final notes = controller.notes;
+    final notes = controller.visibleNotes;
 
     if (notes.isEmpty) {
       return ListView(
@@ -358,7 +369,13 @@ class _NotesGrid extends StatelessWidget {
         physics: const AlwaysScrollableScrollPhysics(),
         children: [
           const SizedBox(height: 100),
-          Center(child: Text(m.notesWall.noNotes)),
+          Center(
+            child: Text(
+              controller.notes.isEmpty
+                  ? m.notesWall.noNotes
+                  : m.common.noSearchResults,
+            ),
+          ),
         ],
       );
     }

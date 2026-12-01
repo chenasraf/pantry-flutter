@@ -14,6 +14,7 @@ common:
   closeDialog: Fertig
   dismiss: Ausblenden
   remove: "Entfernen"
+  noSearchResults: Nichts passt zu deiner Suche.
   clear: Leeren
   more: Mehr
   sort: Sortieren
@@ -1381,6 +1382,7 @@ notesWall:
     custom: Benutzerdefiniert
 
 photoBoard:
+  searchEverywhere: Überall suchen
   noPhotos: Noch keine Fotos.
   failedToLoad: Fotos konnten nicht geladen werden.
   uploadFailed: Foto konnte nicht hochgeladen werden.

@@ -14,6 +14,7 @@ common:
   closeDialog: סיום
   dismiss: סגור
   remove: הסר
+  noSearchResults: אין תוצאות לחיפוש.
   clear: נקה
   more: עוד
   sort: מיון
@@ -1381,6 +1382,7 @@ notesWall:
     custom: מותאם אישית
 
 photoBoard:
+  searchEverywhere: חפש בכל מקום
   noPhotos: אין תמונות עדיין.
   failedToLoad: טעינת התמונות נכשלה.
   uploadFailed: העלאת התמונה נכשלה.

@@ -14,6 +14,7 @@ common:
   closeDialog: "Terminé"
   dismiss: Masquer
   remove: Retirer
+  noSearchResults: Rien ne correspond à votre recherche.
   clear: Effacer
   more: Plus
   sort: Trier
@@ -1381,6 +1382,7 @@ notesWall:
     custom: "Personnalisé"
 
 photoBoard:
+  searchEverywhere: Rechercher partout
   noPhotos: Aucune photo pour le moment.
   failedToLoad: Impossible de charger les photos.
   uploadFailed: "Impossible de télécharger la photo."

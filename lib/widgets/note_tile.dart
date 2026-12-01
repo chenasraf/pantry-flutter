@@ -16,6 +16,7 @@ import 'package:pantry/views/notes/note_form_view.dart';
 import 'package:pantry/views/notes/notes_controller.dart';
 import 'package:pantry/widgets/context_menu_region.dart';
 import 'package:pantry/widgets/note_sync.dart';
+import 'package:pantry/widgets/search_highlight.dart';
 
 /// The ground a note is drawn on and the ink that reads over it.
 ///
@@ -74,7 +75,7 @@ class NoteTile extends StatelessWidget {
 
     // Reordering notes is governed by canUpdateNotes; without it the card is
     // not draggable.
-    if (!controller.permissions.canUpdateNotes) {
+    if (!controller.permissions.canUpdateNotes || !controller.canReorder) {
       return tappableCard;
     }
 
@@ -134,7 +135,7 @@ class NoteTile extends StatelessWidget {
                 Expanded(
                   child: Directionality(
                     textDirection: titleDir,
-                    child: Text(
+                    child: HighlightedText(
                       note.title,
                       style: theme.textTheme.titleSmall?.copyWith(
                         color: textColor,

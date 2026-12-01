@@ -174,6 +174,11 @@ class CommonMessagesHe extends CommonMessages {
   String get remove => """הסר""";
 
   /// ```dart
+  /// "אין תוצאות לחיפוש."
+  /// ```
+  String get noSearchResults => """אין תוצאות לחיפוש.""";
+
+  /// ```dart
   /// "נקה"
   /// ```
   String get clear => """נקה""";
@@ -7242,6 +7247,11 @@ class PhotoBoardMessagesHe extends PhotoBoardMessages {
   const PhotoBoardMessagesHe(this._parent) : super(_parent);
 
   /// ```dart
+  /// "חפש בכל מקום"
+  /// ```
+  String get searchEverywhere => """חפש בכל מקום""";
+
+  /// ```dart
   /// "אין תמונות עדיין."
   /// ```
   String get noPhotos => """אין תמונות עדיין.""";
@@ -9831,6 +9841,7 @@ Map<String, String> get messagesHeMap => {
   """common.closeDialog""": """סיום""",
   """common.dismiss""": """סגור""",
   """common.remove""": """הסר""",
+  """common.noSearchResults""": """אין תוצאות לחיפוש.""",
   """common.clear""": """נקה""",
   """common.more""": """עוד""",
   """common.sort""": """מיון""",
@@ -11129,6 +11140,7 @@ Map<String, String> get messagesHeMap => {
   """notesWall.sort.titleAZ""": """כותרת א–ת""",
   """notesWall.sort.titleZA""": """כותרת ת–א""",
   """notesWall.sort.custom""": """מותאם אישית""",
+  """photoBoard.searchEverywhere""": """חפש בכל מקום""",
   """photoBoard.noPhotos""": """אין תמונות עדיין.""",
   """photoBoard.failedToLoad""": """טעינת התמונות נכשלה.""",
   """photoBoard.uploadFailed""": """העלאת התמונה נכשלה.""",

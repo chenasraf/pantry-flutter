@@ -11,6 +11,7 @@ import 'package:pantry/views/photos/photo_board_controller.dart';
 import 'package:pantry/views/photos/photo_detail_view.dart';
 import 'package:pantry_core/widgets/avif_image.dart';
 import 'package:pantry/widgets/context_menu_region.dart';
+import 'package:pantry/widgets/search_highlight.dart';
 import 'package:pantry/widgets/tile_menu_button.dart';
 
 class PhotoTile extends StatelessWidget {
@@ -18,11 +19,15 @@ class PhotoTile extends StatelessWidget {
   final int houseId;
   final PhotoBoardController controller;
 
+  /// Names the photo's folder on the tile, for results drawn from several.
+  final String? folderName;
+
   const PhotoTile({
     super.key,
     required this.photo,
     required this.houseId,
     required this.controller,
+    this.folderName,
   });
 
   @override
@@ -69,7 +74,7 @@ class PhotoTile extends StatelessWidget {
                         ],
                       ),
                     ),
-                    child: Text(
+                    child: HighlightedText(
                       photo.caption!,
                       style: theme.textTheme.bodySmall?.copyWith(
                         color: Colors.white,
@@ -159,6 +164,16 @@ class PhotoTile extends StatelessWidget {
                 child: const Icon(Icons.broken_image_outlined, size: 32),
               ),
             ),
+            if (folderName case final name?)
+              PositionedDirectional(
+                top: 4,
+                start: 4,
+                end: hasMenu ? 32 : 4,
+                child: Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: _FolderBadge(name: name),
+                ),
+              ),
             if (hasMenu)
               Positioned(
                 top: 2,
@@ -185,7 +200,7 @@ class PhotoTile extends StatelessWidget {
                       colors: [Colors.black.withAlpha(180), Colors.transparent],
                     ),
                   ),
-                  child: Text(
+                  child: HighlightedText(
                     photo.caption!,
                     style: theme.textTheme.bodySmall?.copyWith(
                       color: Colors.white,
@@ -330,5 +345,39 @@ class PhotoTile extends StatelessWidget {
         }
       }
     });
+  }
+}
+
+class _FolderBadge extends StatelessWidget {
+  final String name;
+
+  const _FolderBadge({required this.name});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsetsDirectional.fromSTEB(4, 2, 6, 2),
+      decoration: BoxDecoration(
+        color: Colors.black.withAlpha(150),
+        borderRadius: BorderRadius.circular(6),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const Icon(Icons.folder_outlined, size: 12, color: Colors.white),
+          const SizedBox(width: 3),
+          Flexible(
+            child: HighlightedText(
+              name,
+              style: Theme.of(
+                context,
+              ).textTheme.labelSmall?.copyWith(color: Colors.white),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
+        ],
+      ),
+    );
   }
 }

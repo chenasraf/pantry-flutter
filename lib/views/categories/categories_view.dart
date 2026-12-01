@@ -13,9 +13,12 @@ import 'package:pantry_core/sync/sync_op.dart';
 import 'package:pantry_core/utils/category_icons.dart';
 import 'package:pantry_core/utils/list_kind_strings.dart';
 import 'package:pantry/utils/item_modal_route.dart';
+import 'package:pantry_core/utils/search_match.dart';
 import 'package:pantry/utils/form_factor.dart';
 import 'package:pantry/views/categories/category_form_view.dart';
 import 'package:pantry/views/categories/store_category_order_view.dart';
+import 'package:pantry/widgets/search_field.dart';
+import 'package:pantry/widgets/search_highlight.dart';
 import 'package:pantry/widgets/sync_status.dart';
 
 class CategoriesView extends StatefulWidget {
@@ -54,6 +57,15 @@ class _CategoriesViewState extends State<CategoriesView> {
             if (c.listId == null || c.listId == widget.listId) c,
         ];
   String _sort = 'custom';
+  SearchQuery _search = SearchQuery('');
+
+  List<Category> get _shownCategories => [
+    for (final c in _visibleCategories)
+      if (_search.matches([c.name])) c,
+  ];
+
+  /// Dragging renumbers the whole set, which a filtered list doesn't show.
+  bool get _reorderable => _sort == 'custom' && _search.isEmpty;
   bool _isLoading = true;
   String? _error;
 
@@ -411,37 +423,46 @@ class _CategoriesViewState extends State<CategoriesView> {
         onPressed: _create,
         child: const Icon(Icons.add),
       ),
-      body: _isLoading
-          ? const Center(child: CircularProgressIndicator())
-          : _error != null
-          ? Center(
-              child: Padding(
-                padding: const EdgeInsets.all(32),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text(_error!, textAlign: TextAlign.center),
-                    const SizedBox(height: 16),
-                    FilledButton(onPressed: _load, child: Text(m.common.retry)),
-                  ],
+      body: SearchableBody(
+        query: _search,
+        onSearch: (q) => setState(() => _search = q),
+        child: _isLoading
+            ? const Center(child: CircularProgressIndicator())
+            : _error != null
+            ? Center(
+                child: Padding(
+                  padding: const EdgeInsets.all(32),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(_error!, textAlign: TextAlign.center),
+                      const SizedBox(height: 16),
+                      FilledButton(
+                        onPressed: _load,
+                        child: Text(m.common.retry),
+                      ),
+                    ],
+                  ),
                 ),
+              )
+            : _visibleCategories.isEmpty
+            ? Center(child: Text(m.categories.noCategories))
+            : _shownCategories.isEmpty
+            ? Center(child: Text(m.common.noSearchResults))
+            : RefreshIndicator(
+                onRefresh: _load,
+                child: _scopingEnabled
+                    ? _buildGroupedList(theme)
+                    : _buildFlatList(theme),
               ),
-            )
-          : _visibleCategories.isEmpty
-          ? Center(child: Text(m.categories.noCategories))
-          : RefreshIndicator(
-              onRefresh: _load,
-              child: _scopingEnabled
-                  ? _buildGroupedList(theme)
-                  : _buildFlatList(theme),
-            ),
+      ),
     );
   }
 
   /// Flat, ungrouped list — used on servers without `category-lists`, where
   /// every category is global.
   Widget _buildFlatList(ThemeData theme) {
-    if (_sort == 'custom') {
+    if (_reorderable) {
       return ReorderableListView.builder(
         padding: const EdgeInsets.only(bottom: 96),
         itemCount: _categories.length,
@@ -450,10 +471,11 @@ class _CategoriesViewState extends State<CategoriesView> {
             _buildTile(theme, _categories[index], dragIndex: index),
       );
     }
+    final shown = _shownCategories;
     return ListView.builder(
       padding: const EdgeInsets.only(bottom: 96),
-      itemCount: _categories.length,
-      itemBuilder: (context, index) => _buildTile(theme, _categories[index]),
+      itemCount: shown.length,
+      itemBuilder: (context, index) => _buildTile(theme, shown[index]),
     );
   }
 
@@ -461,13 +483,13 @@ class _CategoriesViewState extends State<CategoriesView> {
   /// has categories. In custom sort each group is its own reorderable, so drags
   /// stay within a scope.
   Widget _buildGroupedList(ThemeData theme) {
-    final groups = _buildGroups(_visibleCategories);
+    final groups = _buildGroups(_shownCategories);
     return ListView(
       padding: const EdgeInsets.only(bottom: 96),
       children: [
         for (final group in groups) ...[
           _buildSectionHeader(theme, group.title),
-          if (_sort == 'custom')
+          if (_reorderable)
             ReorderableListView.builder(
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
@@ -508,7 +530,7 @@ class _CategoriesViewState extends State<CategoriesView> {
         backgroundColor: color.withAlpha(40),
         child: Icon(categoryIcon(cat.icon), color: color),
       ),
-      title: Text(cat.name),
+      title: HighlightedText(cat.name),
       trailing: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -520,7 +542,7 @@ class _CategoriesViewState extends State<CategoriesView> {
             icon: const Icon(Icons.delete, size: 20),
             onPressed: () => _delete(cat),
           ),
-          if (_sort == 'custom' && dragIndex != null)
+          if (_reorderable && dragIndex != null)
             ReorderableDragStartListener(
               index: dragIndex,
               child: Icon(

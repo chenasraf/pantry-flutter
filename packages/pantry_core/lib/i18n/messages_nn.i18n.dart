@@ -174,6 +174,11 @@ class CommonMessagesNn extends CommonMessages {
   String get remove => """Fjern""";
 
   /// ```dart
+  /// "Ingenting passar med søket."
+  /// ```
+  String get noSearchResults => """Ingenting passar med søket.""";
+
+  /// ```dart
   /// "Tøm"
   /// ```
   String get clear => """Tøm""";
@@ -7265,6 +7270,11 @@ class PhotoBoardMessagesNn extends PhotoBoardMessages {
   const PhotoBoardMessagesNn(this._parent) : super(_parent);
 
   /// ```dart
+  /// "Søk overalt"
+  /// ```
+  String get searchEverywhere => """Søk overalt""";
+
+  /// ```dart
   /// "Ingen bilete enno."
   /// ```
   String get noPhotos => """Ingen bilete enno.""";
@@ -9874,6 +9884,7 @@ Map<String, String> get messagesNnMap => {
   """common.closeDialog""": """Ferdig""",
   """common.dismiss""": """Lukk""",
   """common.remove""": """Fjern""",
+  """common.noSearchResults""": """Ingenting passar med søket.""",
   """common.clear""": """Tøm""",
   """common.more""": """Meir""",
   """common.sort""": """Sorter""",
@@ -11216,6 +11227,7 @@ Passord: pantry""",
   """notesWall.sort.titleAZ""": """Tittel A-Z""",
   """notesWall.sort.titleZA""": """Tittel Z-A""",
   """notesWall.sort.custom""": """Sjølvvald""",
+  """photoBoard.searchEverywhere""": """Søk overalt""",
   """photoBoard.noPhotos""": """Ingen bilete enno.""",
   """photoBoard.failedToLoad""": """Klarte ikkje laste bilete.""",
   """photoBoard.uploadFailed""": """Klarte ikkje laste opp bilete.""",

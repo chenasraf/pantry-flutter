@@ -14,6 +14,7 @@ import 'package:pantry_core/sync/sync_manager.dart';
 import 'package:pantry_core/sync/sync_op.dart';
 import 'package:pantry/views/categories/categories_view.dart';
 import 'package:pantry/views/categories/category_form_view.dart';
+import 'package:pantry/widgets/search_highlight.dart';
 
 /// Opened from a list, the manager shows that list's categories and the
 /// globals — but a reorder still renumbers every category in the house, or the
@@ -213,7 +214,7 @@ void main() {
         matching: find.byType(ListTile),
       ),
     ))
-      ((tile.title as Text).data)!,
+      (tile.title as HighlightedText).text,
   ];
 
   testWidgets('repeated reorders each build on the last', (tester) async {
@@ -268,7 +269,15 @@ void main() {
 
       await tester.tap(find.byType(FloatingActionButton));
       await tester.pumpAndSettle();
-      await tester.enterText(find.byType(TextField).first, 'Bakery');
+      await tester.enterText(
+        find
+            .descendant(
+              of: find.byType(CategoryFormView),
+              matching: find.byType(TextField),
+            )
+            .first,
+        'Bakery',
+      );
       await tester.tap(find.widgetWithText(InkWell, 'Save'));
       await tester.pumpAndSettle();
 

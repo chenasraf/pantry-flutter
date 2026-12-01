@@ -19,11 +19,14 @@ import 'package:pantry/utils/form_factor.dart';
 import 'package:pantry_core/utils/text_direction.dart';
 import 'package:pantry/theme/app_theme.dart';
 import 'package:pantry/utils/app_toast.dart';
+import 'package:pantry_core/utils/search_match.dart';
 import 'package:pantry/views/shopping/delete_trip_dialog.dart';
 import 'package:pantry/views/shopping/shopping_review_view.dart';
 import 'package:pantry/views/shopping/undo_trip_dialog.dart';
 import 'package:pantry/widgets/context_menu_region.dart';
 import 'package:pantry/widgets/member_avatar.dart';
+import 'package:pantry/widgets/search_field.dart';
+import 'package:pantry/widgets/search_highlight.dart';
 
 /// List of closed trips. A Mine/House scope toggle selects which trips are
 /// shown; tapping a row opens its per-store summary, which the shopper who
@@ -58,6 +61,39 @@ class _ShoppingHistoryViewState extends State<ShoppingHistoryView> {
   final List<ShoppingHistoryRow> _rows = [];
   Map<int, Store> _stores = {};
   Map<String, String> _memberNames = {};
+
+  SearchQuery _search = SearchQuery('');
+
+  /// Trips the search finds by store or by who shopped. Item names aren't on
+  /// a history row, so they can't be matched here.
+  List<ShoppingHistoryRow> get _shownRows => _search.isEmpty
+      ? _rows
+      : [
+          for (final r in _rows)
+            if (_search.matches([
+              ...r.stores,
+              for (final id in {r.userId, ...r.memberIds}) _memberNames[id],
+            ]))
+              r,
+        ];
+
+  /// History arrives a page at a time, and a search has to see every trip,
+  /// so it keeps loading pages until there are none left.
+  void _setSearch(SearchQuery query) {
+    setState(() => _search = query);
+    if (query.isNotEmpty) unawaited(_loadAllPages());
+  }
+
+  /// Loads the next page while a search is on. Each page that lands asks for
+  /// the next, so a load already in flight, or a reload for a new scope,
+  /// carries the search through to the end too.
+  Future<void> _loadAllPages() async {
+    if (!mounted || _search.isEmpty || !_hasMore || _loading || _loadingMore) {
+      return;
+    }
+    setState(() => _loadingMore = true);
+    await _fetch();
+  }
 
   bool _loading = true;
   bool _loadingMore = false;
@@ -130,6 +166,7 @@ class _ShoppingHistoryViewState extends State<ShoppingHistoryView> {
         _loading = false;
         _loadingMore = false;
       });
+      unawaited(_loadAllPages());
     } catch (_) {
       if (!mounted) return;
       setState(() {
@@ -299,7 +336,13 @@ class _ShoppingHistoryViewState extends State<ShoppingHistoryView> {
               onSelectionChanged: (s) => _setScope(s.first),
             ),
           ),
-          Expanded(child: _buildBody()),
+          Padding(
+            padding: const EdgeInsetsDirectional.fromSTEB(12, 0, 12, 4),
+            child: SearchField(onChanged: _setSearch),
+          ),
+          Expanded(
+            child: SearchHighlightScope(query: _search, child: _buildBody()),
+          ),
         ],
       ),
     );
@@ -326,17 +369,23 @@ class _ShoppingHistoryViewState extends State<ShoppingHistoryView> {
         ),
       );
     }
+    final rows = _shownRows;
+    final searching = _search.isNotEmpty;
+    if (rows.isEmpty && searching && !_hasMore) {
+      return Center(child: Text(m.common.noSearchResults));
+    }
     return RefreshIndicator(
       onRefresh: _reload,
       child: ListView.builder(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-        itemCount: _rows.length + (_hasMore ? 1 : 0),
+        itemCount: rows.length + (_hasMore ? 1 : 0),
         itemBuilder: (context, index) {
-          if (index >= _rows.length) {
+          if (index >= rows.length) {
             return Padding(
               padding: const EdgeInsets.all(12),
               child: Center(
-                child: _loadingMore
+                // A search loads the rest by itself.
+                child: _loadingMore || searching
                     ? const CircularProgressIndicator()
                     : OutlinedButton(
                         onPressed: _loadMore,
@@ -345,7 +394,7 @@ class _ShoppingHistoryViewState extends State<ShoppingHistoryView> {
               ),
             );
           }
-          final row = _rows[index];
+          final row = rows[index];
           final canDelete = _canDelete(row);
           final card = _HistoryCard(
             row: row,
@@ -640,7 +689,7 @@ class _StorePath extends StatelessWidget {
               size: 16,
               color: theme.colorScheme.onSurfaceVariant,
             ),
-          Text(
+          HighlightedText(
             stores[i],
             textDirection: detectTextDirection(stores[i]),
             style: theme.textTheme.titleSmall,

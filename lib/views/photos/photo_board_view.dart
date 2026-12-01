@@ -19,6 +19,8 @@ import 'package:pantry/views/home/home_app_bar_spec.dart';
 import 'package:pantry/views/home/home_floating_nav.dart';
 import 'package:pantry/widgets/photo_selection_actions.dart';
 import 'package:pantry/widgets/photo_tile.dart';
+import 'package:pantry/widgets/search_field.dart';
+import 'package:pantry/widgets/search_highlight.dart';
 import 'package:pantry/widgets/overflow_menu.dart';
 import 'package:pantry/widgets/upload_tile.dart';
 import 'package:provider/provider.dart';
@@ -315,7 +317,13 @@ class _PhotoBoardBody extends StatelessWidget {
           children: [
             Column(
               children: [
-                if (inTrash) _TrashBanner(controller: controller),
+                if (inTrash)
+                  _TrashBanner(controller: controller)
+                else
+                  Padding(
+                    padding: const EdgeInsetsDirectional.fromSTEB(12, 8, 12, 0),
+                    child: SearchField(onChanged: controller.setSearch),
+                  ),
                 Expanded(
                   child: RefreshIndicator(
                     onRefresh: inTrash
@@ -326,9 +334,12 @@ class _PhotoBoardBody extends StatelessWidget {
                             controller: controller,
                             scrollController: scrollController,
                           )
-                        : _PhotoGrid(
-                            controller: controller,
-                            scrollController: scrollController,
+                        : SearchHighlightScope(
+                            query: controller.search,
+                            child: _PhotoGrid(
+                              controller: controller,
+                              scrollController: scrollController,
+                            ),
                           ),
                   ),
                 ),
@@ -607,13 +618,34 @@ class _PhotoGrid extends StatelessWidget {
     // An upload in flight, waiting on the queue, or failed is the only thing on
     // an otherwise empty board — telling the user there are no photos while
     // their photo sits right there is how it reads as lost.
+    final searching = controller.search.isNotEmpty;
+    // Inside a folder, a search that comes up short can look through the
+    // whole board instead.
+    final everywhere = searching && controller.currentFolderId != null
+        ? Padding(
+            padding: const EdgeInsets.all(12),
+            child: Center(
+              child: TextButton.icon(
+                onPressed: controller.exitFolder,
+                icon: const Icon(Icons.travel_explore),
+                label: Text(m.photoBoard.searchEverywhere),
+              ),
+            ),
+          )
+        : null;
+
     if (folders.isEmpty && photos.isEmpty && activeUploads.isEmpty) {
       return ListView(
         controller: scrollController,
         physics: const AlwaysScrollableScrollPhysics(),
         children: [
           const SizedBox(height: 100),
-          Center(child: Text(m.photoBoard.noPhotos)),
+          Center(
+            child: Text(
+              searching ? m.common.noSearchResults : m.photoBoard.noPhotos,
+            ),
+          ),
+          ?everywhere,
         ],
       );
     }
@@ -642,45 +674,61 @@ class _PhotoGrid extends StatelessWidget {
       }
     }
 
-    return GridView.builder(
+    final bottom = 16 + MediaQuery.paddingOf(context).bottom;
+    return CustomScrollView(
       controller: scrollController,
       physics: const AlwaysScrollableScrollPhysics(),
-      // Trailing room for the floating nav the grid scrolls under.
-      padding: EdgeInsets.fromLTRB(
-        8,
-        8,
-        8,
-        16 + MediaQuery.paddingOf(context).bottom,
-      ),
-      gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
-        maxCrossAxisExtent: 180,
-        mainAxisSpacing: 8,
-        crossAxisSpacing: 8,
-      ),
-      itemCount: items.length,
-      itemBuilder: (context, index) {
-        final item = items[index];
-        if (item.folder != null) {
-          return FolderTile(
-            folder: item.folder!,
-            photoCount: controller.folderPhotoCount(item.folder!.id),
-            previewPhotos: controller.folderPreviewPhotos(item.folder!.id),
-            houseId: controller.houseId,
-            controller: controller,
-          );
-        }
-        if (item.isPlaceholder) {
-          return Container(decoration: AppSurfaces.of(context).dropTarget());
-        }
-        if (item.upload != null) {
-          return UploadTile(task: item.upload!, controller: controller);
-        }
-        return PhotoTile(
-          photo: item.photo!,
-          houseId: controller.houseId,
-          controller: controller,
-        );
-      },
+      slivers: [
+        SliverPadding(
+          // Trailing room for the floating nav the grid scrolls under.
+          padding: EdgeInsets.fromLTRB(
+            8,
+            8,
+            8,
+            everywhere == null ? bottom : 0,
+          ),
+          sliver: SliverGrid.builder(
+            gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+              maxCrossAxisExtent: 180,
+              mainAxisSpacing: 8,
+              crossAxisSpacing: 8,
+            ),
+            itemCount: items.length,
+            itemBuilder: (context, index) => _tile(context, items[index]),
+          ),
+        ),
+        if (everywhere != null)
+          SliverPadding(
+            padding: EdgeInsets.only(bottom: bottom),
+            sliver: SliverToBoxAdapter(child: everywhere),
+          ),
+      ],
+    );
+  }
+
+  Widget _tile(BuildContext context, _GridItem item) {
+    if (item.folder != null) {
+      return FolderTile(
+        folder: item.folder!,
+        photoCount: controller.folderPhotoCount(item.folder!.id),
+        previewPhotos: controller.folderPreviewPhotos(item.folder!.id),
+        houseId: controller.houseId,
+        controller: controller,
+      );
+    }
+    if (item.isPlaceholder) {
+      return Container(decoration: AppSurfaces.of(context).dropTarget());
+    }
+    if (item.upload != null) {
+      return UploadTile(task: item.upload!, controller: controller);
+    }
+    return PhotoTile(
+      photo: item.photo!,
+      houseId: controller.houseId,
+      controller: controller,
+      folderName: controller.searchingEverywhere
+          ? controller.folderName(item.photo!.folderId)
+          : null,
     );
   }
 }

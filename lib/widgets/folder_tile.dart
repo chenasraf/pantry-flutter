@@ -9,6 +9,7 @@ import 'package:pantry/views/photos/photo_board_controller.dart';
 import 'package:pantry_core/widgets/avif_image.dart';
 import 'package:pantry/widgets/context_menu_region.dart';
 import 'package:pantry/widgets/tile_menu_button.dart';
+import 'package:pantry/widgets/search_highlight.dart';
 
 class FolderTile extends StatelessWidget {
   final PhotoFolder folder;
@@ -114,7 +115,7 @@ class FolderTile extends StatelessWidget {
                         ],
                       ),
                     ),
-                    child: Text(
+                    child: HighlightedText(
                       folder.name,
                       style: theme.textTheme.bodySmall?.copyWith(
                         color: Colors.white,

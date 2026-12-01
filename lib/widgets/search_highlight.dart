@@ -28,6 +28,7 @@ class HighlightedText extends StatelessWidget {
   final int? maxLines;
   final TextOverflow? overflow;
   final TextDirection? textDirection;
+  final TextAlign? textAlign;
 
   const HighlightedText(
     this.text, {
@@ -36,6 +37,7 @@ class HighlightedText extends StatelessWidget {
     this.maxLines,
     this.overflow,
     this.textDirection,
+    this.textAlign,
   });
 
   @override
@@ -48,6 +50,7 @@ class HighlightedText extends StatelessWidget {
         maxLines: maxLines,
         overflow: overflow,
         textDirection: textDirection,
+        textAlign: textAlign,
       );
     }
     final cs = Theme.of(context).colorScheme;
@@ -69,6 +72,7 @@ class HighlightedText extends StatelessWidget {
       maxLines: maxLines,
       overflow: overflow,
       textDirection: textDirection,
+      textAlign: textAlign,
     );
   }
 }

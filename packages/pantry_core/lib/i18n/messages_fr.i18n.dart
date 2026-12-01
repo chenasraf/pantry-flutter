@@ -174,6 +174,11 @@ class CommonMessagesFr extends CommonMessages {
   String get remove => """Retirer""";
 
   /// ```dart
+  /// "Rien ne correspond à votre recherche."
+  /// ```
+  String get noSearchResults => """Rien ne correspond à votre recherche.""";
+
+  /// ```dart
   /// "Effacer"
   /// ```
   String get clear => """Effacer""";
@@ -7319,6 +7324,11 @@ class PhotoBoardMessagesFr extends PhotoBoardMessages {
   const PhotoBoardMessagesFr(this._parent) : super(_parent);
 
   /// ```dart
+  /// "Rechercher partout"
+  /// ```
+  String get searchEverywhere => """Rechercher partout""";
+
+  /// ```dart
   /// "Aucune photo pour le moment."
   /// ```
   String get noPhotos => """Aucune photo pour le moment.""";
@@ -9942,6 +9952,7 @@ Map<String, String> get messagesFrMap => {
   """common.closeDialog""": """Terminé""",
   """common.dismiss""": """Masquer""",
   """common.remove""": """Retirer""",
+  """common.noSearchResults""": """Rien ne correspond à votre recherche.""",
   """common.clear""": """Effacer""",
   """common.more""": """Plus""",
   """common.sort""": """Trier""",
@@ -11341,6 +11352,7 @@ Mot de passe : pantry-rocks""",
   """notesWall.sort.titleAZ""": """Titre A–Z""",
   """notesWall.sort.titleZA""": """Titre Z–A""",
   """notesWall.sort.custom""": """Personnalisé""",
+  """photoBoard.searchEverywhere""": """Rechercher partout""",
   """photoBoard.noPhotos""": """Aucune photo pour le moment.""",
   """photoBoard.failedToLoad""": """Impossible de charger les photos.""",
   """photoBoard.uploadFailed""": """Impossible de télécharger la photo.""",

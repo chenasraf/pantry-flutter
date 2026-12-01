@@ -173,6 +173,11 @@ class CommonMessages {
   String get remove => """Remove""";
 
   /// ```dart
+  /// "Nothing matches your search."
+  /// ```
+  String get noSearchResults => """Nothing matches your search.""";
+
+  /// ```dart
   /// "Clear"
   /// ```
   String get clear => """Clear""";
@@ -7235,6 +7240,11 @@ class PhotoBoardMessages {
   const PhotoBoardMessages(this._parent);
 
   /// ```dart
+  /// "Search everywhere"
+  /// ```
+  String get searchEverywhere => """Search everywhere""";
+
+  /// ```dart
   /// "No photos yet."
   /// ```
   String get noPhotos => """No photos yet.""";
@@ -9839,6 +9849,7 @@ Map<String, String> get messagesMap => {
   """common.closeDialog""": """Done""",
   """common.dismiss""": """Dismiss""",
   """common.remove""": """Remove""",
+  """common.noSearchResults""": """Nothing matches your search.""",
   """common.clear""": """Clear""",
   """common.more""": """More""",
   """common.sort""": """Sort""",
@@ -11154,6 +11165,7 @@ Password: pantry-rocks""",
   """notesWall.sort.titleAZ""": """Title A–Z""",
   """notesWall.sort.titleZA""": """Title Z–A""",
   """notesWall.sort.custom""": """Custom""",
+  """photoBoard.searchEverywhere""": """Search everywhere""",
   """photoBoard.noPhotos""": """No photos yet.""",
   """photoBoard.failedToLoad""": """Failed to load photos.""",
   """photoBoard.uploadFailed""": """Failed to upload photo.""",

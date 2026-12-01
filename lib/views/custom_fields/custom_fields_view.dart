@@ -16,6 +16,9 @@ import 'package:pantry_core/utils/text_direction.dart';
 import 'package:pantry/theme/app_theme.dart';
 import 'package:pantry/views/custom_fields/custom_field_drafts.dart';
 import 'package:pantry/views/custom_fields/custom_field_editor.dart';
+import 'package:pantry/widgets/search_field.dart';
+import 'package:pantry/widgets/search_highlight.dart';
+import 'package:pantry_core/utils/search_match.dart';
 
 /// The unified custom-fields manager: field definitions grouped by scope,
 /// each editable inline (accordion). Reachable from a list's manage menu,
@@ -51,7 +54,10 @@ class _CustomFieldsViewState extends State<CustomFieldsView> {
 
   /// Fields can be dragged to reorder only while nothing is being edited — the
   /// row header doubles as the expand toggle, and an expanded editor is tall.
-  bool get _canReorder => _expandedId == null && !_creating;
+  /// A search hides fields, and the order of the hidden ones can't be shown.
+  bool get _canReorder => _expandedId == null && !_creating && _search.isEmpty;
+
+  SearchQuery _search = SearchQuery('');
 
   @override
   void initState() {
@@ -136,14 +142,16 @@ class _CustomFieldsViewState extends State<CustomFieldsView> {
   /// Partition [_fields] into scope groups: the house-wide ("All lists")
   /// section first, then one section per list that has fields, in the lists'
   /// display order. Fields scoped to a list that isn't loaded still get a
-  /// best-effort section so they stay reachable.
-  List<FieldGroup> _buildGroups() {
+  /// best-effort section so they stay reachable. [from] narrows it to some of
+  /// the fields, such as a search's matches.
+  List<FieldGroup> _buildGroups([List<FieldDefinition>? from]) {
+    final source = from ?? _fields;
     final globals = [
-      for (final f in _fields)
+      for (final f in source)
         if (f.listId == null) f,
     ];
     final byList = <int, List<FieldDefinition>>{};
-    for (final f in _fields) {
+    for (final f in source) {
       final lid = f.listId;
       if (lid != null) byList.putIfAbsent(lid, () => []).add(f);
     }
@@ -457,28 +465,38 @@ class _CustomFieldsViewState extends State<CustomFieldsView> {
             ),
         ],
       ),
-      body: _isLoading && _fields.isEmpty
-          ? const Center(child: CircularProgressIndicator())
-          : _error != null
-          ? Center(
-              child: Padding(
-                padding: const EdgeInsets.all(32),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text(_error!, textAlign: TextAlign.center),
-                    const SizedBox(height: 16),
-                    FilledButton(onPressed: _load, child: Text(m.common.retry)),
-                  ],
+      body: SearchableBody(
+        query: _search,
+        onSearch: (q) => setState(() => _search = q),
+        child: _isLoading && _fields.isEmpty
+            ? const Center(child: CircularProgressIndicator())
+            : _error != null
+            ? Center(
+                child: Padding(
+                  padding: const EdgeInsets.all(32),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(_error!, textAlign: TextAlign.center),
+                      const SizedBox(height: 16),
+                      FilledButton(
+                        onPressed: _load,
+                        child: Text(m.common.retry),
+                      ),
+                    ],
+                  ),
                 ),
-              ),
-            )
-          : RefreshIndicator(onRefresh: _load, child: _buildList(theme)),
+              )
+            : RefreshIndicator(onRefresh: _load, child: _buildList(theme)),
+      ),
     );
   }
 
   Widget _buildList(ThemeData theme) {
-    final groups = _buildGroups();
+    final groups = _buildGroups([
+      for (final f in _fields)
+        if (_search.matches([f.name])) f,
+    ]);
     return ListView(
       padding: const EdgeInsets.only(bottom: 32),
       children: [
@@ -486,7 +504,7 @@ class _CustomFieldsViewState extends State<CustomFieldsView> {
           Padding(
             padding: const EdgeInsets.all(24),
             child: Text(
-              m.customFields.empty,
+              _fields.isEmpty ? m.customFields.empty : m.common.noSearchResults,
               textAlign: TextAlign.center,
               style: TextStyle(color: theme.colorScheme.onSurfaceVariant),
             ),
@@ -601,7 +619,7 @@ class _CustomFieldsViewState extends State<CustomFieldsView> {
           title: Row(
             children: [
               Expanded(
-                child: Text(
+                child: HighlightedText(
                   field.name,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,

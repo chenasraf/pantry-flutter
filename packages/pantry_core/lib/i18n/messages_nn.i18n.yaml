@@ -15,6 +15,7 @@ common:
   closeDialog: Ferdig
   dismiss: Lukk
   remove: Fjern
+  noSearchResults: Ingenting passar med søket.
   clear: Tøm
   more: Meir
   sort: Sorter
@@ -1519,6 +1520,7 @@ notesWall:
     titleZA: "Tittel Z-A"
     custom: Sjølvvald
 photoBoard:
+  searchEverywhere: Søk overalt
   noPhotos: Ingen bilete enno.
   failedToLoad: Klarte ikkje laste bilete.
   uploadFailed: Klarte ikkje laste opp bilete.

@@ -11,6 +11,7 @@ import 'package:pantry_core/sync/sync_ids.dart';
 import 'package:pantry_core/sync/sync_manager.dart';
 import 'package:pantry_core/sync/sync_op.dart';
 import 'package:pantry_core/utils/markdown_list.dart';
+import 'package:pantry_core/utils/search_match.dart';
 
 class NotesController extends ChangeNotifier {
   final int houseId;
@@ -44,6 +45,26 @@ class NotesController extends ChangeNotifier {
 
   List<Note> _notes = [];
   List<Note> get notes => _notes;
+
+  SearchQuery _search = SearchQuery('');
+  SearchQuery get search => _search;
+
+  void setSearch(SearchQuery query) {
+    _search = query;
+    notifyListeners();
+  }
+
+  /// The notes the wall shows: those matching the search by title or body,
+  /// checklist lines included, which live in the body.
+  List<Note> get visibleNotes => _search.isEmpty
+      ? _notes
+      : [
+          for (final n in _notes)
+            if (_search.matches([n.title, n.content])) n,
+        ];
+
+  /// Dragging reorders the full wall, which a filtered one doesn't show.
+  bool get canReorder => _search.isEmpty;
 
   String _sortBy = 'custom';
   String get sortBy => _sortBy;

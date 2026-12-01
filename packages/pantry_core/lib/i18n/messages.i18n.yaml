@@ -14,6 +14,7 @@ common:
   closeDialog: Done
   dismiss: Dismiss
   remove: Remove
+  noSearchResults: Nothing matches your search.
   clear: Clear
   more: More
   sort: Sort
@@ -1381,6 +1382,7 @@ notesWall:
     custom: Custom
 
 photoBoard:
+  searchEverywhere: Search everywhere
   noPhotos: No photos yet.
   failedToLoad: Failed to load photos.
   uploadFailed: Failed to upload photo.
