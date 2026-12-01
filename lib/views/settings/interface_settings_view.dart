@@ -6,6 +6,7 @@ import 'package:pantry_core/services/prefs_service.dart';
 import 'package:pantry_core/services/server_version_service.dart';
 import 'package:pantry_core/services/user_prefs_service.dart';
 import 'package:pantry_core/utils/platform_info.dart';
+import 'package:pantry/utils/form_factor.dart';
 import 'package:pantry/services/checklist_widget_service.dart';
 import 'package:pantry/views/settings/chip_visibility_view.dart';
 import 'package:pantry/views/settings/fill_from_item_defaults_tile.dart';
@@ -261,15 +262,15 @@ class InterfaceSettingsView extends StatelessWidget {
       ),
       SwitchListTile(
         secondary: const Icon(Icons.swipe_outlined),
-        // On desktop the actions are pinned in view rather than revealed by a
+        // With a pointer the actions are pinned in view rather than revealed by a
         // swipe, so the swipe-specific wording doesn't apply.
         title: Text(
-          PlatformInfo.isDesktop
+          usesPointer(context)
               ? m.settings.itemActions
               : m.settings.swipeActions,
         ),
         subtitle: Text(
-          PlatformInfo.isDesktop
+          usesPointer(context)
               ? m.settings.itemActionsBody
               : m.settings.swipeActionsBody,
         ),

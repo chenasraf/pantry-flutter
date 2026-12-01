@@ -11,7 +11,7 @@ import 'package:pantry_core/sync/sync_manager.dart';
 import 'package:pantry_core/sync/sync_op.dart';
 import 'package:pantry_core/utils/field_type_icons.dart';
 import 'package:pantry_core/utils/list_kind_strings.dart';
-import 'package:pantry_core/utils/platform_info.dart';
+import 'package:pantry/utils/form_factor.dart';
 import 'package:pantry_core/utils/text_direction.dart';
 import 'package:pantry/theme/app_theme.dart';
 import 'package:pantry/views/custom_fields/custom_field_drafts.dart';
@@ -449,7 +449,7 @@ class _CustomFieldsViewState extends State<CustomFieldsView> {
       appBar: AppBar(
         title: Text(m.customFields.manageTitle),
         actions: [
-          if (PlatformInfo.isDesktop)
+          if (usesPointer(context))
             IconButton(
               icon: const Icon(Icons.refresh),
               tooltip: m.common.refresh,

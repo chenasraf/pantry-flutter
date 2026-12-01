@@ -15,7 +15,7 @@ import 'package:pantry_core/services/store_service.dart';
 import 'package:pantry_core/sync/sync_manager.dart';
 import 'package:pantry_core/sync/sync_op.dart';
 import 'package:pantry_core/utils/date_format.dart';
-import 'package:pantry_core/utils/platform_info.dart';
+import 'package:pantry/utils/form_factor.dart';
 import 'package:pantry_core/utils/text_direction.dart';
 import 'package:pantry/theme/app_theme.dart';
 import 'package:pantry/utils/app_toast.dart';
@@ -354,9 +354,9 @@ class _ShoppingHistoryViewState extends State<ShoppingHistoryView> {
             onDelete: canDelete ? () => _confirmAndDelete(row) : null,
             onUndo: _canUndo(row) ? () => _confirmAndUndo(row) : null,
           );
-          // A swipe is awkward with a mouse or trackpad; desktop reaches the
+          // A swipe is awkward with a mouse or trackpad; a pointer reaches the
           // same action through the card's menu instead.
-          if (!canDelete || !PlatformInfo.isMobile) return card;
+          if (!canDelete || usesPointer(context)) return card;
           return Dismissible(
             key: ValueKey('trip-${row.id}'),
             direction: DismissDirection.endToStart,
@@ -484,14 +484,14 @@ class _HistoryCard extends StatelessWidget {
     final timeLabel = duration == null
         ? formatDate(when)
         : '${formatDate(when)} · $duration';
-    final desktopMenu = _hasActions && !PlatformInfo.isMobile;
+    final pointerMenu = _hasActions && usesPointer(context);
     final showTotal = !row.isCancelled && !row.isUndone;
 
     final card = Card(
       margin: const EdgeInsets.symmetric(vertical: 4),
       child: InkWell(
         onTap: onTap,
-        onLongPress: _hasActions && PlatformInfo.isMobile
+        onLongPress: _hasActions && !pointerMenu
             ? () => _showActionSheet(context)
             : null,
         borderRadius: BorderRadius.circular(SurfaceRadius.card),
@@ -554,7 +554,7 @@ class _HistoryCard extends StatelessWidget {
                   ),
                 ),
               ],
-              if (desktopMenu) ...[
+              if (pointerMenu) ...[
                 const SizedBox(width: 4),
                 PopupMenuButton<String>(
                   icon: Icon(
@@ -574,7 +574,7 @@ class _HistoryCard extends StatelessWidget {
       ),
     );
 
-    if (!desktopMenu) return card;
+    if (!pointerMenu) return card;
     return ContextMenuRegion<String>(
       itemBuilder: () => _menuItems(context),
       onSelected: _onMenuSelected,

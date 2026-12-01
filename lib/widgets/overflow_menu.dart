@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:pantry_core/i18n.dart';
-import 'package:pantry_core/utils/platform_info.dart';
+import 'package:pantry/utils/form_factor.dart';
 
 import '../theme/app_theme.dart';
 import 'overflow_grid.dart';
@@ -438,8 +438,8 @@ Future<String?> showOverflowSortDialog(
   );
 }
 
-/// AppBar overflow button: an anchored popup menu where there is room for one
-/// and a pointer to aim it, a bottom sheet on touch.
+/// AppBar overflow button: an anchored popup menu where the window is wide
+/// enough for one, a bottom sheet where it is narrow.
 class OverflowButton extends StatelessWidget {
   final List<OverflowEntry> entries;
   final ValueChanged<String> onSelected;
@@ -453,7 +453,7 @@ class OverflowButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (entries.isEmpty) return const SizedBox.shrink();
-    if (PlatformInfo.isDesktop) {
+    if (isWideWindow(context)) {
       return Builder(
         builder: (anchorContext) => IconButton(
           icon: const Icon(Icons.more_vert),

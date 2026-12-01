@@ -7,7 +7,7 @@ import 'package:pantry_core/services/checklist_service.dart';
 import 'package:pantry_core/services/server_version_service.dart';
 import 'package:pantry_core/utils/category_icons.dart';
 import 'package:pantry_core/utils/list_kind_strings.dart';
-import 'package:pantry_core/utils/platform_info.dart';
+import 'package:pantry/utils/item_modal_route.dart';
 import 'package:pantry_core/utils/text_direction.dart';
 import 'package:pantry_core/sync/sync_ids.dart';
 import 'package:pantry_core/sync/sync_manager.dart';
@@ -262,10 +262,10 @@ class _CategoryFormViewState extends State<CategoryFormView> {
     return Scaffold(
       backgroundColor: cs.surface,
       appBar: AppBar(
-        // Desktop opens the form as a modal — give it a close affordance
-        // instead of the platform-default Back chevron, which would read as
-        // navigating away from a page that doesn't exist on the stack.
-        leading: PlatformInfo.isDesktop
+        // Opened as a dialog, the form closes rather than going back, since
+        // a Back chevron would read as navigating away from a page that
+        // isn't there.
+        leading: presentedAsDialog(context)
             ? IconButton(
                 icon: const Icon(Icons.close),
                 tooltip: m.common.cancel,

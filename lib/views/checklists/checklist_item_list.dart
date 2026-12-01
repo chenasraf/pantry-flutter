@@ -898,6 +898,7 @@ class _ChecklistItemListState extends State<ChecklistItemList> {
   ) {
     Navigator.of(context).push(
       itemModalRoute(
+        context,
         ItemDetailView(
           item: item,
           category: item.categoryId != null
@@ -917,9 +918,9 @@ class _ChecklistItemListState extends State<ChecklistItemList> {
     ChecklistsController controller,
     ListItem item,
   ) {
-    Navigator.of(
-      context,
-    ).push(itemModalRoute(ItemFormView(controller: controller, item: item)));
+    Navigator.of(context).push(
+      itemModalRoute(context, ItemFormView(controller: controller, item: item)),
+    );
   }
 
   Future<void> _onDelete(

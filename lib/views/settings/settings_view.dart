@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:pantry/utils/form_factor.dart';
 
 import 'package:pantry_core/i18n.dart';
 import 'package:pantry_core/services/wear_link_service.dart';
@@ -11,10 +12,6 @@ import 'package:pantry/views/settings/notification_settings_view.dart';
 import 'package:pantry/views/settings/refresh_settings_view.dart';
 import 'package:pantry/views/settings/settings_tiles.dart';
 import 'package:pantry/views/watch/watch_pairing_view.dart';
-
-/// Width from which the sections become a sidebar with the open one beside
-/// them, rather than a list that opens each as a screen of its own.
-const double _sidebarBreakpoint = 720;
 
 const double _sidebarWidth = 300;
 
@@ -128,7 +125,7 @@ class _SettingsViewState extends State<SettingsView> {
       body: LayoutBuilder(
         builder: (context, constraints) {
           final watchTile = _watchTile();
-          if (constraints.maxWidth < _sidebarBreakpoint) {
+          if (!isWideWidth(constraints.maxWidth)) {
             return SettingsList(
               children: [
                 for (final entry in sections)

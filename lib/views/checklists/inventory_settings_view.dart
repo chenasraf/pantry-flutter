@@ -4,22 +4,22 @@ import 'package:flutter/services.dart';
 import 'package:pantry_core/i18n.dart';
 import 'package:pantry_core/models/checklist.dart';
 import 'package:pantry_core/services/server_version_service.dart';
-import 'package:pantry_core/utils/platform_info.dart';
+import 'package:pantry/utils/form_factor.dart';
 import 'package:pantry_core/utils/stock_rules.dart';
 import 'package:pantry_core/utils/text_direction.dart';
 
 import 'checklists_controller.dart';
 import 'form_components.dart';
 
-/// Open the settings of inventory [list]: a dialog on desktop, a sheet on a
-/// phone.
+/// Open the settings of inventory [list]: a dialog on a wide window, a sheet
+/// on a narrow one.
 Future<void> showInventorySettings(
   BuildContext context,
   ChecklistsController controller,
   ChecklistList list,
 ) {
   final view = InventorySettingsView(controller: controller, list: list);
-  if (PlatformInfo.isDesktopHost) {
+  if (isWideWindow(context)) {
     return showDialog<void>(
       context: context,
       builder: (_) => Dialog(

@@ -26,15 +26,18 @@ enum NextcloudPickMode {
 Future<String?> pickNextcloudPath(
   BuildContext context, {
   required NextcloudPickMode mode,
-}) async => (await Navigator.of(
-  context,
-).push<RemoteFileEntry>(itemModalRoute(NextcloudFilePicker(mode: mode))))?.path;
+}) async => (await Navigator.of(context).push<RemoteFileEntry>(
+  itemModalRoute(context, NextcloudFilePicker(mode: mode)),
+))?.path;
 
 /// Browse the account's Nextcloud files for an image, then ask whether to link
 /// it or import a copy. Null when either step is dismissed.
 Future<NextcloudImagePick?> pickNextcloudImage(BuildContext context) async {
   final entry = await Navigator.of(context).push<RemoteFileEntry>(
-    itemModalRoute(const NextcloudFilePicker(mode: NextcloudPickMode.image)),
+    itemModalRoute(
+      context,
+      const NextcloudFilePicker(mode: NextcloudPickMode.image),
+    ),
   );
   if (entry == null || !context.mounted) return null;
   final mode = await showModalBottomSheet<FileAttachMode>(

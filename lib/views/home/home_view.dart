@@ -24,7 +24,7 @@ import 'package:pantry_core/services/prefs_service.dart';
 import 'package:pantry/services/share_intent_service.dart';
 import 'package:pantry/services/unified_push_service.dart';
 import 'package:pantry/services/widget_link_service.dart';
-import 'package:pantry_core/utils/platform_info.dart';
+import 'package:pantry/utils/form_factor.dart';
 import 'package:pantry/views/checklists/checklists_view.dart';
 import 'package:pantry/views/home/home_app_bar_spec.dart';
 import 'package:pantry/views/notes/notes_wall_view.dart';
@@ -700,7 +700,7 @@ class _HomeViewBodyState extends State<_HomeViewBody>
             );
           }
 
-          final useRail = constraints.maxWidth >= 720;
+          final useRail = isWideWidth(constraints.maxWidth);
           final extendedRail = constraints.maxWidth >= 1100;
           // With a single visible section there's nothing to switch between,
           // so drop the rail / bottom bar and give the tab the full space.
@@ -725,7 +725,7 @@ class _HomeViewBodyState extends State<_HomeViewBody>
                   titleSpacing: spec?.titleSpacing,
                   actions: [
                     ...?spec?.actions,
-                    if (PlatformInfo.isDesktop && (spec?.hostRefresh ?? true))
+                    if (usesPointer(context) && (spec?.hostRefresh ?? true))
                       ValueListenableBuilder<Future<void> Function()?>(
                         valueListenable: _tabRefreshers[currentSection]!,
                         builder: (_, refresh, _) => IconButton(

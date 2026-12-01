@@ -497,10 +497,10 @@ class _ItemFormViewState extends State<ItemFormView> {
     return Scaffold(
       backgroundColor: cs.surface,
       appBar: AppBar(
-        // Desktop opens the form as a modal — give it a close affordance
-        // instead of the platform-default Back chevron, which would read as
-        // navigating away from a page that doesn't exist on the stack.
-        leading: PlatformInfo.isDesktop
+        // Opened as a dialog, the form closes rather than going back, since
+        // a Back chevron would read as navigating away from a page that
+        // isn't there.
+        leading: presentedAsDialog(context)
             ? IconButton(
                 icon: const Icon(Icons.close),
                 tooltip: m.common.cancel,
@@ -736,6 +736,7 @@ class _ItemFormViewState extends State<ItemFormView> {
   Future<void> _openCreateCategory() async {
     final created = await Navigator.of(context).push<models.Category>(
       itemModalRoute(
+        context,
         CategoryFormView(
           houseId: widget.controller.houseId,
           defaultListId: _effectiveListId,

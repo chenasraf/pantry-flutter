@@ -10,7 +10,7 @@ import 'package:pantry_core/services/server_version_service.dart';
 import 'package:pantry/utils/app_toast.dart';
 import 'package:pantry/views/custom_fields/item_custom_fields_display.dart';
 import 'package:pantry/utils/item_modal_route.dart';
-import 'package:pantry_core/utils/platform_info.dart';
+import 'package:pantry/utils/form_factor.dart';
 import 'package:pantry_core/utils/price.dart';
 import 'package:pantry_core/models/item_lifecycle.dart';
 import 'checklists_controller.dart';
@@ -155,7 +155,7 @@ class ItemDetailView extends StatelessWidget {
 
   void _openEdit(BuildContext context) {
     Navigator.of(context).pushReplacement(
-      itemModalRoute(ItemFormView(controller: controller, item: item)),
+      itemModalRoute(context, ItemFormView(controller: controller, item: item)),
     );
   }
 
@@ -208,9 +208,9 @@ class ItemDetailView extends StatelessWidget {
     ];
     if (actions.isEmpty) return;
     String? selected;
-    if (PlatformInfo.isDesktop && anchorContext != null) {
-      // Desktop: anchor a regular PopupMenu under the more button. Reads as
-      // a native menu instead of an out-of-place bottom sheet.
+    if (isWideWindow(context) && anchorContext != null) {
+      // A wide window has room to anchor a regular PopupMenu under the more
+      // button, which reads as a native menu instead of a stretched sheet.
       final box = anchorContext.findRenderObject() as RenderBox?;
       final overlay =
           Navigator.of(context).overlay?.context.findRenderObject()

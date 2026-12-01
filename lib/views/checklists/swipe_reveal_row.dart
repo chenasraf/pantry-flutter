@@ -1,16 +1,17 @@
 import 'package:flutter/material.dart';
 
-import 'package:pantry_core/utils/platform_info.dart';
+import 'package:pantry/utils/form_factor.dart';
+import 'package:pantry_core/utils/layout_breakpoints.dart';
 import 'package:pantry/views/checklists/checklist_density.dart';
 
 /// A row whose action buttons slide in from the trailing edge on swipe, on top
 /// of a stationary foreground that stays fully visible. Snaps open past a ~1/3
 /// threshold, snaps closed otherwise; transform animation is off while dragging.
 ///
-/// On desktop the swipe gesture isn't reliably available (mice without
-/// touchpads), so the actions render permanently pinned at the trailing edge
-/// instead, with the content shrinking to make room. Gated on
-/// [PlatformInfo.isDesktop].
+/// With a pointer the swipe gesture isn't reliably available (mice without
+/// touchpads), so on a row wide enough to spare the room the actions render
+/// permanently pinned at the trailing edge instead, with the content shrinking
+/// to make room. Gated on [usesPointer] and [isNarrowListPane].
 class SwipeRevealRow extends StatefulWidget {
   final Widget child;
   final List<SwipeAction> actions;
@@ -30,8 +31,8 @@ class SwipeRevealRow extends StatefulWidget {
     this.onOpened,
   });
 
-  /// Overrides [PlatformInfo.isDesktop] for deciding whether the actions are
-  /// pinned, so tests on a desktop host can reach the swipe layout.
+  /// Overrides [usesPointer] for deciding whether the actions are pinned, so
+  /// tests on a desktop host can reach the swipe layout.
   @visibleForTesting
   static bool? debugPinActions;
 
@@ -80,38 +81,51 @@ class SwipeRevealRowState extends State<SwipeRevealRow> {
 
   @override
   Widget build(BuildContext context) {
-    if (SwipeRevealRow.debugPinActions ?? PlatformInfo.isDesktop) {
-      // Desktop: always-visible actions (no clip, slide, or gesture). The
-      // content alone sizes the row, leaving room for the actions, which are
-      // pinned over that room at the row's full height. An IntrinsicHeight
-      // would do the same, but rows that lay themselves out from their width
-      // through a LayoutBuilder can't report an intrinsic height.
-      return Stack(
-        children: [
-          Padding(
-            padding: EdgeInsetsDirectional.only(end: _maxSwipe),
-            child: widget.child,
+    final pointer = SwipeRevealRow.debugPinActions ?? usesPointer(context);
+    if (!pointer) return _buildSwipeable(context);
+    // A narrow row can't spare the room the pinned actions take, so it keeps
+    // the swipe, which a mouse can still drag open.
+    return LayoutBuilder(
+      builder: (context, constraints) => isNarrowListPane(constraints.maxWidth)
+          ? _buildSwipeable(context)
+          : _buildPinned(),
+    );
+  }
+
+  Widget _buildPinned() {
+    // Always-visible actions (no clip, slide, or gesture). The content alone
+    // sizes the row, leaving room for the actions, which are pinned over
+    // that room at the row's full height. An IntrinsicHeight would do the
+    // same, but rows that lay themselves out from their width through a
+    // LayoutBuilder can't report an intrinsic height.
+    return Stack(
+      children: [
+        Padding(
+          padding: EdgeInsetsDirectional.only(end: _maxSwipe),
+          child: widget.child,
+        ),
+        PositionedDirectional(
+          top: 0,
+          bottom: 0,
+          end: 0,
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              for (final a in widget.actions)
+                _ActionButton(
+                  action: a,
+                  width: _actionWidth,
+                  density: widget.density,
+                  onTap: a.onPressed,
+                ),
+            ],
           ),
-          PositionedDirectional(
-            top: 0,
-            bottom: 0,
-            end: 0,
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                for (final a in widget.actions)
-                  _ActionButton(
-                    action: a,
-                    width: _actionWidth,
-                    density: widget.density,
-                    onTap: a.onPressed,
-                  ),
-              ],
-            ),
-          ),
-        ],
-      );
-    }
+        ),
+      ],
+    );
+  }
+
+  Widget _buildSwipeable(BuildContext context) {
     final isRtl = Directionality.of(context) == TextDirection.rtl;
     // Translate the action row in from off-screen. `_offset` ranges 0 (closed,
     // actions shifted +_maxSwipe past the trailing edge behind the ClipRect) to

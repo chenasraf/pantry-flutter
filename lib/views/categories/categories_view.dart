@@ -13,7 +13,7 @@ import 'package:pantry_core/sync/sync_op.dart';
 import 'package:pantry_core/utils/category_icons.dart';
 import 'package:pantry_core/utils/list_kind_strings.dart';
 import 'package:pantry/utils/item_modal_route.dart';
-import 'package:pantry_core/utils/platform_info.dart';
+import 'package:pantry/utils/form_factor.dart';
 import 'package:pantry/views/categories/category_form_view.dart';
 import 'package:pantry/views/categories/store_category_order_view.dart';
 import 'package:pantry/widgets/sync_status.dart';
@@ -275,6 +275,7 @@ class _CategoriesViewState extends State<CategoriesView> {
   Future<void> _create() async {
     final created = await Navigator.of(context).push<Category>(
       itemModalRoute(
+        context,
         CategoryFormView(houseId: widget.houseId, defaultListId: widget.listId),
       ),
     );
@@ -291,6 +292,7 @@ class _CategoriesViewState extends State<CategoriesView> {
   Future<void> _edit(Category category) async {
     final updated = await Navigator.of(context).push<Category>(
       itemModalRoute(
+        context,
         CategoryFormView(houseId: widget.houseId, existing: category),
       ),
     );
@@ -397,7 +399,7 @@ class _CategoriesViewState extends State<CategoriesView> {
               tooltip: m.categories.storeOrder.title,
               onPressed: _openStoreOrder,
             ),
-          if (PlatformInfo.isDesktop)
+          if (usesPointer(context))
             IconButton(
               icon: const Icon(Icons.refresh),
               tooltip: m.common.refresh,

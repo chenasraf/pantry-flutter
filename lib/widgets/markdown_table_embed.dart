@@ -6,7 +6,7 @@ import 'package:markdown_quill/markdown_quill.dart';
 import 'package:pantry/utils/markdown_inline.dart';
 import 'package:pantry/utils/markdown_table.dart';
 import 'package:pantry_core/i18n.dart';
-import 'package:pantry_core/utils/platform_info.dart';
+import 'package:pantry/utils/form_factor.dart';
 import 'package:pantry_core/utils/text_direction.dart';
 
 /// What a [MarkdownEditor] shares with the table embeds inside it.
@@ -599,7 +599,7 @@ class _EditableTableState extends State<_EditableTable> {
 
   /// Touch screens get finger-sized controls (and rows tall enough to hold
   /// them); a mouse pointer gets compact ones.
-  static final bool _touch = PlatformInfo.isMobile;
+  static bool get _touch => !InputKindService.instance.isPointer;
   static double get _controlSize => _touch ? 44 : 28;
   static double get _removeBarHeight => _touch ? 40 : 22;
   static const _gap = 4.0;

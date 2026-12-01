@@ -10,7 +10,7 @@ import 'package:pantry_core/sync/sync_manager.dart';
 import 'package:pantry_core/sync/sync_op.dart';
 import 'package:pantry_core/utils/label_icons.dart';
 import 'package:pantry_core/utils/list_kind_strings.dart';
-import 'package:pantry_core/utils/platform_info.dart';
+import 'package:pantry/utils/form_factor.dart';
 import 'package:pantry/widgets/create_label_dialog.dart';
 
 class LabelsView extends StatefulWidget {
@@ -320,7 +320,7 @@ class _LabelsViewState extends State<LabelsView> {
                 ),
             ],
           ),
-          if (PlatformInfo.isDesktop)
+          if (usesPointer(context))
             IconButton(
               icon: const Icon(Icons.refresh),
               tooltip: m.common.refresh,

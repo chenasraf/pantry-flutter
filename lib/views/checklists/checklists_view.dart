@@ -17,7 +17,7 @@ import 'package:pantry_core/services/server_version_service.dart';
 import 'package:pantry_core/utils/stock_rules.dart';
 import 'package:pantry_core/sync/sync_manager.dart';
 import 'package:pantry_core/utils/price.dart';
-import 'package:pantry_core/utils/platform_info.dart';
+import 'package:pantry/utils/form_factor.dart';
 import 'package:pantry/widgets/auto_refresh.dart';
 import 'package:pantry/views/home/home_app_bar_spec.dart';
 import 'package:pantry/views/home/home_floating_nav.dart';
@@ -873,10 +873,10 @@ class _BodyState extends State<_Body> {
                                 ServerFeature.checklistCompletionTime
                                 ? list?.lastCompletedAt
                                 : null,
-                            // Desktop mice can't reliably swipe. Surface a tap
+                            // A mouse can't reliably swipe. Surface a tap
                             // affordance there; the Dismissible above still
                             // works for anyone who can swipe.
-                            onDismiss: PlatformInfo.isDesktop
+                            onDismiss: usesPointer(context)
                                 ? () => controller.setListHideProgressHero(true)
                                 : null,
                           ),

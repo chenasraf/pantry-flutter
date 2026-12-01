@@ -50,6 +50,7 @@ import 'package:pantry_core/sync/sync_drop_notices.dart';
 import 'package:pantry_core/sync/sync_manager.dart';
 import 'package:pantry_core/utils/platform_info.dart';
 import 'utils/app_toast.dart';
+import 'utils/form_factor.dart';
 import 'views/home/home_view.dart';
 import 'views/login/login_view.dart';
 import 'views/notifications_intro/notifications_intro_view.dart';
@@ -151,6 +152,7 @@ void main(List<String> args) async {
   // appear at all, and every desktop wants its frame settled before the first
   // frame is painted into it.
   await WindowService.instance.restore();
+  InputKindService.instance.attach();
   // Install pinned-cert HttpOverrides before any HTTP call fires so user-trusted
   // self-signed certs are accepted from the first request (fetches start below).
   CertTrustService.instance.install();
@@ -538,19 +540,22 @@ class PantryAppState extends State<PantryApp> with WidgetsBindingObserver {
                 : child;
             // The title bar is the window's own chrome and stands outside the
             // app: above the toasts, which belong to what the app is doing.
-            return MacTitleBar(
-              // Outermost within the app, so a toast floats over routes, sheets
-              // and dialogs alike. It owns the overlay the toasts are inserted
-              // into, and sets the text direction for everything under it.
-              child: AppToastHost(
-                textDirection: LocaleService.instance.textDirection,
-                child: SessionExpiredBanner(
-                  suppressed: _reauthOpen,
-                  onSignIn: _onReauthRequested,
-                  child: ServerRedirectBanner(
+            return InputKindScope(
+              child: MacTitleBar(
+                // Outermost within the app, so a toast floats over routes,
+                // sheets and dialogs alike. It owns the overlay the toasts are
+                // inserted into, and sets the text direction for everything
+                // under it.
+                child: AppToastHost(
+                  textDirection: LocaleService.instance.textDirection,
+                  child: SessionExpiredBanner(
                     suppressed: _reauthOpen,
                     onSignIn: _onReauthRequested,
-                    child: wrapped,
+                    child: ServerRedirectBanner(
+                      suppressed: _reauthOpen,
+                      onSignIn: _onReauthRequested,
+                      child: wrapped,
+                    ),
                   ),
                 ),
               ),

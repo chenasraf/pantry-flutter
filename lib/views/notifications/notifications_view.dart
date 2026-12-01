@@ -4,7 +4,7 @@ import 'package:provider/provider.dart';
 import 'package:pantry_core/i18n.dart';
 import 'package:pantry_core/models/notification.dart';
 import 'package:pantry_core/services/deep_link_service.dart';
-import 'package:pantry_core/utils/platform_info.dart';
+import 'package:pantry/utils/form_factor.dart';
 import 'package:pantry/services/background_notification_task.dart';
 import 'notifications_controller.dart';
 
@@ -52,7 +52,7 @@ class _NotificationsBody extends StatelessWidget {
       appBar: AppBar(
         title: Text(m.notifications.title),
         actions: [
-          if (PlatformInfo.isDesktop)
+          if (usesPointer(context))
             IconButton(
               icon: const Icon(Icons.refresh),
               tooltip: m.common.refresh,

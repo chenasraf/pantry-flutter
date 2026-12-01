@@ -190,6 +190,7 @@ class _SessionBodyState extends State<_SessionBody> {
     if (!mounted) return;
     await Navigator.of(context).push(
       itemModalRoute(
+        context,
         ItemDetailView(
           item: item,
           category: item.categoryId != null

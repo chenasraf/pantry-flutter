@@ -289,7 +289,7 @@ extension ChecklistsBodyDialogs on ChecklistsBodyController {
   }
 
   /// Opens the overflow from the button at [context]: the category grid in a
-  /// sheet (a popover on desktop), or the labelled list in a sheet. Groups in
+  /// sheet (a popover on a wide window), or the labelled list in a sheet. Groups in
   /// [promoted] are already on the toolbar and left out.
   Future<void> showOverflowSheet(
     BuildContext context, [
@@ -308,7 +308,7 @@ extension ChecklistsBodyDialogs on ChecklistsBodyController {
         PrefsService.instance,
       ]);
       void onToggle(String value) => onOverflow(context, value);
-      selected = PlatformInfo.isDesktop
+      selected = isWideWindow(context)
           ? await showOverflowGridPopover(
               context,
               groups: groups,

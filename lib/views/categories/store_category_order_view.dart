@@ -9,7 +9,7 @@ import 'package:pantry_core/sync/sync_manager.dart';
 import 'package:pantry_core/sync/sync_op.dart';
 import 'package:pantry_core/utils/category_icons.dart';
 import 'package:pantry_core/utils/color.dart';
-import 'package:pantry_core/utils/platform_info.dart';
+import 'package:pantry/utils/form_factor.dart';
 import 'package:pantry_core/utils/store_icons.dart';
 import 'package:pantry/widgets/sync_status.dart';
 
@@ -195,7 +195,7 @@ class _StoreCategoryOrderViewState extends State<StoreCategoryOrderView> {
         title: Text(m.categories.storeOrder.title),
         actions: [
           const SyncActivityIndicator(),
-          if (PlatformInfo.isDesktop)
+          if (usesPointer(context))
             IconButton(
               icon: const Icon(Icons.refresh),
               tooltip: m.common.refresh,

@@ -245,7 +245,7 @@ extension ChecklistsBodyMenus on ChecklistsBodyController {
   }
 
   Widget _overflowButton(BuildContext context, Set<String> promoted) {
-    if (PlatformInfo.isDesktop && !_usesGrid) {
+    if (isWideWindow(context) && !_usesGrid) {
       return Builder(
         builder: (anchorContext) => IconButton(
           icon: const Icon(Icons.more_vert),
@@ -561,13 +561,13 @@ extension ChecklistsBodyMenus on ChecklistsBodyController {
             ),
         ],
       ),
-      // Mobile has pull-to-refresh; desktop has no such gesture.
+      // Touch has pull-to-refresh; a pointer has no such gesture.
       OverflowGroup(
         id: 'refresh',
         icon: Icons.refresh,
         label: m.common.refresh,
         entries: [
-          if (PlatformInfo.isDesktop)
+          if (InputKindService.instance.isPointer)
             OverflowAction(
               value: 'refresh',
               icon: Icons.refresh,

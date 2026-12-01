@@ -11,7 +11,7 @@ import 'package:pantry_core/services/checklist_service.dart';
 import 'package:pantry_core/utils/category_icons.dart';
 import 'package:pantry_core/utils/label_icons.dart';
 import 'package:pantry_core/utils/store_icons.dart';
-import 'package:pantry_core/utils/platform_info.dart';
+import 'package:pantry/utils/item_modal_route.dart';
 import 'package:pantry_core/utils/text_direction.dart';
 import 'package:pantry_core/widgets/avif_image.dart';
 import 'package:pantry/theme/app_theme.dart';
@@ -130,7 +130,7 @@ class PhotoHeader extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     _SquareIconButton(
-                      icon: PlatformInfo.isDesktop
+                      icon: presentedAsDialog(context)
                           ? Icons.close
                           : Icons.arrow_back,
                       onTap: onBack,
@@ -229,7 +229,7 @@ class FallbackHeader extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     _SquareIconButton(
-                      icon: PlatformInfo.isDesktop
+                      icon: presentedAsDialog(context)
                           ? Icons.close
                           : Icons.arrow_back,
                       onTap: onBack,

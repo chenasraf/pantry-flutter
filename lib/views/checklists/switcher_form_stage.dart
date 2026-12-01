@@ -10,7 +10,7 @@ import 'package:pantry_core/sync/sync_manager.dart';
 import 'package:pantry_core/utils/checklist_icons.dart';
 import 'package:pantry_core/utils/color.dart';
 import 'package:pantry_core/utils/list_kind_strings.dart';
-import 'package:pantry_core/utils/platform_info.dart';
+import 'package:pantry/utils/form_factor.dart';
 import 'package:pantry/theme/app_theme.dart';
 import 'package:pantry/utils/app_toast.dart';
 import 'package:pantry/views/checklists/checklists_controller.dart';
@@ -325,7 +325,7 @@ class _ListFormStageState extends State<ListFormStage> {
                       ),
                     ),
                     const SizedBox(height: 10),
-                    if (PlatformInfo.isDesktopHost)
+                    if (isWideWindow(context))
                       Wrap(
                         spacing: 8,
                         runSpacing: 8,

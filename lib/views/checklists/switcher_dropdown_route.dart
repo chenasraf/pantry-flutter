@@ -50,7 +50,7 @@ class SwitcherDropdownRoute extends PopupRoute<void> {
       child: SheetHost(
         controller: checklistsController,
         itemCountForList: itemCountForList,
-        desktop: true,
+        asDropdown: true,
         duplicating: duplicating,
       ),
     );

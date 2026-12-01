@@ -7,7 +7,7 @@ import 'package:pantry_core/utils/checklist_icons.dart';
 import 'package:pantry_core/utils/color.dart';
 import 'package:pantry_core/utils/date_format.dart';
 import 'package:pantry_core/utils/list_kind_strings.dart';
-import 'package:pantry_core/utils/platform_info.dart';
+import 'package:pantry/utils/form_factor.dart';
 import 'package:pantry/theme/app_theme.dart';
 import 'package:pantry/utils/app_toast.dart';
 import 'package:pantry/views/checklists/checklists_controller.dart';
@@ -641,7 +641,7 @@ class _ListTile extends StatelessWidget {
       child: tile,
     );
 
-    if (!PlatformInfo.isDesktop || !_hasActions) {
+    if (!usesPointer(context) || !_hasActions) {
       return interactive;
     }
 

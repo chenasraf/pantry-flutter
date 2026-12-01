@@ -6,7 +6,7 @@ import 'package:pantry_core/services/checklist_service.dart';
 import 'package:pantry_core/utils/checklist_icons.dart';
 import 'package:pantry_core/utils/color.dart';
 import 'package:pantry_core/utils/list_kind_strings.dart';
-import 'package:pantry_core/utils/platform_info.dart';
+import 'package:pantry/utils/form_factor.dart';
 import 'package:pantry/utils/app_toast.dart';
 
 import 'checklists_controller.dart';
@@ -15,14 +15,14 @@ import 'checklists_controller.dart';
 /// already exists. Opened from a template ([source] is the template, the member
 /// picks the list) or from a list ([source] is the list, the member picks the
 /// template); either way the member reviews the items before they are copied.
-/// A dialog on desktop, a bottom sheet on a phone.
+/// A dialog on a wide window, a bottom sheet on a narrow one.
 Future<void> showApplyTemplate(
   BuildContext context,
   ChecklistsController controller,
   ChecklistList source,
 ) {
   final view = ApplyTemplateView(controller: controller, source: source);
-  if (PlatformInfo.isDesktopHost) {
+  if (isWideWindow(context)) {
     return showDialog<void>(
       context: context,
       builder: (_) => Dialog(

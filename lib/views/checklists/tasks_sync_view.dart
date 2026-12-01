@@ -5,14 +5,14 @@ import 'package:pantry_core/models/checklist.dart';
 import 'package:pantry_core/models/task_sync.dart';
 import 'package:pantry_core/services/task_sync_service.dart';
 import 'package:pantry_core/utils/color.dart';
-import 'package:pantry_core/utils/platform_info.dart';
+import 'package:pantry/utils/form_factor.dart';
 import 'package:pantry_core/utils/text_direction.dart';
 import 'package:pantry/utils/app_toast.dart';
 
 import 'form_components.dart';
 
 /// Open the current account's Tasks sync settings for checklist [list]: a
-/// dialog on desktop, a sheet on a phone. [onChanged] gets the sync as it
+/// dialog on a wide window, a sheet on a narrow one. [onChanged] gets the sync as it
 /// stands after the member turns it on, changes it or turns it off.
 Future<void> showTasksSync(
   BuildContext context, {
@@ -25,7 +25,7 @@ Future<void> showTasksSync(
     list: list,
     onChanged: onChanged,
   );
-  if (PlatformInfo.isDesktopHost) {
+  if (isWideWindow(context)) {
     return showDialog<void>(
       context: context,
       builder: (_) => Dialog(

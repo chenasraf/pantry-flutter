@@ -146,6 +146,7 @@ extension ChecklistsBodyNavigation on ChecklistsBodyController {
   }) async {
     final created = await Navigator.of(context).push<models.Category>(
       itemModalRoute(
+        context,
         CategoryFormView(houseId: domain.houseId, defaultListId: defaultListId),
       ),
     );

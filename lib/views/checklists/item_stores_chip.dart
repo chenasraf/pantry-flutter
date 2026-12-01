@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:pantry_core/i18n.dart';
 import 'package:pantry_core/models/store.dart';
 import 'package:pantry_core/utils/color.dart';
-import 'package:pantry_core/utils/platform_info.dart';
+import 'package:pantry/utils/form_factor.dart';
 import 'package:pantry_core/utils/store_icons.dart';
 import 'package:pantry_core/widgets/entity_chip.dart';
 import 'package:pantry/widgets/store_detail_dialog.dart';
@@ -39,7 +39,7 @@ class ItemStoresChip extends StatelessWidget {
   }
 
   Future<void> _showStores(BuildContext context) async {
-    final picked = PlatformInfo.isDesktop
+    final picked = isWideWindow(context)
         ? await showDialog<Store>(
             context: context,
             builder: (ctx) => SimpleDialog(
