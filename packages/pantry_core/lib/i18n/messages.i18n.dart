@@ -3960,6 +3960,26 @@ class TasksSyncChecklistsMessages {
   /// "Couldn't update Tasks sync."
   /// ```
   String get saveFailed => """Couldn't update Tasks sync.""";
+
+  /// ```dart
+  /// "Sync to Tasks"
+  /// ```
+  String get syncToTasks => """Sync to Tasks""";
+
+  /// ```dart
+  /// "To Tasks"
+  /// ```
+  String get swipeSyncToTasks => """To Tasks""";
+
+  /// ```dart
+  /// ""$name" is back in your Tasks"
+  /// ```
+  String relinked(String name) => """"$name" is back in your Tasks""";
+
+  /// ```dart
+  /// "Couldn't sync the item to Tasks."
+  /// ```
+  String get relinkFailed => """Couldn't sync the item to Tasks.""";
 }
 
 class MenuChecklistsMessages {
@@ -10364,6 +10384,10 @@ Password: pantry-rocks""",
   """checklists.tasksSync.turnedOff""": """Tasks sync is off""",
   """checklists.tasksSync.loadFailed""": """Couldn't load your task lists.""",
   """checklists.tasksSync.saveFailed""": """Couldn't update Tasks sync.""",
+  """checklists.tasksSync.syncToTasks""": """Sync to Tasks""",
+  """checklists.tasksSync.swipeSyncToTasks""": """To Tasks""",
+  """checklists.tasksSync.relinkFailed""":
+      """Couldn't sync the item to Tasks.""",
   """checklists.menu.sortAndView""": """Sort & view""",
   """checklists.menu.manage""": """Manage""",
   """checklists.menu.list""": """List""",

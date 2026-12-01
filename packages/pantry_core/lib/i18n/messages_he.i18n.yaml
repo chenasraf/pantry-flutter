@@ -633,6 +633,10 @@ checklists:
     turnedOff: "הסנכרון עם משימות כבוי"
     loadFailed: "לא ניתן לטעון את רשימות המשימות שלך."
     saveFailed: "לא ניתן לעדכן את הסנכרון עם משימות."
+    syncToTasks: "סנכרון למשימות"
+    swipeSyncToTasks: "למשימות"
+    relinked(String name): '"$name" חזר למשימות שלך'
+    relinkFailed: "לא ניתן לסנכרן את הפריט למשימות."
   menu:
     sortAndView: מיון ותצוגה
     manage: ניהול

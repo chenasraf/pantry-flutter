@@ -172,6 +172,7 @@ abstract final class SwipeActionColors {
   static const move = Color(0xFFD9B441);
   static const copy = Color(0xFF7AAE8E);
   static const archive = Color(0xFF9B8AD9);
+  static const tasks = Color(0xFF4FBFC4);
   static const delete = Color(0xFFEF7878);
 }
 

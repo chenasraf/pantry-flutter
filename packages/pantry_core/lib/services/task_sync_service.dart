@@ -46,6 +46,14 @@ class TaskSyncService {
     fromJson: TaskSync.fromJson,
   );
 
+  /// Puts an item the account unlinked, by deleting its task, back into
+  /// their task list.
+  Future<TaskSync> relink(int houseId, int listId, int itemId) =>
+      ApiClient.instance.post<Map<String, dynamic>, TaskSync>(
+        '/houses/$houseId/lists/$listId/items/$itemId/tasks-sync',
+        fromJson: TaskSync.fromJson,
+      );
+
   /// Turns sync off. The synced tasks are removed, or with [keepTasks] left in
   /// Tasks as the account's own.
   Future<TaskSync> disable(int houseId, int listId, {bool keepTasks = false}) =>

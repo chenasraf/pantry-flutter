@@ -4010,6 +4010,27 @@ class TasksSyncChecklistsMessagesDe extends TasksSyncChecklistsMessages {
   /// ```
   String get saveFailed =>
       """Die Aufgaben-Synchronisierung konnte nicht geändert werden.""";
+
+  /// ```dart
+  /// "Mit Aufgaben synchronisieren"
+  /// ```
+  String get syncToTasks => """Mit Aufgaben synchronisieren""";
+
+  /// ```dart
+  /// "Zu Aufgaben"
+  /// ```
+  String get swipeSyncToTasks => """Zu Aufgaben""";
+
+  /// ```dart
+  /// "„$name“ ist wieder in deinen Aufgaben"
+  /// ```
+  String relinked(String name) => """„$name“ ist wieder in deinen Aufgaben""";
+
+  /// ```dart
+  /// "Der Eintrag konnte nicht mit Aufgaben synchronisiert werden."
+  /// ```
+  String get relinkFailed =>
+      """Der Eintrag konnte nicht mit Aufgaben synchronisiert werden.""";
 }
 
 class MenuChecklistsMessagesDe extends MenuChecklistsMessages {
@@ -10510,6 +10531,10 @@ Passwort: pantry-rocks""",
       """Deine Aufgabenlisten konnten nicht geladen werden.""",
   """checklists.tasksSync.saveFailed""":
       """Die Aufgaben-Synchronisierung konnte nicht geändert werden.""",
+  """checklists.tasksSync.syncToTasks""": """Mit Aufgaben synchronisieren""",
+  """checklists.tasksSync.swipeSyncToTasks""": """Zu Aufgaben""",
+  """checklists.tasksSync.relinkFailed""":
+      """Der Eintrag konnte nicht mit Aufgaben synchronisiert werden.""",
   """checklists.menu.sortAndView""": """Sortierung & Ansicht""",
   """checklists.menu.manage""": """Verwalten""",
   """checklists.menu.list""": """Liste""",

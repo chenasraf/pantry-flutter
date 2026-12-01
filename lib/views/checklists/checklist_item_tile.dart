@@ -56,6 +56,9 @@ class ChecklistItemTile extends StatefulWidget {
   final ValueChanged<ListItem>? onArchive;
   final ValueChanged<ListItem>? onUnarchive;
 
+  /// Puts an item this member unlinked from their Tasks back in it.
+  final ValueChanged<ListItem>? onSyncToTasks;
+
   /// When non-null, render the author's avatar at the trailing end of the
   /// row. Controlled by the user's "Show who added each item" preference and
   /// gated on the item actually having an `addedBy` value.
@@ -135,6 +138,7 @@ class ChecklistItemTile extends StatefulWidget {
     this.onPermanentDelete,
     this.onArchive,
     this.onUnarchive,
+    this.onSyncToTasks,
     this.addedByUserId,
     this.addedByDisplayName,
     this.listBadge,
@@ -181,6 +185,7 @@ class ChecklistItemTile extends StatefulWidget {
        onPermanentDelete = null,
        onArchive = null,
        onUnarchive = null,
+       onSyncToTasks = null,
        addedByUserId = null,
        addedByDisplayName = null,
        listBadge = null,
@@ -361,6 +366,17 @@ class _ChecklistItemTileState extends State<ChecklistItemTile> {
               tint: SwipeActionColors.copy,
               background: tintedSurface(SwipeActionColors.copy, 0.18),
               onPressed: () => widget.onCopy!(item),
+            ),
+          );
+        }
+        if (widget.onSyncToTasks != null) {
+          actions.add(
+            SwipeAction(
+              icon: Icons.event_repeat,
+              label: m.checklists.tasksSync.swipeSyncToTasks,
+              tint: SwipeActionColors.tasks,
+              background: tintedSurface(SwipeActionColors.tasks, 0.18),
+              onPressed: () => widget.onSyncToTasks!(item),
             ),
           );
         }

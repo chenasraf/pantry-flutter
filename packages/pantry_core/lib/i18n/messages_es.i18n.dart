@@ -4001,6 +4001,27 @@ class TasksSyncChecklistsMessagesEs extends TasksSyncChecklistsMessages {
   /// ```
   String get saveFailed =>
       """No se pudo actualizar la sincronización con Tareas.""";
+
+  /// ```dart
+  /// "Sincronizar con Tareas"
+  /// ```
+  String get syncToTasks => """Sincronizar con Tareas""";
+
+  /// ```dart
+  /// "A Tareas"
+  /// ```
+  String get swipeSyncToTasks => """A Tareas""";
+
+  /// ```dart
+  /// "«$name» vuelve a estar en tus Tareas"
+  /// ```
+  String relinked(String name) => """«$name» vuelve a estar en tus Tareas""";
+
+  /// ```dart
+  /// "No se pudo sincronizar el elemento con Tareas."
+  /// ```
+  String get relinkFailed =>
+      """No se pudo sincronizar el elemento con Tareas.""";
 }
 
 class MenuChecklistsMessagesEs extends MenuChecklistsMessages {
@@ -10486,6 +10507,10 @@ Contraseña: pantry-rocks""",
       """No se pudieron cargar tus listas de tareas.""",
   """checklists.tasksSync.saveFailed""":
       """No se pudo actualizar la sincronización con Tareas.""",
+  """checklists.tasksSync.syncToTasks""": """Sincronizar con Tareas""",
+  """checklists.tasksSync.swipeSyncToTasks""": """A Tareas""",
+  """checklists.tasksSync.relinkFailed""":
+      """No se pudo sincronizar el elemento con Tareas.""",
   """checklists.menu.sortAndView""": """Orden y vista""",
   """checklists.menu.manage""": """Gestionar""",
   """checklists.menu.list""": """Lista""",

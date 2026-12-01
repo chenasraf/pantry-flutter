@@ -727,6 +727,10 @@ checklists:
     turnedOff: "Synkronisering med Oppgåver er av"
     loadFailed: "Klarte ikkje å laste oppgåvelistene dine."
     saveFailed: "Klarte ikkje å endre synkroniseringa med Oppgåver."
+    syncToTasks: "Synkroniser til Oppgåver"
+    swipeSyncToTasks: "Til Oppgåver"
+    relinked(String name): "«$name» er tilbake i Oppgåver"
+    relinkFailed: "Klarte ikkje å synkronisere oppføringa til Oppgåver."
   menu:
     sortAndView: Sortering og vising
     manage: Administrer

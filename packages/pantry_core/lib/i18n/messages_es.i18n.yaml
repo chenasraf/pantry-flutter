@@ -633,6 +633,10 @@ checklists:
     turnedOff: "La sincronización con Tareas está desactivada"
     loadFailed: "No se pudieron cargar tus listas de tareas."
     saveFailed: "No se pudo actualizar la sincronización con Tareas."
+    syncToTasks: "Sincronizar con Tareas"
+    swipeSyncToTasks: "A Tareas"
+    relinked(String name): "«$name» vuelve a estar en tus Tareas"
+    relinkFailed: "No se pudo sincronizar el elemento con Tareas."
   menu:
     sortAndView: Orden y vista
     manage: Gestionar

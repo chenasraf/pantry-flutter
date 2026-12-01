@@ -3966,6 +3966,27 @@ class TasksSyncChecklistsMessagesNn extends TasksSyncChecklistsMessages {
   /// ```
   String get saveFailed =>
       """Klarte ikkje å endre synkroniseringa med Oppgåver.""";
+
+  /// ```dart
+  /// "Synkroniser til Oppgåver"
+  /// ```
+  String get syncToTasks => """Synkroniser til Oppgåver""";
+
+  /// ```dart
+  /// "Til Oppgåver"
+  /// ```
+  String get swipeSyncToTasks => """Til Oppgåver""";
+
+  /// ```dart
+  /// "«$name» er tilbake i Oppgåver"
+  /// ```
+  String relinked(String name) => """«$name» er tilbake i Oppgåver""";
+
+  /// ```dart
+  /// "Klarte ikkje å synkronisere oppføringa til Oppgåver."
+  /// ```
+  String get relinkFailed =>
+      """Klarte ikkje å synkronisere oppføringa til Oppgåver.""";
 }
 
 class MenuChecklistsMessagesNn extends MenuChecklistsMessages {
@@ -10402,6 +10423,10 @@ Passord: pantry""",
       """Klarte ikkje å laste oppgåvelistene dine.""",
   """checklists.tasksSync.saveFailed""":
       """Klarte ikkje å endre synkroniseringa med Oppgåver.""",
+  """checklists.tasksSync.syncToTasks""": """Synkroniser til Oppgåver""",
+  """checklists.tasksSync.swipeSyncToTasks""": """Til Oppgåver""",
+  """checklists.tasksSync.relinkFailed""":
+      """Klarte ikkje å synkronisere oppføringa til Oppgåver.""",
   """checklists.menu.sortAndView""": """Sortering og vising""",
   """checklists.menu.manage""": """Administrer""",
   """checklists.menu.list""": """Liste""",

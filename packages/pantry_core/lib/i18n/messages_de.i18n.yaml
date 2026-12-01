@@ -633,6 +633,10 @@ checklists:
     turnedOff: "Aufgaben-Synchronisierung ist aus"
     loadFailed: "Deine Aufgabenlisten konnten nicht geladen werden."
     saveFailed: "Die Aufgaben-Synchronisierung konnte nicht geändert werden."
+    syncToTasks: "Mit Aufgaben synchronisieren"
+    swipeSyncToTasks: "Zu Aufgaben"
+    relinked(String name): "„$name“ ist wieder in deinen Aufgaben"
+    relinkFailed: "Der Eintrag konnte nicht mit Aufgaben synchronisiert werden."
   menu:
     sortAndView: "Sortierung & Ansicht"
     manage: Verwalten

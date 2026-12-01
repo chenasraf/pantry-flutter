@@ -4004,6 +4004,27 @@ class TasksSyncChecklistsMessagesFr extends TasksSyncChecklistsMessages {
   /// ```
   String get saveFailed =>
       """Impossible de modifier la synchronisation avec Tâches.""";
+
+  /// ```dart
+  /// "Synchroniser avec Tâches"
+  /// ```
+  String get syncToTasks => """Synchroniser avec Tâches""";
+
+  /// ```dart
+  /// "Vers Tâches"
+  /// ```
+  String get swipeSyncToTasks => """Vers Tâches""";
+
+  /// ```dart
+  /// "« $name » est de retour dans vos Tâches"
+  /// ```
+  String relinked(String name) => """« $name » est de retour dans vos Tâches""";
+
+  /// ```dart
+  /// "Impossible de synchroniser l'article avec Tâches."
+  /// ```
+  String get relinkFailed =>
+      """Impossible de synchroniser l'article avec Tâches.""";
 }
 
 class MenuChecklistsMessagesFr extends MenuChecklistsMessages {
@@ -10504,6 +10525,10 @@ Mot de passe : pantry-rocks""",
       """Impossible de charger vos listes de tâches.""",
   """checklists.tasksSync.saveFailed""":
       """Impossible de modifier la synchronisation avec Tâches.""",
+  """checklists.tasksSync.syncToTasks""": """Synchroniser avec Tâches""",
+  """checklists.tasksSync.swipeSyncToTasks""": """Vers Tâches""",
+  """checklists.tasksSync.relinkFailed""":
+      """Impossible de synchroniser l'article avec Tâches.""",
   """checklists.menu.sortAndView""": """Tri et affichage""",
   """checklists.menu.manage""": """Gérer""",
   """checklists.menu.list""": """Liste""",

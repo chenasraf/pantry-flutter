@@ -633,6 +633,10 @@ checklists:
     turnedOff: "Tasks sync is off"
     loadFailed: "Couldn't load your task lists."
     saveFailed: "Couldn't update Tasks sync."
+    syncToTasks: "Sync to Tasks"
+    swipeSyncToTasks: "To Tasks"
+    relinked(String name): '"$name" is back in your Tasks'
+    relinkFailed: "Couldn't sync the item to Tasks."
   menu:
     sortAndView: "Sort & view"
     manage: Manage

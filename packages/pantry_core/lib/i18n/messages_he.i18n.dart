@@ -3969,6 +3969,26 @@ class TasksSyncChecklistsMessagesHe extends TasksSyncChecklistsMessages {
   /// "לא ניתן לעדכן את הסנכרון עם משימות."
   /// ```
   String get saveFailed => """לא ניתן לעדכן את הסנכרון עם משימות.""";
+
+  /// ```dart
+  /// "סנכרון למשימות"
+  /// ```
+  String get syncToTasks => """סנכרון למשימות""";
+
+  /// ```dart
+  /// "למשימות"
+  /// ```
+  String get swipeSyncToTasks => """למשימות""";
+
+  /// ```dart
+  /// ""$name" חזר למשימות שלך"
+  /// ```
+  String relinked(String name) => """"$name" חזר למשימות שלך""";
+
+  /// ```dart
+  /// "לא ניתן לסנכרן את הפריט למשימות."
+  /// ```
+  String get relinkFailed => """לא ניתן לסנכרן את הפריט למשימות.""";
 }
 
 class MenuChecklistsMessagesHe extends MenuChecklistsMessages {
@@ -10349,6 +10369,10 @@ Map<String, String> get messagesHeMap => {
       """לא ניתן לטעון את רשימות המשימות שלך.""",
   """checklists.tasksSync.saveFailed""":
       """לא ניתן לעדכן את הסנכרון עם משימות.""",
+  """checklists.tasksSync.syncToTasks""": """סנכרון למשימות""",
+  """checklists.tasksSync.swipeSyncToTasks""": """למשימות""",
+  """checklists.tasksSync.relinkFailed""":
+      """לא ניתן לסנכרן את הפריט למשימות.""",
   """checklists.menu.sortAndView""": """מיון ותצוגה""",
   """checklists.menu.manage""": """ניהול""",
   """checklists.menu.list""": """רשימה""",

@@ -404,7 +404,12 @@ extension ChecklistsBodyDialogs on ChecklistsBodyController {
       case 'tasks_sync':
         final current = domain.currentList;
         if (current != null) {
-          await showTasksSync(context, houseId: domain.houseId, list: current);
+          await showTasksSync(
+            context,
+            houseId: domain.houseId,
+            list: current,
+            onChanged: (sync) => domain.setTaskSync(current.id, sync),
+          );
         }
       case 'export_markdown':
         await openExport(context);
