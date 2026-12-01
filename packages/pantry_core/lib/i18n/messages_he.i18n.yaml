@@ -572,6 +572,16 @@ checklists:
     allLists: חפש בכל הרשימות
     allInventories: חפש בכל רשימות המלאי
     archived: בארכיון
+    noMatch(String operator): "אין התאמה עבור ${operator}"
+    operators:
+      category: קטגוריה
+      label: תווית
+      store: חנות
+      list: רשימה
+      isKeyword: מצב
+      archived: בארכיון
+      "yes": "כן"
+      "no": "לא"
   barcode:
     scan: סרוק ברקוד
     scanTitle: סריקת ברקוד

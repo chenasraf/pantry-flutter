@@ -572,6 +572,16 @@ checklists:
     allLists: Rechercher dans toutes les listes
     allInventories: Rechercher dans tous les inventaires
     archived: Archivés
+    noMatch(String operator): "Aucun résultat pour ${operator}"
+    operators:
+      category: cat
+      label: étiquette
+      store: magasin
+      list: liste
+      isKeyword: est
+      archived: archivé
+      "yes": "oui"
+      "no": "non"
   barcode:
     scan: Scanner le code-barres
     scanTitle: Scanner le code-barres

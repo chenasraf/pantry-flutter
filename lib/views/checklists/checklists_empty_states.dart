@@ -12,7 +12,10 @@ class ChecklistsNoMatchesEmptyState extends StatelessWidget {
   /// Offered under the message, such as widening the search to every list.
   final Widget? action;
 
-  const ChecklistsNoMatchesEmptyState({super.key, this.action});
+  /// Replaces the generic message, to say what the search couldn't find.
+  final String? message;
+
+  const ChecklistsNoMatchesEmptyState({super.key, this.action, this.message});
 
   @override
   Widget build(BuildContext context) {
@@ -23,7 +26,7 @@ class ChecklistsNoMatchesEmptyState extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             Text(
-              m.checklists.noSearchResults,
+              message ?? m.checklists.noSearchResults,
               style: TextStyle(
                 color: Theme.of(context).colorScheme.onSurfaceVariant,
               ),

@@ -3741,6 +3741,58 @@ class SearchChecklistsMessages {
   /// "Archived"
   /// ```
   String get archived => """Archived""";
+
+  /// ```dart
+  /// "No match for ${operator}"
+  /// ```
+  String noMatch(String operator) => """No match for ${operator}""";
+  OperatorsSearchChecklistsMessages get operators =>
+      OperatorsSearchChecklistsMessages(this);
+}
+
+class OperatorsSearchChecklistsMessages {
+  final SearchChecklistsMessages _parent;
+  const OperatorsSearchChecklistsMessages(this._parent);
+
+  /// ```dart
+  /// "cat"
+  /// ```
+  String get category => """cat""";
+
+  /// ```dart
+  /// "label"
+  /// ```
+  String get label => """label""";
+
+  /// ```dart
+  /// "store"
+  /// ```
+  String get store => """store""";
+
+  /// ```dart
+  /// "list"
+  /// ```
+  String get list => """list""";
+
+  /// ```dart
+  /// "is"
+  /// ```
+  String get isKeyword => """is""";
+
+  /// ```dart
+  /// "archived"
+  /// ```
+  String get archived => """archived""";
+
+  /// ```dart
+  /// "yes"
+  /// ```
+  String get yes => """yes""";
+
+  /// ```dart
+  /// "no"
+  /// ```
+  String get no => """no""";
 }
 
 class BarcodeChecklistsMessages {
@@ -10355,6 +10407,14 @@ Password: pantry-rocks""",
   """checklists.search.allLists""": """Search all lists""",
   """checklists.search.allInventories""": """Search all inventories""",
   """checklists.search.archived""": """Archived""",
+  """checklists.search.operators.category""": """cat""",
+  """checklists.search.operators.label""": """label""",
+  """checklists.search.operators.store""": """store""",
+  """checklists.search.operators.list""": """list""",
+  """checklists.search.operators.isKeyword""": """is""",
+  """checklists.search.operators.archived""": """archived""",
+  """checklists.search.operators.yes""": """yes""",
+  """checklists.search.operators.no""": """no""",
   """checklists.barcode.scan""": """Scan barcode""",
   """checklists.barcode.scanTitle""": """Scan barcode""",
   """checklists.barcode.scanInstructions""":

@@ -31,6 +31,7 @@ import 'checklists_controller.dart';
 import 'checklists_empty_states.dart';
 import 'checklists_filter_bar.dart';
 import 'checklists_search_footer.dart';
+import 'package:pantry_core/utils/search_operators.dart';
 import 'checklists_selection_bar.dart';
 import 'item_compose_bar.dart';
 import 'item_defaults_view.dart';
@@ -787,6 +788,24 @@ class _BodyState extends State<_Body> {
               // Scrim — fades in/out with compose-active state, always present
               // so AnimatedOpacity has something to interpolate. IgnorePointer
               // prevents the invisible scrim from eating taps when inactive.
+              // Operators name what the filter menus offer, so a typed
+              // filter and a picked one always agree.
+              body.operatorCatalog = SearchCatalog(
+                categories: [
+                  for (final c in filterCategories) NamedEntry(c.id, c.name),
+                ],
+                labels: [
+                  for (final l in filterLabels) NamedEntry(l.id, l.name),
+                ],
+                stores: [
+                  for (final s in filterStores) NamedEntry(s.id, s.name),
+                ],
+                lists: [
+                  for (final l in controller.sortedListsOfKind(controller.kind))
+                    NamedEntry(l.id, l.name),
+                ],
+                fields: controller.customFieldDefs,
+              );
               final searchField = ChecklistsSearchField(
                 controller: body.searchCtrl,
                 focusNode: body.searchFocus,
@@ -796,6 +815,9 @@ class _BodyState extends State<_Body> {
                 onIncludeArchivedChanged: controller.isSoftView
                     ? null
                     : body.setSearchIncludesArchived,
+                suggestionsFor: body.operatorSuggestions,
+                textAfterPicking: body.textAfterPicking,
+                onPickSuggestion: body.pickOperatorSuggestion,
               );
               final filtersSection = ChecklistsFiltersSection(
                 categories: filterCategories,
@@ -846,6 +868,8 @@ class _BodyState extends State<_Body> {
                 view: prefs.checklistView,
                 onViewChanged: (v) => prefs.setChecklistView(v),
                 search: searchField,
+                fieldFilters: body.fieldFilters,
+                onRemoveFieldFilter: body.removeFieldFilter,
               );
               final composeScrim = Positioned.fill(
                 child: IgnorePointer(
@@ -1013,6 +1037,13 @@ class _BodyState extends State<_Body> {
                                   : (filteredItems.isEmpty &&
                                             archivedMatches.isEmpty
                                         ? ChecklistsNoMatchesEmptyState(
+                                            message:
+                                                body.unresolvedOperators.isEmpty
+                                                ? null
+                                                : m.checklists.search.noMatch(
+                                                    body.unresolvedOperators
+                                                        .join(', '),
+                                                  ),
                                             action: searchAllLists == null
                                                 ? null
                                                 : SearchAllListsButton(

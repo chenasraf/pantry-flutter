@@ -3750,6 +3750,59 @@ class SearchChecklistsMessagesHe extends SearchChecklistsMessages {
   /// "בארכיון"
   /// ```
   String get archived => """בארכיון""";
+
+  /// ```dart
+  /// "אין התאמה עבור ${operator}"
+  /// ```
+  String noMatch(String operator) => """אין התאמה עבור ${operator}""";
+  OperatorsSearchChecklistsMessagesHe get operators =>
+      OperatorsSearchChecklistsMessagesHe(this);
+}
+
+class OperatorsSearchChecklistsMessagesHe
+    extends OperatorsSearchChecklistsMessages {
+  final SearchChecklistsMessagesHe _parent;
+  const OperatorsSearchChecklistsMessagesHe(this._parent) : super(_parent);
+
+  /// ```dart
+  /// "קטגוריה"
+  /// ```
+  String get category => """קטגוריה""";
+
+  /// ```dart
+  /// "תווית"
+  /// ```
+  String get label => """תווית""";
+
+  /// ```dart
+  /// "חנות"
+  /// ```
+  String get store => """חנות""";
+
+  /// ```dart
+  /// "רשימה"
+  /// ```
+  String get list => """רשימה""";
+
+  /// ```dart
+  /// "מצב"
+  /// ```
+  String get isKeyword => """מצב""";
+
+  /// ```dart
+  /// "בארכיון"
+  /// ```
+  String get archived => """בארכיון""";
+
+  /// ```dart
+  /// "כן"
+  /// ```
+  String get yes => """כן""";
+
+  /// ```dart
+  /// "לא"
+  /// ```
+  String get no => """לא""";
 }
 
 class BarcodeChecklistsMessagesHe extends BarcodeChecklistsMessages {
@@ -10341,6 +10394,14 @@ Map<String, String> get messagesHeMap => {
   """checklists.search.allLists""": """חפש בכל הרשימות""",
   """checklists.search.allInventories""": """חפש בכל רשימות המלאי""",
   """checklists.search.archived""": """בארכיון""",
+  """checklists.search.operators.category""": """קטגוריה""",
+  """checklists.search.operators.label""": """תווית""",
+  """checklists.search.operators.store""": """חנות""",
+  """checklists.search.operators.list""": """רשימה""",
+  """checklists.search.operators.isKeyword""": """מצב""",
+  """checklists.search.operators.archived""": """בארכיון""",
+  """checklists.search.operators.yes""": """כן""",
+  """checklists.search.operators.no""": """לא""",
   """checklists.barcode.scan""": """סרוק ברקוד""",
   """checklists.barcode.scanTitle""": """סריקת ברקוד""",
   """checklists.barcode.scanInstructions""":

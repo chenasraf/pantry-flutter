@@ -3779,6 +3779,59 @@ class SearchChecklistsMessagesEs extends SearchChecklistsMessages {
   /// "Archivados"
   /// ```
   String get archived => """Archivados""";
+
+  /// ```dart
+  /// "Sin coincidencias para ${operator}"
+  /// ```
+  String noMatch(String operator) => """Sin coincidencias para ${operator}""";
+  OperatorsSearchChecklistsMessagesEs get operators =>
+      OperatorsSearchChecklistsMessagesEs(this);
+}
+
+class OperatorsSearchChecklistsMessagesEs
+    extends OperatorsSearchChecklistsMessages {
+  final SearchChecklistsMessagesEs _parent;
+  const OperatorsSearchChecklistsMessagesEs(this._parent) : super(_parent);
+
+  /// ```dart
+  /// "cat"
+  /// ```
+  String get category => """cat""";
+
+  /// ```dart
+  /// "etiqueta"
+  /// ```
+  String get label => """etiqueta""";
+
+  /// ```dart
+  /// "tienda"
+  /// ```
+  String get store => """tienda""";
+
+  /// ```dart
+  /// "lista"
+  /// ```
+  String get list => """lista""";
+
+  /// ```dart
+  /// "es"
+  /// ```
+  String get isKeyword => """es""";
+
+  /// ```dart
+  /// "archivado"
+  /// ```
+  String get archived => """archivado""";
+
+  /// ```dart
+  /// "sí"
+  /// ```
+  String get yes => """sí""";
+
+  /// ```dart
+  /// "no"
+  /// ```
+  String get no => """no""";
 }
 
 class BarcodeChecklistsMessagesEs extends BarcodeChecklistsMessages {
@@ -10473,6 +10526,14 @@ Contraseña: pantry-rocks""",
   """checklists.search.allLists""": """Buscar en todas las listas""",
   """checklists.search.allInventories""": """Buscar en todos los inventarios""",
   """checklists.search.archived""": """Archivados""",
+  """checklists.search.operators.category""": """cat""",
+  """checklists.search.operators.label""": """etiqueta""",
+  """checklists.search.operators.store""": """tienda""",
+  """checklists.search.operators.list""": """lista""",
+  """checklists.search.operators.isKeyword""": """es""",
+  """checklists.search.operators.archived""": """archivado""",
+  """checklists.search.operators.yes""": """sí""",
+  """checklists.search.operators.no""": """no""",
   """checklists.barcode.scan""": """Escanear código de barras""",
   """checklists.barcode.scanTitle""": """Escanear código de barras""",
   """checklists.barcode.scanInstructions""":

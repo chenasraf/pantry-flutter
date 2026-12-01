@@ -29,6 +29,7 @@ import 'package:pantry/utils/app_toast.dart';
 import 'package:pantry/utils/item_modal_route.dart';
 import 'package:pantry_core/utils/price.dart';
 import 'package:pantry_core/utils/search_match.dart';
+import 'package:pantry_core/utils/search_operators.dart';
 import 'package:pantry_core/utils/platform_info.dart';
 import 'package:pantry/utils/form_factor.dart';
 import 'package:pantry_core/utils/text_direction.dart';
@@ -104,7 +105,8 @@ class ChecklistsBodyController extends ChangeNotifier
   /// back on any upward scroll, and stays put while a search is in progress.
   bool filterBarShown = true;
 
-  bool get filterBarPinned => searchFocus.hasFocus || search.isNotEmpty;
+  bool get filterBarPinned =>
+      searchFocus.hasFocus || searchCtrl.text.trim().isNotEmpty;
   final composeKey = GlobalKey<ItemComposeBarState>();
   // Anchors the desktop switcher popup under the AppBar title row so it
   // reads as a dropdown rather than a centered modal.
@@ -226,6 +228,7 @@ class ChecklistsBodyController extends ChangeNotifier
   void clearSearch() {
     searchCtrl.clear();
     search = SearchQuery('');
+    unresolvedOperators = const [];
     searchIncludesArchived = false;
     archivedForSearch = null;
     // Clearing the controller doesn't fire onChanged, so return the list to
@@ -421,7 +424,14 @@ class ChecklistsBodyController extends ChangeNotifier
   /// React to search text changes: capture the pre-filter scroll anchor on the
   /// first keystroke, or restore it once the query is cleared back to empty.
   void handleSearchChanged() {
-    search = SearchQuery(searchCtrl.text);
+    final ops = operators;
+    final completed = ops.completed(searchCtrl.text);
+    final resolved = completed == null ? null : ops.resolve(completed);
+    if (completed != null && resolved != null) {
+      _removeToken(completed, trailingSpace: true);
+      applyOperatorFilter(resolved);
+    }
+    _parseSearch();
     if (search.isEmpty) {
       restorePreSearchOffset();
     } else if (preSearchOffset == null) {
@@ -431,6 +441,114 @@ class ChecklistsBodyController extends ChangeNotifier
       if (ctrl != null && ctrl.hasClients) preSearchOffset = ctrl.offset;
     }
     _safeNotify();
+  }
+
+  /// Reads the search text into [search] and [unresolvedOperators]. The
+  /// operator still being typed is left out of both, so the list doesn't empty
+  /// out under "label:urg" before it has had a chance to resolve.
+  void _parseSearch() {
+    final text = searchCtrl.text;
+    final ops = operators;
+    final typing = ops.trailing(text);
+    final settled = typing == null ? text : text.substring(0, typing.start);
+    search = SearchQuery(settled);
+    unresolvedOperators = [
+      for (final word in settled.split(' '))
+        if (word.contains(':') &&
+            ops.isOperator(word.substring(0, word.indexOf(':'))))
+          word,
+    ];
+  }
+
+  /// Takes [token] out of the search text, along with the space that ended
+  /// it, leaving the caret where the token was.
+  void _removeToken(OperatorToken token, {bool trailingSpace = false}) {
+    final text = searchCtrl.text;
+    final end = trailingSpace ? token.end + 1 : token.end;
+    final next = text.replaceRange(token.start, end.clamp(0, text.length), '');
+    searchCtrl.value = TextEditingValue(
+      text: next,
+      selection: TextSelection.collapsed(offset: token.start),
+    );
+  }
+
+  /// Names the search operators resolve against: what the filter menus offer
+  /// for the items in view, and the section's lists. Set by the view as it
+  /// builds, since that is where the filter menus' contents are worked out.
+  SearchCatalog operatorCatalog = const SearchCatalog();
+
+  SearchOperators get operators => SearchOperators(
+    OperatorKeywords(
+      kinds: {
+        OperatorKind.category: [m.checklists.search.operators.category, 'cat'],
+        OperatorKind.label: [m.checklists.search.operators.label, 'label'],
+        OperatorKind.store: [m.checklists.search.operators.store, 'store'],
+        OperatorKind.list: [m.checklists.search.operators.list, 'list'],
+        OperatorKind.archived: [m.checklists.search.operators.isKeyword, 'is'],
+      },
+      archived: [m.checklists.search.operators.archived, 'archived'],
+      yes: [m.checklists.search.operators.yes, 'yes'],
+      no: [m.checklists.search.operators.no, 'no'],
+    ),
+    operatorCatalog,
+  );
+
+  /// Operators typed in full that matched nothing, as typed, for the empty
+  /// state to name.
+  List<String> unresolvedOperators = const [];
+
+  /// Custom-field filters, which only search creates: the fields have no
+  /// filter menu of their own.
+  final List<FieldFilter> fieldFilters = [];
+
+  void removeFieldFilter(FieldFilter filter) {
+    fieldFilters.remove(filter);
+    _safeNotify();
+  }
+
+  /// Ways to complete the operator at the end of [text].
+  List<OperatorSuggestion> operatorSuggestions(String text) {
+    final ops = operators;
+    final token = ops.trailing(text);
+    return token == null ? const [] : ops.suggest(token).take(8).toList();
+  }
+
+  /// The search text once [suggestion] has replaced the operator it completes.
+  String textAfterPicking(OperatorSuggestion suggestion) {
+    final text = searchCtrl.text;
+    final token = operators.trailing(text);
+    return token == null ? text : text.replaceRange(token.start, token.end, '');
+  }
+
+  void pickOperatorSuggestion(OperatorSuggestion suggestion) {
+    applyOperatorFilter(suggestion.filter);
+    _parseSearch();
+    _safeNotify();
+  }
+
+  /// Turns an operator into the filter state it names, the same state as
+  /// picking that entry from its menu.
+  void applyOperatorFilter(OperatorFilter filter) {
+    switch (filter) {
+      case EntryFilter(kind: OperatorKind.category, :final id):
+        selectedCategoryIds.add(id);
+      case EntryFilter(kind: OperatorKind.label, :final id):
+        selectedLabelIds.add(id);
+      case EntryFilter(kind: OperatorKind.store, :final id):
+        selectedStoreIds.add(id);
+      case EntryFilter(kind: OperatorKind.list, :final id):
+        final prefs = PrefsService.instance;
+        prefs.setChecklistListFilter({...prefs.checklistListFilter, id});
+        // A list filter only exists in the All view, so asking for one widens
+        // the search to it.
+        if (canSearchAllLists) searchAllLists();
+      case EntryFilter():
+        break;
+      case ArchivedFilter():
+        if (!searchIncludesArchived) setSearchIncludesArchived(true);
+      case FieldFilter():
+        if (!fieldFilters.contains(filter)) fieldFilters.add(filter);
+    }
   }
 
   /// Jump back to the captured pre-search offset once the full list has been
@@ -634,6 +752,7 @@ class ChecklistsBodyController extends ChangeNotifier
         !labelFilterActive &&
         !priceFilterActive &&
         selectedListIds.isEmpty &&
+        fieldFilters.isEmpty &&
         search.isEmpty) {
       return items;
     }
@@ -669,6 +788,7 @@ class ChecklistsBodyController extends ChangeNotifier
       if (selectedListIds.isNotEmpty) {
         if (!selectedListIds.contains(item.listId)) return false;
       }
+      if (!fieldFilters.every((f) => f.matches(item))) return false;
       if (!search.matches([item.name, item.description])) return false;
       return true;
     }).toList();

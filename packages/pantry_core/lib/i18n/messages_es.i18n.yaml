@@ -572,6 +572,16 @@ checklists:
     allLists: Buscar en todas las listas
     allInventories: Buscar en todos los inventarios
     archived: Archivados
+    noMatch(String operator): "Sin coincidencias para ${operator}"
+    operators:
+      category: cat
+      label: etiqueta
+      store: tienda
+      list: lista
+      isKeyword: es
+      archived: archivado
+      "yes": "sí"
+      "no": "no"
   barcode:
     scan: Escanear código de barras
     scanTitle: Escanear código de barras

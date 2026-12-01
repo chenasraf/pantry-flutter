@@ -3785,6 +3785,59 @@ class SearchChecklistsMessagesDe extends SearchChecklistsMessages {
   /// "Archiviert"
   /// ```
   String get archived => """Archiviert""";
+
+  /// ```dart
+  /// "Kein Treffer für ${operator}"
+  /// ```
+  String noMatch(String operator) => """Kein Treffer für ${operator}""";
+  OperatorsSearchChecklistsMessagesDe get operators =>
+      OperatorsSearchChecklistsMessagesDe(this);
+}
+
+class OperatorsSearchChecklistsMessagesDe
+    extends OperatorsSearchChecklistsMessages {
+  final SearchChecklistsMessagesDe _parent;
+  const OperatorsSearchChecklistsMessagesDe(this._parent) : super(_parent);
+
+  /// ```dart
+  /// "kat"
+  /// ```
+  String get category => """kat""";
+
+  /// ```dart
+  /// "etikett"
+  /// ```
+  String get label => """etikett""";
+
+  /// ```dart
+  /// "laden"
+  /// ```
+  String get store => """laden""";
+
+  /// ```dart
+  /// "liste"
+  /// ```
+  String get list => """liste""";
+
+  /// ```dart
+  /// "ist"
+  /// ```
+  String get isKeyword => """ist""";
+
+  /// ```dart
+  /// "archiviert"
+  /// ```
+  String get archived => """archiviert""";
+
+  /// ```dart
+  /// "ja"
+  /// ```
+  String get yes => """ja""";
+
+  /// ```dart
+  /// "nein"
+  /// ```
+  String get no => """nein""";
 }
 
 class BarcodeChecklistsMessagesDe extends BarcodeChecklistsMessages {
@@ -10497,6 +10550,14 @@ Passwort: pantry-rocks""",
   """checklists.search.allLists""": """Alle Listen durchsuchen""",
   """checklists.search.allInventories""": """Alle Bestandslisten durchsuchen""",
   """checklists.search.archived""": """Archiviert""",
+  """checklists.search.operators.category""": """kat""",
+  """checklists.search.operators.label""": """etikett""",
+  """checklists.search.operators.store""": """laden""",
+  """checklists.search.operators.list""": """liste""",
+  """checklists.search.operators.isKeyword""": """ist""",
+  """checklists.search.operators.archived""": """archiviert""",
+  """checklists.search.operators.yes""": """ja""",
+  """checklists.search.operators.no""": """nein""",
   """checklists.barcode.scan""": """Barcode scannen""",
   """checklists.barcode.scanTitle""": """Barcode scannen""",
   """checklists.barcode.scanInstructions""":

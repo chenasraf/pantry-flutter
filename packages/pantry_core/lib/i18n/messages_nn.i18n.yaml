@@ -666,6 +666,16 @@ checklists:
     allLists: Søk i alle listene
     allInventories: Søk i alle lagerlistene
     archived: Arkivert
+    noMatch(String operator): "Ingen treff for ${operator}"
+    operators:
+      category: kat
+      label: etikett
+      store: butikk
+      list: liste
+      isKeyword: er
+      archived: arkivert
+      "yes": "ja"
+      "no": "nei"
   barcode:
     scan: Skann strekkode
     scanTitle: Skann strekkode

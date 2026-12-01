@@ -3782,6 +3782,59 @@ class SearchChecklistsMessagesFr extends SearchChecklistsMessages {
   /// "Archivés"
   /// ```
   String get archived => """Archivés""";
+
+  /// ```dart
+  /// "Aucun résultat pour ${operator}"
+  /// ```
+  String noMatch(String operator) => """Aucun résultat pour ${operator}""";
+  OperatorsSearchChecklistsMessagesFr get operators =>
+      OperatorsSearchChecklistsMessagesFr(this);
+}
+
+class OperatorsSearchChecklistsMessagesFr
+    extends OperatorsSearchChecklistsMessages {
+  final SearchChecklistsMessagesFr _parent;
+  const OperatorsSearchChecklistsMessagesFr(this._parent) : super(_parent);
+
+  /// ```dart
+  /// "cat"
+  /// ```
+  String get category => """cat""";
+
+  /// ```dart
+  /// "étiquette"
+  /// ```
+  String get label => """étiquette""";
+
+  /// ```dart
+  /// "magasin"
+  /// ```
+  String get store => """magasin""";
+
+  /// ```dart
+  /// "liste"
+  /// ```
+  String get list => """liste""";
+
+  /// ```dart
+  /// "est"
+  /// ```
+  String get isKeyword => """est""";
+
+  /// ```dart
+  /// "archivé"
+  /// ```
+  String get archived => """archivé""";
+
+  /// ```dart
+  /// "oui"
+  /// ```
+  String get yes => """oui""";
+
+  /// ```dart
+  /// "non"
+  /// ```
+  String get no => """non""";
 }
 
 class BarcodeChecklistsMessagesFr extends BarcodeChecklistsMessages {
@@ -10491,6 +10544,14 @@ Mot de passe : pantry-rocks""",
   """checklists.search.allInventories""":
       """Rechercher dans tous les inventaires""",
   """checklists.search.archived""": """Archivés""",
+  """checklists.search.operators.category""": """cat""",
+  """checklists.search.operators.label""": """étiquette""",
+  """checklists.search.operators.store""": """magasin""",
+  """checklists.search.operators.list""": """liste""",
+  """checklists.search.operators.isKeyword""": """est""",
+  """checklists.search.operators.archived""": """archivé""",
+  """checklists.search.operators.yes""": """oui""",
+  """checklists.search.operators.no""": """non""",
   """checklists.barcode.scan""": """Scanner le code-barres""",
   """checklists.barcode.scanTitle""": """Scanner le code-barres""",
   """checklists.barcode.scanInstructions""":

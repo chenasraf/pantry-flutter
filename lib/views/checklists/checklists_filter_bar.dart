@@ -11,6 +11,7 @@ import 'package:pantry_core/utils/color.dart';
 import 'package:pantry_core/utils/entity_icons.dart';
 import 'package:pantry_core/utils/label_icons.dart';
 import 'package:pantry_core/utils/price.dart';
+import 'package:pantry_core/utils/search_operators.dart';
 import 'package:pantry_core/utils/store_icons.dart';
 import 'package:pantry_core/utils/text_direction.dart';
 import 'package:pantry/theme/app_theme.dart';
@@ -32,6 +33,14 @@ class ChecklistsSearchField extends StatelessWidget {
   /// being searched.
   final ValueChanged<bool>? onIncludeArchivedChanged;
 
+  /// Completions for the operator at the end of the text, shown under the
+  /// field as it is typed.
+  final List<OperatorSuggestion> Function(String text) suggestionsFor;
+
+  /// The search text once a suggestion has replaced its operator.
+  final String Function(OperatorSuggestion suggestion) textAfterPicking;
+  final ValueChanged<OperatorSuggestion> onPickSuggestion;
+
   const ChecklistsSearchField({
     super.key,
     required this.controller,
@@ -40,10 +49,27 @@ class ChecklistsSearchField extends StatelessWidget {
     required this.onClear,
     required this.includeArchived,
     this.onIncludeArchivedChanged,
+    required this.suggestionsFor,
+    required this.textAfterPicking,
+    required this.onPickSuggestion,
   });
 
   @override
   Widget build(BuildContext context) {
+    return RawAutocomplete<OperatorSuggestion>(
+      textEditingController: controller,
+      focusNode: focusNode,
+      optionsBuilder: (value) => suggestionsFor(value.text),
+      displayStringForOption: textAfterPicking,
+      onSelected: onPickSuggestion,
+      optionsViewBuilder: (context, onSelected, options) =>
+          _SuggestionsView(options: options.toList(), onSelected: onSelected),
+      fieldViewBuilder: (context, controller, focusNode, onSubmitted) =>
+          _field(context, onSubmitted),
+    );
+  }
+
+  Widget _field(BuildContext context, VoidCallback onSubmitted) {
     return SizedBox(
       height: 40,
       child: ValueListenableBuilder<TextEditingValue>(
@@ -51,6 +77,9 @@ class ChecklistsSearchField extends StatelessWidget {
         builder: (context, value, _) => TextField(
           controller: controller,
           focusNode: focusNode,
+          // Enter takes the highlighted suggestion, as it does in any
+          // autocomplete.
+          onSubmitted: (_) => onSubmitted(),
           textDirection: detectTextDirection(value.text),
           textInputAction: TextInputAction.search,
           decoration: InputDecoration(
@@ -102,6 +131,50 @@ class ChecklistsSearchField extends StatelessWidget {
       ),
     ],
   );
+}
+
+class _SuggestionsView extends StatelessWidget {
+  final List<OperatorSuggestion> options;
+  final ValueChanged<OperatorSuggestion> onSelected;
+
+  const _SuggestionsView({required this.options, required this.onSelected});
+
+  @override
+  Widget build(BuildContext context) {
+    final highlighted = AutocompleteHighlightedOption.of(context);
+    // Part of the field as far as taps go, so picking a suggestion doesn't
+    // count as tapping away from the field and close the list mid-tap.
+    return TextFieldTapRegion(
+      child: Align(
+        alignment: AlignmentDirectional.topStart,
+        child: Material(
+          elevation: 6,
+          borderRadius: BorderRadius.circular(SurfaceRadius.menu),
+          clipBehavior: Clip.antiAlias,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 320, maxHeight: 280),
+            child: ListView.builder(
+              padding: const EdgeInsets.symmetric(vertical: 4),
+              shrinkWrap: true,
+              itemCount: options.length,
+              itemBuilder: (context, i) {
+                final option = options[i];
+                return ListTile(
+                  dense: true,
+                  selected: i == highlighted,
+                  title: Text(
+                    option.label,
+                    textDirection: detectTextDirection(option.label),
+                  ),
+                  onTap: () => onSelected(option),
+                );
+              },
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 }
 
 /// The search and filter header above the item list: the [search] field and one
@@ -169,6 +242,10 @@ class ChecklistsFiltersSection extends StatefulWidget {
 
   final Widget? search;
 
+  /// Custom-field filters a search created, each shown as a chip to remove.
+  final List<FieldFilter> fieldFilters;
+  final ValueChanged<FieldFilter>? onRemoveFieldFilter;
+
   const ChecklistsFiltersSection({
     super.key,
     required this.categories,
@@ -213,6 +290,8 @@ class ChecklistsFiltersSection extends StatefulWidget {
     required this.view,
     required this.onViewChanged,
     this.search,
+    this.fieldFilters = const [],
+    this.onRemoveFieldFilter,
   });
 
   @override
@@ -400,6 +479,18 @@ class _ChecklistsFiltersSectionState extends State<ChecklistsFiltersSection> {
     // horizontally-scrollable row so the same layout serves mobile and desktop
     // no matter how many dimensions are present.
     final buttons = <Widget>[
+      for (final f in widget.fieldFilters)
+        InputChip(
+          label: Text(f.label),
+          visualDensity: VisualDensity.compact,
+          materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+          selected: true,
+          showCheckmark: false,
+          onPressed: () {},
+          onDeleted: widget.onRemoveFieldFilter == null
+              ? null
+              : () => widget.onRemoveFieldFilter!(f),
+        ),
       if (widget.showListFilter) _listDropdown(cs),
       _categoryDropdown(cs),
       if (widget.showStoreFilter) _storeDropdown(cs),

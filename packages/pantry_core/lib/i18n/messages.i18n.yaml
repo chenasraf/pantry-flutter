@@ -572,6 +572,16 @@ checklists:
     allLists: Search all lists
     allInventories: Search all inventories
     archived: Archived
+    noMatch(String operator): "No match for ${operator}"
+    operators:
+      category: cat
+      label: label
+      store: store
+      list: list
+      isKeyword: is
+      archived: archived
+      "yes": "yes"
+      "no": "no"
   barcode:
     scan: Scan barcode
     scanTitle: Scan barcode

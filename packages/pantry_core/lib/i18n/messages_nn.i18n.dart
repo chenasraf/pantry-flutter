@@ -3745,6 +3745,59 @@ class SearchChecklistsMessagesNn extends SearchChecklistsMessages {
   /// "Arkivert"
   /// ```
   String get archived => """Arkivert""";
+
+  /// ```dart
+  /// "Ingen treff for ${operator}"
+  /// ```
+  String noMatch(String operator) => """Ingen treff for ${operator}""";
+  OperatorsSearchChecklistsMessagesNn get operators =>
+      OperatorsSearchChecklistsMessagesNn(this);
+}
+
+class OperatorsSearchChecklistsMessagesNn
+    extends OperatorsSearchChecklistsMessages {
+  final SearchChecklistsMessagesNn _parent;
+  const OperatorsSearchChecklistsMessagesNn(this._parent) : super(_parent);
+
+  /// ```dart
+  /// "kat"
+  /// ```
+  String get category => """kat""";
+
+  /// ```dart
+  /// "etikett"
+  /// ```
+  String get label => """etikett""";
+
+  /// ```dart
+  /// "butikk"
+  /// ```
+  String get store => """butikk""";
+
+  /// ```dart
+  /// "liste"
+  /// ```
+  String get list => """liste""";
+
+  /// ```dart
+  /// "er"
+  /// ```
+  String get isKeyword => """er""";
+
+  /// ```dart
+  /// "arkivert"
+  /// ```
+  String get archived => """arkivert""";
+
+  /// ```dart
+  /// "ja"
+  /// ```
+  String get yes => """ja""";
+
+  /// ```dart
+  /// "nei"
+  /// ```
+  String get no => """nei""";
 }
 
 class BarcodeChecklistsMessagesNn extends BarcodeChecklistsMessages {
@@ -10391,6 +10444,14 @@ Passord: pantry""",
   """checklists.search.allLists""": """Søk i alle listene""",
   """checklists.search.allInventories""": """Søk i alle lagerlistene""",
   """checklists.search.archived""": """Arkivert""",
+  """checklists.search.operators.category""": """kat""",
+  """checklists.search.operators.label""": """etikett""",
+  """checklists.search.operators.store""": """butikk""",
+  """checklists.search.operators.list""": """liste""",
+  """checklists.search.operators.isKeyword""": """er""",
+  """checklists.search.operators.archived""": """arkivert""",
+  """checklists.search.operators.yes""": """ja""",
+  """checklists.search.operators.no""": """nei""",
   """checklists.barcode.scan""": """Skann strekkode""",
   """checklists.barcode.scanTitle""": """Skann strekkode""",
   """checklists.barcode.scanInstructions""":
