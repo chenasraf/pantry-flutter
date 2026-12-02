@@ -35,6 +35,15 @@ enum TourStep {
 
   /// A shopping trip's row, swiped toward the start to drop it from the trip.
   tripDrop,
+
+  /// The add bar's button that expands it into the full item form.
+  composeExpand,
+
+  /// The grid of everything a list's ⋮ holds.
+  gridMenu,
+
+  /// The selection's count, at the top while selecting.
+  selection,
 }
 
 /// A run of steps shown together.
@@ -52,14 +61,24 @@ enum Tour {
   inventory([TourStep.stockStepper, TourStep.stockAmount]),
 
   /// A shopping trip's swipes, the first time a trip shows a row.
-  trip([TourStep.tripCheck, TourStep.tripDrop]);
+  trip([TourStep.tripCheck, TourStep.tripDrop]),
+
+  /// The add bar's expand button, the first time it shows.
+  expand([TourStep.composeExpand]),
+
+  /// The list menu's grid, the first time it opens.
+  gridMenu([TourStep.gridMenu]),
+
+  /// Selecting, the first time something is selected.
+  selection([TourStep.selection]);
 
   const Tour(this.steps);
 
   final List<TourStep> steps;
 
-  /// The tours that wait for their page, rather than being asked for.
-  static const pageTours = [inventory, trip];
+  /// The tours that wait for their screen or feature to show, rather than
+  /// being asked for.
+  static const pageTours = [inventory, trip, expand, gridMenu, selection];
 }
 
 /// The tours: each spotlights a real screen one control at a time, and each
@@ -447,6 +466,12 @@ class TourTarget extends StatelessWidget {
       TourStep.tripDrop => (
         t.tripDropTitle,
         pointer ? t.tripDropBodyPointer : t.tripDropBodyTouch,
+      ),
+      TourStep.composeExpand => (t.expandTitle, t.expandBody),
+      TourStep.gridMenu => (t.gridMenuTitle, t.gridMenuBody),
+      TourStep.selection => (
+        t.selectionTitle,
+        pointer ? t.selectionBodyPointer : t.selectionBodyTouch,
       ),
     };
     return Showcase(

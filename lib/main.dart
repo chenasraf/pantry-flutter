@@ -54,6 +54,7 @@ import 'utils/form_factor.dart';
 import 'views/home/home_view.dart';
 import 'views/login/login_view.dart';
 import 'views/notifications_intro/notifications_intro_view.dart';
+import 'views/onboarding/app_tour.dart';
 import 'views/onboarding/onboarding_pages.dart';
 import 'views/widget/checklist_widget_config_view.dart';
 import 'views/widget/widget_config_view.dart';
@@ -534,7 +535,11 @@ class PantryAppState extends State<PantryApp> with WidgetsBindingObserver {
                     child: ServerRedirectBanner(
                       suppressed: _reauthOpen,
                       onSignIn: _onReauthRequested,
-                      child: wrapped,
+                      // For tips on what opens in a route of its own, such as
+                      // a menu's sheet or popover. Home and the shopping trip
+                      // hold their own, so a sheet opened during their tours
+                      // lands above the dimming.
+                      child: AppTourScope(child: wrapped),
                     ),
                   ),
                 ),

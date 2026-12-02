@@ -233,7 +233,7 @@ about:
   developer: Entwickler
   documentation: Dokumentation
   tour: "Tour starten"
-  tourConfirmBody: "Das bringt dich zurück zu deinen Listen und startet dort die Tour. Die Tipps für Vorräte und Einkäufe erscheinen beim nächsten Öffnen wieder."
+  tourConfirmBody: "Das bringt dich zurück zu deinen Listen und startet dort die Tour. Die anderen Tipps, etwa für Vorräte und Einkäufe, erscheinen wieder, sobald du darauf stößt."
   tourConfirmStart: "Tour starten"
   whatsNew: "Was ist neu"
   repository: Quellcode
@@ -2042,3 +2042,10 @@ tour:
   tripDropBodyTouch: "Wische den Eintrag nach links, um ihn aus diesem Einkauf zu nehmen. Er bleibt auf deiner Liste."
   tripDropBodyPointer: "Ziehe den Eintrag nach links, um ihn aus diesem Einkauf zu nehmen. Er bleibt auf deiner Liste."
   gotIt: "Verstanden"
+  expandTitle: "Mehr als nur ein Name?"
+  expandBody: "Erweitere die Eingabeleiste zum vollen Formular für Menge, Kategorie, Notizen und mehr."
+  gridMenuTitle: "Alles für diese Liste"
+  gridMenuBody: "Jede Kachel ist eine Gruppe. Tippe darauf, um zu sehen, was darin ist, oder um es gleich zu tun."
+  selectionTitle: "Auswählen"
+  selectionBodyTouch: "Tippe auf Einträge, um sie aus- oder abzuwählen. Die Leiste unten wirkt auf alles Ausgewählte."
+  selectionBodyPointer: "Klicke auf Einträge, um sie aus- oder abzuwählen. Die Schaltflächen hier oben wirken auf alles Ausgewählte."

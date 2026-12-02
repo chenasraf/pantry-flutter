@@ -1312,10 +1312,10 @@ class AboutMessagesFr extends AboutMessages {
   String get tour => """Revoir la visite""";
 
   /// ```dart
-  /// "Tu reviens à tes listes et la visite commence là. Les astuces des inventaires et des courses réapparaissent la prochaine fois que tu les ouvres."
+  /// "Tu reviens à tes listes et la visite commence là. Les autres astuces, comme celles des inventaires et des courses, réapparaissent quand tu les croises."
   /// ```
   String get tourConfirmBody =>
-      """Tu reviens à tes listes et la visite commence là. Les astuces des inventaires et des courses réapparaissent la prochaine fois que tu les ouvres.""";
+      """Tu reviens à tes listes et la visite commence là. Les autres astuces, comme celles des inventaires et des courses, réapparaissent quand tu les croises.""";
 
   /// ```dart
   /// "Commencer la visite"
@@ -10744,6 +10744,45 @@ class TourMessagesFr extends TourMessages {
   /// "Compris"
   /// ```
   String get gotIt => """Compris""";
+
+  /// ```dart
+  /// "Plus qu'un nom ?"
+  /// ```
+  String get expandTitle => """Plus qu'un nom ?""";
+
+  /// ```dart
+  /// "Agrandis la barre d'ajout en formulaire complet pour la quantité, la catégorie, les notes et plus."
+  /// ```
+  String get expandBody =>
+      """Agrandis la barre d'ajout en formulaire complet pour la quantité, la catégorie, les notes et plus.""";
+
+  /// ```dart
+  /// "Tout pour cette liste"
+  /// ```
+  String get gridMenuTitle => """Tout pour cette liste""";
+
+  /// ```dart
+  /// "Chaque tuile est un groupe. Touche-la pour voir son contenu, ou pour le faire tout de suite."
+  /// ```
+  String get gridMenuBody =>
+      """Chaque tuile est un groupe. Touche-la pour voir son contenu, ou pour le faire tout de suite.""";
+
+  /// ```dart
+  /// "Sélection"
+  /// ```
+  String get selectionTitle => """Sélection""";
+
+  /// ```dart
+  /// "Touche des éléments pour les sélectionner ou les retirer. La barre du bas agit sur toute la sélection."
+  /// ```
+  String get selectionBodyTouch =>
+      """Touche des éléments pour les sélectionner ou les retirer. La barre du bas agit sur toute la sélection.""";
+
+  /// ```dart
+  /// "Clique sur des éléments pour les sélectionner ou les retirer. Les boutons en haut agissent sur toute la sélection."
+  /// ```
+  String get selectionBodyPointer =>
+      """Clique sur des éléments pour les sélectionner ou les retirer. Les boutons en haut agissent sur toute la sélection.""";
 }
 
 Map<String, String> get messagesFrMap => {
@@ -11016,7 +11055,7 @@ Mot de passe : pantry-rocks""",
   """about.documentation""": """Documentation""",
   """about.tour""": """Revoir la visite""",
   """about.tourConfirmBody""":
-      """Tu reviens à tes listes et la visite commence là. Les astuces des inventaires et des courses réapparaissent la prochaine fois que tu les ouvres.""",
+      """Tu reviens à tes listes et la visite commence là. Les autres astuces, comme celles des inventaires et des courses, réapparaissent quand tu les croises.""",
   """about.tourConfirmStart""": """Commencer la visite""",
   """about.whatsNew""": """Nouveautés""",
   """about.repository""": """Code source""",
@@ -12853,4 +12892,15 @@ Mot de passe : pantry-rocks""",
   """tour.tripDropBodyPointer""":
       """Fais glisser l'élément vers la gauche pour le retirer de ces courses. Il reste sur ta liste.""",
   """tour.gotIt""": """Compris""",
+  """tour.expandTitle""": """Plus qu'un nom ?""",
+  """tour.expandBody""":
+      """Agrandis la barre d'ajout en formulaire complet pour la quantité, la catégorie, les notes et plus.""",
+  """tour.gridMenuTitle""": """Tout pour cette liste""",
+  """tour.gridMenuBody""":
+      """Chaque tuile est un groupe. Touche-la pour voir son contenu, ou pour le faire tout de suite.""",
+  """tour.selectionTitle""": """Sélection""",
+  """tour.selectionBodyTouch""":
+      """Touche des éléments pour les sélectionner ou les retirer. La barre du bas agit sur toute la sélection.""",
+  """tour.selectionBodyPointer""":
+      """Clique sur des éléments pour les sélectionner ou les retirer. Les boutons en haut agissent sur toute la sélection.""",
 };

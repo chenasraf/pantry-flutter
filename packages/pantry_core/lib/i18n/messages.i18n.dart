@@ -1302,10 +1302,10 @@ class AboutMessages {
   String get tour => """Take the tour""";
 
   /// ```dart
-  /// "This takes you back to your lists and starts the tour there. The tips for inventories and shopping trips show again the next time you open them."
+  /// "This takes you back to your lists and starts the tour there. The other tips, such as those for inventories and shopping trips, show again as you come across them."
   /// ```
   String get tourConfirmBody =>
-      """This takes you back to your lists and starts the tour there. The tips for inventories and shopping trips show again the next time you open them.""";
+      """This takes you back to your lists and starts the tour there. The other tips, such as those for inventories and shopping trips, show again as you come across them.""";
 
   /// ```dart
   /// "Start the tour"
@@ -10616,6 +10616,45 @@ class TourMessages {
   /// "Got it"
   /// ```
   String get gotIt => """Got it""";
+
+  /// ```dart
+  /// "Need more than a name?"
+  /// ```
+  String get expandTitle => """Need more than a name?""";
+
+  /// ```dart
+  /// "Expand the add bar into the full form for the amount, category, notes and more."
+  /// ```
+  String get expandBody =>
+      """Expand the add bar into the full form for the amount, category, notes and more.""";
+
+  /// ```dart
+  /// "Everything for this list"
+  /// ```
+  String get gridMenuTitle => """Everything for this list""";
+
+  /// ```dart
+  /// "Each tile is a group. Tap one to see what's in it, or to do it right away."
+  /// ```
+  String get gridMenuBody =>
+      """Each tile is a group. Tap one to see what's in it, or to do it right away.""";
+
+  /// ```dart
+  /// "Selecting"
+  /// ```
+  String get selectionTitle => """Selecting""";
+
+  /// ```dart
+  /// "Tap items to select or unselect them. The bar at the bottom acts on everything selected."
+  /// ```
+  String get selectionBodyTouch =>
+      """Tap items to select or unselect them. The bar at the bottom acts on everything selected.""";
+
+  /// ```dart
+  /// "Click items to select or unselect them. The buttons up here act on everything selected."
+  /// ```
+  String get selectionBodyPointer =>
+      """Click items to select or unselect them. The buttons up here act on everything selected.""";
 }
 
 Map<String, String> get messagesMap => {
@@ -10871,7 +10910,7 @@ Password: pantry-rocks""",
   """about.documentation""": """Documentation""",
   """about.tour""": """Take the tour""",
   """about.tourConfirmBody""":
-      """This takes you back to your lists and starts the tour there. The tips for inventories and shopping trips show again the next time you open them.""",
+      """This takes you back to your lists and starts the tour there. The other tips, such as those for inventories and shopping trips, show again as you come across them.""",
   """about.tourConfirmStart""": """Start the tour""",
   """about.whatsNew""": """What's new""",
   """about.repository""": """Source code""",
@@ -12605,4 +12644,15 @@ Password: pantry-rocks""",
   """tour.tripDropBodyPointer""":
       """Drag the item left to drop it from this trip. It stays on your list.""",
   """tour.gotIt""": """Got it""",
+  """tour.expandTitle""": """Need more than a name?""",
+  """tour.expandBody""":
+      """Expand the add bar into the full form for the amount, category, notes and more.""",
+  """tour.gridMenuTitle""": """Everything for this list""",
+  """tour.gridMenuBody""":
+      """Each tile is a group. Tap one to see what's in it, or to do it right away.""",
+  """tour.selectionTitle""": """Selecting""",
+  """tour.selectionBodyTouch""":
+      """Tap items to select or unselect them. The bar at the bottom acts on everything selected.""",
+  """tour.selectionBodyPointer""":
+      """Click items to select or unselect them. The buttons up here act on everything selected.""",
 };

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../theme/app_theme.dart';
 import '../utils/form_factor.dart';
+import '../views/onboarding/app_tour.dart';
 import 'adaptive_panel.dart';
 import 'overflow_menu.dart';
 import 'top_sheet.dart';
@@ -353,12 +354,16 @@ Future<String?> showOverflowGridSheet(
   return showTopSheet<String>(
     context,
     builder: (sheetContext) => SingleChildScrollView(
-      child: OverflowGridPanel(
-        groups: groups,
-        listenable: listenable,
-        columns: MediaQuery.sizeOf(sheetContext).width >= 520 ? 4 : 3,
-        onToggle: onToggle,
-        onAction: (value) => Navigator.of(sheetContext).pop(value),
+      child: TourTarget(
+        step: TourStep.gridMenu,
+        completesOnTap: true,
+        child: OverflowGridPanel(
+          groups: groups,
+          listenable: listenable,
+          columns: MediaQuery.sizeOf(sheetContext).width >= 520 ? 4 : 3,
+          onToggle: onToggle,
+          onAction: (value) => Navigator.of(sheetContext).pop(value),
+        ),
       ),
     ),
   );
@@ -375,12 +380,16 @@ Future<String?> showOverflowGridPopover(
   anchorContext,
   // Three tiles a row with room for a two-word label on each.
   width: 460,
-  builder: (routeContext) => OverflowGridPanel(
-    groups: groups,
-    listenable: listenable,
-    dense: true,
-    onToggle: onToggle,
-    onAction: (value) => Navigator.of(routeContext).pop(value),
+  builder: (routeContext) => TourTarget(
+    step: TourStep.gridMenu,
+    completesOnTap: true,
+    child: OverflowGridPanel(
+      groups: groups,
+      listenable: listenable,
+      dense: true,
+      onToggle: onToggle,
+      onAction: (value) => Navigator.of(routeContext).pop(value),
+    ),
   ),
 );
 

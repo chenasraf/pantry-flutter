@@ -1308,10 +1308,10 @@ class AboutMessagesEs extends AboutMessages {
   String get tour => """Ver el recorrido""";
 
   /// ```dart
-  /// "Esto te lleva de vuelta a tus listas y empieza allí el recorrido. Los consejos de inventarios y compras vuelven a aparecer la próxima vez que los abras."
+  /// "Esto te lleva de vuelta a tus listas y empieza allí el recorrido. Los demás consejos, como los de inventarios y compras, vuelven a aparecer cuando llegues a ellos."
   /// ```
   String get tourConfirmBody =>
-      """Esto te lleva de vuelta a tus listas y empieza allí el recorrido. Los consejos de inventarios y compras vuelven a aparecer la próxima vez que los abras.""";
+      """Esto te lleva de vuelta a tus listas y empieza allí el recorrido. Los demás consejos, como los de inventarios y compras, vuelven a aparecer cuando llegues a ellos.""";
 
   /// ```dart
   /// "Empezar el recorrido"
@@ -10729,6 +10729,45 @@ class TourMessagesEs extends TourMessages {
   /// "Entendido"
   /// ```
   String get gotIt => """Entendido""";
+
+  /// ```dart
+  /// "¿Algo más que un nombre?"
+  /// ```
+  String get expandTitle => """¿Algo más que un nombre?""";
+
+  /// ```dart
+  /// "Amplía la barra para añadir al formulario completo con cantidad, categoría, notas y más."
+  /// ```
+  String get expandBody =>
+      """Amplía la barra para añadir al formulario completo con cantidad, categoría, notas y más.""";
+
+  /// ```dart
+  /// "Todo para esta lista"
+  /// ```
+  String get gridMenuTitle => """Todo para esta lista""";
+
+  /// ```dart
+  /// "Cada mosaico es un grupo. Tócalo para ver lo que contiene o para hacerlo al momento."
+  /// ```
+  String get gridMenuBody =>
+      """Cada mosaico es un grupo. Tócalo para ver lo que contiene o para hacerlo al momento.""";
+
+  /// ```dart
+  /// "Seleccionar"
+  /// ```
+  String get selectionTitle => """Seleccionar""";
+
+  /// ```dart
+  /// "Toca los artículos para seleccionarlos o quitarlos. La barra de abajo actúa sobre todo lo seleccionado."
+  /// ```
+  String get selectionBodyTouch =>
+      """Toca los artículos para seleccionarlos o quitarlos. La barra de abajo actúa sobre todo lo seleccionado.""";
+
+  /// ```dart
+  /// "Haz clic en los artículos para seleccionarlos o quitarlos. Los botones de arriba actúan sobre todo lo seleccionado."
+  /// ```
+  String get selectionBodyPointer =>
+      """Haz clic en los artículos para seleccionarlos o quitarlos. Los botones de arriba actúan sobre todo lo seleccionado.""";
 }
 
 Map<String, String> get messagesEsMap => {
@@ -10992,7 +11031,7 @@ Contraseña: pantry-rocks""",
   """about.documentation""": """Documentación""",
   """about.tour""": """Ver el recorrido""",
   """about.tourConfirmBody""":
-      """Esto te lleva de vuelta a tus listas y empieza allí el recorrido. Los consejos de inventarios y compras vuelven a aparecer la próxima vez que los abras.""",
+      """Esto te lleva de vuelta a tus listas y empieza allí el recorrido. Los demás consejos, como los de inventarios y compras, vuelven a aparecer cuando llegues a ellos.""",
   """about.tourConfirmStart""": """Empezar el recorrido""",
   """about.whatsNew""": """Novedades""",
   """about.repository""": """Código fuente""",
@@ -12813,4 +12852,15 @@ Contraseña: pantry-rocks""",
   """tour.tripDropBodyPointer""":
       """Arrastra el artículo a la izquierda para quitarlo de esta compra. Sigue en tu lista.""",
   """tour.gotIt""": """Entendido""",
+  """tour.expandTitle""": """¿Algo más que un nombre?""",
+  """tour.expandBody""":
+      """Amplía la barra para añadir al formulario completo con cantidad, categoría, notas y más.""",
+  """tour.gridMenuTitle""": """Todo para esta lista""",
+  """tour.gridMenuBody""":
+      """Cada mosaico es un grupo. Tócalo para ver lo que contiene o para hacerlo al momento.""",
+  """tour.selectionTitle""": """Seleccionar""",
+  """tour.selectionBodyTouch""":
+      """Toca los artículos para seleccionarlos o quitarlos. La barra de abajo actúa sobre todo lo seleccionado.""",
+  """tour.selectionBodyPointer""":
+      """Haz clic en los artículos para seleccionarlos o quitarlos. Los botones de arriba actúan sobre todo lo seleccionado.""",
 };

@@ -211,6 +211,40 @@ void main() {
       expect(find.text(m.tour.stockStepperTitle), findsOneWidget);
     });
 
+    testWidgets('a tip in a route of its own shows over that route', (
+      tester,
+    ) async {
+      await PrefsService.instance.setPendingTours({Tour.gridMenu.name});
+      await tester.pumpWidget(
+        MaterialApp(
+          builder: (context, child) => AppTourScope(child: child!),
+          home: Builder(
+            builder: (context) => TextButton(
+              onPressed: () => showDialog<void>(
+                context: context,
+                builder: (_) => const Dialog(
+                  child: TourTarget(
+                    step: TourStep.gridMenu,
+                    child: Text('Grid'),
+                  ),
+                ),
+              ),
+              child: const Text('open'),
+            ),
+          ),
+        ),
+      );
+      await tester.tap(find.text('open'));
+      await settle(tester);
+
+      expect(find.text(m.tour.gridMenuTitle), findsOneWidget);
+      expect(find.text('1/1'), findsOneWidget);
+
+      await tester.tap(find.text(m.tour.gotIt));
+      await settle(tester);
+      expect(PrefsService.instance.pendingTours, isEmpty);
+    });
+
     testWidgets('a page tour that is not pending stays away', (tester) async {
       await pumpRow(tester);
       await settle(tester);

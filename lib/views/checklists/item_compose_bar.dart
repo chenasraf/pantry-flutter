@@ -27,6 +27,7 @@ import 'package:pantry/utils/apple_host_info.dart';
 import 'package:pantry/views/checklists/barcode_scan_view.dart';
 import 'package:pantry/views/custom_fields/item_custom_fields_editor.dart';
 import 'package:pantry/views/notes/nextcloud_file_picker.dart';
+import 'package:pantry/views/onboarding/app_tour.dart';
 import 'package:pantry/widgets/bottom_edge_switcher.dart';
 import 'package:pantry_core/models/item_lifecycle.dart';
 import 'package:pantry_core/models/list_kind.dart';
@@ -1498,11 +1499,15 @@ class _Bar extends StatelessWidget {
           if (active && onExpand != null)
             Padding(
               padding: EdgeInsetsDirectional.only(top: multiple ? 4 : 0),
-              child: _BarIconAction(
-                icon: Icons.open_in_full,
-                tooltip: m.checklists.compose.expand,
-                color: cs.primary,
-                onTap: onExpand!,
+              child: TourTarget(
+                step: TourStep.composeExpand,
+                completesOnTap: true,
+                child: _BarIconAction(
+                  icon: Icons.open_in_full,
+                  tooltip: m.checklists.compose.expand,
+                  color: cs.primary,
+                  onTap: onExpand!,
+                ),
               ),
             ),
           if (active)

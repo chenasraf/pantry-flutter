@@ -233,7 +233,7 @@ about:
   developer: "Développeur"
   documentation: Documentation
   tour: "Revoir la visite"
-  tourConfirmBody: "Tu reviens à tes listes et la visite commence là. Les astuces des inventaires et des courses réapparaissent la prochaine fois que tu les ouvres."
+  tourConfirmBody: "Tu reviens à tes listes et la visite commence là. Les autres astuces, comme celles des inventaires et des courses, réapparaissent quand tu les croises."
   tourConfirmStart: "Commencer la visite"
   whatsNew: "Nouveautés"
   repository: Code source
@@ -2042,3 +2042,10 @@ tour:
   tripDropBodyTouch: "Balaie l'élément vers la gauche pour le retirer de ces courses. Il reste sur ta liste."
   tripDropBodyPointer: "Fais glisser l'élément vers la gauche pour le retirer de ces courses. Il reste sur ta liste."
   gotIt: "Compris"
+  expandTitle: "Plus qu'un nom ?"
+  expandBody: "Agrandis la barre d'ajout en formulaire complet pour la quantité, la catégorie, les notes et plus."
+  gridMenuTitle: "Tout pour cette liste"
+  gridMenuBody: "Chaque tuile est un groupe. Touche-la pour voir son contenu, ou pour le faire tout de suite."
+  selectionTitle: "Sélection"
+  selectionBodyTouch: "Touche des éléments pour les sélectionner ou les retirer. La barre du bas agit sur toute la sélection."
+  selectionBodyPointer: "Clique sur des éléments pour les sélectionner ou les retirer. Les boutons en haut agissent sur toute la sélection."

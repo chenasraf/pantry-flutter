@@ -1305,10 +1305,10 @@ class AboutMessagesNn extends AboutMessages {
   String get tour => """Ta omvisinga""";
 
   /// ```dart
-  /// "Dette tek deg attende til listene dine og startar omvisinga der. Tipsa for lager og handleturar blir viste att neste gong du opnar dei."
+  /// "Dette tek deg attende til listene dine og startar omvisinga der. Dei andre tipsa, som dei for lager og handleturar, blir viste att når du kjem til dei."
   /// ```
   String get tourConfirmBody =>
-      """Dette tek deg attende til listene dine og startar omvisinga der. Tipsa for lager og handleturar blir viste att neste gong du opnar dei.""";
+      """Dette tek deg attende til listene dine og startar omvisinga der. Dei andre tipsa, som dei for lager og handleturar, blir viste att når du kjem til dei.""";
 
   /// ```dart
   /// "Start omvisinga"
@@ -10668,6 +10668,45 @@ class TourMessagesNn extends TourMessages {
   /// "Skjønar"
   /// ```
   String get gotIt => """Skjønar""";
+
+  /// ```dart
+  /// "Treng du meir enn eit namn?"
+  /// ```
+  String get expandTitle => """Treng du meir enn eit namn?""";
+
+  /// ```dart
+  /// "Utvid leggje til-feltet til det fulle skjemaet for mengd, kategori, notat og meir."
+  /// ```
+  String get expandBody =>
+      """Utvid leggje til-feltet til det fulle skjemaet for mengd, kategori, notat og meir.""";
+
+  /// ```dart
+  /// "Alt for denne lista"
+  /// ```
+  String get gridMenuTitle => """Alt for denne lista""";
+
+  /// ```dart
+  /// "Kvar flis er ei gruppe. Trykk på ho for å sjå kva som er i ho, eller for å gjere det med ein gong."
+  /// ```
+  String get gridMenuBody =>
+      """Kvar flis er ei gruppe. Trykk på ho for å sjå kva som er i ho, eller for å gjere det med ein gong.""";
+
+  /// ```dart
+  /// "Vel"
+  /// ```
+  String get selectionTitle => """Vel""";
+
+  /// ```dart
+  /// "Trykk på oppføringar for å velje eller fjerne dei. Linja nedst verkar på alt som er valt."
+  /// ```
+  String get selectionBodyTouch =>
+      """Trykk på oppføringar for å velje eller fjerne dei. Linja nedst verkar på alt som er valt.""";
+
+  /// ```dart
+  /// "Klikk på oppføringar for å velje eller fjerne dei. Knappane her oppe verkar på alt som er valt."
+  /// ```
+  String get selectionBodyPointer =>
+      """Klikk på oppføringar for å velje eller fjerne dei. Knappane her oppe verkar på alt som er valt.""";
 }
 
 Map<String, String> get messagesNnMap => {
@@ -10927,7 +10966,7 @@ Passord: pantry""",
   """about.documentation""": """Dokumentasjon""",
   """about.tour""": """Ta omvisinga""",
   """about.tourConfirmBody""":
-      """Dette tek deg attende til listene dine og startar omvisinga der. Tipsa for lager og handleturar blir viste att neste gong du opnar dei.""",
+      """Dette tek deg attende til listene dine og startar omvisinga der. Dei andre tipsa, som dei for lager og handleturar, blir viste att når du kjem til dei.""",
   """about.tourConfirmStart""": """Start omvisinga""",
   """about.whatsNew""": """Kva er nytt""",
   """about.repository""": """Kjeldekode""",
@@ -12697,4 +12736,15 @@ Passord: pantry""",
   """tour.tripDropBodyPointer""":
       """Dra oppføringa mot venstre for å ta henne ut av denne handleturen. Ho blir verande på lista di.""",
   """tour.gotIt""": """Skjønar""",
+  """tour.expandTitle""": """Treng du meir enn eit namn?""",
+  """tour.expandBody""":
+      """Utvid leggje til-feltet til det fulle skjemaet for mengd, kategori, notat og meir.""",
+  """tour.gridMenuTitle""": """Alt for denne lista""",
+  """tour.gridMenuBody""":
+      """Kvar flis er ei gruppe. Trykk på ho for å sjå kva som er i ho, eller for å gjere det med ein gong.""",
+  """tour.selectionTitle""": """Vel""",
+  """tour.selectionBodyTouch""":
+      """Trykk på oppføringar for å velje eller fjerne dei. Linja nedst verkar på alt som er valt.""",
+  """tour.selectionBodyPointer""":
+      """Klikk på oppføringar for å velje eller fjerne dei. Knappane her oppe verkar på alt som er valt.""",
 };

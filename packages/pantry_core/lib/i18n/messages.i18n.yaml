@@ -233,7 +233,7 @@ about:
   developer: Developer
   documentation: Documentation
   tour: "Take the tour"
-  tourConfirmBody: "This takes you back to your lists and starts the tour there. The tips for inventories and shopping trips show again the next time you open them."
+  tourConfirmBody: "This takes you back to your lists and starts the tour there. The other tips, such as those for inventories and shopping trips, show again as you come across them."
   tourConfirmStart: "Start the tour"
   whatsNew: "What's new"
   repository: Source code
@@ -2052,3 +2052,10 @@ tour:
   tripDropBodyTouch: "Swipe the item left to drop it from this trip. It stays on your list."
   tripDropBodyPointer: "Drag the item left to drop it from this trip. It stays on your list."
   gotIt: "Got it"
+  expandTitle: "Need more than a name?"
+  expandBody: "Expand the add bar into the full form for the amount, category, notes and more."
+  gridMenuTitle: "Everything for this list"
+  gridMenuBody: "Each tile is a group. Tap one to see what's in it, or to do it right away."
+  selectionTitle: "Selecting"
+  selectionBodyTouch: "Tap items to select or unselect them. The bar at the bottom acts on everything selected."
+  selectionBodyPointer: "Click items to select or unselect them. The buttons up here act on everything selected."

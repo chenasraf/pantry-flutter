@@ -1308,10 +1308,10 @@ class AboutMessagesDe extends AboutMessages {
   String get tour => """Tour starten""";
 
   /// ```dart
-  /// "Das bringt dich zurück zu deinen Listen und startet dort die Tour. Die Tipps für Vorräte und Einkäufe erscheinen beim nächsten Öffnen wieder."
+  /// "Das bringt dich zurück zu deinen Listen und startet dort die Tour. Die anderen Tipps, etwa für Vorräte und Einkäufe, erscheinen wieder, sobald du darauf stößt."
   /// ```
   String get tourConfirmBody =>
-      """Das bringt dich zurück zu deinen Listen und startet dort die Tour. Die Tipps für Vorräte und Einkäufe erscheinen beim nächsten Öffnen wieder.""";
+      """Das bringt dich zurück zu deinen Listen und startet dort die Tour. Die anderen Tipps, etwa für Vorräte und Einkäufe, erscheinen wieder, sobald du darauf stößt.""";
 
   /// ```dart
   /// "Tour starten"
@@ -10755,6 +10755,45 @@ class TourMessagesDe extends TourMessages {
   /// "Verstanden"
   /// ```
   String get gotIt => """Verstanden""";
+
+  /// ```dart
+  /// "Mehr als nur ein Name?"
+  /// ```
+  String get expandTitle => """Mehr als nur ein Name?""";
+
+  /// ```dart
+  /// "Erweitere die Eingabeleiste zum vollen Formular für Menge, Kategorie, Notizen und mehr."
+  /// ```
+  String get expandBody =>
+      """Erweitere die Eingabeleiste zum vollen Formular für Menge, Kategorie, Notizen und mehr.""";
+
+  /// ```dart
+  /// "Alles für diese Liste"
+  /// ```
+  String get gridMenuTitle => """Alles für diese Liste""";
+
+  /// ```dart
+  /// "Jede Kachel ist eine Gruppe. Tippe darauf, um zu sehen, was darin ist, oder um es gleich zu tun."
+  /// ```
+  String get gridMenuBody =>
+      """Jede Kachel ist eine Gruppe. Tippe darauf, um zu sehen, was darin ist, oder um es gleich zu tun.""";
+
+  /// ```dart
+  /// "Auswählen"
+  /// ```
+  String get selectionTitle => """Auswählen""";
+
+  /// ```dart
+  /// "Tippe auf Einträge, um sie aus- oder abzuwählen. Die Leiste unten wirkt auf alles Ausgewählte."
+  /// ```
+  String get selectionBodyTouch =>
+      """Tippe auf Einträge, um sie aus- oder abzuwählen. Die Leiste unten wirkt auf alles Ausgewählte.""";
+
+  /// ```dart
+  /// "Klicke auf Einträge, um sie aus- oder abzuwählen. Die Schaltflächen hier oben wirken auf alles Ausgewählte."
+  /// ```
+  String get selectionBodyPointer =>
+      """Klicke auf Einträge, um sie aus- oder abzuwählen. Die Schaltflächen hier oben wirken auf alles Ausgewählte.""";
 }
 
 Map<String, String> get messagesDeMap => {
@@ -11019,7 +11058,7 @@ Passwort: pantry-rocks""",
   """about.documentation""": """Dokumentation""",
   """about.tour""": """Tour starten""",
   """about.tourConfirmBody""":
-      """Das bringt dich zurück zu deinen Listen und startet dort die Tour. Die Tipps für Vorräte und Einkäufe erscheinen beim nächsten Öffnen wieder.""",
+      """Das bringt dich zurück zu deinen Listen und startet dort die Tour. Die anderen Tipps, etwa für Vorräte und Einkäufe, erscheinen wieder, sobald du darauf stößt.""",
   """about.tourConfirmStart""": """Tour starten""",
   """about.whatsNew""": """Was ist neu""",
   """about.repository""": """Quellcode""",
@@ -12864,4 +12903,15 @@ Passwort: pantry-rocks""",
   """tour.tripDropBodyPointer""":
       """Ziehe den Eintrag nach links, um ihn aus diesem Einkauf zu nehmen. Er bleibt auf deiner Liste.""",
   """tour.gotIt""": """Verstanden""",
+  """tour.expandTitle""": """Mehr als nur ein Name?""",
+  """tour.expandBody""":
+      """Erweitere die Eingabeleiste zum vollen Formular für Menge, Kategorie, Notizen und mehr.""",
+  """tour.gridMenuTitle""": """Alles für diese Liste""",
+  """tour.gridMenuBody""":
+      """Jede Kachel ist eine Gruppe. Tippe darauf, um zu sehen, was darin ist, oder um es gleich zu tun.""",
+  """tour.selectionTitle""": """Auswählen""",
+  """tour.selectionBodyTouch""":
+      """Tippe auf Einträge, um sie aus- oder abzuwählen. Die Leiste unten wirkt auf alles Ausgewählte.""",
+  """tour.selectionBodyPointer""":
+      """Klicke auf Einträge, um sie aus- oder abzuwählen. Die Schaltflächen hier oben wirken auf alles Ausgewählte.""",
 };

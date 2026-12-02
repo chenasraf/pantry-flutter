@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:pantry_core/i18n.dart';
 import 'package:pantry/theme/app_theme.dart';
 import 'package:pantry/utils/form_factor.dart';
+import 'package:pantry/views/onboarding/app_tour.dart';
 
 /// One thing a selection can be acted on with. A null [onTap] shows it
 /// disabled, for an action the selection doesn't allow right now.
@@ -57,13 +58,16 @@ class SelectionAppBarParts {
         tooltip: m.common.cancel,
         onPressed: onClose,
       ),
-      Text(
-        countLabel,
-        style: TextStyle(
-          fontSize: 20,
-          fontWeight: FontWeight.w800,
-          letterSpacing: -0.3,
-          color: cs.onSurface,
+      TourTarget(
+        step: TourStep.selection,
+        child: Text(
+          countLabel,
+          style: TextStyle(
+            fontSize: 20,
+            fontWeight: FontWeight.w800,
+            letterSpacing: -0.3,
+            color: cs.onSurface,
+          ),
         ),
       ),
       [
