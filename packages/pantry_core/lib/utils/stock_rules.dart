@@ -5,7 +5,7 @@ import '../models/stock.dart';
 // rules. All three are pinned by the server's tests/stock-vectors.json (copied
 // to test/fixtures), so a change to one is a change to all three.
 
-final _firstNumber = RegExp(r'\d+(?:\.\d+)?');
+final _firstNumber = RegExp(r'\d*\.?\d+');
 
 /// The stock fields the rules read off an item.
 class StockFields {

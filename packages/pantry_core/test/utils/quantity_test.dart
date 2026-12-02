@@ -90,6 +90,14 @@ void main() {
     expect(canStepDown(''), isFalse);
   });
 
+  test('steps a fraction onto the grid, with or without a leading zero', () {
+    expect(up('.5 gal'), '1 gal');
+    expect(up('0.5 gal'), '1 gal');
+    expect(down('.5 gal'), '0 gal');
+    expect(down('1.5 L'), '1 L');
+    expect(canStepDown('.5'), isTrue);
+  });
+
   test('leaves a number too large to read alone', () {
     const huge = '99999999999999999999999 g';
     expect(up(huge), huge);
