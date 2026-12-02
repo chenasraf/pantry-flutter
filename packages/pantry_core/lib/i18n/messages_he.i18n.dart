@@ -5011,6 +5011,11 @@ class ItemFormChecklistsMessagesHe extends ItemFormChecklistsMessages {
   String get addTitle => """הוסף פריט""";
 
   /// ```dart
+  /// "הוספת פרטים"
+  /// ```
+  String get addDetails => """הוספת פרטים""";
+
+  /// ```dart
   /// "ערוך פריט"
   /// ```
   String get editTitle => """ערוך פריט""";
@@ -11316,6 +11321,7 @@ Map<String, String> get messagesHeMap => {
   """checklists.viewItem.relToday""": """היום""",
   """checklists.viewItem.relYesterday""": """אתמול""",
   """checklists.itemForm.addTitle""": """הוסף פריט""",
+  """checklists.itemForm.addDetails""": """הוספת פרטים""",
   """checklists.itemForm.editTitle""": """ערוך פריט""",
   """checklists.itemForm.name""": """שם הפריט""",
   """checklists.itemForm.description""": """תיאור""",

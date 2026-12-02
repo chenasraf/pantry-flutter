@@ -895,6 +895,7 @@ checklists:
     relYearsAgo(int n): "${_plural(n, one: '1 year ago', many: '$n years ago')}"
   itemForm:
     addTitle: Add item
+    addDetails: "Add details"
     editTitle: Edit item
     name: Item name
     description: Description

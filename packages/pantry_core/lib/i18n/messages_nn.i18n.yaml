@@ -1009,6 +1009,7 @@ checklists:
     relYearsAgo(int n): "${_plural(n, one: '1 år sidan', many: '$n år sidan')}"
   itemForm:
     addTitle: Legg til oppføring
+    addDetails: "Legg til detaljar"
     editTitle: Rediger oppføring
     name: Namn
     description: Skildring

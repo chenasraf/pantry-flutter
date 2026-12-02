@@ -5070,6 +5070,11 @@ class ItemFormChecklistsMessagesDe extends ItemFormChecklistsMessages {
   String get addTitle => """Eintrag hinzufügen""";
 
   /// ```dart
+  /// "Details hinzufügen"
+  /// ```
+  String get addDetails => """Details hinzufügen""";
+
+  /// ```dart
   /// "Eintrag bearbeiten"
   /// ```
   String get editTitle => """Eintrag bearbeiten""";
@@ -11530,6 +11535,7 @@ Passwort: pantry-rocks""",
   """checklists.viewItem.relToday""": """heute""",
   """checklists.viewItem.relYesterday""": """gestern""",
   """checklists.itemForm.addTitle""": """Eintrag hinzufügen""",
+  """checklists.itemForm.addDetails""": """Details hinzufügen""",
   """checklists.itemForm.editTitle""": """Eintrag bearbeiten""",
   """checklists.itemForm.name""": """Eintragsname""",
   """checklists.itemForm.description""": """Beschreibung""",

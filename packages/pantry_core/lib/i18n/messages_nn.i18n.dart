@@ -5022,6 +5022,11 @@ class ItemFormChecklistsMessagesNn extends ItemFormChecklistsMessages {
   String get addTitle => """Legg til oppføring""";
 
   /// ```dart
+  /// "Legg til detaljar"
+  /// ```
+  String get addDetails => """Legg til detaljar""";
+
+  /// ```dart
   /// "Rediger oppføring"
   /// ```
   String get editTitle => """Rediger oppføring""";
@@ -11405,6 +11410,7 @@ Passord: pantry""",
   """checklists.viewItem.relToday""": """i dag""",
   """checklists.viewItem.relYesterday""": """i går""",
   """checklists.itemForm.addTitle""": """Legg til oppføring""",
+  """checklists.itemForm.addDetails""": """Legg til detaljar""",
   """checklists.itemForm.editTitle""": """Rediger oppføring""",
   """checklists.itemForm.name""": """Namn""",
   """checklists.itemForm.description""": """Skildring""",

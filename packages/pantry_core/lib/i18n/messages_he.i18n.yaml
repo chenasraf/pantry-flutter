@@ -895,6 +895,7 @@ checklists:
     relYearsAgo(int n): "${_plural(n, one: 'לפני שנה', many: 'לפני $n שנים')}"
   itemForm:
     addTitle: הוסף פריט
+    addDetails: "הוספת פרטים"
     editTitle: ערוך פריט
     name: שם הפריט
     description: תיאור
