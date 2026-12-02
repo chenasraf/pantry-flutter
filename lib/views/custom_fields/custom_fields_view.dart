@@ -21,6 +21,7 @@ import 'package:pantry/widgets/search_field.dart';
 import 'package:pantry/widgets/search_highlight.dart';
 import 'package:pantry/widgets/list_scope_filter.dart';
 import 'package:pantry_core/utils/search_match.dart';
+import 'package:pantry/widgets/refresh_shortcuts.dart';
 
 /// The unified custom-fields manager: field definitions grouped by scope,
 /// each editable inline (accordion). Reachable from a list's manage menu,
@@ -434,53 +435,56 @@ class _CustomFieldsViewState extends State<CustomFieldsView> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(m.customFields.manageTitle),
-        actions: [
-          if (usesPointer(context))
-            IconButton(
-              icon: const Icon(Icons.refresh),
-              tooltip: m.common.refresh,
-              onPressed: _load,
-            ),
-        ],
-      ),
-      body: SearchableBody(
-        query: _search,
-        onSearch: (q) => setState(() => _search = q),
-        trailing: _lists.isEmpty
-            ? null
-            : ListScopeButton(
-                lists: _lists,
-                value: _scope,
-                onChanged: (scope) => setState(() => _scope = scope),
+    return RefreshShortcuts(
+      onRefresh: _load,
+      child: Scaffold(
+        appBar: AppBar(
+          title: Text(m.customFields.manageTitle),
+          actions: [
+            if (usesPointer(context))
+              IconButton(
+                icon: const Icon(Icons.refresh),
+                tooltip: m.common.refresh,
+                onPressed: _load,
               ),
-        child: _isLoading && _fields.isEmpty
-            ? const Center(child: CircularProgressIndicator())
-            : _error != null
-            ? Center(
-                child: Padding(
-                  padding: const EdgeInsets.all(32),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Text(_error!, textAlign: TextAlign.center),
-                      const SizedBox(height: 16),
-                      FilledButton(
-                        onPressed: _load,
-                        child: Text(m.common.retry),
-                      ),
-                    ],
-                  ),
+          ],
+        ),
+        body: SearchableBody(
+          query: _search,
+          onSearch: (q) => setState(() => _search = q),
+          trailing: _lists.isEmpty
+              ? null
+              : ListScopeButton(
+                  lists: _lists,
+                  value: _scope,
+                  onChanged: (scope) => setState(() => _scope = scope),
                 ),
-              )
-            : RefreshIndicator(onRefresh: _load, child: _buildList(theme)),
-      ),
-      floatingActionButton: FloatingActionButton(
-        tooltip: m.customFields.addField,
-        onPressed: _create,
-        child: const Icon(Icons.add),
+          child: _isLoading && _fields.isEmpty
+              ? const Center(child: CircularProgressIndicator())
+              : _error != null
+              ? Center(
+                  child: Padding(
+                    padding: const EdgeInsets.all(32),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(_error!, textAlign: TextAlign.center),
+                        const SizedBox(height: 16),
+                        FilledButton(
+                          onPressed: _load,
+                          child: Text(m.common.retry),
+                        ),
+                      ],
+                    ),
+                  ),
+                )
+              : RefreshIndicator(onRefresh: _load, child: _buildList(theme)),
+        ),
+        floatingActionButton: FloatingActionButton(
+          tooltip: m.customFields.addField,
+          onPressed: _create,
+          child: const Icon(Icons.add),
+        ),
       ),
     );
   }

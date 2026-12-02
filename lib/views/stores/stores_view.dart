@@ -16,6 +16,7 @@ import 'package:pantry/widgets/search_field.dart';
 import 'package:pantry/widgets/search_highlight.dart';
 import 'package:pantry/widgets/store_detail_dialog.dart';
 import 'package:pantry/widgets/sort_picker.dart';
+import 'package:pantry/widgets/refresh_shortcuts.dart';
 
 class StoresView extends StatefulWidget {
   final int houseId;
@@ -214,72 +215,75 @@ class _StoresViewState extends State<StoresView> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
 
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(m.stores.manageTitle),
-        actions: [
-          SortButton(
-            options: [
-              for (final key in _sortKeys) (key: key, label: _sortLabel(key)),
-            ],
-            selected: _sort,
-            onSorted: _setSort,
-          ),
-          if (usesPointer(context))
-            IconButton(
-              icon: const Icon(Icons.refresh),
-              tooltip: m.common.refresh,
-              onPressed: _load,
+    return RefreshShortcuts(
+      onRefresh: _load,
+      child: Scaffold(
+        appBar: AppBar(
+          title: Text(m.stores.manageTitle),
+          actions: [
+            SortButton(
+              options: [
+                for (final key in _sortKeys) (key: key, label: _sortLabel(key)),
+              ],
+              selected: _sort,
+              onSorted: _setSort,
             ),
-        ],
-      ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: _create,
-        child: const Icon(Icons.add),
-      ),
-      body: SearchableBody(
-        query: _search,
-        onSearch: (q) => setState(() => _search = q),
-        child: _isLoading
-            ? const Center(child: CircularProgressIndicator())
-            : _error != null
-            ? Center(
-                child: Padding(
-                  padding: const EdgeInsets.all(32),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Text(_error!, textAlign: TextAlign.center),
-                      const SizedBox(height: 16),
-                      FilledButton(
-                        onPressed: _load,
-                        child: Text(m.common.retry),
-                      ),
-                    ],
-                  ),
-                ),
-              )
-            : _stores.isEmpty
-            ? Center(child: Text(m.stores.noStores))
-            : _shownStores.isEmpty
-            ? Center(child: Text(m.common.noSearchResults))
-            : RefreshIndicator(
-                onRefresh: _load,
-                child: _reorderable
-                    ? ReorderableListView.builder(
-                        padding: const EdgeInsets.only(bottom: 96),
-                        itemCount: _stores.length,
-                        onReorderItem: _reorder,
-                        itemBuilder: (context, index) =>
-                            _buildTile(theme, _stores[index]),
-                      )
-                    : ListView.builder(
-                        padding: const EdgeInsets.only(bottom: 96),
-                        itemCount: _shownStores.length,
-                        itemBuilder: (context, index) =>
-                            _buildTile(theme, _shownStores[index]),
-                      ),
+            if (usesPointer(context))
+              IconButton(
+                icon: const Icon(Icons.refresh),
+                tooltip: m.common.refresh,
+                onPressed: _load,
               ),
+          ],
+        ),
+        floatingActionButton: FloatingActionButton(
+          onPressed: _create,
+          child: const Icon(Icons.add),
+        ),
+        body: SearchableBody(
+          query: _search,
+          onSearch: (q) => setState(() => _search = q),
+          child: _isLoading
+              ? const Center(child: CircularProgressIndicator())
+              : _error != null
+              ? Center(
+                  child: Padding(
+                    padding: const EdgeInsets.all(32),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(_error!, textAlign: TextAlign.center),
+                        const SizedBox(height: 16),
+                        FilledButton(
+                          onPressed: _load,
+                          child: Text(m.common.retry),
+                        ),
+                      ],
+                    ),
+                  ),
+                )
+              : _stores.isEmpty
+              ? Center(child: Text(m.stores.noStores))
+              : _shownStores.isEmpty
+              ? Center(child: Text(m.common.noSearchResults))
+              : RefreshIndicator(
+                  onRefresh: _load,
+                  child: _reorderable
+                      ? ReorderableListView.builder(
+                          padding: const EdgeInsets.only(bottom: 96),
+                          itemCount: _stores.length,
+                          onReorderItem: _reorder,
+                          itemBuilder: (context, index) =>
+                              _buildTile(theme, _stores[index]),
+                        )
+                      : ListView.builder(
+                          padding: const EdgeInsets.only(bottom: 96),
+                          itemCount: _shownStores.length,
+                          itemBuilder: (context, index) =>
+                              _buildTile(theme, _shownStores[index]),
+                        ),
+                ),
+        ),
       ),
     );
   }

@@ -24,6 +24,8 @@ import 'package:pantry/widgets/auto_refresh.dart';
 
 import 'shopping_session_widgets.dart';
 import 'package:pantry/views/categories/store_category_order_view.dart';
+import 'package:pantry/utils/form_factor.dart';
+import 'package:pantry/widgets/refresh_shortcuts.dart';
 
 /// The live, dense shopping screen. Polls (items + heartbeat + done-today) on
 /// the user-configured shopping interval — which defaults to following the
@@ -409,110 +411,119 @@ class _SessionBodyState extends State<_SessionBody> {
         prefs.shoppingRefreshSecondsResolved,
       ),
       onRefresh: () => _c.poll(),
-      child: Scaffold(
-        appBar: AppBar(
-          title: Text(
-            session.allStores
-                ? m.shopping.allItems
-                : activeStore?.name ?? m.shopping.startTitle,
-          ),
-          actions: [
-            // Privacy belongs to the shopper who started the trip; a housemate
-            // who joined 404s on it.
-            if (controller.isStarter)
-              IconButton(
-                icon: Icon(
-                  session.isPrivate ? Icons.visibility_off : Icons.visibility,
+      child: RefreshShortcuts(
+        onRefresh: () => _c.poll(),
+        child: Scaffold(
+          appBar: AppBar(
+            title: Text(
+              session.allStores
+                  ? m.shopping.allItems
+                  : activeStore?.name ?? m.shopping.startTitle,
+            ),
+            actions: [
+              // Privacy belongs to the shopper who started the trip; a housemate
+              // who joined 404s on it.
+              if (controller.isStarter)
+                IconButton(
+                  icon: Icon(
+                    session.isPrivate ? Icons.visibility_off : Icons.visibility,
+                  ),
+                  tooltip: session.isPrivate
+                      ? m.shopping.makePublic
+                      : m.shopping.makePrivate,
+                  onPressed: _togglePrivacy,
+                )
+              else
+                IconButton(
+                  icon: const Icon(Icons.logout),
+                  tooltip: m.shopping.leaveTrip,
+                  onPressed: _busy ? null : _leave,
                 ),
-                tooltip: session.isPrivate
-                    ? m.shopping.makePublic
-                    : m.shopping.makePrivate,
-                onPressed: _togglePrivacy,
-              )
-            else
-              IconButton(
-                icon: const Icon(Icons.logout),
-                tooltip: m.shopping.leaveTrip,
-                onPressed: _busy ? null : _leave,
-              ),
-            if (ServerFeature.shoppingCancelTrip || _canReorderAisles)
-              PopupMenuButton<VoidCallback>(
-                key: const ValueKey('trip-overflow'),
-                enabled: !_busy,
-                onSelected: (action) => action(),
-                itemBuilder: (context) => [
-                  if (_canReorderAisles)
-                    PopupMenuItem(
-                      value: _reorderAisles,
-                      child: Row(
-                        children: [
-                          const Icon(Icons.format_list_numbered, size: 20),
-                          const SizedBox(width: 12),
-                          Text(m.shopping.reorderAisles),
-                        ],
+              if (usesPointer(context))
+                IconButton(
+                  icon: const Icon(Icons.refresh),
+                  tooltip: m.common.refresh,
+                  onPressed: _busy ? null : () => _c.poll(),
+                ),
+              if (ServerFeature.shoppingCancelTrip || _canReorderAisles)
+                PopupMenuButton<VoidCallback>(
+                  key: const ValueKey('trip-overflow'),
+                  enabled: !_busy,
+                  onSelected: (action) => action(),
+                  itemBuilder: (context) => [
+                    if (_canReorderAisles)
+                      PopupMenuItem(
+                        value: _reorderAisles,
+                        child: Row(
+                          children: [
+                            const Icon(Icons.format_list_numbered, size: 20),
+                            const SizedBox(width: 12),
+                            Text(m.shopping.reorderAisles),
+                          ],
+                        ),
                       ),
-                    ),
-                  if (ServerFeature.shoppingCancelTrip)
-                    PopupMenuItem(
-                      value: _cancelTrip,
-                      child: Row(
-                        children: [
-                          Icon(
-                            Icons.cancel_outlined,
-                            size: 20,
-                            color: Theme.of(context).colorScheme.error,
-                          ),
-                          const SizedBox(width: 12),
-                          Text(
-                            m.shopping.cancelTrip,
-                            style: TextStyle(
+                    if (ServerFeature.shoppingCancelTrip)
+                      PopupMenuItem(
+                        value: _cancelTrip,
+                        child: Row(
+                          children: [
+                            Icon(
+                              Icons.cancel_outlined,
+                              size: 20,
                               color: Theme.of(context).colorScheme.error,
                             ),
-                          ),
-                        ],
+                            const SizedBox(width: 12),
+                            Text(
+                              m.shopping.cancelTrip,
+                              style: TextStyle(
+                                color: Theme.of(context).colorScheme.error,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                  ],
+                ),
+            ],
+          ),
+          body: controller.isLoading
+              ? const Center(child: CircularProgressIndicator())
+              : Column(
+                  children: [
+                    if (session.stores.isNotEmpty)
+                      ShoppingStoreBar(
+                        controller: controller,
+                        onJumpToStore: _jumpToStore,
+                      ),
+                    ShoppingProgressRow(controller: controller),
+                    Expanded(
+                      child: ShoppingItemArea(
+                        controller: controller,
+                        onCheck: _check,
+                        onSkip: _skip,
+                        onView: _view,
+                        onRefresh: () => _c.poll(),
                       ),
                     ),
-                ],
-              ),
-          ],
+                  ],
+                ),
+          bottomNavigationBar: controller.isLoading
+              ? null
+              : ShoppingBottomBar(
+                  controller: controller,
+                  doneExpanded: _doneExpanded,
+                  onToggleDone: () =>
+                      setState(() => _doneExpanded = !_doneExpanded),
+                  onUncheck: _uncheck,
+                  removedExpanded: _removedExpanded,
+                  onToggleRemoved: () =>
+                      setState(() => _removedExpanded = !_removedExpanded),
+                  onRestore: _restore,
+                  busy: _busy,
+                  hasNext: hasNext,
+                  onProceed: _reviewAndProceed,
+                ),
         ),
-        body: controller.isLoading
-            ? const Center(child: CircularProgressIndicator())
-            : Column(
-                children: [
-                  if (session.stores.isNotEmpty)
-                    ShoppingStoreBar(
-                      controller: controller,
-                      onJumpToStore: _jumpToStore,
-                    ),
-                  ShoppingProgressRow(controller: controller),
-                  Expanded(
-                    child: ShoppingItemArea(
-                      controller: controller,
-                      onCheck: _check,
-                      onSkip: _skip,
-                      onView: _view,
-                      onRefresh: () => _c.poll(),
-                    ),
-                  ),
-                ],
-              ),
-        bottomNavigationBar: controller.isLoading
-            ? null
-            : ShoppingBottomBar(
-                controller: controller,
-                doneExpanded: _doneExpanded,
-                onToggleDone: () =>
-                    setState(() => _doneExpanded = !_doneExpanded),
-                onUncheck: _uncheck,
-                removedExpanded: _removedExpanded,
-                onToggleRemoved: () =>
-                    setState(() => _removedExpanded = !_removedExpanded),
-                onRestore: _restore,
-                busy: _busy,
-                hasNext: hasNext,
-                onProceed: _reviewAndProceed,
-              ),
       ),
     );
   }

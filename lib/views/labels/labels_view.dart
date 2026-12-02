@@ -18,6 +18,7 @@ import 'package:pantry/widgets/search_field.dart';
 import 'package:pantry/widgets/search_highlight.dart';
 import 'package:pantry/widgets/sort_picker.dart';
 import 'package:pantry/widgets/list_scope_filter.dart';
+import 'package:pantry/widgets/refresh_shortcuts.dart';
 
 class LabelsView extends StatefulWidget {
   final int houseId;
@@ -316,68 +317,71 @@ class _LabelsViewState extends State<LabelsView> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
 
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(m.labels.manageTitle),
-        actions: [
-          SortButton(
-            options: [
-              for (final key in _sortKeys) (key: key, label: _sortLabel(key)),
-            ],
-            selected: _sort,
-            onSorted: _setSort,
-          ),
-          if (usesPointer(context))
-            IconButton(
-              icon: const Icon(Icons.refresh),
-              tooltip: m.common.refresh,
-              onPressed: _load,
+    return RefreshShortcuts(
+      onRefresh: _load,
+      child: Scaffold(
+        appBar: AppBar(
+          title: Text(m.labels.manageTitle),
+          actions: [
+            SortButton(
+              options: [
+                for (final key in _sortKeys) (key: key, label: _sortLabel(key)),
+              ],
+              selected: _sort,
+              onSorted: _setSort,
             ),
-        ],
-      ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: _create,
-        child: const Icon(Icons.add),
-      ),
-      body: SearchableBody(
-        query: _search,
-        onSearch: (q) => setState(() => _search = q),
-        trailing: _scopingEnabled && _lists.isNotEmpty
-            ? ListScopeButton(
-                lists: _lists,
-                value: _scope,
-                onChanged: (scope) => setState(() => _scope = scope),
-              )
-            : null,
-        child: _isLoading
-            ? const Center(child: CircularProgressIndicator())
-            : _error != null
-            ? Center(
-                child: Padding(
-                  padding: const EdgeInsets.all(32),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Text(_error!, textAlign: TextAlign.center),
-                      const SizedBox(height: 16),
-                      FilledButton(
-                        onPressed: _load,
-                        child: Text(m.common.retry),
-                      ),
-                    ],
-                  ),
-                ),
-              )
-            : _labels.isEmpty
-            ? Center(child: Text(m.labels.noLabels))
-            : _shownLabels.isEmpty
-            ? Center(child: Text(m.common.noSearchResults))
-            : RefreshIndicator(
-                onRefresh: _load,
-                child: _scopingEnabled
-                    ? _buildGroupedList(theme)
-                    : _buildFlatList(theme),
+            if (usesPointer(context))
+              IconButton(
+                icon: const Icon(Icons.refresh),
+                tooltip: m.common.refresh,
+                onPressed: _load,
               ),
+          ],
+        ),
+        floatingActionButton: FloatingActionButton(
+          onPressed: _create,
+          child: const Icon(Icons.add),
+        ),
+        body: SearchableBody(
+          query: _search,
+          onSearch: (q) => setState(() => _search = q),
+          trailing: _scopingEnabled && _lists.isNotEmpty
+              ? ListScopeButton(
+                  lists: _lists,
+                  value: _scope,
+                  onChanged: (scope) => setState(() => _scope = scope),
+                )
+              : null,
+          child: _isLoading
+              ? const Center(child: CircularProgressIndicator())
+              : _error != null
+              ? Center(
+                  child: Padding(
+                    padding: const EdgeInsets.all(32),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(_error!, textAlign: TextAlign.center),
+                        const SizedBox(height: 16),
+                        FilledButton(
+                          onPressed: _load,
+                          child: Text(m.common.retry),
+                        ),
+                      ],
+                    ),
+                  ),
+                )
+              : _labels.isEmpty
+              ? Center(child: Text(m.labels.noLabels))
+              : _shownLabels.isEmpty
+              ? Center(child: Text(m.common.noSearchResults))
+              : RefreshIndicator(
+                  onRefresh: _load,
+                  child: _scopingEnabled
+                      ? _buildGroupedList(theme)
+                      : _buildFlatList(theme),
+                ),
+        ),
       ),
     );
   }

@@ -10,6 +10,7 @@ import 'package:pantry/views/checklists/swipe_reveal_row.dart';
 import 'package:pantry/services/background_notification_task.dart';
 import 'notifications_controller.dart';
 import 'package:pantry/widgets/readable_width.dart';
+import 'package:pantry/widgets/refresh_shortcuts.dart';
 
 class NotificationsView extends StatefulWidget {
   final NotificationsController controller;
@@ -62,25 +63,28 @@ class _NotificationsBody extends StatelessWidget {
   Widget build(BuildContext context) {
     final controller = context.watch<NotificationsController>();
 
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(m.notifications.title),
-        actions: [
-          if (usesPointer(context))
-            IconButton(
-              icon: const Icon(Icons.refresh),
-              tooltip: m.common.refresh,
-              onPressed: controller.refresh,
-            ),
-          if (controller.notifications.isNotEmpty)
-            IconButton(
-              icon: const Icon(Icons.done_all),
-              tooltip: m.notifications.dismissAll,
-              onPressed: controller.dismissAll,
-            ),
-        ],
+    return RefreshShortcuts(
+      onRefresh: controller.refresh,
+      child: Scaffold(
+        appBar: AppBar(
+          title: Text(m.notifications.title),
+          actions: [
+            if (controller.notifications.isNotEmpty)
+              IconButton(
+                icon: const Icon(Icons.done_all),
+                tooltip: m.notifications.dismissAll,
+                onPressed: controller.dismissAll,
+              ),
+            if (usesPointer(context))
+              IconButton(
+                icon: const Icon(Icons.refresh),
+                tooltip: m.common.refresh,
+                onPressed: controller.refresh,
+              ),
+          ],
+        ),
+        body: ReadableWidth(child: _buildBody(context, controller)),
       ),
-      body: ReadableWidth(child: _buildBody(context, controller)),
     );
   }
 

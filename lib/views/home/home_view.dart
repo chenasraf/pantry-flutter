@@ -27,6 +27,7 @@ import 'package:pantry/services/widget_link_service.dart';
 import 'package:pantry/utils/form_factor.dart';
 import 'package:pantry/views/checklists/checklists_view.dart';
 import 'package:pantry/views/home/home_app_bar_spec.dart';
+import 'package:pantry/widgets/refresh_shortcuts.dart';
 import 'package:pantry/views/notes/notes_wall_view.dart';
 import 'package:pantry/views/notifications/notifications_controller.dart';
 import 'package:pantry/views/notifications/notifications_view.dart';
@@ -764,72 +765,83 @@ class _HomeViewBodyState extends State<_HomeViewBody>
             ),
           );
 
+          void refreshTab() => _tabRefreshers[currentSection]!.value?.call();
+
           if (useRail) {
-            return Scaffold(
-              body: SafeArea(
-                child: Row(
-                  children: [
-                    if (showNav) ...[
-                      ListenableBuilder(
-                        listenable: Listenable.merge(_navLists.values),
-                        builder: (context, _) => HomeNavRail(
-                          extended: extendedRail,
-                          selectedIndex: tabIndex,
-                          onDestinationSelected: _goToTab,
-                          destinations: [
-                            for (final s in order)
-                              (icon: _sectionIcon(s), label: _sectionTitle(s)),
-                          ],
-                          nested: {
-                            for (final MapEntry(key: section, value: lists)
-                                in _navLists.entries)
-                              if (order.indexOf(section) case final index
-                                  when index >= 0)
-                                index: _railLists(
-                                  lists.value,
-                                  index: index,
-                                  active: currentSection == section,
+            return RefreshShortcuts(
+              onRefresh: refreshTab,
+              child: Scaffold(
+                body: SafeArea(
+                  child: Row(
+                    children: [
+                      if (showNav) ...[
+                        ListenableBuilder(
+                          listenable: Listenable.merge(_navLists.values),
+                          builder: (context, _) => HomeNavRail(
+                            extended: extendedRail,
+                            selectedIndex: tabIndex,
+                            onDestinationSelected: _goToTab,
+                            destinations: [
+                              for (final s in order)
+                                (
+                                  icon: _sectionIcon(s),
+                                  label: _sectionTitle(s),
                                 ),
-                          },
+                            ],
+                            nested: {
+                              for (final MapEntry(key: section, value: lists)
+                                  in _navLists.entries)
+                                if (order.indexOf(section) case final index
+                                    when index >= 0)
+                                  index: _railLists(
+                                    lists.value,
+                                    index: index,
+                                    active: currentSection == section,
+                                  ),
+                            },
+                          ),
                         ),
-                      ),
-                      const VerticalDivider(width: 1, thickness: 1),
-                    ],
-                    Expanded(
-                      child: Column(
-                        children: [
-                          appBar,
-                          Expanded(
-                            child: _withFloatingNav(
-                              section: currentSection,
-                              destinations: const [],
-                              tabIndex: tabIndex,
-                              wide: true,
-                              child: Padding(
-                                padding: EdgeInsetsDirectional.only(
-                                  start: isListTab ? 0 : 16,
+                        const VerticalDivider(width: 1, thickness: 1),
+                      ],
+                      Expanded(
+                        child: Column(
+                          children: [
+                            appBar,
+                            Expanded(
+                              child: _withFloatingNav(
+                                section: currentSection,
+                                destinations: const [],
+                                tabIndex: tabIndex,
+                                wide: true,
+                                child: Padding(
+                                  padding: EdgeInsetsDirectional.only(
+                                    start: isListTab ? 0 : 16,
+                                  ),
+                                  child: body,
                                 ),
-                                child: body,
                               ),
                             ),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
             );
           }
 
-          return Scaffold(
-            appBar: appBar,
-            body: _withFloatingNav(
-              section: currentSection,
-              destinations: showNav ? destinations : const [],
-              tabIndex: tabIndex,
-              wide: false,
-              child: body,
+          return RefreshShortcuts(
+            onRefresh: refreshTab,
+            child: Scaffold(
+              appBar: appBar,
+              body: _withFloatingNav(
+                section: currentSection,
+                destinations: showNav ? destinations : const [],
+                tabIndex: tabIndex,
+                wide: false,
+                child: body,
+              ),
             ),
           );
         },
