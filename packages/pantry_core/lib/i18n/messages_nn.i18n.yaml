@@ -150,16 +150,18 @@ onboarding:
   mockListWeekend: Helgetur
   mockItemCountSummary(int count): ${count} oppføringar
   newListLabel: "Ny liste"
-  swipeActionsTitle: Svei på oppføringar for å handsame dei
-  swipeActionsBody:
-    Sveip frå høgre til venstre på ei oppføring for å vise hurtighandlingar
-    for redigering, flytting og sletting.
+  swipeActionsTitle: "Sveip for snarhandlingar"
+  swipeActionsBody: "Sveip ei oppføring mot høgre for å hake henne av, eller mot venstre for å fjerne eller arkivere henne. Sveip heilt over for å gjere det med ein gong, med Angre rett for handa om det var eit mistak."
   swipeActionsHint: Sveip mot venstre
   swipeActionsHintBack: Sveip mot høgre
-  quickActionsTitle: Hurtighandlingar på kvar oppføring
-  quickActionsBody:
-    Kvar oppføring viser handlingsknappar, trykk på ein av dei for
-    å redigere, flytte eller slette ein oppføring utan å opne den.
+  quickActionsTitle: "Snarhandlingar når du peikar"
+  quickActionsBody: "Peik på ei oppføring, så dukkar snarhandlingane opp i hjørnet hennar. Klikk på ei for å fjerne eller arkivere oppføringa utan å opne henne, eller på ⋮ for alt anna."
+  contextMenuTitle: "Alt i éin meny"
+  contextMenuBody: "Hald inne på ei oppføring, ei liste, eit notat eller eit bilete for å sjå alt du kan gjere med det. Med mus høgreklikkar du i staden."
+  contextMenuHintTouch: "Hald inne"
+  contextMenuHintPointer: "Høgreklikk"
+  gridMenuTitle: "Menyen til lista"
+  gridMenuBody: "Trykk på ⋮ øvst for alt som gjeld sjølve lista: korleis ho er sortert og vist, å velje oppføringar, innstillingane hennar, og kategoriane, butikkane og etikettane hennar."
   addItemsTitle: Ein raskare måte å leggje til oppføringar
   addItemsBody:
     Trykk på feltet ved bunnen for å skrive inn ei ny oppføring, merk
@@ -189,9 +191,7 @@ onboarding:
     '${count} igjen')}"
   widgetListsWidgetEmpty: Ferdig
   pinnedNotesTitle: Hald viktige notat på toppen
-  pinnedNotesBody:
-    Fest eit notat frå overflytsmenyen for å låse det til toppen av
-    notatveggen, sånn at det alltid er synleg.
+  pinnedNotesBody: "Fest eit notat frå menyen til notatet – hald inne eller høgreklikk – så det blir liggjande øvst på notatveggen, over nyare notat."
   mockPinnedNoteTitle: Wi-Fi passord
   mockPinnedNoteContent: "Nettverk: Heime
 
@@ -213,10 +213,7 @@ onboarding:
     og kvar linje blir sin eigen oppføring. Nyttig når du limar inn eller skriv ned
     ei heil handleliste.
   bulkSelectTitle: Utfør handlingar på fleire oppføringar om gangen
-  bulkSelectBody:
-    Trykk og hald nede på ei oppføring eller trykk på «Vel oppføringar»
-    i menyen for å flytte, kopiere, endre kategori eller slette alle dei valde på
-    ein gang.
+  bulkSelectBody: "Vel «Vel» i menyen til ei oppføring – eller «Vel oppføringar» i listemenyen – for å byrje å velje, og flytt, kopier, set kategori på eller slett alt du valde på ein gong."
   barcodeScanTitle: Skann ein strekkode for å legge til oppføringar
   barcodeScanBody:
     Trykk på skanneknappen i tilleggsfeltet og rett kameraet mot strekkoden på
@@ -273,10 +270,6 @@ onboarding:
   smartInputMockCategory: "Meieri"
   smartInputMemoryNote(String version): "* Kategoriforslag krev Pantry for Nextcloud v${version}+"
   dev:
-    showOnboarding: Vis oppstartshjelp
-    pickLastSeenTitle: Førehandsvis kva som er nytt
-    pickLastSeenBody: Vel versjonen du vil sjå endringar sidan.
-    neverSeen: Aldri sett (ny brukar)
     forceAllFeatures: Tving alle funksjonar på
     sendTestNotification: Send ein testvarsling
     pretendTouch: "Lat som det er berøring"
@@ -301,6 +294,8 @@ about:
   title: Om
   developer: Utviklar
   documentation: Dokumentasjon
+  tour: "Ta omvisinga"
+  whatsNew: "Kva er nytt"
   repository: Kjeldekode
   nextcloudApp: Nextcloud-app
   privacyPolicy: Personvern

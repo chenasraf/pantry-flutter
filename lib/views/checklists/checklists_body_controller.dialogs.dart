@@ -414,8 +414,6 @@ extension ChecklistsBodyDialogs on ChecklistsBodyController {
         await openImport(context);
       case 'refresh':
         await domain.refresh();
-      case 'dev_show_onboarding':
-        await devShowOnboarding(context);
       case 'dev_force_all_features':
         await prefs.setDevForceAllFeatures(!prefs.devForceAllFeatures);
       case 'dev_pretend_touch':
@@ -497,33 +495,6 @@ extension ChecklistsBodyDialogs on ChecklistsBodyController {
         kind: ToastKind.success,
       );
     }
-  }
-
-  /// Dev-only flow: pick a "last seen" version to seed prefs with, then push
-  /// the onboarding view. Lets us preview what users with various upgrade
-  /// histories will see without uninstalling the app.
-  Future<void> devShowOnboarding(BuildContext context) async {
-    final picked = await showDialog<ChecklistsDevLastSeenChoice>(
-      context: context,
-      builder: (ctx) => ChecklistsDevLastSeenPickerDialog(),
-    );
-    if (picked == null || !context.mounted) return;
-    // The picked value is the version whose what's-new to preview; seed
-    // last-seen just below it so exactly that version's pages surface. Null is
-    // the "new user" option — preview the full first-run flow.
-    final lastSeen = picked.value == null
-        ? null
-        : onboardingPreviewLastSeen(picked.value!);
-    await PrefsService.instance.setLastSeenOnboardingVersion(lastSeen);
-    if (!context.mounted) return;
-    await Navigator.of(context).push(
-      MaterialPageRoute(
-        builder: (_) => OnboardingView(
-          appVersion: appVersion,
-          onDone: () => Navigator.of(context).pop(),
-        ),
-      ),
-    );
   }
 
   Future<void> copyListLink(BuildContext context) async {

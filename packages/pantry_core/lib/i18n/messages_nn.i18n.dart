@@ -689,15 +689,15 @@ class OnboardingMessagesNn extends OnboardingMessages {
   String get newListLabel => """Ny liste""";
 
   /// ```dart
-  /// "Svei på oppføringar for å handsame dei"
+  /// "Sveip for snarhandlingar"
   /// ```
-  String get swipeActionsTitle => """Svei på oppføringar for å handsame dei""";
+  String get swipeActionsTitle => """Sveip for snarhandlingar""";
 
   /// ```dart
-  /// "Sveip frå høgre til venstre på ei oppføring for å vise hurtighandlingar for redigering, flytting og sletting."
+  /// "Sveip ei oppføring mot høgre for å hake henne av, eller mot venstre for å fjerne eller arkivere henne. Sveip heilt over for å gjere det med ein gong, med Angre rett for handa om det var eit mistak."
   /// ```
   String get swipeActionsBody =>
-      """Sveip frå høgre til venstre på ei oppføring for å vise hurtighandlingar for redigering, flytting og sletting.""";
+      """Sveip ei oppføring mot høgre for å hake henne av, eller mot venstre for å fjerne eller arkivere henne. Sveip heilt over for å gjere det med ein gong, med Angre rett for handa om det var eit mistak.""";
 
   /// ```dart
   /// "Sveip mot venstre"
@@ -710,15 +710,47 @@ class OnboardingMessagesNn extends OnboardingMessages {
   String get swipeActionsHintBack => """Sveip mot høgre""";
 
   /// ```dart
-  /// "Hurtighandlingar på kvar oppføring"
+  /// "Snarhandlingar når du peikar"
   /// ```
-  String get quickActionsTitle => """Hurtighandlingar på kvar oppføring""";
+  String get quickActionsTitle => """Snarhandlingar når du peikar""";
 
   /// ```dart
-  /// "Kvar oppføring viser handlingsknappar, trykk på ein av dei for å redigere, flytte eller slette ein oppføring utan å opne den."
+  /// "Peik på ei oppføring, så dukkar snarhandlingane opp i hjørnet hennar. Klikk på ei for å fjerne eller arkivere oppføringa utan å opne henne, eller på ⋮ for alt anna."
   /// ```
   String get quickActionsBody =>
-      """Kvar oppføring viser handlingsknappar, trykk på ein av dei for å redigere, flytte eller slette ein oppføring utan å opne den.""";
+      """Peik på ei oppføring, så dukkar snarhandlingane opp i hjørnet hennar. Klikk på ei for å fjerne eller arkivere oppføringa utan å opne henne, eller på ⋮ for alt anna.""";
+
+  /// ```dart
+  /// "Alt i éin meny"
+  /// ```
+  String get contextMenuTitle => """Alt i éin meny""";
+
+  /// ```dart
+  /// "Hald inne på ei oppføring, ei liste, eit notat eller eit bilete for å sjå alt du kan gjere med det. Med mus høgreklikkar du i staden."
+  /// ```
+  String get contextMenuBody =>
+      """Hald inne på ei oppføring, ei liste, eit notat eller eit bilete for å sjå alt du kan gjere med det. Med mus høgreklikkar du i staden.""";
+
+  /// ```dart
+  /// "Hald inne"
+  /// ```
+  String get contextMenuHintTouch => """Hald inne""";
+
+  /// ```dart
+  /// "Høgreklikk"
+  /// ```
+  String get contextMenuHintPointer => """Høgreklikk""";
+
+  /// ```dart
+  /// "Menyen til lista"
+  /// ```
+  String get gridMenuTitle => """Menyen til lista""";
+
+  /// ```dart
+  /// "Trykk på ⋮ øvst for alt som gjeld sjølve lista: korleis ho er sortert og vist, å velje oppføringar, innstillingane hennar, og kategoriane, butikkane og etikettane hennar."
+  /// ```
+  String get gridMenuBody =>
+      """Trykk på ⋮ øvst for alt som gjeld sjølve lista: korleis ho er sortert og vist, å velje oppføringar, innstillingane hennar, og kategoriane, butikkane og etikettane hennar.""";
 
   /// ```dart
   /// "Ein raskare måte å leggje til oppføringar"
@@ -813,10 +845,10 @@ class OnboardingMessagesNn extends OnboardingMessages {
   String get pinnedNotesTitle => """Hald viktige notat på toppen""";
 
   /// ```dart
-  /// "Fest eit notat frå overflytsmenyen for å låse det til toppen av notatveggen, sånn at det alltid er synleg."
+  /// "Fest eit notat frå menyen til notatet – hald inne eller høgreklikk – så det blir liggjande øvst på notatveggen, over nyare notat."
   /// ```
   String get pinnedNotesBody =>
-      """Fest eit notat frå overflytsmenyen for å låse det til toppen av notatveggen, sånn at det alltid er synleg.""";
+      """Fest eit notat frå menyen til notatet – hald inne eller høgreklikk – så det blir liggjande øvst på notatveggen, over nyare notat.""";
 
   /// ```dart
   /// "Wi-Fi passord"
@@ -891,10 +923,10 @@ Passord: pantry""";
       """Utfør handlingar på fleire oppføringar om gangen""";
 
   /// ```dart
-  /// "Trykk og hald nede på ei oppføring eller trykk på «Vel oppføringar» i menyen for å flytte, kopiere, endre kategori eller slette alle dei valde på ein gang."
+  /// "Vel «Vel» i menyen til ei oppføring – eller «Vel oppføringar» i listemenyen – for å byrje å velje, og flytt, kopier, set kategori på eller slett alt du valde på ein gong."
   /// ```
   String get bulkSelectBody =>
-      """Trykk og hald nede på ei oppføring eller trykk på «Vel oppføringar» i menyen for å flytte, kopiere, endre kategori eller slette alle dei valde på ein gang.""";
+      """Vel «Vel» i menyen til ei oppføring – eller «Vel oppføringar» i listemenyen – for å byrje å velje, og flytt, kopier, set kategori på eller slett alt du valde på ein gong.""";
 
   /// ```dart
   /// "Skann ein strekkode for å legge til oppføringar"
@@ -1182,27 +1214,6 @@ class DevOnboardingMessagesNn extends DevOnboardingMessages {
   const DevOnboardingMessagesNn(this._parent) : super(_parent);
 
   /// ```dart
-  /// "Vis oppstartshjelp"
-  /// ```
-  String get showOnboarding => """Vis oppstartshjelp""";
-
-  /// ```dart
-  /// "Førehandsvis kva som er nytt"
-  /// ```
-  String get pickLastSeenTitle => """Førehandsvis kva som er nytt""";
-
-  /// ```dart
-  /// "Vel versjonen du vil sjå endringar sidan."
-  /// ```
-  String get pickLastSeenBody =>
-      """Vel versjonen du vil sjå endringar sidan.""";
-
-  /// ```dart
-  /// "Aldri sett (ny brukar)"
-  /// ```
-  String get neverSeen => """Aldri sett (ny brukar)""";
-
-  /// ```dart
   /// "Tving alle funksjonar på"
   /// ```
   String get forceAllFeatures => """Tving alle funksjonar på""";
@@ -1293,6 +1304,16 @@ class AboutMessagesNn extends AboutMessages {
   /// "Dokumentasjon"
   /// ```
   String get documentation => """Dokumentasjon""";
+
+  /// ```dart
+  /// "Ta omvisinga"
+  /// ```
+  String get tour => """Ta omvisinga""";
+
+  /// ```dart
+  /// "Kva er nytt"
+  /// ```
+  String get whatsNew => """Kva er nytt""";
 
   /// ```dart
   /// "Kjeldekode"
@@ -10629,15 +10650,22 @@ Fullfør innlogginga i nettlesaren din.""",
   """onboarding.mockListHardware""": """Jernvarebutikk""",
   """onboarding.mockListWeekend""": """Helgetur""",
   """onboarding.newListLabel""": """Ny liste""",
-  """onboarding.swipeActionsTitle""":
-      """Svei på oppføringar for å handsame dei""",
+  """onboarding.swipeActionsTitle""": """Sveip for snarhandlingar""",
   """onboarding.swipeActionsBody""":
-      """Sveip frå høgre til venstre på ei oppføring for å vise hurtighandlingar for redigering, flytting og sletting.""",
+      """Sveip ei oppføring mot høgre for å hake henne av, eller mot venstre for å fjerne eller arkivere henne. Sveip heilt over for å gjere det med ein gong, med Angre rett for handa om det var eit mistak.""",
   """onboarding.swipeActionsHint""": """Sveip mot venstre""",
   """onboarding.swipeActionsHintBack""": """Sveip mot høgre""",
-  """onboarding.quickActionsTitle""": """Hurtighandlingar på kvar oppføring""",
+  """onboarding.quickActionsTitle""": """Snarhandlingar når du peikar""",
   """onboarding.quickActionsBody""":
-      """Kvar oppføring viser handlingsknappar, trykk på ein av dei for å redigere, flytte eller slette ein oppføring utan å opne den.""",
+      """Peik på ei oppføring, så dukkar snarhandlingane opp i hjørnet hennar. Klikk på ei for å fjerne eller arkivere oppføringa utan å opne henne, eller på ⋮ for alt anna.""",
+  """onboarding.contextMenuTitle""": """Alt i éin meny""",
+  """onboarding.contextMenuBody""":
+      """Hald inne på ei oppføring, ei liste, eit notat eller eit bilete for å sjå alt du kan gjere med det. Med mus høgreklikkar du i staden.""",
+  """onboarding.contextMenuHintTouch""": """Hald inne""",
+  """onboarding.contextMenuHintPointer""": """Høgreklikk""",
+  """onboarding.gridMenuTitle""": """Menyen til lista""",
+  """onboarding.gridMenuBody""":
+      """Trykk på ⋮ øvst for alt som gjeld sjølve lista: korleis ho er sortert og vist, å velje oppføringar, innstillingane hennar, og kategoriane, butikkane og etikettane hennar.""",
   """onboarding.addItemsTitle""":
       """Ein raskare måte å leggje til oppføringar""",
   """onboarding.addItemsBody""":
@@ -10658,7 +10686,7 @@ Fullfør innlogginga i nettlesaren din.""",
   """onboarding.widgetListsWidgetEmpty""": """Ferdig""",
   """onboarding.pinnedNotesTitle""": """Hald viktige notat på toppen""",
   """onboarding.pinnedNotesBody""":
-      """Fest eit notat frå overflytsmenyen for å låse det til toppen av notatveggen, sånn at det alltid er synleg.""",
+      """Fest eit notat frå menyen til notatet – hald inne eller høgreklikk – så det blir liggjande øvst på notatveggen, over nyare notat.""",
   """onboarding.mockPinnedNoteTitle""": """Wi-Fi passord""",
   """onboarding.mockPinnedNoteContent""": """Nettverk: Heime
 Passord: pantry""",
@@ -10677,7 +10705,7 @@ Passord: pantry""",
   """onboarding.bulkSelectTitle""":
       """Utfør handlingar på fleire oppføringar om gangen""",
   """onboarding.bulkSelectBody""":
-      """Trykk og hald nede på ei oppføring eller trykk på «Vel oppføringar» i menyen for å flytte, kopiere, endre kategori eller slette alle dei valde på ein gang.""",
+      """Vel «Vel» i menyen til ei oppføring – eller «Vel oppføringar» i listemenyen – for å byrje å velje, og flytt, kopier, set kategori på eller slett alt du valde på ein gong.""",
   """onboarding.barcodeScanTitle""":
       """Skann ein strekkode for å legge til oppføringar""",
   """onboarding.barcodeScanBody""":
@@ -10739,11 +10767,6 @@ Passord: pantry""",
   """onboarding.smartInputMockName""": """mjølk""",
   """onboarding.smartInputMockAmount""": """2 L""",
   """onboarding.smartInputMockCategory""": """Meieri""",
-  """onboarding.dev.showOnboarding""": """Vis oppstartshjelp""",
-  """onboarding.dev.pickLastSeenTitle""": """Førehandsvis kva som er nytt""",
-  """onboarding.dev.pickLastSeenBody""":
-      """Vel versjonen du vil sjå endringar sidan.""",
-  """onboarding.dev.neverSeen""": """Aldri sett (ny brukar)""",
   """onboarding.dev.forceAllFeatures""": """Tving alle funksjonar på""",
   """onboarding.dev.sendTestNotification""": """Send ein testvarsling""",
   """onboarding.dev.pretendTouch""": """Lat som det er berøring""",
@@ -10762,6 +10785,8 @@ Passord: pantry""",
   """about.title""": """Om""",
   """about.developer""": """Utviklar""",
   """about.documentation""": """Dokumentasjon""",
+  """about.tour""": """Ta omvisinga""",
+  """about.whatsNew""": """Kva er nytt""",
   """about.repository""": """Kjeldekode""",
   """about.nextcloudApp""": """Nextcloud-app""",
   """about.privacyPolicy""": """Personvern""",

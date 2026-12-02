@@ -688,15 +688,15 @@ class OnboardingMessages {
   String get newListLabel => """New list""";
 
   /// ```dart
-  /// "Swipe items to manage them"
+  /// "Swipe for quick actions"
   /// ```
-  String get swipeActionsTitle => """Swipe items to manage them""";
+  String get swipeActionsTitle => """Swipe for quick actions""";
 
   /// ```dart
-  /// "Swipe a list item from right to left to reveal quick actions for editing, moving, or deleting it."
+  /// "Swipe an item right to check it off, or left to remove or archive it. Swipe all the way across to do it in one go, with Undo right there if you didn't mean it."
   /// ```
   String get swipeActionsBody =>
-      """Swipe a list item from right to left to reveal quick actions for editing, moving, or deleting it.""";
+      """Swipe an item right to check it off, or left to remove or archive it. Swipe all the way across to do it in one go, with Undo right there if you didn't mean it.""";
 
   /// ```dart
   /// "Swipe left"
@@ -709,15 +709,47 @@ class OnboardingMessages {
   String get swipeActionsHintBack => """Swipe right""";
 
   /// ```dart
-  /// "Quick actions on every item"
+  /// "Quick actions on hover"
   /// ```
-  String get quickActionsTitle => """Quick actions on every item""";
+  String get quickActionsTitle => """Quick actions on hover""";
 
   /// ```dart
-  /// "Each item shows action buttons at its trailing edge — click one to edit, move, or delete the item without opening it."
+  /// "Point at an item and its quick actions appear on its corner. Click one to remove or archive the item without opening it, or ⋮ for everything else."
   /// ```
   String get quickActionsBody =>
-      """Each item shows action buttons at its trailing edge — click one to edit, move, or delete the item without opening it.""";
+      """Point at an item and its quick actions appear on its corner. Click one to remove or archive the item without opening it, or ⋮ for everything else.""";
+
+  /// ```dart
+  /// "Everything in one menu"
+  /// ```
+  String get contextMenuTitle => """Everything in one menu""";
+
+  /// ```dart
+  /// "Long-press an item, list, note or photo to see everything you can do with it. With a mouse, right-click it instead."
+  /// ```
+  String get contextMenuBody =>
+      """Long-press an item, list, note or photo to see everything you can do with it. With a mouse, right-click it instead.""";
+
+  /// ```dart
+  /// "Long-press"
+  /// ```
+  String get contextMenuHintTouch => """Long-press""";
+
+  /// ```dart
+  /// "Right-click"
+  /// ```
+  String get contextMenuHintPointer => """Right-click""";
+
+  /// ```dart
+  /// "Your list's own menu"
+  /// ```
+  String get gridMenuTitle => """Your list's own menu""";
+
+  /// ```dart
+  /// "Tap ⋮ at the top for everything about the list itself: how it's sorted and shown, selecting items, its settings, and its categories, stores and labels."
+  /// ```
+  String get gridMenuBody =>
+      """Tap ⋮ at the top for everything about the list itself: how it's sorted and shown, selecting items, its settings, and its categories, stores and labels.""";
 
   /// ```dart
   /// "A faster way to add items"
@@ -812,10 +844,10 @@ class OnboardingMessages {
   String get pinnedNotesTitle => """Keep important notes on top""";
 
   /// ```dart
-  /// "Pin a note from its overflow menu to lock it to the top of your Notes Wall, so it stays visible above newer notes."
+  /// "Pin a note from its menu — long-press or right-click it — to lock it to the top of your Notes Wall, so it stays visible above newer notes."
   /// ```
   String get pinnedNotesBody =>
-      """Pin a note from its overflow menu to lock it to the top of your Notes Wall, so it stays visible above newer notes.""";
+      """Pin a note from its menu — long-press or right-click it — to lock it to the top of your Notes Wall, so it stays visible above newer notes.""";
 
   /// ```dart
   /// "Wi-Fi password"
@@ -889,10 +921,10 @@ Password: pantry-rocks""";
   String get bulkSelectTitle => """Act on many items at once""";
 
   /// ```dart
-  /// "Long-press an item — or tap Select items in the menu — to start selecting, then move, copy, set a category, or delete everything you picked in one go."
+  /// "Pick Select from an item's menu — or Select items in the list menu — to start selecting, then move, copy, set a category, or delete everything you picked in one go."
   /// ```
   String get bulkSelectBody =>
-      """Long-press an item — or tap Select items in the menu — to start selecting, then move, copy, set a category, or delete everything you picked in one go.""";
+      """Pick Select from an item's menu — or Select items in the list menu — to start selecting, then move, copy, set a category, or delete everything you picked in one go.""";
 
   /// ```dart
   /// "Scan a barcode to add items"
@@ -1179,27 +1211,6 @@ class DevOnboardingMessages {
   const DevOnboardingMessages(this._parent);
 
   /// ```dart
-  /// "Show onboarding"
-  /// ```
-  String get showOnboarding => """Show onboarding""";
-
-  /// ```dart
-  /// "Preview what's new"
-  /// ```
-  String get pickLastSeenTitle => """Preview what's new""";
-
-  /// ```dart
-  /// "Pick the version whose what's-new you want to see, as an upgrader to that version would."
-  /// ```
-  String get pickLastSeenBody =>
-      """Pick the version whose what's-new you want to see, as an upgrader to that version would.""";
-
-  /// ```dart
-  /// "Never seen (new user)"
-  /// ```
-  String get neverSeen => """Never seen (new user)""";
-
-  /// ```dart
   /// "Force-enable all features"
   /// ```
   String get forceAllFeatures => """Force-enable all features""";
@@ -1290,6 +1301,16 @@ class AboutMessages {
   /// "Documentation"
   /// ```
   String get documentation => """Documentation""";
+
+  /// ```dart
+  /// "Take the tour"
+  /// ```
+  String get tour => """Take the tour""";
+
+  /// ```dart
+  /// "What's new"
+  /// ```
+  String get whatsNew => """What's new""";
 
   /// ```dart
   /// "Source code"
@@ -10580,14 +10601,22 @@ Please complete login in your browser.""",
   """onboarding.mockListHardware""": """Hardware store""",
   """onboarding.mockListWeekend""": """Weekend trip""",
   """onboarding.newListLabel""": """New list""",
-  """onboarding.swipeActionsTitle""": """Swipe items to manage them""",
+  """onboarding.swipeActionsTitle""": """Swipe for quick actions""",
   """onboarding.swipeActionsBody""":
-      """Swipe a list item from right to left to reveal quick actions for editing, moving, or deleting it.""",
+      """Swipe an item right to check it off, or left to remove or archive it. Swipe all the way across to do it in one go, with Undo right there if you didn't mean it.""",
   """onboarding.swipeActionsHint""": """Swipe left""",
   """onboarding.swipeActionsHintBack""": """Swipe right""",
-  """onboarding.quickActionsTitle""": """Quick actions on every item""",
+  """onboarding.quickActionsTitle""": """Quick actions on hover""",
   """onboarding.quickActionsBody""":
-      """Each item shows action buttons at its trailing edge — click one to edit, move, or delete the item without opening it.""",
+      """Point at an item and its quick actions appear on its corner. Click one to remove or archive the item without opening it, or ⋮ for everything else.""",
+  """onboarding.contextMenuTitle""": """Everything in one menu""",
+  """onboarding.contextMenuBody""":
+      """Long-press an item, list, note or photo to see everything you can do with it. With a mouse, right-click it instead.""",
+  """onboarding.contextMenuHintTouch""": """Long-press""",
+  """onboarding.contextMenuHintPointer""": """Right-click""",
+  """onboarding.gridMenuTitle""": """Your list's own menu""",
+  """onboarding.gridMenuBody""":
+      """Tap ⋮ at the top for everything about the list itself: how it's sorted and shown, selecting items, its settings, and its categories, stores and labels.""",
   """onboarding.addItemsTitle""": """A faster way to add items""",
   """onboarding.addItemsBody""":
       """Tap the field at the bottom to type a new item, then tag it with a category, quantity, recurrence, or photo using the chips above.""",
@@ -10607,7 +10636,7 @@ Please complete login in your browser.""",
   """onboarding.widgetListsWidgetEmpty""": """All done""",
   """onboarding.pinnedNotesTitle""": """Keep important notes on top""",
   """onboarding.pinnedNotesBody""":
-      """Pin a note from its overflow menu to lock it to the top of your Notes Wall, so it stays visible above newer notes.""",
+      """Pin a note from its menu — long-press or right-click it — to lock it to the top of your Notes Wall, so it stays visible above newer notes.""",
   """onboarding.mockPinnedNoteTitle""": """Wi-Fi password""",
   """onboarding.mockPinnedNoteContent""": """Network: Home
 Password: pantry-rocks""",
@@ -10625,7 +10654,7 @@ Password: pantry-rocks""",
       """Flip on the Multiple toggle and the input grows into a multi-line box — every line becomes its own item. Handy when you're pasting a list or jotting down a whole grocery run.""",
   """onboarding.bulkSelectTitle""": """Act on many items at once""",
   """onboarding.bulkSelectBody""":
-      """Long-press an item — or tap Select items in the menu — to start selecting, then move, copy, set a category, or delete everything you picked in one go.""",
+      """Pick Select from an item's menu — or Select items in the list menu — to start selecting, then move, copy, set a category, or delete everything you picked in one go.""",
   """onboarding.barcodeScanTitle""": """Scan a barcode to add items""",
   """onboarding.barcodeScanBody""":
       """Tap the scan button in the add bar and point your camera at a product's barcode. Pantry looks up the name, category and photo and fills them in for you — or type the number by hand. The first scan of a product does the lookup; after that it's instant for everyone in your house.""",
@@ -10685,11 +10714,6 @@ Password: pantry-rocks""",
   """onboarding.smartInputMockName""": """milk""",
   """onboarding.smartInputMockAmount""": """2 L""",
   """onboarding.smartInputMockCategory""": """Dairy""",
-  """onboarding.dev.showOnboarding""": """Show onboarding""",
-  """onboarding.dev.pickLastSeenTitle""": """Preview what's new""",
-  """onboarding.dev.pickLastSeenBody""":
-      """Pick the version whose what's-new you want to see, as an upgrader to that version would.""",
-  """onboarding.dev.neverSeen""": """Never seen (new user)""",
   """onboarding.dev.forceAllFeatures""": """Force-enable all features""",
   """onboarding.dev.sendTestNotification""": """Send test notification""",
   """onboarding.dev.pretendTouch""": """Pretend to use touch""",
@@ -10708,6 +10732,8 @@ Password: pantry-rocks""",
   """about.title""": """About""",
   """about.developer""": """Developer""",
   """about.documentation""": """Documentation""",
+  """about.tour""": """Take the tour""",
+  """about.whatsNew""": """What's new""",
   """about.repository""": """Source code""",
   """about.nextcloudApp""": """Nextcloud app""",
   """about.privacyPolicy""": """Privacy policy""",

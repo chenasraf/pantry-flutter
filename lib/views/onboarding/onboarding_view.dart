@@ -2,78 +2,48 @@ import 'package:flutter/material.dart';
 
 import 'package:pantry_core/i18n.dart';
 import 'package:pantry_core/services/prefs_service.dart';
+import 'package:pantry/widgets/adaptive_panel.dart';
 import 'onboarding_pages.dart';
 import 'pages/welcome_page.dart';
 
-/// Full-screen onboarding stepper. Reads the user's last-seen onboarding
-/// version from [PrefsService], builds the page list, and on Skip/Done writes
-/// [appVersion] back as the new last-seen so the same flow won't replay.
-class OnboardingView extends StatefulWidget {
-  /// Current app version, written back to prefs when the user finishes or
-  /// skips the flow.
+/// The full-screen first-run tour. On Skip or Done it records [appVersion] as
+/// seen, so neither the tour nor this version's What's new shows again; a
+/// [replay] leaves that record alone.
+class OnboardingView extends StatelessWidget {
   final String appVersion;
   final VoidCallback onDone;
+  final bool replay;
 
   const OnboardingView({
     super.key,
     required this.appVersion,
     required this.onDone,
+    this.replay = false,
   });
 
-  @override
-  State<OnboardingView> createState() => _OnboardingViewState();
-}
-
-class _OnboardingViewState extends State<OnboardingView> {
-  final _pageCtrl = PageController();
-  late final bool _isNewUser;
-  late final List<WidgetBuilder> _pages;
-  int _index = 0;
-
-  @override
-  void initState() {
-    super.initState();
-    final lastSeen = PrefsService.instance.lastSeenOnboardingVersion;
-    _isNewUser = lastSeen == null;
-    _pages = [
-      (_) => WelcomeOnboardingPage(isNewUser: _isNewUser),
-      ...resolveOnboardingPages(lastSeen),
-    ];
-  }
-
-  @override
-  void dispose() {
-    _pageCtrl.dispose();
-    super.dispose();
-  }
-
-  bool get _isLast => _index == _pages.length - 1;
+  /// Plays the tour again over the current screen.
+  static Future<void> replayTour(BuildContext context) =>
+      Navigator.of(context).push<void>(
+        MaterialPageRoute(
+          builder: (context) => OnboardingView(
+            appVersion: '',
+            replay: true,
+            onDone: () => Navigator.of(context).pop(),
+          ),
+        ),
+      );
 
   Future<void> _finish() async {
-    await PrefsService.instance.setLastSeenOnboardingVersion(
-      onboardingMarkSeenVersion(widget.appVersion),
-    );
-    if (mounted) widget.onDone();
-  }
-
-  void _next() {
-    if (_isLast) {
-      _finish();
-      return;
+    if (!replay) {
+      await PrefsService.instance.setLastSeenOnboardingVersion(
+        onboardingMarkSeenVersion(appVersion),
+      );
     }
-    _pageCtrl.nextPage(
-      duration: const Duration(milliseconds: 280),
-      curve: Curves.easeOutCubic,
-    );
+    onDone();
   }
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final cs = theme.colorScheme;
-    final ob = m.onboarding;
-    final total = _pages.length;
-
     return PopScope(
       // Intercept back instead of popping the route (on Android that would
       // close the app during onboarding cold-start). Treat back as Skip.
@@ -89,73 +59,188 @@ class _OnboardingViewState extends State<OnboardingView> {
               constraints: const BoxConstraints(
                 maxWidth: kOnboardingChromeMaxWidth,
               ),
-              child: Column(
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(20, 12, 8, 8),
-                    child: Row(
-                      children: [
-                        Expanded(
-                          child: Text(
-                            ob.stepLabel(_index + 1, total),
-                            style: theme.textTheme.labelMedium?.copyWith(
-                              color: cs.onSurfaceVariant,
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                        ),
-                        TextButton(onPressed: _finish, child: Text(ob.skip)),
-                      ],
-                    ),
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 20),
-                    child: _StepProgress(current: _index + 1, total: total),
-                  ),
-                  Expanded(
-                    child: PageView.builder(
-                      controller: _pageCtrl,
-                      onPageChanged: (i) => setState(() => _index = i),
-                      itemCount: _pages.length,
-                      itemBuilder: (ctx, i) =>
-                          _CenteredPage(child: _pages[i](ctx)),
-                    ),
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
-                    child: Row(
-                      children: [
-                        if (_index > 0)
-                          TextButton(
-                            onPressed: () => _pageCtrl.previousPage(
-                              duration: const Duration(milliseconds: 240),
-                              curve: Curves.easeOutCubic,
-                            ),
-                            style: TextButton.styleFrom(
-                              minimumSize: const Size(0, 52),
-                            ),
-                            child: Text(ob.back),
-                          ),
-                        const Spacer(),
-                        FilledButton(
-                          onPressed: _next,
-                          style: FilledButton.styleFrom(
-                            minimumSize: const Size(140, 52),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(14),
-                            ),
-                          ),
-                          child: Text(_isLast ? ob.done : ob.next),
-                        ),
-                      ],
-                    ),
-                  ),
+              child: OnboardingPager(
+                pages: [
+                  (_) => const WelcomeOnboardingPage(isNewUser: true),
+                  ...resolveTourPages(),
                 ],
+                onDone: _finish,
+                doneLabel: m.onboarding.done,
               ),
             ),
           ),
         ),
       ),
+    );
+  }
+}
+
+/// Shows What's new to someone updating from an older version, once: the
+/// version is recorded as seen when it opens, so closing the app halfway
+/// through doesn't bring it back.
+Future<void> showWhatsNewIfPending(
+  BuildContext context, {
+  required String appVersion,
+}) async {
+  final prefs = PrefsService.instance;
+  final pages = resolveWhatsNewPages(prefs.lastSeenOnboardingVersion);
+  if (pages.isEmpty) return;
+  await prefs.setLastSeenOnboardingVersion(
+    onboardingMarkSeenVersion(appVersion),
+  );
+  if (!context.mounted) return;
+  await showWhatsNew(context, pages);
+}
+
+/// Shows [pages] as What's new, a sheet on a narrow touch screen and a dialog
+/// elsewhere. Defaults to the newest version's pages.
+Future<void> showWhatsNew(BuildContext context, [List<WidgetBuilder>? pages]) {
+  final shown = pages ?? resolveLatestWhatsNewPages();
+  if (shown.isEmpty) return Future.value();
+  return showSheetOrDialog<void>(
+    context,
+    maxWidth: kOnboardingChromeMaxWidth,
+    builder: (context) => SizedBox(
+      height: (MediaQuery.sizeOf(context).height * 0.85).clamp(0, 720),
+      child: OnboardingPager(
+        title: m.onboarding.welcomeUpdateTitle,
+        pages: shown,
+        onDone: () => Navigator.of(context).pop(),
+        doneLabel: m.common.closeDialog,
+      ),
+    ),
+  );
+}
+
+/// Steps through [pages] with a progress bar, Back and Next. Skip, or the ✕
+/// when there's a [title], ends it early through [onDone], the same as the
+/// last page's [doneLabel] button.
+class OnboardingPager extends StatefulWidget {
+  final List<WidgetBuilder> pages;
+  final VoidCallback onDone;
+  final String doneLabel;
+
+  /// Heads the pager in place of the step count, for a pager shown over the
+  /// app rather than in place of it.
+  final String? title;
+
+  const OnboardingPager({
+    super.key,
+    required this.pages,
+    required this.onDone,
+    required this.doneLabel,
+    this.title,
+  });
+
+  @override
+  State<OnboardingPager> createState() => _OnboardingPagerState();
+}
+
+class _OnboardingPagerState extends State<OnboardingPager> {
+  final _pageCtrl = PageController();
+  int _index = 0;
+
+  @override
+  void dispose() {
+    _pageCtrl.dispose();
+    super.dispose();
+  }
+
+  bool get _isLast => _index == widget.pages.length - 1;
+
+  void _next() {
+    if (_isLast) {
+      widget.onDone();
+      return;
+    }
+    _pageCtrl.nextPage(
+      duration: const Duration(milliseconds: 280),
+      curve: Curves.easeOutCubic,
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final cs = theme.colorScheme;
+    final ob = m.onboarding;
+    final total = widget.pages.length;
+    final title = widget.title;
+
+    return Column(
+      children: [
+        Padding(
+          padding: const EdgeInsetsDirectional.fromSTEB(20, 12, 8, 8),
+          child: Row(
+            children: [
+              Expanded(
+                child: title != null
+                    ? Text(
+                        title,
+                        style: theme.textTheme.titleLarge?.copyWith(
+                          fontWeight: FontWeight.w700,
+                        ),
+                      )
+                    : Text(
+                        ob.stepLabel(_index + 1, total),
+                        style: theme.textTheme.labelMedium?.copyWith(
+                          color: cs.onSurfaceVariant,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+              ),
+              if (title != null)
+                IconButton(
+                  icon: const Icon(Icons.close),
+                  tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
+                  onPressed: widget.onDone,
+                )
+              else
+                TextButton(onPressed: widget.onDone, child: Text(ob.skip)),
+            ],
+          ),
+        ),
+        if (total > 1)
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 20),
+            child: _StepProgress(current: _index + 1, total: total),
+          ),
+        Expanded(
+          child: PageView.builder(
+            controller: _pageCtrl,
+            onPageChanged: (i) => setState(() => _index = i),
+            itemCount: total,
+            itemBuilder: (ctx, i) => _CenteredPage(child: widget.pages[i](ctx)),
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsetsDirectional.fromSTEB(20, 8, 20, 20),
+          child: Row(
+            children: [
+              if (_index > 0)
+                TextButton(
+                  onPressed: () => _pageCtrl.previousPage(
+                    duration: const Duration(milliseconds: 240),
+                    curve: Curves.easeOutCubic,
+                  ),
+                  style: TextButton.styleFrom(minimumSize: const Size(0, 52)),
+                  child: Text(ob.back),
+                ),
+              const Spacer(),
+              FilledButton(
+                onPressed: _next,
+                style: FilledButton.styleFrom(
+                  minimumSize: const Size(140, 52),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                ),
+                child: Text(_isLast ? widget.doneLabel : ob.next),
+              ),
+            ],
+          ),
+        ),
+      ],
     );
   }
 }

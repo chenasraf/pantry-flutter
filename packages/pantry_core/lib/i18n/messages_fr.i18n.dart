@@ -696,15 +696,15 @@ class OnboardingMessagesFr extends OnboardingMessages {
   String get newListLabel => """Nouvelle liste""";
 
   /// ```dart
-  /// "Balaie les éléments pour les gérer"
+  /// "Balaie pour des actions rapides"
   /// ```
-  String get swipeActionsTitle => """Balaie les éléments pour les gérer""";
+  String get swipeActionsTitle => """Balaie pour des actions rapides""";
 
   /// ```dart
-  /// "Balaie un élément de droite à gauche pour faire apparaître des actions rapides : éditer, déplacer ou supprimer."
+  /// "Balaie un élément vers la droite pour le cocher, ou vers la gauche pour le retirer ou l'archiver. Balaie jusqu'au bout pour le faire d'un coup, avec Annuler à portée de main si ce n'était pas voulu."
   /// ```
   String get swipeActionsBody =>
-      """Balaie un élément de droite à gauche pour faire apparaître des actions rapides : éditer, déplacer ou supprimer.""";
+      """Balaie un élément vers la droite pour le cocher, ou vers la gauche pour le retirer ou l'archiver. Balaie jusqu'au bout pour le faire d'un coup, avec Annuler à portée de main si ce n'était pas voulu.""";
 
   /// ```dart
   /// "Balaie vers la gauche"
@@ -717,15 +717,47 @@ class OnboardingMessagesFr extends OnboardingMessages {
   String get swipeActionsHintBack => """Balaie vers la droite""";
 
   /// ```dart
-  /// "Actions rapides sur chaque élément"
+  /// "Actions rapides au survol"
   /// ```
-  String get quickActionsTitle => """Actions rapides sur chaque élément""";
+  String get quickActionsTitle => """Actions rapides au survol""";
 
   /// ```dart
-  /// "Chaque élément affiche des boutons d'action à son extrémité — clique dessus pour modifier, déplacer ou supprimer l'élément sans l'ouvrir."
+  /// "Survole un élément et ses actions rapides apparaissent dans son coin. Clique sur l'une d'elles pour le retirer ou l'archiver sans l'ouvrir, ou sur ⋮ pour tout le reste."
   /// ```
   String get quickActionsBody =>
-      """Chaque élément affiche des boutons d'action à son extrémité — clique dessus pour modifier, déplacer ou supprimer l'élément sans l'ouvrir.""";
+      """Survole un élément et ses actions rapides apparaissent dans son coin. Clique sur l'une d'elles pour le retirer ou l'archiver sans l'ouvrir, ou sur ⋮ pour tout le reste.""";
+
+  /// ```dart
+  /// "Tout dans un seul menu"
+  /// ```
+  String get contextMenuTitle => """Tout dans un seul menu""";
+
+  /// ```dart
+  /// "Appuie longuement sur un élément, une liste, une note ou une photo pour voir tout ce que tu peux en faire. Avec une souris, fais un clic droit."
+  /// ```
+  String get contextMenuBody =>
+      """Appuie longuement sur un élément, une liste, une note ou une photo pour voir tout ce que tu peux en faire. Avec une souris, fais un clic droit.""";
+
+  /// ```dart
+  /// "Appui long"
+  /// ```
+  String get contextMenuHintTouch => """Appui long""";
+
+  /// ```dart
+  /// "Clic droit"
+  /// ```
+  String get contextMenuHintPointer => """Clic droit""";
+
+  /// ```dart
+  /// "Le menu de ta liste"
+  /// ```
+  String get gridMenuTitle => """Le menu de ta liste""";
+
+  /// ```dart
+  /// "Touche ⋮ en haut pour tout ce qui concerne la liste elle-même : son tri et son affichage, la sélection d'éléments, ses réglages, et ses catégories, magasins et étiquettes."
+  /// ```
+  String get gridMenuBody =>
+      """Touche ⋮ en haut pour tout ce qui concerne la liste elle-même : son tri et son affichage, la sélection d'éléments, ses réglages, et ses catégories, magasins et étiquettes.""";
 
   /// ```dart
   /// "Une façon plus rapide d'ajouter"
@@ -820,10 +852,10 @@ class OnboardingMessagesFr extends OnboardingMessages {
   String get pinnedNotesTitle => """Garde les notes importantes en haut""";
 
   /// ```dart
-  /// "Épingle une note depuis son menu de débordement pour la fixer en haut de ton mur de notes, au-dessus des notes plus récentes."
+  /// "Épingle une note depuis son menu (appui long ou clic droit) pour la fixer en haut de ton mur de notes, au-dessus des notes plus récentes."
   /// ```
   String get pinnedNotesBody =>
-      """Épingle une note depuis son menu de débordement pour la fixer en haut de ton mur de notes, au-dessus des notes plus récentes.""";
+      """Épingle une note depuis son menu (appui long ou clic droit) pour la fixer en haut de ton mur de notes, au-dessus des notes plus récentes.""";
 
   /// ```dart
   /// "Mot de passe Wi-Fi"
@@ -897,10 +929,10 @@ Mot de passe : pantry-rocks""";
   String get bulkSelectTitle => """Agissez sur plusieurs articles à la fois""";
 
   /// ```dart
-  /// "Appuyez longuement sur un article — ou touchez Sélectionner dans le menu — pour commencer la sélection, puis déplacez, copiez, catégorisez ou supprimez tout ce que vous avez choisi en une seule fois."
+  /// "Choisis Sélectionner dans le menu d'un élément, ou Sélectionner des éléments dans le menu de la liste, pour commencer la sélection, puis déplace, copie, catégorise ou supprime tout ce que tu as choisi en une fois."
   /// ```
   String get bulkSelectBody =>
-      """Appuyez longuement sur un article — ou touchez Sélectionner dans le menu — pour commencer la sélection, puis déplacez, copiez, catégorisez ou supprimez tout ce que vous avez choisi en une seule fois.""";
+      """Choisis Sélectionner dans le menu d'un élément, ou Sélectionner des éléments dans le menu de la liste, pour commencer la sélection, puis déplace, copie, catégorise ou supprime tout ce que tu as choisi en une fois.""";
 
   /// ```dart
   /// "Scannez un code-barres pour ajouter des articles"
@@ -1189,27 +1221,6 @@ class DevOnboardingMessagesFr extends DevOnboardingMessages {
   const DevOnboardingMessagesFr(this._parent) : super(_parent);
 
   /// ```dart
-  /// "Afficher l'intro"
-  /// ```
-  String get showOnboarding => """Afficher l'intro""";
-
-  /// ```dart
-  /// "Aperçu des nouveautés"
-  /// ```
-  String get pickLastSeenTitle => """Aperçu des nouveautés""";
-
-  /// ```dart
-  /// "Choisis la version dont tu veux voir les nouveautés, telles qu'un utilisateur les verrait en passant à cette version."
-  /// ```
-  String get pickLastSeenBody =>
-      """Choisis la version dont tu veux voir les nouveautés, telles qu'un utilisateur les verrait en passant à cette version.""";
-
-  /// ```dart
-  /// "Jamais vue (nouvel utilisateur)"
-  /// ```
-  String get neverSeen => """Jamais vue (nouvel utilisateur)""";
-
-  /// ```dart
   /// "Forcer toutes les fonctionnalités"
   /// ```
   String get forceAllFeatures => """Forcer toutes les fonctionnalités""";
@@ -1300,6 +1311,16 @@ class AboutMessagesFr extends AboutMessages {
   /// "Documentation"
   /// ```
   String get documentation => """Documentation""";
+
+  /// ```dart
+  /// "Revoir la visite"
+  /// ```
+  String get tour => """Revoir la visite""";
+
+  /// ```dart
+  /// "Nouveautés"
+  /// ```
+  String get whatsNew => """Nouveautés""";
 
   /// ```dart
   /// "Code source"
@@ -10712,14 +10733,22 @@ Veuillez terminer la connexion dans votre navigateur.""",
   """onboarding.mockListHardware""": """Bricolage""",
   """onboarding.mockListWeekend""": """Week-end""",
   """onboarding.newListLabel""": """Nouvelle liste""",
-  """onboarding.swipeActionsTitle""": """Balaie les éléments pour les gérer""",
+  """onboarding.swipeActionsTitle""": """Balaie pour des actions rapides""",
   """onboarding.swipeActionsBody""":
-      """Balaie un élément de droite à gauche pour faire apparaître des actions rapides : éditer, déplacer ou supprimer.""",
+      """Balaie un élément vers la droite pour le cocher, ou vers la gauche pour le retirer ou l'archiver. Balaie jusqu'au bout pour le faire d'un coup, avec Annuler à portée de main si ce n'était pas voulu.""",
   """onboarding.swipeActionsHint""": """Balaie vers la gauche""",
   """onboarding.swipeActionsHintBack""": """Balaie vers la droite""",
-  """onboarding.quickActionsTitle""": """Actions rapides sur chaque élément""",
+  """onboarding.quickActionsTitle""": """Actions rapides au survol""",
   """onboarding.quickActionsBody""":
-      """Chaque élément affiche des boutons d'action à son extrémité — clique dessus pour modifier, déplacer ou supprimer l'élément sans l'ouvrir.""",
+      """Survole un élément et ses actions rapides apparaissent dans son coin. Clique sur l'une d'elles pour le retirer ou l'archiver sans l'ouvrir, ou sur ⋮ pour tout le reste.""",
+  """onboarding.contextMenuTitle""": """Tout dans un seul menu""",
+  """onboarding.contextMenuBody""":
+      """Appuie longuement sur un élément, une liste, une note ou une photo pour voir tout ce que tu peux en faire. Avec une souris, fais un clic droit.""",
+  """onboarding.contextMenuHintTouch""": """Appui long""",
+  """onboarding.contextMenuHintPointer""": """Clic droit""",
+  """onboarding.gridMenuTitle""": """Le menu de ta liste""",
+  """onboarding.gridMenuBody""":
+      """Touche ⋮ en haut pour tout ce qui concerne la liste elle-même : son tri et son affichage, la sélection d'éléments, ses réglages, et ses catégories, magasins et étiquettes.""",
   """onboarding.addItemsTitle""": """Une façon plus rapide d'ajouter""",
   """onboarding.addItemsBody""":
       """Touche le champ en bas pour saisir un nouvel élément, puis associe-lui une catégorie, une quantité, une récurrence ou une photo via les chips au-dessus.""",
@@ -10740,7 +10769,7 @@ Veuillez terminer la connexion dans votre navigateur.""",
   """onboarding.widgetListsWidgetEmpty""": """Tout est fait""",
   """onboarding.pinnedNotesTitle""": """Garde les notes importantes en haut""",
   """onboarding.pinnedNotesBody""":
-      """Épingle une note depuis son menu de débordement pour la fixer en haut de ton mur de notes, au-dessus des notes plus récentes.""",
+      """Épingle une note depuis son menu (appui long ou clic droit) pour la fixer en haut de ton mur de notes, au-dessus des notes plus récentes.""",
   """onboarding.mockPinnedNoteTitle""": """Mot de passe Wi-Fi""",
   """onboarding.mockPinnedNoteContent""": """Réseau : Maison
 Mot de passe : pantry-rocks""",
@@ -10759,7 +10788,7 @@ Mot de passe : pantry-rocks""",
   """onboarding.bulkSelectTitle""":
       """Agissez sur plusieurs articles à la fois""",
   """onboarding.bulkSelectBody""":
-      """Appuyez longuement sur un article — ou touchez Sélectionner dans le menu — pour commencer la sélection, puis déplacez, copiez, catégorisez ou supprimez tout ce que vous avez choisi en une seule fois.""",
+      """Choisis Sélectionner dans le menu d'un élément, ou Sélectionner des éléments dans le menu de la liste, pour commencer la sélection, puis déplace, copie, catégorise ou supprime tout ce que tu as choisi en une fois.""",
   """onboarding.barcodeScanTitle""":
       """Scannez un code-barres pour ajouter des articles""",
   """onboarding.barcodeScanBody""":
@@ -10823,11 +10852,6 @@ Mot de passe : pantry-rocks""",
   """onboarding.smartInputMockName""": """lait""",
   """onboarding.smartInputMockAmount""": """2 L""",
   """onboarding.smartInputMockCategory""": """Produits laitiers""",
-  """onboarding.dev.showOnboarding""": """Afficher l'intro""",
-  """onboarding.dev.pickLastSeenTitle""": """Aperçu des nouveautés""",
-  """onboarding.dev.pickLastSeenBody""":
-      """Choisis la version dont tu veux voir les nouveautés, telles qu'un utilisateur les verrait en passant à cette version.""",
-  """onboarding.dev.neverSeen""": """Jamais vue (nouvel utilisateur)""",
   """onboarding.dev.forceAllFeatures""":
       """Forcer toutes les fonctionnalités""",
   """onboarding.dev.sendTestNotification""":
@@ -10850,6 +10874,8 @@ Mot de passe : pantry-rocks""",
   """about.title""": """À propos""",
   """about.developer""": """Développeur""",
   """about.documentation""": """Documentation""",
+  """about.tour""": """Revoir la visite""",
+  """about.whatsNew""": """Nouveautés""",
   """about.repository""": """Code source""",
   """about.nextcloudApp""": """App Nextcloud""",
   """about.privacyPolicy""": """Politique de confidentialité""",

@@ -693,15 +693,15 @@ class OnboardingMessagesEs extends OnboardingMessages {
   String get newListLabel => """Nueva lista""";
 
   /// ```dart
-  /// "Desliza los artículos para gestionarlos"
+  /// "Desliza para acciones rápidas"
   /// ```
-  String get swipeActionsTitle => """Desliza los artículos para gestionarlos""";
+  String get swipeActionsTitle => """Desliza para acciones rápidas""";
 
   /// ```dart
-  /// "Desliza un artículo de derecha a izquierda para ver acciones rápidas: editar, mover o eliminar."
+  /// "Desliza un artículo a la derecha para marcarlo, o a la izquierda para quitarlo o archivarlo. Desliza hasta el final para hacerlo de una vez, con Deshacer a mano por si no era tu intención."
   /// ```
   String get swipeActionsBody =>
-      """Desliza un artículo de derecha a izquierda para ver acciones rápidas: editar, mover o eliminar.""";
+      """Desliza un artículo a la derecha para marcarlo, o a la izquierda para quitarlo o archivarlo. Desliza hasta el final para hacerlo de una vez, con Deshacer a mano por si no era tu intención.""";
 
   /// ```dart
   /// "Desliza a la izquierda"
@@ -714,15 +714,47 @@ class OnboardingMessagesEs extends OnboardingMessages {
   String get swipeActionsHintBack => """Desliza a la derecha""";
 
   /// ```dart
-  /// "Acciones rápidas en cada artículo"
+  /// "Acciones rápidas al pasar el ratón"
   /// ```
-  String get quickActionsTitle => """Acciones rápidas en cada artículo""";
+  String get quickActionsTitle => """Acciones rápidas al pasar el ratón""";
 
   /// ```dart
-  /// "Cada artículo muestra botones de acción al final — pulsa uno para editar, mover o eliminar el artículo sin abrirlo."
+  /// "Pasa el puntero sobre un artículo y sus acciones rápidas aparecen en su esquina. Haz clic en una para quitarlo o archivarlo sin abrirlo, o en ⋮ para todo lo demás."
   /// ```
   String get quickActionsBody =>
-      """Cada artículo muestra botones de acción al final — pulsa uno para editar, mover o eliminar el artículo sin abrirlo.""";
+      """Pasa el puntero sobre un artículo y sus acciones rápidas aparecen en su esquina. Haz clic en una para quitarlo o archivarlo sin abrirlo, o en ⋮ para todo lo demás.""";
+
+  /// ```dart
+  /// "Todo en un solo menú"
+  /// ```
+  String get contextMenuTitle => """Todo en un solo menú""";
+
+  /// ```dart
+  /// "Mantén pulsado un artículo, una lista, una nota o una foto para ver todo lo que puedes hacer con ello. Con ratón, haz clic derecho."
+  /// ```
+  String get contextMenuBody =>
+      """Mantén pulsado un artículo, una lista, una nota o una foto para ver todo lo que puedes hacer con ello. Con ratón, haz clic derecho.""";
+
+  /// ```dart
+  /// "Mantén pulsado"
+  /// ```
+  String get contextMenuHintTouch => """Mantén pulsado""";
+
+  /// ```dart
+  /// "Clic derecho"
+  /// ```
+  String get contextMenuHintPointer => """Clic derecho""";
+
+  /// ```dart
+  /// "El menú de tu lista"
+  /// ```
+  String get gridMenuTitle => """El menú de tu lista""";
+
+  /// ```dart
+  /// "Toca ⋮ arriba para todo lo relativo a la propia lista: cómo se ordena y se muestra, seleccionar artículos, sus ajustes y sus categorías, tiendas y etiquetas."
+  /// ```
+  String get gridMenuBody =>
+      """Toca ⋮ arriba para todo lo relativo a la propia lista: cómo se ordena y se muestra, seleccionar artículos, sus ajustes y sus categorías, tiendas y etiquetas.""";
 
   /// ```dart
   /// "Una forma más rápida de añadir"
@@ -817,10 +849,10 @@ class OnboardingMessagesEs extends OnboardingMessages {
   String get pinnedNotesTitle => """Mantén tus notas importantes arriba""";
 
   /// ```dart
-  /// "Fija una nota desde su menú de opciones para que se mantenga en lo alto del muro de notas, por encima de las notas más recientes."
+  /// "Fija una nota desde su menú —mantenla pulsada o haz clic derecho— para que se mantenga en lo alto de tu muro de notas, por encima de las más nuevas."
   /// ```
   String get pinnedNotesBody =>
-      """Fija una nota desde su menú de opciones para que se mantenga en lo alto del muro de notas, por encima de las notas más recientes.""";
+      """Fija una nota desde su menú —mantenla pulsada o haz clic derecho— para que se mantenga en lo alto de tu muro de notas, por encima de las más nuevas.""";
 
   /// ```dart
   /// "Contraseña Wi-Fi"
@@ -894,10 +926,10 @@ Contraseña: pantry-rocks""";
   String get bulkSelectTitle => """Actúa sobre varios artículos a la vez""";
 
   /// ```dart
-  /// "Mantén pulsado un artículo —o toca Seleccionar en el menú— para empezar a seleccionar y luego mover, copiar, asignar una categoría o eliminar todo lo elegido de una vez."
+  /// "Elige Seleccionar en el menú de un artículo —o Seleccionar artículos en el menú de la lista— para empezar a seleccionar, y luego mueve, copia, asigna una categoría o elimina todo lo elegido de una vez."
   /// ```
   String get bulkSelectBody =>
-      """Mantén pulsado un artículo —o toca Seleccionar en el menú— para empezar a seleccionar y luego mover, copiar, asignar una categoría o eliminar todo lo elegido de una vez.""";
+      """Elige Seleccionar en el menú de un artículo —o Seleccionar artículos en el menú de la lista— para empezar a seleccionar, y luego mueve, copia, asigna una categoría o elimina todo lo elegido de una vez.""";
 
   /// ```dart
   /// "Escanea un código de barras para añadir artículos"
@@ -1185,27 +1217,6 @@ class DevOnboardingMessagesEs extends DevOnboardingMessages {
   const DevOnboardingMessagesEs(this._parent) : super(_parent);
 
   /// ```dart
-  /// "Mostrar introducción"
-  /// ```
-  String get showOnboarding => """Mostrar introducción""";
-
-  /// ```dart
-  /// "Ver novedades"
-  /// ```
-  String get pickLastSeenTitle => """Ver novedades""";
-
-  /// ```dart
-  /// "Elige la versión cuyas novedades quieres ver, tal como las vería quien actualiza a esa versión."
-  /// ```
-  String get pickLastSeenBody =>
-      """Elige la versión cuyas novedades quieres ver, tal como las vería quien actualiza a esa versión.""";
-
-  /// ```dart
-  /// "Nunca vista (usuario nuevo)"
-  /// ```
-  String get neverSeen => """Nunca vista (usuario nuevo)""";
-
-  /// ```dart
   /// "Forzar todas las funciones"
   /// ```
   String get forceAllFeatures => """Forzar todas las funciones""";
@@ -1296,6 +1307,16 @@ class AboutMessagesEs extends AboutMessages {
   /// "Documentación"
   /// ```
   String get documentation => """Documentación""";
+
+  /// ```dart
+  /// "Ver el recorrido"
+  /// ```
+  String get tour => """Ver el recorrido""";
+
+  /// ```dart
+  /// "Novedades"
+  /// ```
+  String get whatsNew => """Novedades""";
 
   /// ```dart
   /// "Código fuente"
@@ -10694,15 +10715,22 @@ Por favor, completa el inicio de sesión en tu navegador.""",
   """onboarding.mockListHardware""": """Ferretería""",
   """onboarding.mockListWeekend""": """Viaje de fin de semana""",
   """onboarding.newListLabel""": """Nueva lista""",
-  """onboarding.swipeActionsTitle""":
-      """Desliza los artículos para gestionarlos""",
+  """onboarding.swipeActionsTitle""": """Desliza para acciones rápidas""",
   """onboarding.swipeActionsBody""":
-      """Desliza un artículo de derecha a izquierda para ver acciones rápidas: editar, mover o eliminar.""",
+      """Desliza un artículo a la derecha para marcarlo, o a la izquierda para quitarlo o archivarlo. Desliza hasta el final para hacerlo de una vez, con Deshacer a mano por si no era tu intención.""",
   """onboarding.swipeActionsHint""": """Desliza a la izquierda""",
   """onboarding.swipeActionsHintBack""": """Desliza a la derecha""",
-  """onboarding.quickActionsTitle""": """Acciones rápidas en cada artículo""",
+  """onboarding.quickActionsTitle""": """Acciones rápidas al pasar el ratón""",
   """onboarding.quickActionsBody""":
-      """Cada artículo muestra botones de acción al final — pulsa uno para editar, mover o eliminar el artículo sin abrirlo.""",
+      """Pasa el puntero sobre un artículo y sus acciones rápidas aparecen en su esquina. Haz clic en una para quitarlo o archivarlo sin abrirlo, o en ⋮ para todo lo demás.""",
+  """onboarding.contextMenuTitle""": """Todo en un solo menú""",
+  """onboarding.contextMenuBody""":
+      """Mantén pulsado un artículo, una lista, una nota o una foto para ver todo lo que puedes hacer con ello. Con ratón, haz clic derecho.""",
+  """onboarding.contextMenuHintTouch""": """Mantén pulsado""",
+  """onboarding.contextMenuHintPointer""": """Clic derecho""",
+  """onboarding.gridMenuTitle""": """El menú de tu lista""",
+  """onboarding.gridMenuBody""":
+      """Toca ⋮ arriba para todo lo relativo a la propia lista: cómo se ordena y se muestra, seleccionar artículos, sus ajustes y sus categorías, tiendas y etiquetas.""",
   """onboarding.addItemsTitle""": """Una forma más rápida de añadir""",
   """onboarding.addItemsBody""":
       """Toca el campo de abajo para escribir un nuevo artículo, y luego etiquétalo con una categoría, cantidad, recurrencia o foto usando los chips de arriba.""",
@@ -10723,7 +10751,7 @@ Por favor, completa el inicio de sesión en tu navegador.""",
   """onboarding.widgetListsWidgetEmpty""": """Todo hecho""",
   """onboarding.pinnedNotesTitle""": """Mantén tus notas importantes arriba""",
   """onboarding.pinnedNotesBody""":
-      """Fija una nota desde su menú de opciones para que se mantenga en lo alto del muro de notas, por encima de las notas más recientes.""",
+      """Fija una nota desde su menú —mantenla pulsada o haz clic derecho— para que se mantenga en lo alto de tu muro de notas, por encima de las más nuevas.""",
   """onboarding.mockPinnedNoteTitle""": """Contraseña Wi-Fi""",
   """onboarding.mockPinnedNoteContent""": """Red: Casa
 Contraseña: pantry-rocks""",
@@ -10741,7 +10769,7 @@ Contraseña: pantry-rocks""",
       """Activa el interruptor Múltiple y el campo se convierte en un cuadro de varias líneas — cada línea se convierte en un artículo. Práctico cuando pegas una lista o anotas toda la compra de golpe.""",
   """onboarding.bulkSelectTitle""": """Actúa sobre varios artículos a la vez""",
   """onboarding.bulkSelectBody""":
-      """Mantén pulsado un artículo —o toca Seleccionar en el menú— para empezar a seleccionar y luego mover, copiar, asignar una categoría o eliminar todo lo elegido de una vez.""",
+      """Elige Seleccionar en el menú de un artículo —o Seleccionar artículos en el menú de la lista— para empezar a seleccionar, y luego mueve, copia, asigna una categoría o elimina todo lo elegido de una vez.""",
   """onboarding.barcodeScanTitle""":
       """Escanea un código de barras para añadir artículos""",
   """onboarding.barcodeScanBody""":
@@ -10803,11 +10831,6 @@ Contraseña: pantry-rocks""",
   """onboarding.smartInputMockName""": """leche""",
   """onboarding.smartInputMockAmount""": """2 L""",
   """onboarding.smartInputMockCategory""": """Lácteos""",
-  """onboarding.dev.showOnboarding""": """Mostrar introducción""",
-  """onboarding.dev.pickLastSeenTitle""": """Ver novedades""",
-  """onboarding.dev.pickLastSeenBody""":
-      """Elige la versión cuyas novedades quieres ver, tal como las vería quien actualiza a esa versión.""",
-  """onboarding.dev.neverSeen""": """Nunca vista (usuario nuevo)""",
   """onboarding.dev.forceAllFeatures""": """Forzar todas las funciones""",
   """onboarding.dev.sendTestNotification""":
       """Enviar notificación de prueba""",
@@ -10827,6 +10850,8 @@ Contraseña: pantry-rocks""",
   """about.title""": """Acerca de""",
   """about.developer""": """Desarrollador""",
   """about.documentation""": """Documentación""",
+  """about.tour""": """Ver el recorrido""",
+  """about.whatsNew""": """Novedades""",
   """about.repository""": """Código fuente""",
   """about.nextcloudApp""": """App de Nextcloud""",
   """about.privacyPolicy""": """Política de privacidad""",

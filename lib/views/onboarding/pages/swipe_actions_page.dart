@@ -22,7 +22,7 @@ class _SwipeActionsOnboardingPageState extends State<SwipeActionsOnboardingPage>
   // Action button width — matches SwipeRevealRow._actionWidth so the demo
   // looks identical to the real list.
   static const double _actionWidth = 62;
-  static const int _actionCount = 3;
+  static const int _actionCount = 2;
   double get _maxSwipe => _actionWidth * _actionCount;
 
   @override
@@ -210,33 +210,21 @@ class _DemoRow extends StatelessWidget {
                   children: [
                     _DemoActionButton(
                       width: actionWidth,
-                      icon: Icons.edit_outlined,
-                      label: m.checklists.swipeEdit,
-                      tint: Theme.of(context).colorScheme.onSurfaceVariant,
-                      background: Color.alphaBlend(
-                        Theme.of(
-                          context,
-                        ).colorScheme.onSurface.withValues(alpha: 0.07),
-                        Theme.of(context).colorScheme.surface,
-                      ),
-                    ),
-                    _DemoActionButton(
-                      width: actionWidth,
-                      icon: Icons.drive_file_move_outlined,
-                      label: m.checklists.swipeMove,
-                      tint: SwipeActionColors.move,
-                      background: Color.alphaBlend(
-                        SwipeActionColors.move.withValues(alpha: 0.18),
-                        Theme.of(context).colorScheme.surface,
-                      ),
-                    ),
-                    _DemoActionButton(
-                      width: actionWidth,
                       icon: Icons.delete_outline,
                       label: m.checklists.swipeDelete,
                       tint: SwipeActionColors.delete,
                       background: Color.alphaBlend(
                         SwipeActionColors.delete.withValues(alpha: 0.2),
+                        Theme.of(context).colorScheme.surface,
+                      ),
+                    ),
+                    _DemoActionButton(
+                      width: actionWidth,
+                      icon: Icons.archive_outlined,
+                      label: m.checklists.swipeArchive,
+                      tint: SwipeActionColors.archive,
+                      background: Color.alphaBlend(
+                        SwipeActionColors.archive.withValues(alpha: 0.2),
                         Theme.of(context).colorScheme.surface,
                       ),
                     ),

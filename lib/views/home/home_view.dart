@@ -6,6 +6,10 @@ import 'package:pantry_core/utils/color.dart';
 import 'package:pantry_core/utils/entity_icons.dart';
 import 'package:provider/provider.dart';
 
+import 'package:pantry/main.dart' show appVersion;
+import 'package:pantry/views/onboarding/onboarding_view.dart'
+    show showWhatsNewIfPending;
+
 import 'package:pantry_core/i18n.dart';
 import 'package:pantry_core/models/checklist.dart';
 import 'package:pantry_core/models/house.dart';
@@ -157,6 +161,9 @@ class _HomeViewBodyState extends State<_HomeViewBody>
       _consumePendingNoteLink();
       _consumePendingWatchSetup();
       WidgetLinkService.instance.checkOnResume();
+      if (mounted) {
+        unawaited(showWhatsNewIfPending(context, appVersion: appVersion));
+      }
     });
 
     // Listen for deep links and share intents that arrive while the home

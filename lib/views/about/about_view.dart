@@ -6,6 +6,7 @@ import 'package:url_launcher/url_launcher.dart';
 import 'package:pantry_core/i18n.dart';
 import 'package:pantry_core/services/server_version_service.dart';
 import 'package:pantry_core/utils/platform_info.dart';
+import 'package:pantry/views/onboarding/onboarding_view.dart';
 import 'package:pantry/widgets/readable_width.dart';
 
 class AboutView extends StatefulWidget {
@@ -97,6 +98,16 @@ class _AboutViewState extends State<AboutView> {
               icon: Icons.person_outlined,
               label: a.developer,
               value: 'Chen Asraf',
+            ),
+            _AboutTile(
+              icon: Icons.tips_and_updates_outlined,
+              label: a.tour,
+              onTap: () => OnboardingView.replayTour(context),
+            ),
+            _AboutTile(
+              icon: Icons.new_releases_outlined,
+              label: a.whatsNew,
+              onTap: () => showWhatsNew(context),
             ),
             _AboutTile(
               icon: Icons.menu_book_outlined,

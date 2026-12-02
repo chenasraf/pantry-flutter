@@ -693,15 +693,15 @@ class OnboardingMessagesDe extends OnboardingMessages {
   String get newListLabel => """Neue Liste""";
 
   /// ```dart
-  /// "Einträge durch Wischen verwalten"
+  /// "Wischen für schnelle Aktionen"
   /// ```
-  String get swipeActionsTitle => """Einträge durch Wischen verwalten""";
+  String get swipeActionsTitle => """Wischen für schnelle Aktionen""";
 
   /// ```dart
-  /// "Wische einen Listeneintrag von rechts nach links, um schnelle Aktionen zum Bearbeiten, Verschieben oder Löschen einzublenden."
+  /// "Wische einen Eintrag nach rechts, um ihn abzuhaken, oder nach links, um ihn zu entfernen oder zu archivieren. Wische ganz durch, um es sofort zu erledigen – mit „Rückgängig“ gleich zur Hand, falls es ein Versehen war."
   /// ```
   String get swipeActionsBody =>
-      """Wische einen Listeneintrag von rechts nach links, um schnelle Aktionen zum Bearbeiten, Verschieben oder Löschen einzublenden.""";
+      """Wische einen Eintrag nach rechts, um ihn abzuhaken, oder nach links, um ihn zu entfernen oder zu archivieren. Wische ganz durch, um es sofort zu erledigen – mit „Rückgängig“ gleich zur Hand, falls es ein Versehen war.""";
 
   /// ```dart
   /// "Nach links wischen"
@@ -714,15 +714,47 @@ class OnboardingMessagesDe extends OnboardingMessages {
   String get swipeActionsHintBack => """Nach rechts wischen""";
 
   /// ```dart
-  /// "Schnellaktionen für jeden Eintrag"
+  /// "Schnelle Aktionen beim Darüberfahren"
   /// ```
-  String get quickActionsTitle => """Schnellaktionen für jeden Eintrag""";
+  String get quickActionsTitle => """Schnelle Aktionen beim Darüberfahren""";
 
   /// ```dart
-  /// "Jeder Eintrag zeigt am Ende Aktions-Buttons – klicke darauf, um den Eintrag zu bearbeiten, zu verschieben oder zu löschen, ohne ihn zu öffnen."
+  /// "Zeige mit der Maus auf einen Eintrag, und seine schnellen Aktionen erscheinen an seiner Ecke. Klicke auf eine, um den Eintrag zu entfernen oder zu archivieren, ohne ihn zu öffnen, oder auf ⋮ für alles andere."
   /// ```
   String get quickActionsBody =>
-      """Jeder Eintrag zeigt am Ende Aktions-Buttons – klicke darauf, um den Eintrag zu bearbeiten, zu verschieben oder zu löschen, ohne ihn zu öffnen.""";
+      """Zeige mit der Maus auf einen Eintrag, und seine schnellen Aktionen erscheinen an seiner Ecke. Klicke auf eine, um den Eintrag zu entfernen oder zu archivieren, ohne ihn zu öffnen, oder auf ⋮ für alles andere.""";
+
+  /// ```dart
+  /// "Alles in einem Menü"
+  /// ```
+  String get contextMenuTitle => """Alles in einem Menü""";
+
+  /// ```dart
+  /// "Halte einen Eintrag, eine Liste, eine Notiz oder ein Foto gedrückt, um alles zu sehen, was du damit tun kannst. Mit der Maus geht das per Rechtsklick."
+  /// ```
+  String get contextMenuBody =>
+      """Halte einen Eintrag, eine Liste, eine Notiz oder ein Foto gedrückt, um alles zu sehen, was du damit tun kannst. Mit der Maus geht das per Rechtsklick.""";
+
+  /// ```dart
+  /// "Gedrückt halten"
+  /// ```
+  String get contextMenuHintTouch => """Gedrückt halten""";
+
+  /// ```dart
+  /// "Rechtsklick"
+  /// ```
+  String get contextMenuHintPointer => """Rechtsklick""";
+
+  /// ```dart
+  /// "Das Menü deiner Liste"
+  /// ```
+  String get gridMenuTitle => """Das Menü deiner Liste""";
+
+  /// ```dart
+  /// "Tippe oben auf ⋮ für alles rund um die Liste selbst: wie sie sortiert und angezeigt wird, Einträge auswählen, ihre Einstellungen sowie ihre Kategorien, Geschäfte und Labels."
+  /// ```
+  String get gridMenuBody =>
+      """Tippe oben auf ⋮ für alles rund um die Liste selbst: wie sie sortiert und angezeigt wird, Einträge auswählen, ihre Einstellungen sowie ihre Kategorien, Geschäfte und Labels.""";
 
   /// ```dart
   /// "Einträge schneller hinzufügen"
@@ -817,10 +849,10 @@ class OnboardingMessagesDe extends OnboardingMessages {
   String get pinnedNotesTitle => """Wichtige Notizen oben halten""";
 
   /// ```dart
-  /// "Hefte eine Notiz über das Überlaufmenü an, damit sie oben an deiner Notizwand bleibt — über neueren Notizen sichtbar."
+  /// "Hefte eine Notiz über ihr Menü an – halte sie gedrückt oder klicke sie mit rechts –, damit sie oben an deiner Notizwand bleibt, über neueren Notizen."
   /// ```
   String get pinnedNotesBody =>
-      """Hefte eine Notiz über das Überlaufmenü an, damit sie oben an deiner Notizwand bleibt — über neueren Notizen sichtbar.""";
+      """Hefte eine Notiz über ihr Menü an – halte sie gedrückt oder klicke sie mit rechts –, damit sie oben an deiner Notizwand bleibt, über neueren Notizen.""";
 
   /// ```dart
   /// "WLAN-Passwort"
@@ -894,10 +926,10 @@ Passwort: pantry-rocks""";
   String get bulkSelectTitle => """Mehrere Einträge auf einmal bearbeiten""";
 
   /// ```dart
-  /// "Halte einen Eintrag gedrückt – oder tippe im Menü auf „Auswählen“ – um mehrere zu markieren, und verschiebe, kopiere, kategorisiere oder lösche sie dann alle auf einmal."
+  /// "Wähle im Menü eines Eintrags „Auswählen“ – oder „Einträge auswählen“ im Listenmenü –, um mit der Auswahl zu beginnen, und verschiebe, kopiere, kategorisiere oder lösche dann alles Ausgewählte auf einmal."
   /// ```
   String get bulkSelectBody =>
-      """Halte einen Eintrag gedrückt – oder tippe im Menü auf „Auswählen“ – um mehrere zu markieren, und verschiebe, kopiere, kategorisiere oder lösche sie dann alle auf einmal.""";
+      """Wähle im Menü eines Eintrags „Auswählen“ – oder „Einträge auswählen“ im Listenmenü –, um mit der Auswahl zu beginnen, und verschiebe, kopiere, kategorisiere oder lösche dann alles Ausgewählte auf einmal.""";
 
   /// ```dart
   /// "Barcode scannen, um Einträge hinzuzufügen"
@@ -1185,27 +1217,6 @@ class DevOnboardingMessagesDe extends DevOnboardingMessages {
   const DevOnboardingMessagesDe(this._parent) : super(_parent);
 
   /// ```dart
-  /// "Onboarding anzeigen"
-  /// ```
-  String get showOnboarding => """Onboarding anzeigen""";
-
-  /// ```dart
-  /// "Neuigkeiten ansehen"
-  /// ```
-  String get pickLastSeenTitle => """Neuigkeiten ansehen""";
-
-  /// ```dart
-  /// "Wähle die Version, deren Neuigkeiten du sehen möchtest – so, wie sie ein Nutzer beim Upgrade auf diese Version sähe."
-  /// ```
-  String get pickLastSeenBody =>
-      """Wähle die Version, deren Neuigkeiten du sehen möchtest – so, wie sie ein Nutzer beim Upgrade auf diese Version sähe.""";
-
-  /// ```dart
-  /// "Noch nie gesehen (neuer Benutzer)"
-  /// ```
-  String get neverSeen => """Noch nie gesehen (neuer Benutzer)""";
-
-  /// ```dart
   /// "Alle Funktionen erzwingen"
   /// ```
   String get forceAllFeatures => """Alle Funktionen erzwingen""";
@@ -1296,6 +1307,16 @@ class AboutMessagesDe extends AboutMessages {
   /// "Dokumentation"
   /// ```
   String get documentation => """Dokumentation""";
+
+  /// ```dart
+  /// "Tour starten"
+  /// ```
+  String get tour => """Tour starten""";
+
+  /// ```dart
+  /// "Was ist neu"
+  /// ```
+  String get whatsNew => """Was ist neu""";
 
   /// ```dart
   /// "Quellcode"
@@ -10719,14 +10740,23 @@ Bitte melde dich in deinem Browser an.""",
   """onboarding.mockListHardware""": """Baumarkt""",
   """onboarding.mockListWeekend""": """Wochenendtrip""",
   """onboarding.newListLabel""": """Neue Liste""",
-  """onboarding.swipeActionsTitle""": """Einträge durch Wischen verwalten""",
+  """onboarding.swipeActionsTitle""": """Wischen für schnelle Aktionen""",
   """onboarding.swipeActionsBody""":
-      """Wische einen Listeneintrag von rechts nach links, um schnelle Aktionen zum Bearbeiten, Verschieben oder Löschen einzublenden.""",
+      """Wische einen Eintrag nach rechts, um ihn abzuhaken, oder nach links, um ihn zu entfernen oder zu archivieren. Wische ganz durch, um es sofort zu erledigen – mit „Rückgängig“ gleich zur Hand, falls es ein Versehen war.""",
   """onboarding.swipeActionsHint""": """Nach links wischen""",
   """onboarding.swipeActionsHintBack""": """Nach rechts wischen""",
-  """onboarding.quickActionsTitle""": """Schnellaktionen für jeden Eintrag""",
+  """onboarding.quickActionsTitle""":
+      """Schnelle Aktionen beim Darüberfahren""",
   """onboarding.quickActionsBody""":
-      """Jeder Eintrag zeigt am Ende Aktions-Buttons – klicke darauf, um den Eintrag zu bearbeiten, zu verschieben oder zu löschen, ohne ihn zu öffnen.""",
+      """Zeige mit der Maus auf einen Eintrag, und seine schnellen Aktionen erscheinen an seiner Ecke. Klicke auf eine, um den Eintrag zu entfernen oder zu archivieren, ohne ihn zu öffnen, oder auf ⋮ für alles andere.""",
+  """onboarding.contextMenuTitle""": """Alles in einem Menü""",
+  """onboarding.contextMenuBody""":
+      """Halte einen Eintrag, eine Liste, eine Notiz oder ein Foto gedrückt, um alles zu sehen, was du damit tun kannst. Mit der Maus geht das per Rechtsklick.""",
+  """onboarding.contextMenuHintTouch""": """Gedrückt halten""",
+  """onboarding.contextMenuHintPointer""": """Rechtsklick""",
+  """onboarding.gridMenuTitle""": """Das Menü deiner Liste""",
+  """onboarding.gridMenuBody""":
+      """Tippe oben auf ⋮ für alles rund um die Liste selbst: wie sie sortiert und angezeigt wird, Einträge auswählen, ihre Einstellungen sowie ihre Kategorien, Geschäfte und Labels.""",
   """onboarding.addItemsTitle""": """Einträge schneller hinzufügen""",
   """onboarding.addItemsBody""":
       """Tippe auf das Feld unten, um einen neuen Eintrag einzugeben, und versieh ihn dann über die Chips darüber mit Kategorie, Menge, Wiederholung oder Foto.""",
@@ -10746,7 +10776,7 @@ Bitte melde dich in deinem Browser an.""",
   """onboarding.widgetListsWidgetEmpty""": """Alles erledigt""",
   """onboarding.pinnedNotesTitle""": """Wichtige Notizen oben halten""",
   """onboarding.pinnedNotesBody""":
-      """Hefte eine Notiz über das Überlaufmenü an, damit sie oben an deiner Notizwand bleibt — über neueren Notizen sichtbar.""",
+      """Hefte eine Notiz über ihr Menü an – halte sie gedrückt oder klicke sie mit rechts –, damit sie oben an deiner Notizwand bleibt, über neueren Notizen.""",
   """onboarding.mockPinnedNoteTitle""": """WLAN-Passwort""",
   """onboarding.mockPinnedNoteContent""": """Netzwerk: Zuhause
 Passwort: pantry-rocks""",
@@ -10765,7 +10795,7 @@ Passwort: pantry-rocks""",
   """onboarding.bulkSelectTitle""":
       """Mehrere Einträge auf einmal bearbeiten""",
   """onboarding.bulkSelectBody""":
-      """Halte einen Eintrag gedrückt – oder tippe im Menü auf „Auswählen“ – um mehrere zu markieren, und verschiebe, kopiere, kategorisiere oder lösche sie dann alle auf einmal.""",
+      """Wähle im Menü eines Eintrags „Auswählen“ – oder „Einträge auswählen“ im Listenmenü –, um mit der Auswahl zu beginnen, und verschiebe, kopiere, kategorisiere oder lösche dann alles Ausgewählte auf einmal.""",
   """onboarding.barcodeScanTitle""":
       """Barcode scannen, um Einträge hinzuzufügen""",
   """onboarding.barcodeScanBody""":
@@ -10827,11 +10857,6 @@ Passwort: pantry-rocks""",
   """onboarding.smartInputMockName""": """Milch""",
   """onboarding.smartInputMockAmount""": """2 L""",
   """onboarding.smartInputMockCategory""": """Milchprodukte""",
-  """onboarding.dev.showOnboarding""": """Onboarding anzeigen""",
-  """onboarding.dev.pickLastSeenTitle""": """Neuigkeiten ansehen""",
-  """onboarding.dev.pickLastSeenBody""":
-      """Wähle die Version, deren Neuigkeiten du sehen möchtest – so, wie sie ein Nutzer beim Upgrade auf diese Version sähe.""",
-  """onboarding.dev.neverSeen""": """Noch nie gesehen (neuer Benutzer)""",
   """onboarding.dev.forceAllFeatures""": """Alle Funktionen erzwingen""",
   """onboarding.dev.sendTestNotification""": """Testbenachrichtigung senden""",
   """onboarding.dev.pretendTouch""": """Touch-Bedienung vortäuschen""",
@@ -10852,6 +10877,8 @@ Passwort: pantry-rocks""",
   """about.title""": """Über""",
   """about.developer""": """Entwickler""",
   """about.documentation""": """Dokumentation""",
+  """about.tour""": """Tour starten""",
+  """about.whatsNew""": """Was ist neu""",
   """about.repository""": """Quellcode""",
   """about.nextcloudApp""": """Nextcloud-App""",
   """about.privacyPolicy""": """Datenschutzerklärung""",

@@ -409,13 +409,13 @@ class PantryAppState extends State<PantryApp> with WidgetsBindingObserver {
     if (mounted) setState(() {});
   }
 
-  /// Pick the next route for a logged-in user, sequencing onboarding →
-  /// notifications intro → home. Onboarding wins because it can recur on upgrade.
+  /// Pick the next route for a logged-in user, sequencing the tour →
+  /// notifications intro → home. Only someone who has never finished the tour
+  /// gets it; an update's What's new shows over home instead.
   String _nextPostLoginRoute() {
-    final hasUnseenOnboarding = resolveOnboardingPages(
-      PrefsService.instance.lastSeenOnboardingVersion,
-    ).isNotEmpty;
-    if (hasUnseenOnboarding) return '/onboarding';
+    if (PrefsService.instance.lastSeenOnboardingVersion == null) {
+      return '/onboarding';
+    }
     if (!PrefsService.instance.notificationsIntroSeen) {
       return '/notifications-intro';
     }

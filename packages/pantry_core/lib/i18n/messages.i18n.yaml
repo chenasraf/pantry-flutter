@@ -117,12 +117,18 @@ onboarding:
   mockListWeekend: "Weekend trip"
   mockItemCountSummary(int count): "${count} items"
   newListLabel: "New list"
-  swipeActionsTitle: "Swipe items to manage them"
-  swipeActionsBody: "Swipe a list item from right to left to reveal quick actions for editing, moving, or deleting it."
+  swipeActionsTitle: "Swipe for quick actions"
+  swipeActionsBody: "Swipe an item right to check it off, or left to remove or archive it. Swipe all the way across to do it in one go, with Undo right there if you didn't mean it."
   swipeActionsHint: "Swipe left"
   swipeActionsHintBack: "Swipe right"
-  quickActionsTitle: "Quick actions on every item"
-  quickActionsBody: "Each item shows action buttons at its trailing edge — click one to edit, move, or delete the item without opening it."
+  quickActionsTitle: "Quick actions on hover"
+  quickActionsBody: "Point at an item and its quick actions appear on its corner. Click one to remove or archive the item without opening it, or ⋮ for everything else."
+  contextMenuTitle: "Everything in one menu"
+  contextMenuBody: "Long-press an item, list, note or photo to see everything you can do with it. With a mouse, right-click it instead."
+  contextMenuHintTouch: "Long-press"
+  contextMenuHintPointer: "Right-click"
+  gridMenuTitle: "Your list's own menu"
+  gridMenuBody: "Tap ⋮ at the top for everything about the list itself: how it's sorted and shown, selecting items, its settings, and its categories, stores and labels."
   addItemsTitle: "A faster way to add items"
   addItemsBody: "Tap the field at the bottom to type a new item, then tag it with a category, quantity, recurrence, or photo using the chips above."
   mockComposeListName: "Groceries"
@@ -140,7 +146,7 @@ onboarding:
   widgetListsWidgetItemsLeft(int count): "${_plural(count, one: '1 left', many: '${count} left')}"
   widgetListsWidgetEmpty: "All done"
   pinnedNotesTitle: "Keep important notes on top"
-  pinnedNotesBody: "Pin a note from its overflow menu to lock it to the top of your Notes Wall, so it stays visible above newer notes."
+  pinnedNotesBody: "Pin a note from its menu — long-press or right-click it — to lock it to the top of your Notes Wall, so it stays visible above newer notes."
   mockPinnedNoteTitle: "Wi-Fi password"
   mockPinnedNoteContent: "Network: Home\nPassword: pantry-rocks"
   mockItemName: "Tomatoes"
@@ -154,7 +160,7 @@ onboarding:
   bulkAddTitle: "Add many items at once"
   bulkAddBody: "Flip on the Multiple toggle and the input grows into a multi-line box — every line becomes its own item. Handy when you're pasting a list or jotting down a whole grocery run."
   bulkSelectTitle: "Act on many items at once"
-  bulkSelectBody: "Long-press an item — or tap Select items in the menu — to start selecting, then move, copy, set a category, or delete everything you picked in one go."
+  bulkSelectBody: "Pick Select from an item's menu — or Select items in the list menu — to start selecting, then move, copy, set a category, or delete everything you picked in one go."
   barcodeScanTitle: "Scan a barcode to add items"
   barcodeScanBody: "Tap the scan button in the add bar and point your camera at a product's barcode. Pantry looks up the name, category and photo and fills them in for you — or type the number by hand. The first scan of a product does the lookup; after that it's instant for everyone in your house."
   barcodeScanMockName: "Coca-Cola Zero"
@@ -207,10 +213,6 @@ onboarding:
   smartInputMockCategory: "Dairy"
   smartInputMemoryNote(String version): "* Category suggestions require Pantry for Nextcloud v${version}+"
   dev:
-    showOnboarding: "Show onboarding"
-    pickLastSeenTitle: "Preview what's new"
-    pickLastSeenBody: "Pick the version whose what's-new you want to see, as an upgrader to that version would."
-    neverSeen: "Never seen (new user)"
     forceAllFeatures: "Force-enable all features"
     sendTestNotification: "Send test notification"
     pretendTouch: "Pretend to use touch"
@@ -231,6 +233,8 @@ about:
   title: About
   developer: Developer
   documentation: Documentation
+  tour: "Take the tour"
+  whatsNew: "What's new"
   repository: Source code
   nextcloudApp: Nextcloud app
   privacyPolicy: Privacy policy

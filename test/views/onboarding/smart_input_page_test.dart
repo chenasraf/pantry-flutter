@@ -3,7 +3,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:pantry_core/i18n.dart';
 import 'package:pantry_core/services/server_version_service.dart';
 import 'package:pantry_core/utils/version.dart';
-import 'package:pantry/views/onboarding/onboarding_pages.dart';
 import 'package:pantry/views/onboarding/pages/smart_input_page.dart';
 
 import '../../helpers/test_app.dart';
@@ -61,22 +60,5 @@ void main() {
     expect(find.text(ob.smartInputMockCategory), findsNothing);
     expect(find.text(ob.smartInputMemoryNote('0.40.0')), findsOneWidget);
     expect(tester.takeException(), isNull);
-  });
-
-  test('smart input reaches upgraders only', () {
-    const upgrader = OnboardingAudience(
-      isNewUser: false,
-      isAndroid: false,
-      isDesktop: true,
-    );
-    const newUser = OnboardingAudience(
-      isNewUser: true,
-      isAndroid: true,
-      isDesktop: false,
-    );
-    final [smartInput] = kAppOnboardingPages['0.40.0']!;
-
-    expect(smartInput.showWhen!(upgrader), isTrue);
-    expect(smartInput.showWhen!(newUser), isFalse);
   });
 }

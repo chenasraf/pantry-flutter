@@ -117,12 +117,18 @@ onboarding:
   mockListWeekend: "טיול סוף שבוע"
   mockItemCountSummary(int count): "${count} פריטים"
   newListLabel: "רשימה חדשה"
-  swipeActionsTitle: "החלק פריטים כדי לנהל אותם"
-  swipeActionsBody: "החלק פריט ברשימה משמאל לימין כדי לחשוף פעולות מהירות לעריכה, העברה או מחיקה."
+  swipeActionsTitle: "החלקה לפעולות מהירות"
+  swipeActionsBody: "החלק פריט שמאלה כדי לסמן אותו, או ימינה כדי להסיר אותו או להעביר אותו לארכיון. החלקה עד הסוף מבצעת את הפעולה מיד, ו״ביטול״ זמין אם זו הייתה טעות."
   swipeActionsHint: "החלק ימינה"
   swipeActionsHintBack: "החלק שמאלה"
-  quickActionsTitle: "פעולות מהירות לכל פריט"
-  quickActionsBody: "לכל פריט יש כפתורי פעולה בקצה — לחץ עליהם כדי לערוך, להעביר או למחוק את הפריט בלי לפתוח אותו."
+  quickActionsTitle: "פעולות מהירות במעבר עכבר"
+  quickActionsBody: "הצבע על פריט והפעולות המהירות שלו יופיעו בפינה שלו. לחץ על אחת כדי להסיר את הפריט או להעביר אותו לארכיון בלי לפתוח אותו, או על ⋮ לכל השאר."
+  contextMenuTitle: "הכול בתפריט אחד"
+  contextMenuBody: "לחיצה ארוכה על פריט, רשימה, הערה או תמונה מציגה את כל מה שאפשר לעשות איתם. עם עכבר, לחץ לחיצה ימנית."
+  contextMenuHintTouch: "לחיצה ארוכה"
+  contextMenuHintPointer: "לחיצה ימנית"
+  gridMenuTitle: "התפריט של הרשימה"
+  gridMenuBody: "הקש על ⋮ למעלה לכל מה שקשור לרשימה עצמה: המיון והתצוגה שלה, בחירת פריטים, ההגדרות שלה, והקטגוריות, החנויות והתוויות שלה."
   addItemsTitle: "דרך מהירה יותר להוסיף פריטים"
   addItemsBody: "הקש על השדה בתחתית כדי להקליד פריט חדש, ואז סמן אותו עם קטגוריה, כמות, חזרתיות או תמונה באמצעות הצ'יפים שמעליו."
   mockComposeListName: "מצרכים"
@@ -140,7 +146,7 @@ onboarding:
   widgetListsWidgetItemsLeft(int count): "${_plural(count, one: 'פריט אחד נותר', many: '${count} נותרו')}"
   widgetListsWidgetEmpty: "הכל בוצע"
   pinnedNotesTitle: "השאר הערות חשובות בראש הקיר"
-  pinnedNotesBody: "הצמד הערה מתפריט שלוש הנקודות שלה כדי שתישאר בראש קיר ההערות, מעל הערות חדשות יותר."
+  pinnedNotesBody: "הצמד הערה מהתפריט שלה — בלחיצה ארוכה או בלחיצה ימנית — כדי שתישאר בראש קיר ההערות, מעל הערות חדשות יותר."
   mockPinnedNoteTitle: "סיסמת Wi-Fi"
   mockPinnedNoteContent: "רשת: בית\nסיסמה: pantry-rocks"
   mockItemName: "עגבניות"
@@ -154,7 +160,7 @@ onboarding:
   bulkAddTitle: "הוספת פריטים רבים בבת אחת"
   bulkAddBody: "הפעל את מתג מרובה והשדה הופך לתיבת קלט רב-שורתית — כל שורה הופכת לפריט נפרד. נוח כשמדביקים רשימה או רושמים קנייה שלמה בבת אחת."
   bulkSelectTitle: "בצע פעולה על כמה פריטים בבת אחת"
-  bulkSelectBody: "לחיצה ארוכה על פריט — או הקשה על ״בחירה״ בתפריט — כדי להתחיל לבחור, ואז להעביר, להעתיק, להגדיר קטגוריה או למחוק את כל מה שבחרת בבת אחת."
+  bulkSelectBody: "בחר ״בחירה״ בתפריט של פריט — או ״בחירת פריטים״ בתפריט הרשימה — כדי להתחיל לבחור, ואז העבר, העתק, קבע קטגוריה או מחק את כל מה שבחרת בבת אחת."
   barcodeScanTitle: "סרוק ברקוד כדי להוסיף פריטים"
   barcodeScanBody: "הקש על כפתור הסריקה בשורת ההוספה וכוון את המצלמה אל הברקוד של מוצר. Pantry מאתר את השם, הקטגוריה והתמונה וממלא אותם עבורך — או הקלד את המספר ידנית. הסריקה הראשונה של מוצר מבצעת את החיפוש; לאחר מכן זה מיידי עבור כל בני הבית."
   barcodeScanMockName: "Coca-Cola Zero"
@@ -207,10 +213,6 @@ onboarding:
   smartInputMockCategory: "מוצרי חלב"
   smartInputMemoryNote(String version): "* הצעות קטגוריה דורשות את Pantry ל-Nextcloud בגרסה ${version}+"
   dev:
-    showOnboarding: "הצג היכרות"
-    pickLastSeenTitle: "תצוגה מקדימה של החדש"
-    pickLastSeenBody: "בחר את הגרסה שברצונך לראות מה חדש בה, כפי שמשתמש שמשדרג לגרסה הזו היה רואה."
-    neverSeen: "מעולם לא נצפה (משתמש חדש)"
     forceAllFeatures: "הפעל את כל התכונות"
     sendTestNotification: "שלח התראת בדיקה"
     pretendTouch: "הדמיית מגע"
@@ -231,6 +233,8 @@ about:
   title: אודות
   developer: מפתח
   documentation: תיעוד
+  tour: "סיור היכרות"
+  whatsNew: "מה חדש"
   repository: קוד מקור
   nextcloudApp: אפליקציית Nextcloud
   privacyPolicy: מדיניות פרטיות
