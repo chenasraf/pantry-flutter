@@ -734,6 +734,7 @@ checklists:
     relinkFailed: "Der Eintrag konnte nicht mit Aufgaben synchronisiert werden."
   menu:
     sortAndView: "Sortierung & Ansicht"
+    moreDisplaySettings: "Weitere Anzeigeeinstellungen…"
     manage: Verwalten
     list: Liste
     shopping: Einkaufen
@@ -1394,6 +1395,7 @@ notesWall:
   selectNotes: Notizen auswählen
   selected(int count): "${_plural(count, one: '1 ausgewählt', many: '$count ausgewählt')}"
   viewTrash: "Papierkorb anzeigen"
+  noteSettings: "Notiz-Einstellungen"
   exitTrash: "Papierkorb verlassen"
   trashTitle: Papierkorb
   trashEmpty: "Der Papierkorb ist leer."
@@ -1471,6 +1473,7 @@ photoBoard:
   selectPhotos: Fotos auswählen
   selected(int count): "${_plural(count, one: '1 ausgewählt', many: '$count ausgewählt')}"
   viewTrash: "Papierkorb anzeigen"
+  photoSettings: "Foto-Einstellungen"
   exitTrash: "Papierkorb verlassen"
   trashTitle: Papierkorb
   trashEmpty: "Der Papierkorb ist leer."

@@ -822,6 +822,7 @@ checklists:
     relinkFailed: "Klarte ikkje å synkronisere oppføringa til Oppgåver."
   menu:
     sortAndView: Sortering og vising
+    moreDisplaySettings: "Fleire visingsinnstillingar…"
     manage: Administrer
     list: Liste
     shopping: Handel
@@ -1525,6 +1526,7 @@ notesWall:
   selectNotes: Vel notat
   selected(int count): "${_plural(count, one: '1 vald', many: '$count vald')}"
   viewTrash: Vis papirkorga
+  noteSettings: "Notatinnstillingar"
   exitTrash: Gå ut av papirkorga
   trashTitle: Papirkorg
   trashEmpty: Papirkorga er tom.
@@ -1605,6 +1607,7 @@ photoBoard:
   selectPhotos: Vel bilete
   selected(int count): "${_plural(count, one: '1 vald', many: '$count vald')}"
   viewTrash: Vis papirkorga
+  photoSettings: "Biletinnstillingar"
   exitTrash: Gå ut av papirkorga
   trashTitle: Papirkorg
   trashEmpty: Papirkorga er tom.

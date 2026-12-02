@@ -28,6 +28,7 @@ import 'package:pantry/widgets/search_highlight.dart';
 import 'package:pantry/widgets/overflow_menu.dart';
 import 'package:pantry/widgets/upload_tile.dart';
 import 'package:provider/provider.dart';
+import 'package:pantry/views/settings/interface_settings_view.dart';
 import 'photo_board_controller.dart';
 import 'photo_detail_view.dart';
 
@@ -273,6 +274,12 @@ class _PhotoBoardBody extends StatelessWidget {
           label: m.photoBoard.viewTrash,
         ),
       ],
+      const OverflowDivider(),
+      OverflowAction(
+        value: 'settings',
+        icon: Icons.tune,
+        label: m.photoBoard.photoSettings,
+      ),
     ]);
   }
 
@@ -302,6 +309,8 @@ class _PhotoBoardBody extends StatelessWidget {
         await controller.setFoldersFirst(!controller.foldersFirst);
       case 'view_trash':
         await controller.setTrashMode(true);
+      case 'settings':
+        await InterfacePageView.open(context, InterfacePage.photos);
     }
   }
 

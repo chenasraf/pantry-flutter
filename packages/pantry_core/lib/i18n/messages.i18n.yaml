@@ -734,6 +734,7 @@ checklists:
     relinkFailed: "Couldn't sync the item to Tasks."
   menu:
     sortAndView: "Sort & view"
+    moreDisplaySettings: "More display settings…"
     manage: Manage
     list: List
     shopping: Shopping
@@ -1394,6 +1395,7 @@ notesWall:
   selectNotes: Select notes
   selected(int count): "${_plural(count, one: '1 selected', many: '$count selected')}"
   viewTrash: View trash
+  noteSettings: "Note settings"
   exitTrash: Exit trash
   trashTitle: Trash
   trashEmpty: Trash is empty.
@@ -1471,6 +1473,7 @@ photoBoard:
   selectPhotos: Select photos
   selected(int count): "${_plural(count, one: '1 selected', many: '$count selected')}"
   viewTrash: View trash
+  photoSettings: "Photo settings"
   exitTrash: Exit trash
   trashTitle: Trash
   trashEmpty: Trash is empty.

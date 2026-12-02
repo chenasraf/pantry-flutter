@@ -4534,6 +4534,11 @@ class MenuChecklistsMessagesNn extends MenuChecklistsMessages {
   String get sortAndView => """Sortering og vising""";
 
   /// ```dart
+  /// "Fleire visingsinnstillingar…"
+  /// ```
+  String get moreDisplaySettings => """Fleire visingsinnstillingar…""";
+
+  /// ```dart
   /// "Administrer"
   /// ```
   String get manage => """Administrer""";
@@ -7367,6 +7372,11 @@ class NotesWallMessagesNn extends NotesWallMessages {
   String get viewTrash => """Vis papirkorga""";
 
   /// ```dart
+  /// "Notatinnstillingar"
+  /// ```
+  String get noteSettings => """Notatinnstillingar""";
+
+  /// ```dart
   /// "Gå ut av papirkorga"
   /// ```
   String get exitTrash => """Gå ut av papirkorga""";
@@ -7760,6 +7770,11 @@ class PhotoBoardMessagesNn extends PhotoBoardMessages {
   /// "Vis papirkorga"
   /// ```
   String get viewTrash => """Vis papirkorga""";
+
+  /// ```dart
+  /// "Biletinnstillingar"
+  /// ```
+  String get photoSettings => """Biletinnstillingar""";
 
   /// ```dart
   /// "Gå ut av papirkorga"
@@ -11076,6 +11091,7 @@ Passord: pantry""",
   """checklists.tasksSync.relinkFailed""":
       """Klarte ikkje å synkronisere oppføringa til Oppgåver.""",
   """checklists.menu.sortAndView""": """Sortering og vising""",
+  """checklists.menu.moreDisplaySettings""": """Fleire visingsinnstillingar…""",
   """checklists.menu.manage""": """Administrer""",
   """checklists.menu.list""": """Liste""",
   """checklists.menu.shopping""": """Handel""",
@@ -11670,6 +11686,7 @@ Passord: pantry""",
   """notesWall.deleteConfirm""": """Slett dette notatet?""",
   """notesWall.selectNotes""": """Vel notat""",
   """notesWall.viewTrash""": """Vis papirkorga""",
+  """notesWall.noteSettings""": """Notatinnstillingar""",
   """notesWall.exitTrash""": """Gå ut av papirkorga""",
   """notesWall.trashTitle""": """Papirkorg""",
   """notesWall.trashEmpty""": """Papirkorga er tom.""",
@@ -11745,6 +11762,7 @@ Passord: pantry""",
   """photoBoard.deleteConfirm""": """Slett dette biletet?""",
   """photoBoard.selectPhotos""": """Vel bilete""",
   """photoBoard.viewTrash""": """Vis papirkorga""",
+  """photoBoard.photoSettings""": """Biletinnstillingar""",
   """photoBoard.exitTrash""": """Gå ut av papirkorga""",
   """photoBoard.trashTitle""": """Papirkorg""",
   """photoBoard.trashEmpty""": """Papirkorga er tom.""",

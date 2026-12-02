@@ -380,6 +380,12 @@ extension ChecklistsBodyMenus on ChecklistsBodyController {
               label: m.checklists.resetOrder.menuLabel,
             ),
           ],
+          const OverflowDivider(),
+          OverflowAction(
+            value: 'display_settings',
+            icon: Icons.tune,
+            label: m.checklists.menu.moreDisplaySettings,
+          ),
         ],
       ),
       OverflowGroup(

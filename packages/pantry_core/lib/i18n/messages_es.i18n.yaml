@@ -734,6 +734,7 @@ checklists:
     relinkFailed: "No se pudo sincronizar el elemento con Tareas."
   menu:
     sortAndView: Orden y vista
+    moreDisplaySettings: "Más ajustes de visualización…"
     manage: Gestionar
     list: Lista
     shopping: Compras
@@ -1394,6 +1395,7 @@ notesWall:
   selectNotes: Seleccionar notas
   selected(int count): "${_plural(count, one: '1 seleccionada', many: '$count seleccionadas')}"
   viewTrash: "Ver papelera"
+  noteSettings: "Ajustes de notas"
   exitTrash: "Salir de la papelera"
   trashTitle: Papelera
   trashEmpty: "La papelera está vacía."
@@ -1471,6 +1473,7 @@ photoBoard:
   selectPhotos: Seleccionar fotos
   selected(int count): "${_plural(count, one: '1 seleccionada', many: '$count seleccionadas')}"
   viewTrash: "Ver papelera"
+  photoSettings: "Ajustes de fotos"
   exitTrash: "Salir de la papelera"
   trashTitle: Papelera
   trashEmpty: "La papelera está vacía."

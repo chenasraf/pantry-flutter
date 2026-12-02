@@ -354,6 +354,8 @@ extension ChecklistsBodyDialogs on ChecklistsBodyController {
         await domain.setSortBy('custom');
       case 'reset_order':
         await showResetOrderDialog(context);
+      case 'display_settings':
+        await InterfacePageView.open(context, InterfacePage.lists);
       case 'toggle_added_by':
         await domain.setShowAddedBy(!domain.showAddedBy);
       case 'toggle_progress_hero':

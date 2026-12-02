@@ -23,6 +23,7 @@ import 'package:pantry/widgets/bottom_edge_switcher.dart';
 import 'package:pantry/widgets/context_menu.dart';
 import 'package:pantry/widgets/selection_bar.dart';
 import 'package:provider/provider.dart';
+import 'package:pantry/views/settings/interface_settings_view.dart';
 import 'note_detail_view.dart';
 import 'note_file_sync_actions.dart';
 import 'note_form_view.dart';
@@ -257,6 +258,12 @@ class _NotesWallBody extends StatelessWidget {
           label: m.notesWall.viewTrash,
         ),
       ],
+      const OverflowDivider(),
+      OverflowAction(
+        value: 'settings',
+        icon: Icons.tune,
+        label: m.notesWall.noteSettings,
+      ),
     ]);
   }
 
@@ -284,6 +291,8 @@ class _NotesWallBody extends StatelessWidget {
         if (picked != null) await controller.setSortBy(picked);
       case 'view_trash':
         await controller.setTrashMode(true);
+      case 'settings':
+        await InterfacePageView.open(context, InterfacePage.notes);
     }
   }
 

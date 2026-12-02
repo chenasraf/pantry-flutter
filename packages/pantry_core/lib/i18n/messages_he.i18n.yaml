@@ -734,6 +734,7 @@ checklists:
     relinkFailed: "לא ניתן לסנכרן את הפריט למשימות."
   menu:
     sortAndView: מיון ותצוגה
+    moreDisplaySettings: "הגדרות תצוגה נוספות…"
     manage: ניהול
     list: רשימה
     shopping: קניות
@@ -1394,6 +1395,7 @@ notesWall:
   selectNotes: בחירת הערות
   selected(int count): "${_plural(count, one: 'הערה אחת נבחרה', many: '$count נבחרו')}"
   viewTrash: הצג סל מיחזור
+  noteSettings: "הגדרות פתקים"
   exitTrash: צא מסל המיחזור
   trashTitle: סל מיחזור
   trashEmpty: סל המיחזור ריק.
@@ -1471,6 +1473,7 @@ photoBoard:
   selectPhotos: בחירת תמונות
   selected(int count): "${_plural(count, one: 'תמונה אחת נבחרה', many: '$count נבחרו')}"
   viewTrash: הצג סל מיחזור
+  photoSettings: "הגדרות תמונות"
   exitTrash: צא מסל המיחזור
   trashTitle: סל מיחזור
   trashEmpty: סל המיחזור ריק.

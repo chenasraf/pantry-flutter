@@ -4515,6 +4515,11 @@ class MenuChecklistsMessages {
   String get sortAndView => """Sort & view""";
 
   /// ```dart
+  /// "More display settings…"
+  /// ```
+  String get moreDisplaySettings => """More display settings…""";
+
+  /// ```dart
   /// "Manage"
   /// ```
   String get manage => """Manage""";
@@ -7329,6 +7334,11 @@ class NotesWallMessages {
   String get viewTrash => """View trash""";
 
   /// ```dart
+  /// "Note settings"
+  /// ```
+  String get noteSettings => """Note settings""";
+
+  /// ```dart
   /// "Exit trash"
   /// ```
   String get exitTrash => """Exit trash""";
@@ -7719,6 +7729,11 @@ class PhotoBoardMessages {
   /// "View trash"
   /// ```
   String get viewTrash => """View trash""";
+
+  /// ```dart
+  /// "Photo settings"
+  /// ```
+  String get photoSettings => """Photo settings""";
 
   /// ```dart
   /// "Exit trash"
@@ -11021,6 +11036,7 @@ Password: pantry-rocks""",
   """checklists.tasksSync.relinkFailed""":
       """Couldn't sync the item to Tasks.""",
   """checklists.menu.sortAndView""": """Sort & view""",
+  """checklists.menu.moreDisplaySettings""": """More display settings…""",
   """checklists.menu.manage""": """Manage""",
   """checklists.menu.list""": """List""",
   """checklists.menu.shopping""": """Shopping""",
@@ -11595,6 +11611,7 @@ Password: pantry-rocks""",
   """notesWall.deleteConfirm""": """Delete this note?""",
   """notesWall.selectNotes""": """Select notes""",
   """notesWall.viewTrash""": """View trash""",
+  """notesWall.noteSettings""": """Note settings""",
   """notesWall.exitTrash""": """Exit trash""",
   """notesWall.trashTitle""": """Trash""",
   """notesWall.trashEmpty""": """Trash is empty.""",
@@ -11668,6 +11685,7 @@ Password: pantry-rocks""",
   """photoBoard.deleteConfirm""": """Delete this photo?""",
   """photoBoard.selectPhotos""": """Select photos""",
   """photoBoard.viewTrash""": """View trash""",
+  """photoBoard.photoSettings""": """Photo settings""",
   """photoBoard.exitTrash""": """Exit trash""",
   """photoBoard.trashTitle""": """Trash""",
   """photoBoard.trashEmpty""": """Trash is empty.""",

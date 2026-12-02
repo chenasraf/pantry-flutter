@@ -4530,6 +4530,11 @@ class MenuChecklistsMessagesHe extends MenuChecklistsMessages {
   String get sortAndView => """מיון ותצוגה""";
 
   /// ```dart
+  /// "הגדרות תצוגה נוספות…"
+  /// ```
+  String get moreDisplaySettings => """הגדרות תצוגה נוספות…""";
+
+  /// ```dart
   /// "ניהול"
   /// ```
   String get manage => """ניהול""";
@@ -7343,6 +7348,11 @@ class NotesWallMessagesHe extends NotesWallMessages {
   String get viewTrash => """הצג סל מיחזור""";
 
   /// ```dart
+  /// "הגדרות פתקים"
+  /// ```
+  String get noteSettings => """הגדרות פתקים""";
+
+  /// ```dart
   /// "צא מסל המיחזור"
   /// ```
   String get exitTrash => """צא מסל המיחזור""";
@@ -7732,6 +7742,11 @@ class PhotoBoardMessagesHe extends PhotoBoardMessages {
   /// "הצג סל מיחזור"
   /// ```
   String get viewTrash => """הצג סל מיחזור""";
+
+  /// ```dart
+  /// "הגדרות תמונות"
+  /// ```
+  String get photoSettings => """הגדרות תמונות""";
 
   /// ```dart
   /// "צא מסל המיחזור"
@@ -11007,6 +11022,7 @@ Map<String, String> get messagesHeMap => {
   """checklists.tasksSync.relinkFailed""":
       """לא ניתן לסנכרן את הפריט למשימות.""",
   """checklists.menu.sortAndView""": """מיון ותצוגה""",
+  """checklists.menu.moreDisplaySettings""": """הגדרות תצוגה נוספות…""",
   """checklists.menu.manage""": """ניהול""",
   """checklists.menu.list""": """רשימה""",
   """checklists.menu.shopping""": """קניות""",
@@ -11574,6 +11590,7 @@ Map<String, String> get messagesHeMap => {
   """notesWall.deleteConfirm""": """למחוק את ההערה?""",
   """notesWall.selectNotes""": """בחירת הערות""",
   """notesWall.viewTrash""": """הצג סל מיחזור""",
+  """notesWall.noteSettings""": """הגדרות פתקים""",
   """notesWall.exitTrash""": """צא מסל המיחזור""",
   """notesWall.trashTitle""": """סל מיחזור""",
   """notesWall.trashEmpty""": """סל המיחזור ריק.""",
@@ -11645,6 +11662,7 @@ Map<String, String> get messagesHeMap => {
   """photoBoard.deleteConfirm""": """למחוק את התמונה?""",
   """photoBoard.selectPhotos""": """בחירת תמונות""",
   """photoBoard.viewTrash""": """הצג סל מיחזור""",
+  """photoBoard.photoSettings""": """הגדרות תמונות""",
   """photoBoard.exitTrash""": """צא מסל המיחזור""",
   """photoBoard.trashTitle""": """סל מיחזור""",
   """photoBoard.trashEmpty""": """סל המיחזור ריק.""",

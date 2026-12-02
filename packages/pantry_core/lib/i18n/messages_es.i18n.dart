@@ -4572,6 +4572,11 @@ class MenuChecklistsMessagesEs extends MenuChecklistsMessages {
   String get sortAndView => """Orden y vista""";
 
   /// ```dart
+  /// "Más ajustes de visualización…"
+  /// ```
+  String get moreDisplaySettings => """Más ajustes de visualización…""";
+
+  /// ```dart
   /// "Gestionar"
   /// ```
   String get manage => """Gestionar""";
@@ -7418,6 +7423,11 @@ class NotesWallMessagesEs extends NotesWallMessages {
   String get viewTrash => """Ver papelera""";
 
   /// ```dart
+  /// "Ajustes de notas"
+  /// ```
+  String get noteSettings => """Ajustes de notas""";
+
+  /// ```dart
   /// "Salir de la papelera"
   /// ```
   String get exitTrash => """Salir de la papelera""";
@@ -7812,6 +7822,11 @@ class PhotoBoardMessagesEs extends PhotoBoardMessages {
   /// "Ver papelera"
   /// ```
   String get viewTrash => """Ver papelera""";
+
+  /// ```dart
+  /// "Ajustes de fotos"
+  /// ```
+  String get photoSettings => """Ajustes de fotos""";
 
   /// ```dart
   /// "Salir de la papelera"
@@ -11163,6 +11178,8 @@ Contraseña: pantry-rocks""",
   """checklists.tasksSync.relinkFailed""":
       """No se pudo sincronizar el elemento con Tareas.""",
   """checklists.menu.sortAndView""": """Orden y vista""",
+  """checklists.menu.moreDisplaySettings""":
+      """Más ajustes de visualización…""",
   """checklists.menu.manage""": """Gestionar""",
   """checklists.menu.list""": """Lista""",
   """checklists.menu.shopping""": """Compras""",
@@ -11774,6 +11791,7 @@ Contraseña: pantry-rocks""",
   """notesWall.deleteConfirm""": """¿Eliminar esta nota?""",
   """notesWall.selectNotes""": """Seleccionar notas""",
   """notesWall.viewTrash""": """Ver papelera""",
+  """notesWall.noteSettings""": """Ajustes de notas""",
   """notesWall.exitTrash""": """Salir de la papelera""",
   """notesWall.trashTitle""": """Papelera""",
   """notesWall.trashEmpty""": """La papelera está vacía.""",
@@ -11851,6 +11869,7 @@ Contraseña: pantry-rocks""",
   """photoBoard.deleteConfirm""": """¿Eliminar esta foto?""",
   """photoBoard.selectPhotos""": """Seleccionar fotos""",
   """photoBoard.viewTrash""": """Ver papelera""",
+  """photoBoard.photoSettings""": """Ajustes de fotos""",
   """photoBoard.exitTrash""": """Salir de la papelera""",
   """photoBoard.trashTitle""": """Papelera""",
   """photoBoard.trashEmpty""": """La papelera está vacía.""",

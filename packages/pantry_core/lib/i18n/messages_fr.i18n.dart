@@ -4574,6 +4574,11 @@ class MenuChecklistsMessagesFr extends MenuChecklistsMessages {
   String get sortAndView => """Tri et affichage""";
 
   /// ```dart
+  /// "Plus de réglages d'affichage…"
+  /// ```
+  String get moreDisplaySettings => """Plus de réglages d'affichage…""";
+
+  /// ```dart
   /// "Gérer"
   /// ```
   String get manage => """Gérer""";
@@ -7420,6 +7425,11 @@ class NotesWallMessagesFr extends NotesWallMessages {
   String get viewTrash => """Voir la corbeille""";
 
   /// ```dart
+  /// "Réglages des notes"
+  /// ```
+  String get noteSettings => """Réglages des notes""";
+
+  /// ```dart
   /// "Quitter la corbeille"
   /// ```
   String get exitTrash => """Quitter la corbeille""";
@@ -7816,6 +7826,11 @@ class PhotoBoardMessagesFr extends PhotoBoardMessages {
   /// "Voir la corbeille"
   /// ```
   String get viewTrash => """Voir la corbeille""";
+
+  /// ```dart
+  /// "Réglages des photos"
+  /// ```
+  String get photoSettings => """Réglages des photos""";
 
   /// ```dart
   /// "Quitter la corbeille"
@@ -11182,6 +11197,8 @@ Mot de passe : pantry-rocks""",
   """checklists.tasksSync.relinkFailed""":
       """Impossible de synchroniser l'article avec Tâches.""",
   """checklists.menu.sortAndView""": """Tri et affichage""",
+  """checklists.menu.moreDisplaySettings""":
+      """Plus de réglages d'affichage…""",
   """checklists.menu.manage""": """Gérer""",
   """checklists.menu.list""": """Liste""",
   """checklists.menu.shopping""": """Courses""",
@@ -11791,6 +11808,7 @@ Mot de passe : pantry-rocks""",
   """notesWall.deleteConfirm""": """Supprimer cette note ?""",
   """notesWall.selectNotes""": """Sélectionner des notes""",
   """notesWall.viewTrash""": """Voir la corbeille""",
+  """notesWall.noteSettings""": """Réglages des notes""",
   """notesWall.exitTrash""": """Quitter la corbeille""",
   """notesWall.trashTitle""": """Corbeille""",
   """notesWall.trashEmpty""": """La corbeille est vide.""",
@@ -11874,6 +11892,7 @@ Mot de passe : pantry-rocks""",
   """photoBoard.deleteConfirm""": """Supprimer cette photo ?""",
   """photoBoard.selectPhotos""": """Sélectionner des photos""",
   """photoBoard.viewTrash""": """Voir la corbeille""",
+  """photoBoard.photoSettings""": """Réglages des photos""",
   """photoBoard.exitTrash""": """Quitter la corbeille""",
   """photoBoard.trashTitle""": """Corbeille""",
   """photoBoard.trashEmpty""": """La corbeille est vide.""",

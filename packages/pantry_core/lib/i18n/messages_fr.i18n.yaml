@@ -734,6 +734,7 @@ checklists:
     relinkFailed: "Impossible de synchroniser l'article avec Tâches."
   menu:
     sortAndView: Tri et affichage
+    moreDisplaySettings: "Plus de réglages d'affichage…"
     manage: Gérer
     list: Liste
     shopping: Courses
@@ -1394,6 +1395,7 @@ notesWall:
   selectNotes: Sélectionner des notes
   selected(int count): "${_plural(count, one: '1 sélectionnée', many: '$count sélectionnées')}"
   viewTrash: "Voir la corbeille"
+  noteSettings: "Réglages des notes"
   exitTrash: "Quitter la corbeille"
   trashTitle: Corbeille
   trashEmpty: "La corbeille est vide."
@@ -1471,6 +1473,7 @@ photoBoard:
   selectPhotos: Sélectionner des photos
   selected(int count): "${_plural(count, one: '1 sélectionnée', many: '$count sélectionnées')}"
   viewTrash: "Voir la corbeille"
+  photoSettings: "Réglages des photos"
   exitTrash: "Quitter la corbeille"
   trashTitle: Corbeille
   trashEmpty: "La corbeille est vide."

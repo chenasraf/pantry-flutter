@@ -81,6 +81,14 @@ void main() {
     );
   });
 
+  test('the view group ends with a link to the display settings', () {
+    final view = body.overflowGroups().firstWhere((g) => g.id == 'view');
+    final last = view.entries.last as OverflowAction;
+
+    expect(last.value, 'display_settings');
+    expect(last.label, m.checklists.menu.moreDisplaySettings);
+  });
+
   test('the list style heads its groups', () async {
     // With Start shopping in neither bottom button it joins history, making a
     // two-row group.

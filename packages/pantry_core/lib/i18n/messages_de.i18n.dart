@@ -4581,6 +4581,11 @@ class MenuChecklistsMessagesDe extends MenuChecklistsMessages {
   String get sortAndView => """Sortierung & Ansicht""";
 
   /// ```dart
+  /// "Weitere Anzeigeeinstellungen…"
+  /// ```
+  String get moreDisplaySettings => """Weitere Anzeigeeinstellungen…""";
+
+  /// ```dart
   /// "Verwalten"
   /// ```
   String get manage => """Verwalten""";
@@ -7430,6 +7435,11 @@ class NotesWallMessagesDe extends NotesWallMessages {
   String get viewTrash => """Papierkorb anzeigen""";
 
   /// ```dart
+  /// "Notiz-Einstellungen"
+  /// ```
+  String get noteSettings => """Notiz-Einstellungen""";
+
+  /// ```dart
   /// "Papierkorb verlassen"
   /// ```
   String get exitTrash => """Papierkorb verlassen""";
@@ -7828,6 +7838,11 @@ class PhotoBoardMessagesDe extends PhotoBoardMessages {
   /// "Papierkorb anzeigen"
   /// ```
   String get viewTrash => """Papierkorb anzeigen""";
+
+  /// ```dart
+  /// "Foto-Einstellungen"
+  /// ```
+  String get photoSettings => """Foto-Einstellungen""";
 
   /// ```dart
   /// "Papierkorb verlassen"
@@ -11189,6 +11204,8 @@ Passwort: pantry-rocks""",
   """checklists.tasksSync.relinkFailed""":
       """Der Eintrag konnte nicht mit Aufgaben synchronisiert werden.""",
   """checklists.menu.sortAndView""": """Sortierung & Ansicht""",
+  """checklists.menu.moreDisplaySettings""":
+      """Weitere Anzeigeeinstellungen…""",
   """checklists.menu.manage""": """Verwalten""",
   """checklists.menu.list""": """Liste""",
   """checklists.menu.shopping""": """Einkaufen""",
@@ -11805,6 +11822,7 @@ Passwort: pantry-rocks""",
   """notesWall.deleteConfirm""": """Diese Notiz löschen?""",
   """notesWall.selectNotes""": """Notizen auswählen""",
   """notesWall.viewTrash""": """Papierkorb anzeigen""",
+  """notesWall.noteSettings""": """Notiz-Einstellungen""",
   """notesWall.exitTrash""": """Papierkorb verlassen""",
   """notesWall.trashTitle""": """Papierkorb""",
   """notesWall.trashEmpty""": """Der Papierkorb ist leer.""",
@@ -11888,6 +11906,7 @@ Passwort: pantry-rocks""",
   """photoBoard.deleteConfirm""": """Dieses Foto löschen?""",
   """photoBoard.selectPhotos""": """Fotos auswählen""",
   """photoBoard.viewTrash""": """Papierkorb anzeigen""",
+  """photoBoard.photoSettings""": """Foto-Einstellungen""",
   """photoBoard.exitTrash""": """Papierkorb verlassen""",
   """photoBoard.trashTitle""": """Papierkorb""",
   """photoBoard.trashEmpty""": """Der Papierkorb ist leer.""",

@@ -59,6 +59,7 @@ import 'package:pantry/widgets/overflow_menu.dart';
 import 'package:pantry/widgets/selection_bar.dart';
 import 'package:pantry/views/home/home_app_bar_spec.dart';
 import 'package:pantry/views/home/nav_slots.dart';
+import 'package:pantry/views/settings/interface_settings_view.dart';
 import 'item_compose_bar.dart';
 import 'markdown_export_dialog.dart';
 import 'markdown_import_dialog.dart';
