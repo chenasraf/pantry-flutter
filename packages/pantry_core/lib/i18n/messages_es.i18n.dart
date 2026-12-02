@@ -4311,6 +4311,17 @@ class ChecklistsMessagesEs extends ChecklistsMessages {
   String get listColor => """Color""";
   ListRecurrenceChecklistsMessagesEs get listRecurrence =>
       ListRecurrenceChecklistsMessagesEs(this);
+
+  /// ```dart
+  /// "Ajustes de la lista"
+  /// ```
+  String get listSettingsTitle => """Ajustes de la lista""";
+
+  /// ```dart
+  /// "Los ajustes de esta lista y los valores con los que empiezan los elementos nuevos"
+  /// ```
+  String get listSettingsBody =>
+      """Los ajustes de esta lista y los valores con los que empiezan los elementos nuevos""";
   ItemDefaultsChecklistsMessagesEs get itemDefaults =>
       ItemDefaultsChecklistsMessagesEs(this);
   ItemTypesChecklistsMessagesEs get itemTypes =>
@@ -6750,6 +6761,11 @@ class SettingsStockMessagesEs extends SettingsStockMessages {
   /// "Ajustes del inventario"
   /// ```
   String get action => """Ajustes del inventario""";
+
+  /// ```dart
+  /// "Avisos de caducidad y la lista de reposición"
+  /// ```
+  String get summary => """Avisos de caducidad y la lista de reposición""";
 
   /// ```dart
   /// "Ajustes del inventario"
@@ -11621,6 +11637,9 @@ Contraseña: pantry-rocks""",
   """checklists.listRecurrence.recurring""": """Recurrente""",
   """checklists.listRecurrence.recurringHint""":
       """Los artículos nuevos vuelven según el horario de abajo.""",
+  """checklists.listSettingsTitle""": """Ajustes de la lista""",
+  """checklists.listSettingsBody""":
+      """Los ajustes de esta lista y los valores con los que empiezan los elementos nuevos""",
   """checklists.itemDefaults.title""":
       """Valores predeterminados de artículos""",
   """checklists.itemDefaults.intro""":
@@ -11874,6 +11893,8 @@ Contraseña: pantry-rocks""",
   """stock.writeRefused""":
       """No se pudo guardar el cambio de existencias. El inventario muestra ahora lo que tiene el servidor.""",
   """stock.settings.action""": """Ajustes del inventario""",
+  """stock.settings.summary""":
+      """Avisos de caducidad y la lista de reposición""",
   """stock.settings.title""": """Ajustes del inventario""",
   """stock.settings.name""": """Nombre""",
   """stock.settings.nameHint""":

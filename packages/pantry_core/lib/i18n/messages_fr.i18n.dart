@@ -4319,6 +4319,17 @@ class ChecklistsMessagesFr extends ChecklistsMessages {
   String get listColor => """Couleur""";
   ListRecurrenceChecklistsMessagesFr get listRecurrence =>
       ListRecurrenceChecklistsMessagesFr(this);
+
+  /// ```dart
+  /// "Réglages de la liste"
+  /// ```
+  String get listSettingsTitle => """Réglages de la liste""";
+
+  /// ```dart
+  /// "Les réglages de cette liste et les valeurs de départ des nouveaux éléments"
+  /// ```
+  String get listSettingsBody =>
+      """Les réglages de cette liste et les valeurs de départ des nouveaux éléments""";
   ItemDefaultsChecklistsMessagesFr get itemDefaults =>
       ItemDefaultsChecklistsMessagesFr(this);
   ItemTypesChecklistsMessagesFr get itemTypes =>
@@ -6756,6 +6767,12 @@ class SettingsStockMessagesFr extends SettingsStockMessages {
   /// "Paramètres de l’inventaire"
   /// ```
   String get action => """Paramètres de l’inventaire""";
+
+  /// ```dart
+  /// "Alertes de péremption et la liste de réapprovisionnement"
+  /// ```
+  String get summary =>
+      """Alertes de péremption et la liste de réapprovisionnement""";
 
   /// ```dart
   /// "Paramètres de l’inventaire"
@@ -11655,6 +11672,9 @@ Mot de passe : pantry-rocks""",
   """checklists.listRecurrence.recurring""": """Récurrent""",
   """checklists.listRecurrence.recurringHint""":
       """Les nouveaux articles reviennent selon l'horaire ci-dessous.""",
+  """checklists.listSettingsTitle""": """Réglages de la liste""",
+  """checklists.listSettingsBody""":
+      """Les réglages de cette liste et les valeurs de départ des nouveaux éléments""",
   """checklists.itemDefaults.title""": """Valeurs par défaut des articles""",
   """checklists.itemDefaults.intro""":
       """Les nouveaux articles de cette liste démarrent avec ces valeurs.""",
@@ -11902,6 +11922,8 @@ Mot de passe : pantry-rocks""",
   """stock.writeRefused""":
       """Impossible d’enregistrer la modification du stock. L’inventaire affiche maintenant les données du serveur.""",
   """stock.settings.action""": """Paramètres de l’inventaire""",
+  """stock.settings.summary""":
+      """Alertes de péremption et la liste de réapprovisionnement""",
   """stock.settings.title""": """Paramètres de l’inventaire""",
   """stock.settings.name""": """Nom""",
   """stock.settings.nameHint""":

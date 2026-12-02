@@ -1015,6 +1015,8 @@ checklists:
     onceHint: New items are removed from the list once marked done.
     recurring: Recurring
     recurringHint: New items come back on the schedule below.
+  listSettingsTitle: "List settings"
+  listSettingsBody: "This list's own settings and the values new items start with"
   itemDefaults:
     title: Item defaults
     intro: New items on this list start with these values.
@@ -1263,6 +1265,7 @@ stock:
   writeRefused: Could not save the stock change. The inventory now shows what the server has.
   settings:
     action: Inventory settings
+    summary: "Expiry warnings and the restock checklist"
     title: Inventory settings
     name: Name
     nameHint: Icon, colour and sharing work as they do on checklists.

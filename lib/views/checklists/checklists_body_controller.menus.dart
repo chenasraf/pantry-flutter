@@ -374,19 +374,11 @@ extension ChecklistsBodyMenus on ChecklistsBodyController {
         entries: [
           if (!isMeta &&
               list != null &&
-              list.kind == ListKind.inventory &&
-              ServerFeature.inventoryStock &&
-              domain.canEditCurrentListSettings)
+              ListSettingsView.hasSettings(domain, list))
             OverflowAction(
-              value: 'inventory_settings',
-              icon: Icons.settings_outlined,
-              label: m.stock.settings.action,
-            ),
-          if (!isMeta && list?.activeItemDefaults != null)
-            OverflowAction(
-              value: 'item_defaults',
+              value: 'list_settings',
               icon: Icons.tune,
-              label: m.checklists.itemDefaults.title,
+              label: m.checklists.listSettingsTitle,
             ),
           const OverflowDivider(),
           if (canEditLists)

@@ -9,7 +9,6 @@ import 'package:pantry_core/utils/platform_info.dart';
 import 'package:pantry/utils/form_factor.dart';
 import 'package:pantry/services/checklist_widget_service.dart';
 import 'package:pantry/views/settings/chip_visibility_view.dart';
-import 'package:pantry/views/settings/fill_from_item_defaults_tile.dart';
 import 'package:pantry/views/settings/nav_order_view.dart';
 import 'package:pantry/views/settings/settings_tiles.dart';
 
@@ -675,11 +674,6 @@ class InterfacePageView extends StatelessWidget {
           value: prefs.suggestArchivedItems,
           onChanged: (value) =>
               UserPrefsService.instance.setSuggestArchivedItems(value),
-        ),
-      if (ServerFeature.templates && prefs.lastHouseId != null)
-        FillFromItemDefaultsTile(
-          key: ValueKey(prefs.lastHouseId),
-          houseId: prefs.lastHouseId!,
         ),
     ]),
     ..._section(m.settings.interfaceBarcodeSection, [

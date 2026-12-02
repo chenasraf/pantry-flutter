@@ -1015,6 +1015,8 @@ checklists:
     onceHint: Los artículos nuevos se eliminan de la lista al completarlos.
     recurring: Recurrente
     recurringHint: Los artículos nuevos vuelven según el horario de abajo.
+  listSettingsTitle: "Ajustes de la lista"
+  listSettingsBody: "Los ajustes de esta lista y los valores con los que empiezan los elementos nuevos"
   itemDefaults:
     title: Valores predeterminados de artículos
     intro: Los artículos nuevos de esta lista empiezan con estos valores.
@@ -1263,6 +1265,7 @@ stock:
   writeRefused: No se pudo guardar el cambio de existencias. El inventario muestra ahora lo que tiene el servidor.
   settings:
     action: Ajustes del inventario
+    summary: "Avisos de caducidad y la lista de reposición"
     title: Ajustes del inventario
     name: Nombre
     nameHint: El icono, el color y el uso compartido funcionan igual que en las listas de verificación.

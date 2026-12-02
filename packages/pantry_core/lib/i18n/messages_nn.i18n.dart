@@ -4275,6 +4275,17 @@ class ChecklistsMessagesNn extends ChecklistsMessages {
   String get listColor => """Farge""";
   ListRecurrenceChecklistsMessagesNn get listRecurrence =>
       ListRecurrenceChecklistsMessagesNn(this);
+
+  /// ```dart
+  /// "Listeinnstillingar"
+  /// ```
+  String get listSettingsTitle => """Listeinnstillingar""";
+
+  /// ```dart
+  /// "Innstillingane for denne lista og verdiane nye oppføringar startar med"
+  /// ```
+  String get listSettingsBody =>
+      """Innstillingane for denne lista og verdiane nye oppføringar startar med""";
   ItemDefaultsChecklistsMessagesNn get itemDefaults =>
       ItemDefaultsChecklistsMessagesNn(this);
   ItemTypesChecklistsMessagesNn get itemTypes =>
@@ -6700,6 +6711,11 @@ class SettingsStockMessagesNn extends SettingsStockMessages {
   /// "Innstillingar for lagerlista"
   /// ```
   String get action => """Innstillingar for lagerlista""";
+
+  /// ```dart
+  /// "Varsel om utløp og påfyllingslista"
+  /// ```
+  String get summary => """Varsel om utløp og påfyllingslista""";
 
   /// ```dart
   /// "Innstillingar for lagerlista"
@@ -11533,6 +11549,9 @@ Passord: pantry""",
   """checklists.listRecurrence.recurring""": """Gjentek""",
   """checklists.listRecurrence.recurringHint""":
       """Nye element kjem tilbake basert på tidsplanen nedanfor.""",
+  """checklists.listSettingsTitle""": """Listeinnstillingar""",
+  """checklists.listSettingsBody""":
+      """Innstillingane for denne lista og verdiane nye oppføringar startar med""",
   """checklists.itemDefaults.title""": """Standardverdiar for element""",
   """checklists.itemDefaults.intro""":
       """Nye element på denne lista startar med desse verdiane.""",
@@ -11773,6 +11792,7 @@ Passord: pantry""",
   """stock.writeRefused""":
       """Klarte ikkje lagre lagerendringa. Lagerlista viser no det tenaren har.""",
   """stock.settings.action""": """Innstillingar for lagerlista""",
+  """stock.settings.summary""": """Varsel om utløp og påfyllingslista""",
   """stock.settings.title""": """Innstillingar for lagerlista""",
   """stock.settings.name""": """Namn""",
   """stock.settings.nameHint""":

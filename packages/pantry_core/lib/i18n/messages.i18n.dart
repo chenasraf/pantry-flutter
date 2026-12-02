@@ -4258,6 +4258,17 @@ class ChecklistsMessages {
   String get listColor => """Color""";
   ListRecurrenceChecklistsMessages get listRecurrence =>
       ListRecurrenceChecklistsMessages(this);
+
+  /// ```dart
+  /// "List settings"
+  /// ```
+  String get listSettingsTitle => """List settings""";
+
+  /// ```dart
+  /// "This list's own settings and the values new items start with"
+  /// ```
+  String get listSettingsBody =>
+      """This list's own settings and the values new items start with""";
   ItemDefaultsChecklistsMessages get itemDefaults =>
       ItemDefaultsChecklistsMessages(this);
   ItemTypesChecklistsMessages get itemTypes =>
@@ -6662,6 +6673,11 @@ class SettingsStockMessages {
   /// "Inventory settings"
   /// ```
   String get action => """Inventory settings""";
+
+  /// ```dart
+  /// "Expiry warnings and the restock checklist"
+  /// ```
+  String get summary => """Expiry warnings and the restock checklist""";
 
   /// ```dart
   /// "Inventory settings"
@@ -11465,6 +11481,9 @@ Password: pantry-rocks""",
   """checklists.listRecurrence.recurring""": """Recurring""",
   """checklists.listRecurrence.recurringHint""":
       """New items come back on the schedule below.""",
+  """checklists.listSettingsTitle""": """List settings""",
+  """checklists.listSettingsBody""":
+      """This list's own settings and the values new items start with""",
   """checklists.itemDefaults.title""": """Item defaults""",
   """checklists.itemDefaults.intro""":
       """New items on this list start with these values.""",
@@ -11694,6 +11713,7 @@ Password: pantry-rocks""",
   """stock.writeRefused""":
       """Could not save the stock change. The inventory now shows what the server has.""",
   """stock.settings.action""": """Inventory settings""",
+  """stock.settings.summary""": """Expiry warnings and the restock checklist""",
   """stock.settings.title""": """Inventory settings""",
   """stock.settings.name""": """Name""",
   """stock.settings.nameHint""":

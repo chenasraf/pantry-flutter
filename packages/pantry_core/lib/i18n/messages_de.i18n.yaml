@@ -1015,6 +1015,8 @@ checklists:
     onceHint: Neue Einträge werden entfernt, sobald sie erledigt wurden.
     recurring: Wiederkehrend
     recurringHint: Neue Einträge kommen nach dem Zeitplan unten zurück.
+  listSettingsTitle: "Listeneinstellungen"
+  listSettingsBody: "Die Einstellungen dieser Liste und die Werte, mit denen neue Einträge beginnen"
   itemDefaults:
     title: Eintragsvorgaben
     intro: Neue Einträge auf dieser Liste starten mit diesen Werten.
@@ -1263,6 +1265,7 @@ stock:
   writeRefused: Die Bestandsänderung konnte nicht gespeichert werden. Die Bestandsliste zeigt jetzt den Stand des Servers.
   settings:
     action: Bestandslisten-Einstellungen
+    summary: "Ablaufwarnungen und die Nachkauf-Checkliste"
     title: Bestandslisten-Einstellungen
     name: Name
     nameHint: Symbol, Farbe und Teilen funktionieren wie bei Checklisten.

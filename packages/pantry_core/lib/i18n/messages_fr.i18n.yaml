@@ -1015,6 +1015,8 @@ checklists:
     onceHint: "Les nouveaux articles sont supprimés de la liste une fois complétés."
     recurring: "Récurrent"
     recurringHint: "Les nouveaux articles reviennent selon l'horaire ci-dessous."
+  listSettingsTitle: "Réglages de la liste"
+  listSettingsBody: "Les réglages de cette liste et les valeurs de départ des nouveaux éléments"
   itemDefaults:
     title: "Valeurs par défaut des articles"
     intro: "Les nouveaux articles de cette liste démarrent avec ces valeurs."
@@ -1263,6 +1265,7 @@ stock:
   writeRefused: Impossible d’enregistrer la modification du stock. L’inventaire affiche maintenant les données du serveur.
   settings:
     action: Paramètres de l’inventaire
+    summary: "Alertes de péremption et la liste de réapprovisionnement"
     title: Paramètres de l’inventaire
     name: Nom
     nameHint: L’icône, la couleur et le partage fonctionnent comme pour les listes de contrôle.

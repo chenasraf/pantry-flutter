@@ -1136,6 +1136,8 @@ checklists:
     onceHint: Nye element blir fjerna frå lista når dei blir markerte som fullførte.
     recurring: Gjentek
     recurringHint: Nye element kjem tilbake basert på tidsplanen nedanfor.
+  listSettingsTitle: "Listeinnstillingar"
+  listSettingsBody: "Innstillingane for denne lista og verdiane nye oppføringar startar med"
   itemDefaults:
     title: Standardverdiar for element
     intro: Nye element på denne lista startar med desse verdiane.
@@ -1391,6 +1393,7 @@ stock:
   writeRefused: Klarte ikkje lagre lagerendringa. Lagerlista viser no det tenaren har.
   settings:
     action: Innstillingar for lagerlista
+    summary: "Varsel om utløp og påfyllingslista"
     title: Innstillingar for lagerlista
     name: Namn
     nameHint: Ikon, farge og deling fungerer som på sjekklister.

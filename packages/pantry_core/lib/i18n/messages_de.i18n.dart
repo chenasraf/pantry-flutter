@@ -4318,6 +4318,17 @@ class ChecklistsMessagesDe extends ChecklistsMessages {
   String get listColor => """Farbe""";
   ListRecurrenceChecklistsMessagesDe get listRecurrence =>
       ListRecurrenceChecklistsMessagesDe(this);
+
+  /// ```dart
+  /// "Listeneinstellungen"
+  /// ```
+  String get listSettingsTitle => """Listeneinstellungen""";
+
+  /// ```dart
+  /// "Die Einstellungen dieser Liste und die Werte, mit denen neue Einträge beginnen"
+  /// ```
+  String get listSettingsBody =>
+      """Die Einstellungen dieser Liste und die Werte, mit denen neue Einträge beginnen""";
   ItemDefaultsChecklistsMessagesDe get itemDefaults =>
       ItemDefaultsChecklistsMessagesDe(this);
   ItemTypesChecklistsMessagesDe get itemTypes =>
@@ -6762,6 +6773,11 @@ class SettingsStockMessagesDe extends SettingsStockMessages {
   /// "Bestandslisten-Einstellungen"
   /// ```
   String get action => """Bestandslisten-Einstellungen""";
+
+  /// ```dart
+  /// "Ablaufwarnungen und die Nachkauf-Checkliste"
+  /// ```
+  String get summary => """Ablaufwarnungen und die Nachkauf-Checkliste""";
 
   /// ```dart
   /// "Bestandslisten-Einstellungen"
@@ -11661,6 +11677,9 @@ Passwort: pantry-rocks""",
   """checklists.listRecurrence.recurring""": """Wiederkehrend""",
   """checklists.listRecurrence.recurringHint""":
       """Neue Einträge kommen nach dem Zeitplan unten zurück.""",
+  """checklists.listSettingsTitle""": """Listeneinstellungen""",
+  """checklists.listSettingsBody""":
+      """Die Einstellungen dieser Liste und die Werte, mit denen neue Einträge beginnen""",
   """checklists.itemDefaults.title""": """Eintragsvorgaben""",
   """checklists.itemDefaults.intro""":
       """Neue Einträge auf dieser Liste starten mit diesen Werten.""",
@@ -11907,6 +11926,8 @@ Passwort: pantry-rocks""",
   """stock.writeRefused""":
       """Die Bestandsänderung konnte nicht gespeichert werden. Die Bestandsliste zeigt jetzt den Stand des Servers.""",
   """stock.settings.action""": """Bestandslisten-Einstellungen""",
+  """stock.settings.summary""":
+      """Ablaufwarnungen und die Nachkauf-Checkliste""",
   """stock.settings.title""": """Bestandslisten-Einstellungen""",
   """stock.settings.name""": """Name""",
   """stock.settings.nameHint""":

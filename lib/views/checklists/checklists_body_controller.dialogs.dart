@@ -395,14 +395,9 @@ extension ChecklistsBodyDialogs on ChecklistsBodyController {
       case 'apply_template':
         final current = domain.currentList;
         if (current != null) await showApplyTemplate(context, domain, current);
-      case 'inventory_settings':
+      case 'list_settings':
         final current = domain.currentList;
-        if (current != null) {
-          await showInventorySettings(context, domain, current);
-        }
-      case 'item_defaults':
-        final current = domain.currentList;
-        if (current != null) await showItemDefaults(context, domain, current);
+        if (current != null) await showListSettings(context, domain, current);
       case 'tasks_sync':
         final current = domain.currentList;
         if (current != null) {

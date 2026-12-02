@@ -4268,6 +4268,17 @@ class ChecklistsMessagesHe extends ChecklistsMessages {
   String get listColor => """צבע""";
   ListRecurrenceChecklistsMessagesHe get listRecurrence =>
       ListRecurrenceChecklistsMessagesHe(this);
+
+  /// ```dart
+  /// "הגדרות הרשימה"
+  /// ```
+  String get listSettingsTitle => """הגדרות הרשימה""";
+
+  /// ```dart
+  /// "ההגדרות של הרשימה הזו והערכים שאיתם פריטים חדשים מתחילים"
+  /// ```
+  String get listSettingsBody =>
+      """ההגדרות של הרשימה הזו והערכים שאיתם פריטים חדשים מתחילים""";
   ItemDefaultsChecklistsMessagesHe get itemDefaults =>
       ItemDefaultsChecklistsMessagesHe(this);
   ItemTypesChecklistsMessagesHe get itemTypes =>
@@ -6678,6 +6689,11 @@ class SettingsStockMessagesHe extends SettingsStockMessages {
   /// "הגדרות רשימת המלאי"
   /// ```
   String get action => """הגדרות רשימת המלאי""";
+
+  /// ```dart
+  /// "התראות תפוגה ורשימת ההשלמה"
+  /// ```
+  String get summary => """התראות תפוגה ורשימת ההשלמה""";
 
   /// ```dart
   /// "הגדרות רשימת המלאי"
@@ -11441,6 +11457,9 @@ Map<String, String> get messagesHeMap => {
   """checklists.listRecurrence.recurring""": """חוזר""",
   """checklists.listRecurrence.recurringHint""":
       """פריטים חדשים חוזרים לפי לוח הזמנים שלמטה.""",
+  """checklists.listSettingsTitle""": """הגדרות הרשימה""",
+  """checklists.listSettingsBody""":
+      """ההגדרות של הרשימה הזו והערכים שאיתם פריטים חדשים מתחילים""",
   """checklists.itemDefaults.title""": """ברירות מחדל לפריטים""",
   """checklists.itemDefaults.intro""":
       """פריטים חדשים ברשימה הזו מתחילים עם הערכים האלה.""",
@@ -11667,6 +11686,7 @@ Map<String, String> get messagesHeMap => {
   """stock.writeRefused""":
       """לא ניתן היה לשמור את שינוי המלאי. רשימת המלאי מציגה כעת את מה שיש בשרת.""",
   """stock.settings.action""": """הגדרות רשימת המלאי""",
+  """stock.settings.summary""": """התראות תפוגה ורשימת ההשלמה""",
   """stock.settings.title""": """הגדרות רשימת המלאי""",
   """stock.settings.name""": """שם""",
   """stock.settings.nameHint""":
