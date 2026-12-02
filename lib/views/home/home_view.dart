@@ -32,6 +32,7 @@ import 'package:pantry/services/share_intent_service.dart';
 import 'package:pantry/services/unified_push_service.dart';
 import 'package:pantry/services/widget_link_service.dart';
 import 'package:pantry/utils/form_factor.dart';
+import 'package:pantry/utils/item_modal_route.dart';
 import 'package:pantry/views/checklists/checklists_view.dart';
 import 'package:pantry/views/home/home_app_bar_spec.dart';
 import 'package:pantry/widgets/refresh_shortcuts.dart';
@@ -727,9 +728,9 @@ class _HomeViewBodyState extends State<_HomeViewBody>
             notifications: _notificationsController,
             onOpenNotifications: () {
               Navigator.of(context).push(
-                MaterialPageRoute(
-                  builder: (_) =>
-                      NotificationsView(controller: _notificationsController),
+                itemModalRoute(
+                  context,
+                  NotificationsView(controller: _notificationsController),
                 ),
               );
             },

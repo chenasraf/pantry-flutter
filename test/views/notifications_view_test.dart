@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pantry_core/i18n.dart';
 import 'package:pantry/utils/app_toast.dart';
+import 'package:pantry/utils/item_modal_route.dart';
 import 'package:pantry/views/notifications/notifications_view.dart';
 
 import '../helpers/fakes.dart';
@@ -9,6 +10,43 @@ import '../helpers/test_models.dart';
 
 void main() {
   group('NotificationsView', () {
+    testWidgets('opens as a window with a close button on a wide screen', (
+      tester,
+    ) async {
+      tester.view.physicalSize = const Size(1400, 900);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.reset);
+      final controller = FakeNotificationsController();
+
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Builder(
+            builder: (context) => TextButton(
+              onPressed: () => Navigator.of(context).push(
+                itemModalRoute(
+                  context,
+                  NotificationsView(controller: controller),
+                ),
+              ),
+              child: const Text('open'),
+            ),
+          ),
+        ),
+      );
+      await tester.tap(find.text('open'));
+      await tester.pumpAndSettle();
+
+      expect(find.byIcon(Icons.close), findsOneWidget);
+      expect(
+        tester.getSize(find.byType(NotificationsView)).width,
+        lessThan(1400),
+      );
+
+      await tester.tap(find.byIcon(Icons.close));
+      await tester.pumpAndSettle();
+      expect(find.byType(NotificationsView), findsNothing);
+    });
+
     testWidgets('shows empty state when there are no notifications', (
       tester,
     ) async {

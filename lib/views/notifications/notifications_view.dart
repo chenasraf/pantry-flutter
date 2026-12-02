@@ -6,6 +6,7 @@ import 'package:pantry_core/models/notification.dart';
 import 'package:pantry_core/services/deep_link_service.dart';
 import 'package:pantry/utils/app_toast.dart';
 import 'package:pantry/utils/form_factor.dart';
+import 'package:pantry/utils/item_modal_route.dart';
 import 'package:pantry/views/checklists/swipe_reveal_row.dart';
 import 'package:pantry/services/background_notification_task.dart';
 import 'notifications_controller.dart';
@@ -67,6 +68,13 @@ class _NotificationsBody extends StatelessWidget {
       onRefresh: controller.refresh,
       child: Scaffold(
         appBar: AppBar(
+          leading: presentedAsDialog(context)
+              ? IconButton(
+                  icon: const Icon(Icons.close),
+                  tooltip: m.common.closeDialog,
+                  onPressed: () => Navigator.of(context).maybePop(),
+                )
+              : null,
           title: Text(m.notifications.title),
           actions: [
             if (controller.notifications.isNotEmpty)
