@@ -126,15 +126,17 @@ class _AppTourScopeState extends State<AppTourScope> {
       showProgress: true,
       disableMovingAnimation: true,
       progressStyle: ShowcaseProgressStyle.numeric,
-      showSkip: true,
+      // The built-in skip is small corner text; Skip sits with Back and Next
+      // instead, as a full-size action.
+      showSkip: false,
       labels: ShowcaseLabels(
         next: ob.next,
         previous: ob.back,
         stop: ob.skip,
         skip: ob.skip,
       ),
-      globalActions: (_) => const ShowCaseDefaultActions(
-        stop: ActionButtonConfig(buttonVisible: false),
+      globalActions: (_) => ShowCaseDefaultActions(
+        stop: ActionButtonConfig(textColor: cs.onSurfaceVariant),
       ),
       actionsPosition: TooltipActionPosition.inside,
       style: ShowcaseStyle(
