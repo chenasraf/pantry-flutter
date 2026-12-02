@@ -205,20 +205,19 @@ extension ChecklistsBodyMenus on ChecklistsBodyController {
       builder: (anchorContext) => IconButton(
         icon: Icon(group.icon),
         tooltip: group.label,
-        onPressed: () => _showListPopover(anchorContext, entries),
+        onPressed: () => _showOverflowList(anchorContext, entries),
       ),
     );
   }
 
-  /// The desktop list menus open in the same popover as the grid, so every
-  /// toolbar menu enters the same way and a toggle can be flipped without
-  /// the menu closing under the pointer.
-  Future<void> _showListPopover(
+  /// Opens [entries] from the button at [anchorContext]. A toggle can be
+  /// flipped without the menu closing under the finger or pointer.
+  Future<void> _showOverflowList(
     BuildContext anchorContext,
     List<OverflowEntry> Function() entries,
   ) async {
     if (entries().isEmpty) return;
-    final selected = await showOverflowListPopover(
+    final selected = await showOverflowList(
       anchorContext,
       entries: entries,
       listenable: Listenable.merge([domain, this, PrefsService.instance]),

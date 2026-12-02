@@ -8,6 +8,7 @@ import 'package:pantry_core/services/nextcloud_files_service.dart';
 import 'package:pantry_core/utils/text_direction.dart';
 import 'package:pantry_core/widgets/avif_image.dart';
 import 'package:pantry/utils/item_modal_route.dart';
+import 'package:pantry/widgets/adaptive_panel.dart';
 
 enum NextcloudPickMode {
   /// Pick a folder a new file can be created in.
@@ -40,9 +41,8 @@ Future<NextcloudImagePick?> pickNextcloudImage(BuildContext context) async {
     ),
   );
   if (entry == null || !context.mounted) return null;
-  final mode = await showModalBottomSheet<FileAttachMode>(
-    context: context,
-    showDragHandle: true,
+  final mode = await showSheetOrDialog<FileAttachMode>(
+    context,
     builder: (_) => _AttachModeSheet(entry: entry),
   );
   if (mode == null) return null;

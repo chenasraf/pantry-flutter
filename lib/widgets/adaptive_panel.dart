@@ -22,7 +22,10 @@ Future<T?> showAdaptivePanel<T>(
     );
   }
   if (_inTopHalf(anchorContext)) {
-    return showTopSheet<T>(anchorContext, builder: builder);
+    return showTopSheet<T>(
+      anchorContext,
+      builder: (context) => SingleChildScrollView(child: builder(context)),
+    );
   }
   return showModalBottomSheet<T>(
     context: anchorContext,
@@ -30,6 +33,51 @@ Future<T?> showAdaptivePanel<T>(
     isScrollControlled: true,
     builder: (context) =>
         SafeArea(child: SingleChildScrollView(child: builder(context))),
+  );
+}
+
+/// Opens what [builder] makes where nothing anchors it, such as a form or a
+/// choice that follows another screen closing: a bottom sheet on a narrow
+/// touch screen, within the thumb's reach and above the keyboard, and a
+/// dialog with a pointer or on a wide window, where a sheet spanning the
+/// window's foot reads as out of place.
+Future<T?> showSheetOrDialog<T>(
+  BuildContext context, {
+  required WidgetBuilder builder,
+  double maxWidth = 480,
+  double? maxHeight,
+}) {
+  if (usesPointer(context) || isWideWindow(context)) {
+    return showDialog<T>(
+      context: context,
+      builder: (context) => Dialog(
+        clipBehavior: Clip.antiAlias,
+        child: ConstrainedBox(
+          constraints: BoxConstraints(
+            maxWidth: maxWidth,
+            maxHeight: maxHeight ?? double.infinity,
+          ),
+          child: Builder(builder: builder),
+        ),
+      ),
+    );
+  }
+  return showModalBottomSheet<T>(
+    context: context,
+    isScrollControlled: true,
+    useSafeArea: true,
+    showDragHandle: true,
+    builder: (context) => Padding(
+      padding: EdgeInsetsDirectional.only(
+        bottom: MediaQuery.viewInsetsOf(context).bottom,
+      ),
+      child: ConstrainedBox(
+        constraints: BoxConstraints(
+          maxHeight: MediaQuery.sizeOf(context).height * 0.85,
+        ),
+        child: Builder(builder: builder),
+      ),
+    ),
   );
 }
 

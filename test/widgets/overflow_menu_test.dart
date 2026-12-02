@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:pantry/widgets/overflow_grid.dart';
 import 'package:pantry/widgets/overflow_menu.dart';
 
 import '../helpers/test_app.dart';
@@ -10,26 +11,29 @@ void main() {
         TextButton(onPressed: () => onTap(context), child: const Text('open')),
   );
 
-  testWidgets('sheet renders actions and checkboxes and returns the pick', (
+  testWidgets('the list renders actions and checkboxes and returns the pick', (
     tester,
   ) async {
     String? picked;
     await tester.pumpWidget(
       wrapForTest(
         opener((context) async {
-          picked = await showOverflowMenuSheet(context, const [
-            OverflowAction(
-              value: 'select',
-              icon: Icons.checklist,
-              label: 'Select photos',
-            ),
-            OverflowDivider(),
-            OverflowCheckboxAction(
-              value: 'folders_first',
-              label: 'Folders first',
-              checked: true,
-            ),
-          ]);
+          picked = await showOverflowList(
+            context,
+            entries: () => const [
+              OverflowAction(
+                value: 'select',
+                icon: Icons.checklist,
+                label: 'Select photos',
+              ),
+              OverflowDivider(),
+              OverflowCheckboxAction(
+                value: 'folders_first',
+                label: 'Folders first',
+                checked: true,
+              ),
+            ],
+          );
         }),
       ),
     );
@@ -146,14 +150,17 @@ void main() {
     });
   });
 
-  testWidgets('sheet renders headers and radio rows', (tester) async {
+  testWidgets('the list renders headers and radio rows', (tester) async {
     await tester.pumpWidget(
       wrapForTest(
         opener((context) {
-          showOverflowMenuSheet(context, const [
-            OverflowHeader('Sort & view'),
-            OverflowRadioAction(value: 'n', label: 'Newest', selected: true),
-          ]);
+          showOverflowList(
+            context,
+            entries: () => const [
+              OverflowHeader('Sort & view'),
+              OverflowRadioAction(value: 'n', label: 'Newest', selected: true),
+            ],
+          );
         }),
       ),
     );

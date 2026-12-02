@@ -9,6 +9,7 @@ import 'package:pantry_core/utils/platform_info.dart';
 import 'package:pantry_core/widgets/avif_image.dart';
 import 'package:pantry/theme/app_theme.dart';
 import 'package:pantry/widgets/dashed_border.dart';
+import 'package:pantry/widgets/adaptive_panel.dart';
 
 /// Where an item's image comes from.
 enum ImagePickSource { camera, device, nextcloud }
@@ -29,18 +30,18 @@ ImageProvider nextcloudPickImage(NextcloudImagePick pick, {int size = 256}) =>
       headers: AuthService.instance.credentials?.basicAuthHeaders ?? {},
     );
 
-/// Asks where a replacement image comes from, or goes straight to the device's
-/// picker when that is the only source. Null when dismissed.
+/// Asks where a replacement image comes from, opening from the button at
+/// [anchorContext], or goes straight to the device's picker when that is the
+/// only source. Null when dismissed.
 Future<ImagePickSource?> chooseImageSource(
-  BuildContext context, {
+  BuildContext anchorContext, {
   required bool cameraSupported,
 }) async {
   final nextcloud = ServerFeature.imagesFromFiles;
   if (!cameraSupported && !nextcloud) return ImagePickSource.device;
-  return showModalBottomSheet<ImagePickSource>(
-    context: context,
-    showDragHandle: true,
-    builder: (ctx) =>
+  return showAdaptivePanel<ImagePickSource>(
+    anchorContext,
+    builder: (_) =>
         ImageSourceSheet(showCamera: cameraSupported, showNextcloud: nextcloud),
   );
 }
@@ -210,7 +211,9 @@ class ImageSourceSheet extends StatelessWidget {
 class ImagePreviewTile extends StatelessWidget {
   final ImageProvider image;
   final VoidCallback onRemove;
-  final VoidCallback onReplace;
+
+  /// Given the Replace button's context, so the sources open from it.
+  final ValueChanged<BuildContext> onReplace;
 
   const ImagePreviewTile({
     super.key,
@@ -239,10 +242,12 @@ class ImagePreviewTile extends StatelessWidget {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              _ImageActionButton(
-                icon: Icons.swap_horiz,
-                tooltip: f.replaceImage,
-                onPressed: onReplace,
+              Builder(
+                builder: (button) => _ImageActionButton(
+                  icon: Icons.swap_horiz,
+                  tooltip: f.replaceImage,
+                  onPressed: () => onReplace(button),
+                ),
               ),
               const SizedBox(width: 4),
               _ImageActionButton(

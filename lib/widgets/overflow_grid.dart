@@ -3,6 +3,8 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../theme/app_theme.dart';
+import '../utils/form_factor.dart';
+import 'adaptive_panel.dart';
 import 'overflow_menu.dart';
 import 'top_sheet.dart';
 
@@ -382,38 +384,45 @@ Future<String?> showOverflowGridPopover(
   ),
 );
 
-/// Shows [entries] as a list in a popover anchored under the widget that owns
-/// [anchorContext], resolving to the value of the row picked, or null if it
+/// Shows [entries] as a list opening from the control at [anchorContext],
+/// placed by [showAdaptivePanel], resolving to the value of the row picked, or null if it
 /// was dismissed.
 ///
 /// With [onToggle], toggles and radio choices apply through it and keep the
 /// popover open, rebuilding from [entries] whenever [listenable] changes;
 /// without it, every row closes the popover.
-Future<String?> showOverflowListPopover(
+Future<String?> showOverflowList(
   BuildContext anchorContext, {
   required List<OverflowEntry> Function() entries,
   ValueChanged<String>? onToggle,
   Listenable? listenable,
-}) => showAnchoredPopover(
-  anchorContext,
-  width: 280,
-  builder: (routeContext) => _OverflowListPanel(
-    entries: entries,
-    listenable: listenable,
-    onToggle: onToggle,
-    onAction: (value) => Navigator.of(routeContext).pop(value),
-  ),
-);
+}) {
+  // Pointer-sized rows in a popover, finger-sized ones in a sheet.
+  final dense = usesPointer(anchorContext) || isWideWindow(anchorContext);
+  return showAdaptivePanel<String>(
+    anchorContext,
+    popoverWidth: 280,
+    builder: (routeContext) => _OverflowListPanel(
+      entries: entries,
+      listenable: listenable,
+      onToggle: onToggle,
+      dense: dense,
+      onAction: (value) => Navigator.of(routeContext).pop(value),
+    ),
+  );
+}
 
 class _OverflowListPanel extends StatelessWidget {
   const _OverflowListPanel({
     required this.entries,
     required this.onAction,
+    required this.dense,
     this.onToggle,
     this.listenable,
   });
 
   final List<OverflowEntry> Function() entries;
+  final bool dense;
   final ValueChanged<String> onAction;
   final ValueChanged<String>? onToggle;
   final Listenable? listenable;
@@ -438,7 +447,7 @@ class _OverflowListPanel extends StatelessWidget {
         for (final entry in entries())
           OverflowSheetRow(
             entry: entry,
-            dense: true,
+            dense: dense,
             onTap: (_) => _pick(entry),
           ),
       ],

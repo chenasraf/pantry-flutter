@@ -12,6 +12,7 @@ import 'package:pantry_core/services/pending_photo_share_service.dart';
 import 'package:pantry_core/services/photo_service.dart';
 import 'package:pantry_core/services/prefs_service.dart';
 import 'package:pantry/utils/app_toast.dart';
+import 'package:pantry/widgets/adaptive_panel.dart';
 
 /// Entry screen for an incoming OS share intent. Classifies the payload,
 /// optionally asks the user to pick a house, and then routes:
@@ -104,10 +105,9 @@ class _ShareRouterViewState extends State<ShareRouterView> {
     }
     if (!mounted) return;
 
-    final dest = await showModalBottomSheet<_PhotoDestination>(
-      context: context,
-      isScrollControlled: true,
-      builder: (ctx) =>
+    final dest = await showSheetOrDialog<_PhotoDestination>(
+      context,
+      builder: (_) =>
           _PhotoDestinationPicker(folders: folders, houseId: house.id),
     );
     if (!mounted) return;

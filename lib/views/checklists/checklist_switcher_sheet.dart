@@ -26,7 +26,10 @@ Future<void> showChecklistSwitcher(
   BuildContext? anchorContext,
   ChecklistList? duplicating,
 }) {
-  if (isWideWindow(context) && anchorContext != null) {
+  // A long list with its own search, so a narrow touch screen keeps the
+  // bottom sheet, where the keyboard rises to meet the field.
+  if ((isWideWindow(context) || usesPointer(context)) &&
+      anchorContext != null) {
     final anchor = anchorContext.findRenderObject() as RenderBox?;
     if (anchor != null && anchor.attached) {
       return Navigator.of(context).push(

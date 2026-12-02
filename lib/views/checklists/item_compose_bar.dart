@@ -735,9 +735,9 @@ class ItemComposeBarState extends State<ItemComposeBar> {
     // mounts, so there's nothing to sync here.
   }
 
-  Future<void> _replaceImage() async {
+  Future<void> _replaceImage(BuildContext anchor) async {
     final source = await chooseImageSource(
-      context,
+      anchor,
       cameraSupported: _cameraSupported,
     );
     switch (source) {

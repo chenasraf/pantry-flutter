@@ -482,7 +482,9 @@ class ImageTray extends StatelessWidget {
   final VoidCallback onPick;
   final VoidCallback? onTakePhoto;
   final VoidCallback? onFromNextcloud;
-  final VoidCallback onReplace;
+
+  /// Given the Replace button's context, so the sources open from it.
+  final ValueChanged<BuildContext> onReplace;
   final VoidCallback onRemove;
 
   const ImageTray({
@@ -561,10 +563,12 @@ class ImageTray extends StatelessWidget {
                   child: Wrap(
                     spacing: 8,
                     children: [
-                      OutlinedButton.icon(
-                        onPressed: onReplace,
-                        icon: const Icon(Icons.swap_horiz, size: 16),
-                        label: Text(m.checklists.itemForm.replaceImage),
+                      Builder(
+                        builder: (button) => OutlinedButton.icon(
+                          onPressed: () => onReplace(button),
+                          icon: const Icon(Icons.swap_horiz, size: 16),
+                          label: Text(m.checklists.itemForm.replaceImage),
+                        ),
                       ),
                       OutlinedButton.icon(
                         onPressed: onRemove,

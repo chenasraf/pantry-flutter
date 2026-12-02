@@ -4,7 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:pantry_core/i18n.dart';
 import 'package:pantry_core/models/checklist.dart';
 import 'package:pantry_core/services/server_version_service.dart';
-import 'package:pantry/utils/form_factor.dart';
+import 'package:pantry/widgets/adaptive_panel.dart';
 import 'package:pantry_core/utils/stock_rules.dart';
 import 'package:pantry_core/utils/text_direction.dart';
 
@@ -19,30 +19,7 @@ Future<void> showInventorySettings(
   ChecklistList list,
 ) {
   final view = InventorySettingsView(controller: controller, list: list);
-  if (isWideWindow(context)) {
-    return showDialog<void>(
-      context: context,
-      builder: (_) => Dialog(
-        clipBehavior: Clip.antiAlias,
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 480),
-          child: view,
-        ),
-      ),
-    );
-  }
-  return showModalBottomSheet<void>(
-    context: context,
-    isScrollControlled: true,
-    useSafeArea: true,
-    showDragHandle: true,
-    builder: (context) => Padding(
-      padding: EdgeInsetsDirectional.only(
-        bottom: MediaQuery.viewInsetsOf(context).bottom,
-      ),
-      child: view,
-    ),
-  );
+  return showSheetOrDialog<void>(context, builder: (_) => view);
 }
 
 class InventorySettingsView extends StatefulWidget {

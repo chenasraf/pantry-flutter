@@ -834,9 +834,9 @@ class _ItemFormViewState extends State<ItemFormView> {
     );
   }
 
-  Future<void> _replaceImage() async {
+  Future<void> _replaceImage(BuildContext anchor) async {
     final source = await chooseImageSource(
-      context,
+      anchor,
       cameraSupported: _cameraSupported,
     );
     switch (source) {

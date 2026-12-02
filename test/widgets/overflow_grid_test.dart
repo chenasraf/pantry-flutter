@@ -296,7 +296,7 @@ void main() {
           Align(
             alignment: AlignmentDirectional.topEnd,
             child: opener((context) async {
-              picked = await showOverflowListPopover(
+              picked = await showOverflowList(
                 context,
                 entries: () => groupsFor(state).first.entries,
                 listenable: state,
@@ -345,7 +345,7 @@ void main() {
       await tester.pumpWidget(
         wrapForTest(
           opener((context) async {
-            picked = await showOverflowListPopover(
+            picked = await showOverflowList(
               context,
               entries: () => groupsFor(state).first.entries,
             );

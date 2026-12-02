@@ -6,8 +6,8 @@ import 'package:pantry_core/services/checklist_service.dart';
 import 'package:pantry_core/utils/checklist_icons.dart';
 import 'package:pantry_core/utils/color.dart';
 import 'package:pantry_core/utils/list_kind_strings.dart';
-import 'package:pantry/utils/form_factor.dart';
 import 'package:pantry/utils/app_toast.dart';
+import 'package:pantry/widgets/adaptive_panel.dart';
 
 import 'checklists_controller.dart';
 
@@ -22,29 +22,11 @@ Future<void> showApplyTemplate(
   ChecklistList source,
 ) {
   final view = ApplyTemplateView(controller: controller, source: source);
-  if (isWideWindow(context)) {
-    return showDialog<void>(
-      context: context,
-      builder: (_) => Dialog(
-        clipBehavior: Clip.antiAlias,
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 520, maxHeight: 640),
-          child: view,
-        ),
-      ),
-    );
-  }
-  return showModalBottomSheet<void>(
-    context: context,
-    isScrollControlled: true,
-    useSafeArea: true,
-    showDragHandle: true,
-    builder: (_) => ConstrainedBox(
-      constraints: BoxConstraints(
-        maxHeight: MediaQuery.of(context).size.height * 0.8,
-      ),
-      child: view,
-    ),
+  return showSheetOrDialog<void>(
+    context,
+    maxWidth: 520,
+    maxHeight: 640,
+    builder: (_) => view,
   );
 }
 

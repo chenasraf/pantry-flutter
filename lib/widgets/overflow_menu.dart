@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
 import 'package:pantry_core/i18n.dart';
-import 'package:pantry/utils/form_factor.dart';
 
 import '../theme/app_theme.dart';
 import 'overflow_grid.dart';
@@ -287,75 +286,6 @@ class OverflowHeaderLabel extends StatelessWidget {
   }
 }
 
-/// Presents [entries] as a bottom sheet and resolves to the value of the row
-/// the user picked, or null if they dismissed it.
-///
-/// A sheet rather than a popup menu: an overflow carrying view toggles, sort
-/// choices and per-section actions reads and scrolls better on touch than a
-/// tall anchored menu.
-Future<String?> showOverflowMenuSheet(
-  BuildContext context,
-  List<OverflowEntry> entries,
-) {
-  return showModalBottomSheet<String>(
-    context: context,
-    isScrollControlled: true,
-    builder: (sheetContext) {
-      final media = MediaQuery.of(sheetContext);
-      // Open sized to the content instead of the default ~half-height cap.
-      // Estimate the natural height so a short menu stays short and a long
-      // one grows (up to most of the screen) before it needs to scroll.
-      const rowHeight = 56.0;
-      const headerHeight = 34.0;
-      const handleHeight = 30.0;
-      final contentHeight =
-          handleHeight +
-          media.padding.bottom +
-          entries.fold<double>(
-            0,
-            (h, e) =>
-                h +
-                switch (e) {
-                  OverflowDivider() => 1.0,
-                  OverflowHeader() => headerHeight,
-                  _ => rowHeight,
-                },
-          );
-      final available = media.size.height - media.padding.top;
-      final fraction = (contentHeight / available).clamp(0.25, 0.9);
-      // DraggableScrollableSheet ties the inner scroll to the sheet's own
-      // drag: at the top of the list, a downward swipe drags the whole
-      // sheet down (and dismisses it) rather than just overscrolling.
-      return DraggableScrollableSheet(
-        expand: false,
-        initialChildSize: fraction,
-        maxChildSize: fraction,
-        minChildSize: (fraction - 0.2).clamp(0.15, fraction),
-        builder: (context, scrollController) => SingleChildScrollView(
-          controller: scrollController,
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Container(
-                width: 38,
-                height: 5,
-                margin: const EdgeInsets.symmetric(vertical: 12),
-                decoration: AppSurfaces.of(sheetContext).dragHandle(),
-              ),
-              for (final entry in entries)
-                OverflowSheetRow(
-                  entry: entry,
-                  onTap: (value) => Navigator.of(sheetContext).pop(value),
-                ),
-              SizedBox(height: media.padding.bottom),
-            ],
-          ),
-        ),
-      );
-    },
-  );
-}
-
 /// One [OverflowEntry] as a touch-sized sheet row. [dense] tightens it for a
 /// pointer-driven popover.
 class OverflowSheetRow extends StatelessWidget {
@@ -408,8 +338,8 @@ class OverflowSheetRow extends StatelessWidget {
   }
 }
 
-/// AppBar overflow button: an anchored popup menu where the window is wide
-/// enough for one, a bottom sheet where it is narrow.
+/// AppBar overflow button, opening its rows from itself through
+/// [showOverflowList].
 class OverflowButton extends StatelessWidget {
   final List<OverflowEntry> entries;
 
@@ -426,28 +356,14 @@ class OverflowButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (entries.isEmpty) return const SizedBox.shrink();
-    if (isWideWindow(context)) {
-      return Builder(
-        builder: (anchorContext) => IconButton(
-          icon: const Icon(Icons.more_vert),
-          tooltip: m.common.more,
-          onPressed: () async {
-            final selected = await showOverflowListPopover(
-              anchorContext,
-              entries: () => entries,
-            );
-            if (selected != null && anchorContext.mounted) {
-              onSelected(selected, anchorContext);
-            }
-          },
-        ),
-      );
-    }
     return IconButton(
       icon: const Icon(Icons.more_vert),
       tooltip: m.common.more,
       onPressed: () async {
-        final selected = await showOverflowMenuSheet(context, entries);
+        final selected = await showOverflowList(
+          context,
+          entries: () => entries,
+        );
         if (selected != null && context.mounted) onSelected(selected, context);
       },
     );

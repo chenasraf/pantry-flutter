@@ -289,17 +289,18 @@ extension ChecklistsBodyDialogs on ChecklistsBodyController {
   }
 
   /// Opens the overflow from the button at [context], in whichever menu style
-  /// is set: a popover anchored to the button on a wide window, a sheet on a
-  /// narrow one. Groups in [promoted] are already on the toolbar and left out.
+  /// is set: a popover anchored to the button with a pointer or on a wide
+  /// window, a sheet dropping from the top on a narrow touch screen. Groups in
+  /// [promoted] are already on the toolbar and left out.
   Future<void> showOverflow(
     BuildContext context, [
     Set<String> promoted = const {},
   ]) async {
     final String? selected;
-    if (!_usesGrid && isWideWindow(context)) {
-      return _showListPopover(context, () => overflowItems(promoted));
+    if (!_usesGrid) {
+      return _showOverflowList(context, () => overflowItems(promoted));
     }
-    if (_usesGrid) {
+    {
       List<OverflowGroup> groups() => [
         for (final g in overflowGroups())
           if (!promoted.contains(g.id)) g,
@@ -311,7 +312,7 @@ extension ChecklistsBodyDialogs on ChecklistsBodyController {
         PrefsService.instance,
       ]);
       void onToggle(String value) => onOverflow(context, value);
-      selected = isWideWindow(context)
+      selected = usesPointer(context) || isWideWindow(context)
           ? await showOverflowGridPopover(
               context,
               groups: groups,
@@ -324,10 +325,6 @@ extension ChecklistsBodyDialogs on ChecklistsBodyController {
               listenable: listenable,
               onToggle: onToggle,
             );
-    } else {
-      final entries = overflowItems(promoted);
-      if (entries.isEmpty) return;
-      selected = await showOverflowMenuSheet(context, entries);
     }
     if (selected != null && context.mounted) {
       await onOverflow(context, selected);

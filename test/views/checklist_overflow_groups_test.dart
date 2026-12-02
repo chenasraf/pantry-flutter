@@ -11,6 +11,8 @@ import 'package:pantry/views/checklists/checklists_controller.dart';
 import 'package:pantry/widgets/overflow_grid.dart';
 import 'package:pantry/widgets/overflow_menu.dart';
 
+import 'package:pantry/utils/form_factor.dart';
+
 import '../helpers/test_app.dart';
 
 void main() {
@@ -130,6 +132,9 @@ void main() {
   });
 
   group('where the menu opens', () {
+    setUp(() => InputKindService.instance.debugForced = InputKind.touch);
+    tearDown(() => InputKindService.instance.debugForced = null);
+
     Future<void> openMenu(WidgetTester tester, Size size, String style) async {
       tester.view.physicalSize = size;
       tester.view.devicePixelRatio = 1;
@@ -167,16 +172,29 @@ void main() {
       expect(gridIsPopover(tester), isTrue);
     });
 
-    testWidgets('the list rises in a sheet on a narrow window', (tester) async {
+    testWidgets('the list drops from the top on a narrow touch screen', (
+      tester,
+    ) async {
       await openMenu(tester, const Size(400, 800), 'list');
-      expect(find.byType(DraggableScrollableSheet), findsOneWidget);
+      final row = tester.getTopLeft(find.byType(OverflowSheetRow).first);
+      expect(find.byType(BottomSheet), findsNothing);
+      expect(row.dx, lessThan(100));
+      expect(row.dy, lessThan(400));
+    });
+
+    testWidgets('with a pointer, a narrow window hangs the list from the '
+        'button', (tester) async {
+      InputKindService.instance.debugForced = InputKind.pointer;
+      await openMenu(tester, const Size(400, 800), 'list');
+      final row = tester.getTopLeft(find.byType(OverflowSheetRow).first);
+      expect(row.dx, greaterThan(100));
     });
 
     testWidgets('the list hangs from the button on a wide window', (
       tester,
     ) async {
       await openMenu(tester, const Size(1200, 800), 'list');
-      expect(find.byType(DraggableScrollableSheet), findsNothing);
+      expect(find.byType(BottomSheet), findsNothing);
       expect(find.byType(OverflowSheetRow), findsWidgets);
     });
   });
