@@ -1,4 +1,7 @@
 common:
+  scopeFilter: "Anzeigen"
+  scopeEverything: "Alles"
+  scopeGlobalOnly: "Nur global"
   appTitle: Pantry
   add: "Hinzufügen"
   cancel: Abbrechen

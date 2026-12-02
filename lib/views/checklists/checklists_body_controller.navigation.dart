@@ -131,7 +131,10 @@ extension ChecklistsBodyNavigation on ChecklistsBodyController {
   Future<void> openManageCustomFields(BuildContext context) async {
     await Navigator.of(context).push(
       MaterialPageRoute(
-        builder: (_) => CustomFieldsView(houseId: domain.houseId),
+        builder: (_) => CustomFieldsView(
+          houseId: domain.houseId,
+          listId: domain.isMetaMode ? null : domain.currentList?.id,
+        ),
       ),
     );
   }
@@ -165,7 +168,12 @@ extension ChecklistsBodyNavigation on ChecklistsBodyController {
 
   Future<void> openManageLabels(BuildContext context) async {
     await Navigator.of(context).push(
-      MaterialPageRoute(builder: (_) => LabelsView(houseId: domain.houseId)),
+      MaterialPageRoute(
+        builder: (_) => LabelsView(
+          houseId: domain.houseId,
+          listId: domain.isMetaMode ? null : domain.currentList?.id,
+        ),
+      ),
     );
     await domain.onLabelsChanged();
   }

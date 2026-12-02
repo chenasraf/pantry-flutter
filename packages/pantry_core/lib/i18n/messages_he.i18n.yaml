@@ -1,4 +1,7 @@
 common:
+  scopeFilter: "הצגה"
+  scopeEverything: "הכול"
+  scopeGlobalOnly: "גלובליים בלבד"
   appTitle: Pantry
   add: הוספה
   cancel: ביטול

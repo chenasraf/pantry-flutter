@@ -18,6 +18,7 @@ import 'package:pantry/views/custom_fields/custom_field_drafts.dart';
 import 'package:pantry/views/custom_fields/custom_field_editor.dart';
 import 'package:pantry/widgets/search_field.dart';
 import 'package:pantry/widgets/search_highlight.dart';
+import 'package:pantry/widgets/list_scope_filter.dart';
 import 'package:pantry_core/utils/search_match.dart';
 
 /// The unified custom-fields manager: field definitions grouped by scope,
@@ -26,7 +27,11 @@ import 'package:pantry_core/utils/search_match.dart';
 class CustomFieldsView extends StatefulWidget {
   final int houseId;
 
-  const CustomFieldsView({super.key, required this.houseId});
+  /// The list the screen was opened from, which the list filter starts on.
+  /// `null` starts it on every field in the house.
+  final int? listId;
+
+  const CustomFieldsView({super.key, required this.houseId, this.listId});
 
   @override
   State<CustomFieldsView> createState() => _CustomFieldsViewState();
@@ -55,9 +60,11 @@ class _CustomFieldsViewState extends State<CustomFieldsView> {
   /// Fields can be dragged to reorder only while nothing is being edited — the
   /// row header doubles as the expand toggle, and an expanded editor is tall.
   /// A search hides fields, and the order of the hidden ones can't be shown.
+  /// The list filter hides whole groups, so the ones on show still reorder.
   bool get _canReorder => _expandedId == null && !_creating && _search.isEmpty;
 
   SearchQuery _search = SearchQuery('');
+  late ListScope _scope = ListScope.openedFrom(widget.listId);
 
   @override
   void initState() {
@@ -468,6 +475,13 @@ class _CustomFieldsViewState extends State<CustomFieldsView> {
       body: SearchableBody(
         query: _search,
         onSearch: (q) => setState(() => _search = q),
+        trailing: _lists.isEmpty
+            ? null
+            : ListScopeButton(
+                lists: _lists,
+                value: _scope,
+                onChanged: (scope) => setState(() => _scope = scope),
+              ),
         child: _isLoading && _fields.isEmpty
             ? const Center(child: CircularProgressIndicator())
             : _error != null
@@ -495,7 +509,7 @@ class _CustomFieldsViewState extends State<CustomFieldsView> {
   Widget _buildList(ThemeData theme) {
     final groups = _buildGroups([
       for (final f in _fields)
-        if (_search.matches([f.name])) f,
+        if (_scope.shows(f.listId) && _search.matches([f.name])) f,
     ]);
     return ListView(
       padding: const EdgeInsets.only(bottom: 32),

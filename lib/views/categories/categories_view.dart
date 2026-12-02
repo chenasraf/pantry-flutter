@@ -21,12 +21,13 @@ import 'package:pantry/widgets/search_field.dart';
 import 'package:pantry/widgets/search_highlight.dart';
 import 'package:pantry/widgets/sync_status.dart';
 import 'package:pantry/widgets/sort_picker.dart';
+import 'package:pantry/widgets/list_scope_filter.dart';
 
 class CategoriesView extends StatefulWidget {
   final int houseId;
 
-  /// The list the manager was opened from; narrows the view to that list's
-  /// categories plus the globals. `null` shows every category in the house.
+  /// The list the manager was opened from, which the list filter starts on.
+  /// `null` starts it on every category in the house.
   final int? listId;
 
   const CategoriesView({super.key, required this.houseId, this.listId});
@@ -48,14 +49,15 @@ class _CategoriesViewState extends State<CategoriesView> {
   List<ChecklistList> _lists = [];
   bool get _scopingEnabled => ServerFeature.categoryLists;
 
+  late ListScope _scope = ListScope.openedFrom(widget.listId);
+
   /// [_categories] stays the full house set because reordering renumbers every
   /// category; narrowing it would drop the hidden ones from the persisted order.
-  List<Category> get _visibleCategories =>
-      (!_scopingEnabled || widget.listId == null)
+  List<Category> get _visibleCategories => !_scopingEnabled
       ? _categories
       : [
           for (final c in _categories)
-            if (c.listId == null || c.listId == widget.listId) c,
+            if (_scope.shows(c.listId)) c,
         ];
   String _sort = 'custom';
   SearchQuery _search = SearchQuery('');
@@ -289,7 +291,7 @@ class _CategoriesViewState extends State<CategoriesView> {
     final created = await Navigator.of(context).push<Category>(
       itemModalRoute(
         context,
-        CategoryFormView(houseId: widget.houseId, defaultListId: widget.listId),
+        CategoryFormView(houseId: widget.houseId, defaultListId: _scope.listId),
       ),
     );
     if (created != null) {
@@ -410,6 +412,13 @@ class _CategoriesViewState extends State<CategoriesView> {
       body: SearchableBody(
         query: _search,
         onSearch: (q) => setState(() => _search = q),
+        trailing: _scopingEnabled && _lists.isNotEmpty
+            ? ListScopeButton(
+                lists: _lists,
+                value: _scope,
+                onChanged: (scope) => setState(() => _scope = scope),
+              )
+            : null,
         child: _isLoading
             ? const Center(child: CircularProgressIndicator())
             : _error != null

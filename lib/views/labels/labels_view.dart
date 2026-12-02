@@ -16,11 +16,16 @@ import 'package:pantry/widgets/create_label_dialog.dart';
 import 'package:pantry/widgets/search_field.dart';
 import 'package:pantry/widgets/search_highlight.dart';
 import 'package:pantry/widgets/sort_picker.dart';
+import 'package:pantry/widgets/list_scope_filter.dart';
 
 class LabelsView extends StatefulWidget {
   final int houseId;
 
-  const LabelsView({super.key, required this.houseId});
+  /// The list the screen was opened from, which the list filter starts on.
+  /// `null` starts it on every label in the house.
+  final int? listId;
+
+  const LabelsView({super.key, required this.houseId, this.listId});
 
   @override
   State<LabelsView> createState() => _LabelsViewState();
@@ -41,9 +46,13 @@ class _LabelsViewState extends State<LabelsView> {
   String _sort = 'name_asc';
   SearchQuery _search = SearchQuery('');
 
+  late ListScope _scope = ListScope.openedFrom(widget.listId);
+
   List<Label> get _shownLabels => [
     for (final l in _labels)
-      if (_search.matches([l.name])) l,
+      if ((!_scopingEnabled || _scope.shows(l.listId)) &&
+          _search.matches([l.name]))
+        l,
   ];
 
   /// Dragging renumbers the whole set, which a filtered list doesn't show.
@@ -224,7 +233,10 @@ class _LabelsViewState extends State<LabelsView> {
   Future<void> _create() async {
     final created = await showDialog<Label>(
       context: context,
-      builder: (_) => CreateLabelDialog(houseId: widget.houseId),
+      builder: (_) => CreateLabelDialog(
+        houseId: widget.houseId,
+        defaultListId: _scope.listId,
+      ),
     );
     if (created != null) {
       setState(() {
@@ -333,6 +345,13 @@ class _LabelsViewState extends State<LabelsView> {
       body: SearchableBody(
         query: _search,
         onSearch: (q) => setState(() => _search = q),
+        trailing: _scopingEnabled && _lists.isNotEmpty
+            ? ListScopeButton(
+                lists: _lists,
+                value: _scope,
+                onChanged: (scope) => setState(() => _scope = scope),
+              )
+            : null,
         child: _isLoading
             ? const Center(child: CircularProgressIndicator())
             : _error != null

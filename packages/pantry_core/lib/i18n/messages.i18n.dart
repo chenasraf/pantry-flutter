@@ -98,6 +98,21 @@ class CommonMessages {
   const CommonMessages(this._parent);
 
   /// ```dart
+  /// "Show"
+  /// ```
+  String get scopeFilter => """Show""";
+
+  /// ```dart
+  /// "Everything"
+  /// ```
+  String get scopeEverything => """Everything""";
+
+  /// ```dart
+  /// "Global only"
+  /// ```
+  String get scopeGlobalOnly => """Global only""";
+
+  /// ```dart
   /// "Pantry"
   /// ```
   String get appTitle => """Pantry""";
@@ -10271,6 +10286,9 @@ class WatchTipsMessages {
 }
 
 Map<String, String> get messagesMap => {
+  """common.scopeFilter""": """Show""",
+  """common.scopeEverything""": """Everything""",
+  """common.scopeGlobalOnly""": """Global only""",
   """common.appTitle""": """Pantry""",
   """common.add""": """Add""",
   """common.cancel""": """Cancel""",

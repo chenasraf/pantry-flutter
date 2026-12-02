@@ -99,6 +99,21 @@ class CommonMessagesEs extends CommonMessages {
   const CommonMessagesEs(this._parent) : super(_parent);
 
   /// ```dart
+  /// "Mostrar"
+  /// ```
+  String get scopeFilter => """Mostrar""";
+
+  /// ```dart
+  /// "Todo"
+  /// ```
+  String get scopeEverything => """Todo""";
+
+  /// ```dart
+  /// "Solo globales"
+  /// ```
+  String get scopeGlobalOnly => """Solo globales""";
+
+  /// ```dart
   /// "Pantry"
   /// ```
   String get appTitle => """Pantry""";
@@ -10379,6 +10394,9 @@ class WatchTipsMessagesEs extends WatchTipsMessages {
 }
 
 Map<String, String> get messagesEsMap => {
+  """common.scopeFilter""": """Mostrar""",
+  """common.scopeEverything""": """Todo""",
+  """common.scopeGlobalOnly""": """Solo globales""",
   """common.appTitle""": """Pantry""",
   """common.add""": """Añadir""",
   """common.cancel""": """Cancelar""",

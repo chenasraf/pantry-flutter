@@ -1,5 +1,8 @@
 ---
 common:
+  scopeFilter: "Vis"
+  scopeEverything: "Alt"
+  scopeGlobalOnly: "Berre globale"
   appTitle: Pantry
   add: Legg til
   cancel: Avbryt

@@ -88,11 +88,15 @@ class SearchableBody extends StatelessWidget {
   final ValueChanged<SearchQuery> onSearch;
   final Widget child;
 
+  /// Sits beside the field, such as a filter that narrows what is searched.
+  final Widget? trailing;
+
   const SearchableBody({
     super.key,
     required this.query,
     required this.onSearch,
     required this.child,
+    this.trailing,
   });
 
   @override
@@ -101,7 +105,15 @@ class SearchableBody extends StatelessWidget {
       children: [
         Padding(
           padding: const EdgeInsetsDirectional.fromSTEB(12, 8, 12, 4),
-          child: SearchField(onChanged: onSearch),
+          child: Row(
+            children: [
+              Expanded(child: SearchField(onChanged: onSearch)),
+              if (trailing case final trailing?) ...[
+                const SizedBox(width: 8),
+                trailing,
+              ],
+            ],
+          ),
         ),
         Expanded(
           child: SearchHighlightScope(query: query, child: child),
