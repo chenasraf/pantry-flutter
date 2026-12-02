@@ -130,8 +130,11 @@ class AppTour {
     // partway, after an item is added; a page tour shows what its row has.
     final steps = tour == Tour.list ? tour.steps : mounted;
     if (mounted.isEmpty || !mounted.contains(steps.first)) return false;
-    final showcase = _keys[steps.first]!.currentContext!
-        .findAncestorStateOfType<ShowCaseWidgetState>();
+    final context = _keys[steps.first]!.currentContext!;
+    // A page under another screen, such as home under About, would run the
+    // tour out of sight.
+    if (!(ModalRoute.isCurrentOf(context) ?? true)) return false;
+    final showcase = context.findAncestorStateOfType<ShowCaseWidgetState>();
     if (showcase == null || !showcase.mounted) return false;
     if (tour == Tour.list) _listPending = false;
     _running = (tour: tour, steps: steps, showcase: showcase);
@@ -416,6 +419,8 @@ class TourTarget extends StatelessWidget {
         context.findAncestorStateOfType<ShowCaseWidgetState>() == null) {
       return child;
     }
+    // Rebuilds when the page comes back to the front, to try again then.
+    ModalRoute.isCurrentOf(context);
     if (AppTour.instance._hasPending) {
       WidgetsBinding.instance.addPostFrameCallback(
         (_) => AppTour.instance._tryStart(),

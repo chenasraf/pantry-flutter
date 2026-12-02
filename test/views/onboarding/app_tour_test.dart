@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -186,6 +188,27 @@ void main() {
 
       expect(find.text('1/1'), findsOneWidget);
       expect(find.text(m.tour.gotIt), findsOneWidget);
+    });
+
+    testWidgets('a page tour waits while another screen covers its page', (
+      tester,
+    ) async {
+      await pumpRow(tester);
+      final navigator = tester.state<NavigatorState>(find.byType(Navigator));
+      unawaited(
+        navigator.push(
+          MaterialPageRoute<void>(builder: (_) => const Text('About')),
+        ),
+      );
+      await settle(tester);
+
+      AppTour.instance.requestAll();
+      await settle(tester);
+      expect(AppTour.instance.isRunning, isFalse);
+
+      navigator.pop();
+      await settle(tester);
+      expect(find.text(m.tour.stockStepperTitle), findsOneWidget);
     });
 
     testWidgets('a page tour that is not pending stays away', (tester) async {
