@@ -19,6 +19,7 @@ import 'package:pantry/widgets/search_highlight.dart';
 import 'package:pantry/views/home/home_app_bar_spec.dart';
 import 'package:pantry/views/home/home_floating_nav.dart';
 import 'package:pantry/views/home/nav_slots.dart';
+import 'package:pantry/widgets/bottom_edge_switcher.dart';
 import 'package:pantry/widgets/selection_bar.dart';
 import 'package:provider/provider.dart';
 import 'note_detail_view.dart';
@@ -419,32 +420,37 @@ class _NotesWallBody extends StatelessWidget {
                 ),
               ],
             ),
-            if (controller.bottomSearchOpen &&
-                searchInNavButton(context, 'notes') &&
-                !inTrash &&
-                !(controller.selectMode && selectionActionsAtBottom(context)))
-              PositionedDirectional(
-                start: 0,
-                end: 0,
-                bottom: MediaQuery.paddingOf(context).bottom,
-                child: BottomSearchBar(
-                  onDone: controller.closeBottomSearch,
-                  field: SearchField(
-                    controller: controller.searchText,
-                    onChanged: controller.setSearch,
-                    autofocus: true,
-                  ),
-                ),
+            PositionedDirectional(
+              start: 0,
+              end: 0,
+              bottom: 0,
+              child: BottomEdgeSwitcher(
+                child:
+                    (controller.selectMode && selectionActionsAtBottom(context))
+                    ? SelectionBar(
+                        key: const ValueKey('selection'),
+                        actions: NoteSelection(controller).actions(context),
+                      )
+                    : (controller.bottomSearchOpen &&
+                          searchInNavButton(context, 'notes') &&
+                          !inTrash)
+                    ? Padding(
+                        key: const ValueKey('search'),
+                        padding: EdgeInsets.only(
+                          bottom: MediaQuery.paddingOf(context).bottom,
+                        ),
+                        child: BottomSearchBar(
+                          onDone: controller.closeBottomSearch,
+                          field: SearchField(
+                            controller: controller.searchText,
+                            onChanged: controller.setSearch,
+                            autofocus: true,
+                          ),
+                        ),
+                      )
+                    : null,
               ),
-            if (controller.selectMode && selectionActionsAtBottom(context))
-              PositionedDirectional(
-                start: 0,
-                end: 0,
-                bottom: 0,
-                child: SelectionBar(
-                  actions: NoteSelection(controller).actions(context),
-                ),
-              ),
+            ),
           ],
         ),
       ),

@@ -3,6 +3,8 @@ import 'dart:math' as math;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
+import 'package:pantry/widgets/bottom_edge_switcher.dart';
+
 typedef NavDestination = ({IconData icon, String label});
 
 /// One entry in the trailing button's fan-out menu.
@@ -271,11 +273,11 @@ class _HomeFloatingNavState extends State<HomeFloatingNav>
                 : AlignmentDirectional.bottomEnd,
             child: AnimatedSlide(
               offset: widget.visible ? Offset.zero : const Offset(0, 1.4),
-              duration: const Duration(milliseconds: 240),
+              duration: bottomEdgeMotion(context),
               curve: Curves.easeOutCubic,
               child: AnimatedOpacity(
                 opacity: widget.visible ? 1 : 0,
-                duration: const Duration(milliseconds: 180),
+                duration: bottomEdgeMotion(context),
                 child: SafeArea(
                   top: false,
                   child: Padding(

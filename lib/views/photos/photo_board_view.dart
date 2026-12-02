@@ -18,6 +18,7 @@ import 'package:pantry/widgets/photo_add_actions.dart';
 import 'package:pantry/views/home/home_app_bar_spec.dart';
 import 'package:pantry/views/home/home_floating_nav.dart';
 import 'package:pantry/views/home/nav_slots.dart';
+import 'package:pantry/widgets/bottom_edge_switcher.dart';
 import 'package:pantry/widgets/selection_bar.dart';
 import 'package:pantry/widgets/photo_selection_actions.dart';
 import 'package:pantry/widgets/photo_tile.dart';
@@ -423,29 +424,34 @@ class _PhotoBoardBody extends StatelessWidget {
               sideHolder: sideActionHolder,
               enabled: !inTrash,
             ),
-            if (bottomSearch)
-              PositionedDirectional(
-                start: 0,
-                end: 0,
-                bottom: MediaQuery.paddingOf(context).bottom,
-                child: BottomSearchBar(
-                  onDone: controller.closeBottomSearch,
-                  field: SearchField(
-                    controller: controller.searchText,
-                    onChanged: controller.setSearch,
-                    autofocus: true,
-                  ),
-                ),
+            PositionedDirectional(
+              start: 0,
+              end: 0,
+              bottom: 0,
+              child: BottomEdgeSwitcher(
+                child: selectionBar
+                    ? SelectionBar(
+                        key: const ValueKey('selection'),
+                        actions: PhotoSelection(controller).actions(context),
+                      )
+                    : bottomSearch
+                    ? Padding(
+                        key: const ValueKey('search'),
+                        padding: EdgeInsets.only(
+                          bottom: MediaQuery.paddingOf(context).bottom,
+                        ),
+                        child: BottomSearchBar(
+                          onDone: controller.closeBottomSearch,
+                          field: SearchField(
+                            controller: controller.searchText,
+                            onChanged: controller.setSearch,
+                            autofocus: true,
+                          ),
+                        ),
+                      )
+                    : null,
               ),
-            if (selectionBar)
-              PositionedDirectional(
-                start: 0,
-                end: 0,
-                bottom: 0,
-                child: SelectionBar(
-                  actions: PhotoSelection(controller).actions(context),
-                ),
-              ),
+            ),
           ],
         ),
       ),

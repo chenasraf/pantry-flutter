@@ -23,6 +23,7 @@ import 'package:pantry/views/home/home_app_bar_spec.dart';
 import 'package:pantry/views/home/home_floating_nav.dart';
 import 'package:pantry/views/home/home_nav_rail.dart';
 import 'package:pantry/widgets/search_highlight.dart';
+import 'package:pantry/widgets/bottom_edge_switcher.dart';
 import 'package:pantry/widgets/selection_bar.dart';
 import 'package:pantry/widgets/search_field.dart';
 import 'package:pantry/views/home/nav_slots.dart';
@@ -1205,7 +1206,11 @@ class _BodyState extends State<_Body> {
                     ),
                     if (!composeOnTop) composeScrim,
                     if (showCompose && !composeOnTop)
-                      PositionedDirectional(
+                      AnimatedPositionedDirectional(
+                        // Moves with the nav: up above it while the nav rests,
+                        // down to the edge as it slides away.
+                        duration: bottomEdgeMotion(context),
+                        curve: Curves.easeOutCubic,
                         start: 0,
                         // Rests above the floating nav and drops to the edge once
                         // the nav slides away for it — both of which the host
@@ -1214,47 +1219,67 @@ class _BodyState extends State<_Body> {
                         // row, and the bar stops short of it instead.
                         end: FloatingNavEdge.endOf(context),
                         bottom: MediaQuery.paddingOf(context).bottom,
-                        // Out of sight while search has the edge, but kept, so
-                        // a half-typed item is still there when search closes.
-                        child: Offstage(
-                          offstage: bottomSearch,
-                          child: composeBar(list, constraints.maxHeight),
-                        ),
-                      ),
-                    if (bottomSearch)
-                      PositionedDirectional(
-                        start: 0,
-                        end: 0,
-                        bottom: MediaQuery.paddingOf(context).bottom,
-                        child: BottomSearchBar(
-                          onDone: body.closeBottomSearch,
-                          field: ChecklistsSearchField(
-                            controller: body.searchCtrl,
-                            focusNode: body.searchFocus,
-                            onChanged: body.handleSearchChanged,
-                            onClear: body.clearSearch,
-                            includeArchived: body.searchIncludesArchived,
-                            onIncludeArchivedChanged: controller.isSoftView
-                                ? null
-                                : body.setSearchIncludesArchived,
-                            suggestionsFor: body.operatorSuggestions,
-                            textAfterPicking: body.textAfterPicking,
-                            onPickSuggestion: body.pickOperatorSuggestion,
-                            suggestionsAbove: true,
+                        // Sinks out of sight while search has the edge, but is
+                        // kept, so a half-typed item is still there when search
+                        // closes.
+                        child: IgnorePointer(
+                          ignoring: bottomSearch,
+                          child: AnimatedSlide(
+                            duration: bottomEdgeMotion(context),
+                            curve: Curves.easeOutCubic,
+                            offset: bottomSearch
+                                ? const Offset(0, 1.5)
+                                : Offset.zero,
+                            child: AnimatedOpacity(
+                              duration: bottomEdgeMotion(context),
+                              opacity: bottomSearch ? 0 : 1,
+                              child: composeBar(list, constraints.maxHeight),
+                            ),
                           ),
                         ),
                       ),
-                    if (selectionBarShown)
-                      PositionedDirectional(
-                        start: 0,
-                        end: 0,
-                        bottom: 0,
-                        child: SelectionBar(
-                          actions: ChecklistSelection(
-                            controller,
-                          ).actions(context),
-                        ),
+                    PositionedDirectional(
+                      start: 0,
+                      end: 0,
+                      bottom: 0,
+                      child: BottomEdgeSwitcher(
+                        child: selectionBarShown
+                            ? SelectionBar(
+                                key: const ValueKey('selection'),
+                                actions: ChecklistSelection(
+                                  controller,
+                                ).actions(context),
+                              )
+                            : bottomSearch
+                            ? Padding(
+                                key: const ValueKey('search'),
+                                padding: EdgeInsets.only(
+                                  bottom: MediaQuery.paddingOf(context).bottom,
+                                ),
+                                child: BottomSearchBar(
+                                  onDone: body.closeBottomSearch,
+                                  field: ChecklistsSearchField(
+                                    controller: body.searchCtrl,
+                                    focusNode: body.searchFocus,
+                                    onChanged: body.handleSearchChanged,
+                                    onClear: body.clearSearch,
+                                    includeArchived:
+                                        body.searchIncludesArchived,
+                                    onIncludeArchivedChanged:
+                                        controller.isSoftView
+                                        ? null
+                                        : body.setSearchIncludesArchived,
+                                    suggestionsFor: body.operatorSuggestions,
+                                    textAfterPicking: body.textAfterPicking,
+                                    onPickSuggestion:
+                                        body.pickOperatorSuggestion,
+                                    suggestionsAbove: true,
+                                  ),
+                                ),
+                              )
+                            : null,
                       ),
+                    ),
                   ],
                 );
               },
