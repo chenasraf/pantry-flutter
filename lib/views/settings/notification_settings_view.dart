@@ -283,7 +283,8 @@ class _NotificationSettingsViewState extends State<NotificationSettingsView> {
     final pushEnabled = prefs.unifiedPushEnabled;
     final push = UnifiedPushService.instance;
 
-    return Scaffold(
+    return settingsScaffold(
+      context,
       appBar: widget.embedded
           ? null
           : AppBar(title: Text(m.settings.notificationsSection)),
@@ -291,10 +292,10 @@ class _NotificationSettingsViewState extends State<NotificationSettingsView> {
         children: [
           SettingsGroup(
             children: [
-              SwitchListTile(
-                secondary: const Icon(Icons.notifications_outlined),
-                title: Text(m.settings.enableNotifications),
-                subtitle: Text(m.settings.enableNotificationsBody),
+              SwitchSettingTile(
+                icon: Icons.notifications_outlined,
+                title: m.settings.enableNotifications,
+                subtitle: m.settings.enableNotificationsBody,
                 value: notificationsEnabled,
                 onChanged: _toggleNotifications,
               ),

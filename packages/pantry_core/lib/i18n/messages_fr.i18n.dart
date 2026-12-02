@@ -1337,6 +1337,17 @@ class SettingsMessagesFr extends SettingsMessages {
   String get title => """Réglages de l'app""";
 
   /// ```dart
+  /// "Rechercher dans les réglages"
+  /// ```
+  String get searchHint => """Rechercher dans les réglages""";
+
+  /// ```dart
+  /// "Aucun réglage ne correspond à votre recherche."
+  /// ```
+  String get searchEmpty =>
+      """Aucun réglage ne correspond à votre recherche.""";
+
+  /// ```dart
   /// "Général"
   /// ```
   String get generalSection => """Général""";
@@ -10650,6 +10661,9 @@ Mot de passe : pantry-rocks""",
   """about.versionUnknown""": """Inconnu""",
   """about.buyMeACoffee""": """Offrez-moi un café""",
   """settings.title""": """Réglages de l'app""",
+  """settings.searchHint""": """Rechercher dans les réglages""",
+  """settings.searchEmpty""":
+      """Aucun réglage ne correspond à votre recherche.""",
   """settings.generalSection""": """Général""",
   """settings.generalSectionBody""": """Langue, thème et couleurs""",
   """settings.interfaceSection""": """Interface""",

@@ -1330,6 +1330,16 @@ class SettingsMessagesNn extends SettingsMessages {
   String get title => """Innstillingar""";
 
   /// ```dart
+  /// "Søk i innstillingane"
+  /// ```
+  String get searchHint => """Søk i innstillingane""";
+
+  /// ```dart
+  /// "Ingen innstillingar passar til søket."
+  /// ```
+  String get searchEmpty => """Ingen innstillingar passar til søket.""";
+
+  /// ```dart
   /// "Generelt"
   /// ```
   String get generalSection => """Generelt""";
@@ -10568,6 +10578,8 @@ Passord: pantry""",
   """about.versionUnknown""": """Ukjend""",
   """about.buyMeACoffee""": """Kjøp ein kaffi""",
   """settings.title""": """Innstillingar""",
+  """settings.searchHint""": """Søk i innstillingane""",
+  """settings.searchEmpty""": """Ingen innstillingar passar til søket.""",
   """settings.generalSection""": """Generelt""",
   """settings.generalSectionBody""": """Språk, tema og fargar""",
   """settings.interfaceSection""": """Brukargrensesnitt""",

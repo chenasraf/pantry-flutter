@@ -308,6 +308,8 @@ about:
   buyMeACoffee: Kjøp ein kaffi
 settings:
   title: Innstillingar
+  searchHint: "Søk i innstillingane"
+  searchEmpty: "Ingen innstillingar passar til søket."
   generalSection: Generelt
   generalSectionBody: Språk, tema og fargar
   interfaceSection: Brukargrensesnitt

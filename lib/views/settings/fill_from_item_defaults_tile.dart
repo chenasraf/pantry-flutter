@@ -10,10 +10,19 @@ import 'package:pantry/views/settings/settings_tiles.dart';
 /// list's item defaults, overriding each list's own switch. A per-house pref,
 /// so it reads and writes the house in view; it stays hidden until the
 /// server answers, since a guess would show the wrong choice.
-class FillFromItemDefaultsTile extends StatefulWidget {
+class FillFromItemDefaultsTile extends StatefulWidget
+    implements SettingsSearchable {
   final int houseId;
 
   const FillFromItemDefaultsTile({super.key, required this.houseId});
+
+  @override
+  Iterable<String?> get searchText => [
+    m.templates.fillPrefLabel,
+    m.templates.fillPrefHint,
+    for (final value in FillFromItemDefaults.values)
+      _FillFromItemDefaultsTileState._label(value),
+  ];
 
   @override
   State<FillFromItemDefaultsTile> createState() =>

@@ -1,9 +1,12 @@
 import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
+import 'package:pantry_core/utils/search_match.dart';
 import 'package:pantry/theme/app_theme.dart';
 import 'package:pantry/utils/form_factor.dart';
+import 'package:pantry/widgets/search_highlight.dart';
 
 /// How far a [SettingsGroup]'s card sits in from the screen's edges.
 const double _groupInset = 12;
@@ -11,12 +14,80 @@ const double _groupInset = 12;
 /// Where text above a card lines up: with the text of the rows inside it.
 const double _textInset = _groupInset + 16;
 
+/// A settings row that tells search what it says, for rows whose text isn't a
+/// plain [ListTile] title and subtitle.
+abstract interface class SettingsSearchable {
+  Iterable<String?> get searchText;
+}
+
+/// The words search looks for in [row]. A row it can't read is never found.
+Iterable<String?> settingsSearchText(Widget row) => switch (row) {
+  SettingsSearchable(:final searchText) => searchText,
+  SwitchListTile(:final title, :final subtitle) => [
+    _textOf(title),
+    _textOf(subtitle),
+  ],
+  ListTile(:final title, :final subtitle) => [
+    _textOf(title),
+    _textOf(subtitle),
+  ],
+  _ => const [],
+};
+
+String? _textOf(Widget? widget) => widget is Text ? widget.data : null;
+
+/// Puts a settings page into search results: its [SettingsGroup]s keep only
+/// the rows matching [query], under a heading naming [path], and its
+/// [SettingsList] gives up scrolling to the results around it.
+class SettingsSearchScope extends InheritedWidget {
+  final SearchQuery query;
+
+  /// Where the page lives, such as "Interface → Lists".
+  final String path;
+
+  /// Opens the page itself, from the heading over its results.
+  final VoidCallback onOpen;
+
+  /// Called by each group that has a row to show, so the results can tell
+  /// when nothing matched anywhere.
+  final VoidCallback onFound;
+
+  const SettingsSearchScope({
+    super.key,
+    required this.query,
+    required this.path,
+    required this.onOpen,
+    required this.onFound,
+    required super.child,
+  });
+
+  static SettingsSearchScope? maybeOf(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<SettingsSearchScope>();
+
+  @override
+  bool updateShouldNotify(SettingsSearchScope oldWidget) =>
+      !listEquals(query.words, oldWidget.query.words) || path != oldWidget.path;
+}
+
+/// A settings page's screen, or only its [body] where search results show the
+/// page among others.
+Widget settingsScaffold(
+  BuildContext context, {
+  PreferredSizeWidget? appBar,
+  required Widget body,
+}) => SettingsSearchScope.maybeOf(context) == null
+    ? Scaffold(appBar: appBar, body: body)
+    : body;
+
 /// A settings screen's scrolling body, carrying the muted subtitle styling
 /// every settings row shares.
 class SettingsList extends StatelessWidget {
   final List<Widget> children;
 
-  const SettingsList({required this.children, super.key});
+  /// False where the list sits inside something that scrolls already.
+  final bool scrolls;
+
+  const SettingsList({required this.children, this.scrolls = true, super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -29,10 +100,15 @@ class SettingsList extends StatelessWidget {
         minVerticalPadding: 14,
         minLeadingWidth: 28,
       ),
-      child: ListView(
-        padding: const EdgeInsets.only(top: 4, bottom: 24),
-        children: children,
-      ),
+      child: scrolls && SettingsSearchScope.maybeOf(context) == null
+          ? ListView(
+              padding: const EdgeInsets.only(top: 4, bottom: 24),
+              children: children,
+            )
+          : Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: children,
+            ),
     );
   }
 }
@@ -58,17 +134,32 @@ class SettingsGroup extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (children.isEmpty) return const SizedBox.shrink();
+    final search = SettingsSearchScope.maybeOf(context);
+    final rows = search == null
+        ? children
+        : [
+            for (final row in children)
+              if (search.query.matches([title, ...settingsSearchText(row)]))
+                row,
+          ];
+    if (rows.isEmpty) return const SizedBox.shrink();
+    search?.onFound();
     final surfaces = AppSurfaces.of(context);
     final radius = BorderRadius.circular(SurfaceRadius.card);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (title case final title?)
+        if (search != null)
+          _ResultHeading(
+            path: [search.path, ?title].join(' · '),
+            onTap: search.onOpen,
+          )
+        else if (title case final title?)
           SettingsSectionHeader(title)
         else
           const SizedBox(height: 12),
-        if (body case final body?) SettingsSectionBody(body),
+        if (search == null)
+          if (body case final body?) SettingsSectionBody(body),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: _groupInset),
           child: DecoratedBox(
@@ -79,7 +170,7 @@ class SettingsGroup extends StatelessWidget {
                 type: MaterialType.transparency,
                 child: Column(
                   children: [
-                    for (var i = 0; i < children.length; i++) ...[
+                    for (var i = 0; i < rows.length; i++) ...[
                       if (i > 0)
                         Divider(
                           height: 1,
@@ -87,7 +178,7 @@ class SettingsGroup extends StatelessWidget {
                           indent: dividerIndent,
                           color: surfaces.edge,
                         ),
-                      children[i],
+                      rows[i],
                     ],
                   ],
                 ),
@@ -96,6 +187,43 @@ class SettingsGroup extends StatelessWidget {
           ),
         ),
       ],
+    );
+  }
+}
+
+/// Names where a group of search results lives, and opens that page.
+class _ResultHeading extends StatelessWidget {
+  final String path;
+  final VoidCallback onTap;
+
+  const _ResultHeading({required this.path, required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final style = theme.textTheme.titleSmall?.copyWith(
+      color: theme.colorScheme.onSurfaceVariant,
+      fontWeight: FontWeight.bold,
+    );
+    return Padding(
+      padding: const EdgeInsetsDirectional.fromSTEB(_groupInset, 12, 0, 4),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(SurfaceRadius.chip),
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsetsDirectional.fromSTEB(16, 8, 8, 8),
+          child: Row(
+            children: [
+              Flexible(child: Text(path, style: style)),
+              Icon(
+                Icons.chevron_right,
+                size: 18,
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }
@@ -153,7 +281,7 @@ class SettingsSectionBody extends StatelessWidget {
 }
 
 /// A settings row that opens another screen.
-class SettingsPageTile extends StatelessWidget {
+class SettingsPageTile extends StatelessWidget implements SettingsSearchable {
   final IconData icon;
   final String title;
   final String subtitle;
@@ -174,14 +302,52 @@ class SettingsPageTile extends StatelessWidget {
   });
 
   @override
+  Iterable<String?> get searchText => [title, subtitle];
+
+  @override
   Widget build(BuildContext context) {
     return ListTile(
       leading: Icon(icon),
-      title: Text(title),
-      subtitle: Text(subtitle),
+      title: HighlightedText(title),
+      subtitle: HighlightedText(subtitle),
       trailing: selected == null ? const Icon(Icons.chevron_right) : null,
       selected: selected ?? false,
       onTap: onTap,
+    );
+  }
+}
+
+/// A settings row that turns something on or off.
+class SwitchSettingTile extends StatelessWidget implements SettingsSearchable {
+  final IconData icon;
+  final String title;
+  final String? subtitle;
+  final bool value;
+  final ValueChanged<bool>? onChanged;
+
+  const SwitchSettingTile({
+    required this.icon,
+    required this.title,
+    required this.value,
+    required this.onChanged,
+    this.subtitle,
+    super.key,
+  });
+
+  @override
+  Iterable<String?> get searchText => [title, subtitle];
+
+  @override
+  Widget build(BuildContext context) {
+    return SwitchListTile(
+      secondary: Icon(icon),
+      title: HighlightedText(title),
+      subtitle: switch (subtitle) {
+        final subtitle? => HighlightedText(subtitle),
+        null => null,
+      },
+      value: value,
+      onChanged: onChanged,
     );
   }
 }
@@ -191,7 +357,8 @@ class SettingsPageTile extends StatelessWidget {
 /// Opening it lists every option, each with its [descriptionOf] where it has
 /// one: in a popover by the row on wide windows, on a screen of its own on
 /// narrow ones.
-class ChoiceSettingTile<T> extends StatelessWidget {
+class ChoiceSettingTile<T> extends StatelessWidget
+    implements SettingsSearchable {
   final IconData icon;
   final String title;
   final String? subtitle;
@@ -214,6 +381,16 @@ class ChoiceSettingTile<T> extends StatelessWidget {
     this.enabled = true,
     super.key,
   });
+
+  @override
+  Iterable<String?> get searchText => [
+    title,
+    subtitle,
+    for (final option in options) ...[
+      labelOf(option),
+      descriptionOf?.call(option),
+    ],
+  ];
 
   /// Wide enough for an option's description to wrap over two or three lines.
   static const double _popoverWidth = 340;
@@ -270,12 +447,12 @@ class ChoiceSettingTile<T> extends StatelessWidget {
     return ListTile(
       enabled: active,
       leading: Icon(icon),
-      title: Text(title),
+      title: HighlightedText(title),
       subtitle: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
-          if (subtitle case final subtitle?) Text(subtitle),
+          if (subtitle case final subtitle?) HighlightedText(subtitle),
           Padding(
             padding: EdgeInsetsDirectional.only(top: subtitle == null ? 4 : 8),
             child: _ValuePill(label: labelOf(value), active: active),

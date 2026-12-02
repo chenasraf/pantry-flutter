@@ -10,7 +10,10 @@ import 'package:pantry/views/settings/general_settings_view.dart';
 import 'package:pantry/views/settings/interface_settings_view.dart';
 import 'package:pantry/views/settings/notification_settings_view.dart';
 import 'package:pantry/views/settings/refresh_settings_view.dart';
+import 'package:pantry/views/settings/settings_search_view.dart';
 import 'package:pantry/views/settings/settings_tiles.dart';
+import 'package:pantry/widgets/search_field.dart';
+import 'package:pantry_core/utils/search_match.dart';
 import 'package:pantry/views/watch/watch_pairing_view.dart';
 
 const double _sidebarWidth = 300;
@@ -110,6 +113,106 @@ class _SettingsViewState extends State<SettingsView> {
         )
       : null;
 
+  /// What's typed in the search field; settings show as results while it
+  /// holds anything.
+  var _query = SearchQuery('');
+  final _searchCtrl = TextEditingController();
+
+  @override
+  void dispose() {
+    _searchCtrl.dispose();
+    super.dispose();
+  }
+
+  void _clearSearch() {
+    _searchCtrl.clear();
+    setState(() => _query = SearchQuery(''));
+  }
+
+  /// Opens [section] from search: beside the sidebar on a wide window, where
+  /// the search then gives way to it, or as a screen of its own.
+  void _openSection(_Section section, {required bool wide}) {
+    if (!wide) return _open(_page(section, embedded: false));
+    _clearSearch();
+    setState(() => _section = section);
+  }
+
+  void _openInterfacePage(InterfacePage page, {required bool wide}) {
+    if (wide) {
+      _clearSearch();
+      setState(() => _section = _Section.interface);
+    }
+    InterfacePageView.open(context, page);
+  }
+
+  Widget _results(List<_SectionEntry> sections, {required bool wide}) {
+    final interface = sections
+        .firstWhere((e) => e.section == _Section.interface)
+        .title;
+    final pages = <SettingsSearchPage>[
+      for (final entry in sections)
+        if (entry.section == _Section.interface) ...[
+          for (final page in InterfacePage.values)
+            if (InterfacePageView.hasRows(page))
+              (
+                path: settingsPath(context, [
+                  interface,
+                  InterfacePageView.title(page),
+                ]),
+                build: (_) => InterfacePageView(page: page),
+                open: () => _openInterfacePage(page, wide: wide),
+              ),
+        ] else if (entry.section != _Section.diagnostics)
+          (
+            path: entry.title,
+            build: (_) => _page(entry.section, embedded: true),
+            open: () => _openSection(entry.section, wide: wide),
+          ),
+    ];
+    final watchTile = _watchTile();
+    final pageTiles = <Widget>[
+      for (final entry in sections)
+        if (_query.matches([entry.title, entry.subtitle]))
+          SettingsPageTile(
+            icon: entry.icon,
+            title: entry.title,
+            subtitle: entry.subtitle,
+            onTap: () => _openSection(entry.section, wide: wide),
+          ),
+      for (final page in InterfacePage.values)
+        if (InterfacePageView.hasRows(page) &&
+            _query.matches([
+              InterfaceSettingsView.entry(page).title,
+              InterfaceSettingsView.entry(page).subtitle,
+            ]))
+          SettingsPageTile(
+            icon: InterfaceSettingsView.entry(page).icon,
+            title: InterfaceSettingsView.entry(page).title,
+            subtitle: settingsPath(context, [
+              interface,
+              InterfaceSettingsView.entry(page).subtitle,
+            ]),
+            onTap: () => _openInterfacePage(page, wide: wide),
+          ),
+      if (watchTile != null && _query.matches(settingsSearchText(watchTile)))
+        watchTile,
+    ];
+    return SettingsSearchResults(
+      query: _query,
+      pages: pages,
+      pageTiles: pageTiles,
+    );
+  }
+
+  Widget _searchField() => Padding(
+    padding: const EdgeInsetsDirectional.fromSTEB(12, 8, 12, 4),
+    child: SearchField(
+      controller: _searchCtrl,
+      hintText: m.settings.searchHint,
+      onChanged: (query) => setState(() => _query = query),
+    ),
+  );
+
   @override
   Widget build(BuildContext context) {
     final sections = _sections;
@@ -119,6 +222,7 @@ class _SettingsViewState extends State<SettingsView> {
     final selected = sections.any((e) => e.section == _section)
         ? _section
         : sections.first.section;
+    final searching = _query.isNotEmpty;
 
     return Scaffold(
       appBar: AppBar(title: Text(m.settings.title)),
@@ -126,20 +230,31 @@ class _SettingsViewState extends State<SettingsView> {
         builder: (context, constraints) {
           final watchTile = _watchTile();
           if (!isWideWidth(constraints.maxWidth)) {
-            return SettingsList(
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                SettingsGroup(
-                  children: [
-                    for (final entry in sections)
-                      SettingsPageTile(
-                        icon: entry.icon,
-                        title: entry.title,
-                        subtitle: entry.subtitle,
-                        onTap: () =>
-                            _open(_page(entry.section, embedded: false)),
-                      ),
-                    ?watchTile,
-                  ],
+                _searchField(),
+                Expanded(
+                  child: searching
+                      ? _results(sections, wide: false)
+                      : SettingsList(
+                          children: [
+                            SettingsGroup(
+                              children: [
+                                for (final entry in sections)
+                                  SettingsPageTile(
+                                    icon: entry.icon,
+                                    title: entry.title,
+                                    subtitle: entry.subtitle,
+                                    onTap: () => _open(
+                                      _page(entry.section, embedded: false),
+                                    ),
+                                  ),
+                                ?watchTile,
+                              ],
+                            ),
+                          ],
+                        ),
                 ),
               ],
             );
@@ -148,27 +263,40 @@ class _SettingsViewState extends State<SettingsView> {
             children: [
               SizedBox(
                 width: _sidebarWidth,
-                child: SettingsList(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    SettingsGroup(
-                      children: [
-                        for (final entry in sections)
-                          SettingsPageTile(
-                            icon: entry.icon,
-                            title: entry.title,
-                            subtitle: entry.subtitle,
-                            selected: entry.section == selected,
-                            onTap: () =>
-                                setState(() => _section = entry.section),
+                    _searchField(),
+                    Expanded(
+                      child: SettingsList(
+                        children: [
+                          SettingsGroup(
+                            children: [
+                              for (final entry in sections)
+                                SettingsPageTile(
+                                  icon: entry.icon,
+                                  title: entry.title,
+                                  subtitle: entry.subtitle,
+                                  selected:
+                                      !searching && entry.section == selected,
+                                  onTap: () =>
+                                      _openSection(entry.section, wide: true),
+                                ),
+                              ?watchTile,
+                            ],
                           ),
-                        ?watchTile,
-                      ],
+                        ],
+                      ),
                     ),
                   ],
                 ),
               ),
               const VerticalDivider(width: 1, thickness: 1),
-              Expanded(child: _page(selected, embedded: true)),
+              Expanded(
+                child: searching
+                    ? _results(sections, wide: true)
+                    : _page(selected, embedded: true),
+              ),
             ],
           );
         },

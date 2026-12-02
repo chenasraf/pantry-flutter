@@ -3,14 +3,21 @@ import 'package:flutter/material.dart';
 import 'package:pantry_core/i18n.dart';
 import 'package:pantry_core/services/checklist_service.dart';
 import 'package:pantry/utils/app_toast.dart';
+import 'package:pantry/views/settings/settings_tiles.dart';
 
 /// Whether this member gets the daily stock summaries of the house in view. A
 /// per-house pref, hidden until the server answers, since a guess would show
 /// the wrong choice.
-class StockSummaryTile extends StatefulWidget {
+class StockSummaryTile extends StatefulWidget implements SettingsSearchable {
   final int houseId;
 
   const StockSummaryTile({super.key, required this.houseId});
+
+  @override
+  Iterable<String?> get searchText => [
+    m.stock.summaryPref,
+    m.stock.summaryPrefHint,
+  ];
 
   @override
   State<StockSummaryTile> createState() => _StockSummaryTileState();
@@ -55,10 +62,10 @@ class _StockSummaryTileState extends State<StockSummaryTile> {
   Widget build(BuildContext context) {
     final value = _value;
     if (value == null) return const SizedBox.shrink();
-    return SwitchListTile(
-      secondary: const Icon(Icons.inventory_2_outlined),
-      title: Text(m.stock.summaryPref),
-      subtitle: Text(m.stock.summaryPrefHint),
+    return SwitchSettingTile(
+      icon: Icons.inventory_2_outlined,
+      title: m.stock.summaryPref,
+      subtitle: m.stock.summaryPrefHint,
       value: value,
       onChanged: _set,
     );

@@ -25,7 +25,7 @@ class InterfaceSettingsView extends StatelessWidget {
 
   const InterfaceSettingsView({super.key, this.embedded = false});
 
-  static ({IconData icon, String title, String subtitle}) _entry(
+  static ({IconData icon, String title, String subtitle}) entry(
     InterfacePage page,
   ) => switch (page) {
     InterfacePage.navigation => (
@@ -68,9 +68,9 @@ class InterfaceSettingsView extends StatelessWidget {
               for (final page in InterfacePage.values)
                 if (InterfacePageView.hasRows(page))
                   SettingsPageTile(
-                    icon: _entry(page).icon,
-                    title: _entry(page).title,
-                    subtitle: _entry(page).subtitle,
+                    icon: entry(page).icon,
+                    title: entry(page).title,
+                    subtitle: entry(page).subtitle,
                     onTap: () => InterfacePageView.open(context, page),
                   ),
             ],
@@ -393,10 +393,10 @@ class InterfacePageView extends StatelessWidget {
     InterfacePage.notes => [
       SettingsGroup(
         children: [
-          SwitchListTile(
-            secondary: const Icon(Icons.checklist),
-            title: Text(m.settings.notesCheckedToBottom),
-            subtitle: Text(m.settings.notesCheckedToBottomBody),
+          SwitchSettingTile(
+            icon: Icons.checklist,
+            title: m.settings.notesCheckedToBottom,
+            subtitle: m.settings.notesCheckedToBottomBody,
             value: prefs.notesCheckedToBottom,
             onChanged: (value) =>
                 context.read<PrefsService>().setNotesCheckedToBottom(value),
@@ -422,10 +422,10 @@ class InterfacePageView extends StatelessWidget {
       SettingsGroup(
         children: [
           if (ServerFeature.shopping)
-            SwitchListTile(
-              secondary: const Icon(Icons.light_mode_outlined),
-              title: Text(m.settings.keepScreenOnWhileShopping),
-              subtitle: Text(m.settings.keepScreenOnWhileShoppingBody),
+            SwitchSettingTile(
+              icon: Icons.light_mode_outlined,
+              title: m.settings.keepScreenOnWhileShopping,
+              subtitle: m.settings.keepScreenOnWhileShoppingBody,
               value: prefs.keepScreenOnWhileShopping,
               onChanged: (value) => context
                   .read<PrefsService>()
@@ -546,10 +546,10 @@ class InterfacePageView extends StatelessWidget {
         labelOf: _checkboxPositionLabel,
         onChanged: (value) => _setCheckboxPosition(context, value),
       ),
-      SwitchListTile(
-        secondary: const Icon(Icons.notes_outlined),
-        title: Text(m.settings.truncateItemNames),
-        subtitle: Text(m.settings.truncateItemNamesBody),
+      SwitchSettingTile(
+        icon: Icons.notes_outlined,
+        title: m.settings.truncateItemNames,
+        subtitle: m.settings.truncateItemNamesBody,
         value: prefs.truncateItemNames,
         onChanged: (value) =>
             context.read<PrefsService>().setTruncateItemNames(value),
@@ -601,20 +601,16 @@ class InterfacePageView extends StatelessWidget {
         },
         onChanged: (value) => _setItemLongPressAction(context, value),
       ),
-      SwitchListTile(
-        secondary: const Icon(Icons.swipe_outlined),
+      SwitchSettingTile(
+        icon: Icons.swipe_outlined,
         // With a pointer the actions appear on hover rather than by a swipe, so
         // the swipe-specific wording doesn't apply.
-        title: Text(
-          usesPointer(context)
-              ? m.settings.itemActions
-              : m.settings.swipeActions,
-        ),
-        subtitle: Text(
-          usesPointer(context)
-              ? m.settings.itemActionsBody
-              : m.settings.swipeActionsBody,
-        ),
+        title: usesPointer(context)
+            ? m.settings.itemActions
+            : m.settings.swipeActions,
+        subtitle: usesPointer(context)
+            ? m.settings.itemActionsBody
+            : m.settings.swipeActionsBody,
         value: prefs.swipeActionsEnabled,
         onChanged: (value) =>
             context.read<PrefsService>().setSwipeActionsEnabled(value),
@@ -628,10 +624,10 @@ class InterfacePageView extends StatelessWidget {
       _swipeTile(context, prefs, 'shopping_right'),
     ]),
     ..._section(m.settings.interfaceAddingSection, [
-      SwitchListTile(
-        secondary: const Icon(Icons.auto_awesome_outlined),
-        title: Text(m.settings.smartItemInput),
-        subtitle: Text(m.settings.smartItemInputBody),
+      SwitchSettingTile(
+        icon: Icons.auto_awesome_outlined,
+        title: m.settings.smartItemInput,
+        subtitle: m.settings.smartItemInputBody,
         value: prefs.smartItemInput,
         onChanged: (value) =>
             context.read<PrefsService>().setSmartItemInput(value),
@@ -652,10 +648,10 @@ class InterfacePageView extends StatelessWidget {
           onChanged: (value) => _setReuseExistingItems(context, value),
         ),
       if (ServerFeature.prefSuggestArchivedItems)
-        SwitchListTile(
-          secondary: const Icon(Icons.archive_outlined),
-          title: Text(m.settings.suggestArchivedItems),
-          subtitle: Text(m.settings.suggestArchivedItemsBody),
+        SwitchSettingTile(
+          icon: Icons.archive_outlined,
+          title: m.settings.suggestArchivedItems,
+          subtitle: m.settings.suggestArchivedItemsBody,
           value: prefs.suggestArchivedItems,
           onChanged: (value) =>
               UserPrefsService.instance.setSuggestArchivedItems(value),
@@ -668,26 +664,26 @@ class InterfacePageView extends StatelessWidget {
     ]),
     ..._section(m.settings.interfaceBarcodeSection, [
       if (ServerFeature.prefBarcodeFill) ...[
-        SwitchListTile(
-          secondary: const Icon(Icons.label_outline),
-          title: Text(m.settings.barcodeFillName),
-          subtitle: Text(m.settings.barcodeFillNameBody),
+        SwitchSettingTile(
+          icon: Icons.label_outline,
+          title: m.settings.barcodeFillName,
+          subtitle: m.settings.barcodeFillNameBody,
           value: prefs.barcodeFillName,
           onChanged: (value) =>
               UserPrefsService.instance.setBarcodeFill(name: value),
         ),
-        SwitchListTile(
-          secondary: const Icon(Icons.category_outlined),
-          title: Text(m.settings.barcodeFillCategory),
-          subtitle: Text(m.settings.barcodeFillCategoryBody),
+        SwitchSettingTile(
+          icon: Icons.category_outlined,
+          title: m.settings.barcodeFillCategory,
+          subtitle: m.settings.barcodeFillCategoryBody,
           value: prefs.barcodeFillCategory,
           onChanged: (value) =>
               UserPrefsService.instance.setBarcodeFill(category: value),
         ),
-        SwitchListTile(
-          secondary: const Icon(Icons.image_outlined),
-          title: Text(m.settings.barcodeFillImage),
-          subtitle: Text(m.settings.barcodeFillImageBody),
+        SwitchSettingTile(
+          icon: Icons.image_outlined,
+          title: m.settings.barcodeFillImage,
+          subtitle: m.settings.barcodeFillImageBody,
           value: prefs.barcodeFillImage,
           onChanged: (value) =>
               UserPrefsService.instance.setBarcodeFill(image: value),
@@ -697,12 +693,13 @@ class InterfacePageView extends StatelessWidget {
   ];
 
   static String title(InterfacePage page) =>
-      InterfaceSettingsView._entry(page).title;
+      InterfaceSettingsView.entry(page).title;
 
   @override
   Widget build(BuildContext context) {
     final prefs = context.watch<PrefsService>();
-    return Scaffold(
+    return settingsScaffold(
+      context,
       appBar: AppBar(title: Text(title(page))),
       body: SettingsList(children: _rows(context, prefs, page)),
     );

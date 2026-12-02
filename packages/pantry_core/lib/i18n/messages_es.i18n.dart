@@ -1333,6 +1333,16 @@ class SettingsMessagesEs extends SettingsMessages {
   String get title => """Ajustes de la app""";
 
   /// ```dart
+  /// "Buscar en los ajustes"
+  /// ```
+  String get searchHint => """Buscar en los ajustes""";
+
+  /// ```dart
+  /// "Ningún ajuste coincide con tu búsqueda."
+  /// ```
+  String get searchEmpty => """Ningún ajuste coincide con tu búsqueda.""";
+
+  /// ```dart
   /// "General"
   /// ```
   String get generalSection => """General""";
@@ -10634,6 +10644,8 @@ Contraseña: pantry-rocks""",
   """about.versionUnknown""": """Desconocido""",
   """about.buyMeACoffee""": """Invítame a un café""",
   """settings.title""": """Ajustes de la app""",
+  """settings.searchHint""": """Buscar en los ajustes""",
+  """settings.searchEmpty""": """Ningún ajuste coincide con tu búsqueda.""",
   """settings.generalSection""": """General""",
   """settings.generalSectionBody""": """Idioma, tema y colores""",
   """settings.interfaceSection""": """Interfaz""",

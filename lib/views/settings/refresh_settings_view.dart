@@ -57,7 +57,8 @@ class RefreshSettingsView extends StatelessWidget {
   Widget build(BuildContext context) {
     final prefs = context.watch<PrefsService>();
 
-    return Scaffold(
+    return settingsScaffold(
+      context,
       appBar: embedded ? null : AppBar(title: Text(m.settings.refreshSection)),
       body: SettingsList(
         children: [

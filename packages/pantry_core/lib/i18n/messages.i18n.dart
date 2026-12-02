@@ -1327,6 +1327,16 @@ class SettingsMessages {
   String get title => """App Settings""";
 
   /// ```dart
+  /// "Search settings"
+  /// ```
+  String get searchHint => """Search settings""";
+
+  /// ```dart
+  /// "No settings match your search."
+  /// ```
+  String get searchEmpty => """No settings match your search.""";
+
+  /// ```dart
   /// "General"
   /// ```
   String get generalSection => """General""";
@@ -10517,6 +10527,8 @@ Password: pantry-rocks""",
   """about.versionUnknown""": """Unknown""",
   """about.buyMeACoffee""": """Buy me a Coffee""",
   """settings.title""": """App Settings""",
+  """settings.searchHint""": """Search settings""",
+  """settings.searchEmpty""": """No settings match your search.""",
   """settings.generalSection""": """General""",
   """settings.generalSectionBody""": """Language, theme and colors""",
   """settings.interfaceSection""": """Interface""",

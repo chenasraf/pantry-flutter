@@ -1327,6 +1327,16 @@ class SettingsMessagesHe extends SettingsMessages {
   String get title => """הגדרות האפליקציה""";
 
   /// ```dart
+  /// "חיפוש בהגדרות"
+  /// ```
+  String get searchHint => """חיפוש בהגדרות""";
+
+  /// ```dart
+  /// "אין הגדרות שמתאימות לחיפוש."
+  /// ```
+  String get searchEmpty => """אין הגדרות שמתאימות לחיפוש.""";
+
+  /// ```dart
   /// "כללי"
   /// ```
   String get generalSection => """כללי""";
@@ -10513,6 +10523,8 @@ Map<String, String> get messagesHeMap => {
   """about.versionUnknown""": """לא ידוע""",
   """about.buyMeACoffee""": """קנו לי קפה""",
   """settings.title""": """הגדרות האפליקציה""",
+  """settings.searchHint""": """חיפוש בהגדרות""",
+  """settings.searchEmpty""": """אין הגדרות שמתאימות לחיפוש.""",
   """settings.generalSection""": """כללי""",
   """settings.generalSectionBody""": """שפה, ערכת נושא וצבעים""",
   """settings.interfaceSection""": """ממשק""",

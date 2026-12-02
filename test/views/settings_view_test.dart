@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
@@ -54,5 +56,88 @@ void main() {
     expect(find.text(m.settings.generalSection), findsOneWidget);
     // Nothing is open beside the list; a section is a screen you go to.
     expect(find.text(m.settings.language), findsNothing);
+  });
+
+  group('search', () {
+    Finder richText(String text) => find.text(text, findRichText: true);
+
+    Future<void> search(WidgetTester tester, String text) async {
+      await tester.enterText(find.byType(TextField), text);
+      await tester.pumpAndSettle();
+    }
+
+    String listsHeading(String section) =>
+        '${m.settings.interfaceSection} → ${m.settings.interfaceListsSection}'
+        ' · $section';
+
+    testWidgets('finds a setting by its name, under where it lives', (
+      tester,
+    ) async {
+      await pumpSettings(tester, const Size(400, 800));
+
+      await search(tester, 'density');
+
+      expect(richText(m.settings.density), findsOneWidget);
+      expect(
+        find.text(listsHeading(m.settings.interfaceDisplaySection)),
+        findsOneWidget,
+      );
+      expect(richText(m.settings.checkboxPosition), findsNothing);
+      expect(find.text(m.settings.generalSection), findsNothing);
+    });
+
+    testWidgets('finds a setting by one of its options', (tester) async {
+      await pumpSettings(tester, const Size(400, 800));
+
+      await search(tester, m.settings.densityNames.compact);
+
+      expect(richText(m.settings.density), findsOneWidget);
+    });
+
+    testWidgets('a result can be changed where it is found', (tester) async {
+      await pumpSettings(tester, const Size(400, 800));
+      await search(tester, 'density');
+
+      await tester.tap(richText(m.settings.density));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(m.settings.densityNames.compact));
+      await tester.pumpAndSettle();
+
+      expect(PrefsService.instance.checklistDensity, 'compact');
+      unawaited(PrefsService.instance.setChecklistDensity('normal'));
+    });
+
+    testWidgets('says so when nothing matches', (tester) async {
+      await pumpSettings(tester, const Size(400, 800));
+
+      await search(tester, 'zzqx');
+
+      expect(find.text(m.settings.searchEmpty), findsOneWidget);
+    });
+
+    testWidgets('a setting this server leaves out is never found', (
+      tester,
+    ) async {
+      await pumpSettings(tester, const Size(400, 800));
+
+      await search(tester, m.settings.keepScreenOnWhileShopping);
+
+      expect(find.text(m.settings.searchEmpty), findsOneWidget);
+    });
+
+    testWidgets('on a wide window the heading opens the page and ends the '
+        'search', (tester) async {
+      await pumpSettings(tester, const Size(1400, 900));
+      await search(tester, 'language');
+
+      expect(richText(m.settings.language), findsOneWidget);
+
+      await tester.tap(find.text(m.settings.generalSection).last);
+      await tester.pumpAndSettle();
+
+      expect(find.text('language'), findsNothing);
+      expect(richText(m.settings.language), findsOneWidget);
+      expect(find.text(m.settings.theme, findRichText: true), findsOneWidget);
+    });
   });
 }

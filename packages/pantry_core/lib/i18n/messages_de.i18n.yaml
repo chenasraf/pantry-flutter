@@ -239,6 +239,8 @@ about:
 
 settings:
   title: App-Einstellungen
+  searchHint: "Einstellungen durchsuchen"
+  searchEmpty: "Keine Einstellung passt zu deiner Suche."
   generalSection: Allgemein
   generalSectionBody: Sprache, Design und Farben
   interfaceSection: Oberfläche

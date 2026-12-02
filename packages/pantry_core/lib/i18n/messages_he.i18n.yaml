@@ -239,6 +239,8 @@ about:
 
 settings:
   title: הגדרות האפליקציה
+  searchHint: "חיפוש בהגדרות"
+  searchEmpty: "אין הגדרות שמתאימות לחיפוש."
   generalSection: כללי
   generalSectionBody: שפה, ערכת נושא וצבעים
   interfaceSection: ממשק

@@ -239,6 +239,8 @@ about:
 
 settings:
   title: App Settings
+  searchHint: "Search settings"
+  searchEmpty: "No settings match your search."
   generalSection: General
   generalSectionBody: Language, theme and colors
   interfaceSection: Interface
