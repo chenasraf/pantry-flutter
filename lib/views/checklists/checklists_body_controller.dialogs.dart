@@ -288,14 +288,17 @@ extension ChecklistsBodyDialogs on ChecklistsBodyController {
     }
   }
 
-  /// Opens the overflow from the button at [context]: the category grid in a
-  /// sheet (a popover on a wide window), or the labelled list in a sheet. Groups in
-  /// [promoted] are already on the toolbar and left out.
-  Future<void> showOverflowSheet(
+  /// Opens the overflow from the button at [context], in whichever menu style
+  /// is set: a popover anchored to the button on a wide window, a sheet on a
+  /// narrow one. Groups in [promoted] are already on the toolbar and left out.
+  Future<void> showOverflow(
     BuildContext context, [
     Set<String> promoted = const {},
   ]) async {
     final String? selected;
+    if (!_usesGrid && isWideWindow(context)) {
+      return _showListPopover(context, () => overflowItems(promoted));
+    }
     if (_usesGrid) {
       List<OverflowGroup> groups() => [
         for (final g in overflowGroups())

@@ -201,20 +201,12 @@ extension ChecklistsBodyMenus on ChecklistsBodyController {
     List<OverflowEntry> entries() =>
         overflowGroups().where((g) => g.id == group.id).firstOrNull?.entries ??
         const [];
-    if (PlatformInfo.isDesktop) {
-      return Builder(
-        builder: (anchorContext) => IconButton(
-          icon: Icon(group.icon),
-          tooltip: group.label,
-          onPressed: () => _showListPopover(anchorContext, entries),
-        ),
-      );
-    }
-    return PopupMenuButton<String>(
-      icon: Icon(group.icon),
-      tooltip: group.label,
-      onSelected: (v) => onOverflow(context, v),
-      itemBuilder: (_) => overflowMenuItems(entries()),
+    return Builder(
+      builder: (anchorContext) => IconButton(
+        icon: Icon(group.icon),
+        tooltip: group.label,
+        onPressed: () => _showListPopover(anchorContext, entries),
+      ),
     );
   }
 
@@ -237,25 +229,13 @@ extension ChecklistsBodyMenus on ChecklistsBodyController {
     }
   }
 
-  Widget _overflowButton(BuildContext context, Set<String> promoted) {
-    if (isWideWindow(context) && !_usesGrid) {
-      return Builder(
-        builder: (anchorContext) => IconButton(
-          icon: const Icon(Icons.more_vert),
-          tooltip: m.common.more,
-          onPressed: () =>
-              _showListPopover(anchorContext, () => overflowItems(promoted)),
-        ),
-      );
-    }
-    return Builder(
-      builder: (anchorContext) => IconButton(
-        icon: const Icon(Icons.more_vert),
-        tooltip: m.common.more,
-        onPressed: () => showOverflowSheet(anchorContext, promoted),
-      ),
-    );
-  }
+  Widget _overflowButton(BuildContext context, Set<String> promoted) => Builder(
+    builder: (anchorContext) => IconButton(
+      icon: const Icon(Icons.more_vert),
+      tooltip: m.common.more,
+      onPressed: () => showOverflow(anchorContext, promoted),
+    ),
+  );
 
   /// Whether the overflow shows the category grid. Trash and archive keep the
   /// plain list: their menus hold two or three rows.

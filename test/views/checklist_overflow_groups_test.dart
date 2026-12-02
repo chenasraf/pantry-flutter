@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -7,7 +8,10 @@ import 'package:pantry_core/services/server_version_service.dart';
 import 'package:pantry_core/utils/version.dart';
 import 'package:pantry/views/checklists/checklists_body_controller.dart';
 import 'package:pantry/views/checklists/checklists_controller.dart';
+import 'package:pantry/widgets/overflow_grid.dart';
 import 'package:pantry/widgets/overflow_menu.dart';
+
+import '../helpers/test_app.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -123,5 +127,57 @@ void main() {
     await prefs.load();
 
     expect(prefs.listMenuStyle, 'list');
+  });
+
+  group('where the menu opens', () {
+    Future<void> openMenu(WidgetTester tester, Size size, String style) async {
+      tester.view.physicalSize = size;
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await PrefsService.instance.setListMenuStyle(style);
+      await tester.pumpWidget(
+        wrapForTest(
+          Align(
+            alignment: Alignment.topRight,
+            child: Builder(
+              builder: (context) => IconButton(
+                icon: const Icon(Icons.more_vert),
+                onPressed: () => body.showOverflow(context),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.tap(find.byIcon(Icons.more_vert));
+      await tester.pumpAndSettle();
+    }
+
+    bool gridIsPopover(WidgetTester tester) =>
+        tester.widget<OverflowGridPanel>(find.byType(OverflowGridPanel)).dense;
+
+    testWidgets('the grid drops in a sheet on a narrow window', (tester) async {
+      await openMenu(tester, const Size(400, 800), 'grid');
+      expect(gridIsPopover(tester), isFalse);
+    });
+
+    testWidgets('the grid hangs from the button on a wide window', (
+      tester,
+    ) async {
+      await openMenu(tester, const Size(1200, 800), 'grid');
+      expect(gridIsPopover(tester), isTrue);
+    });
+
+    testWidgets('the list rises in a sheet on a narrow window', (tester) async {
+      await openMenu(tester, const Size(400, 800), 'list');
+      expect(find.byType(DraggableScrollableSheet), findsOneWidget);
+    });
+
+    testWidgets('the list hangs from the button on a wide window', (
+      tester,
+    ) async {
+      await openMenu(tester, const Size(1200, 800), 'list');
+      expect(find.byType(DraggableScrollableSheet), findsNothing);
+      expect(find.byType(OverflowSheetRow), findsWidgets);
+    });
   });
 }
