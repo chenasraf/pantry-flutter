@@ -1580,6 +1580,43 @@ class SettingsMessagesHe extends SettingsMessages {
   String get interfaceBarcodeSection => """סריקת ברקוד""";
 
   /// ```dart
+  /// "סינון"
+  /// ```
+  String get interfaceFiltersSection => """סינון""";
+
+  /// ```dart
+  /// "זכירת מסננים"
+  /// ```
+  String get listFilters => """זכירת מסננים""";
+
+  /// ```dart
+  /// "האם לרשימות ולרשימות המלאי יש מסננים משלהם."
+  /// ```
+  String get listFiltersBody =>
+      """האם לרשימות ולרשימות המלאי יש מסננים משלהם.""";
+
+  /// ```dart
+  /// "נפרדים לרשימות ולרשימות מלאי"
+  /// ```
+  String get listFiltersSeparate => """נפרדים לרשימות ולרשימות מלאי""";
+
+  /// ```dart
+  /// "כל סוג רשימה שומר את המסננים שבחרתם בו."
+  /// ```
+  String get listFiltersSeparateHint =>
+      """כל סוג רשימה שומר את המסננים שבחרתם בו.""";
+
+  /// ```dart
+  /// "משותפים לכל הרשימות"
+  /// ```
+  String get listFiltersShared => """משותפים לכל הרשימות""";
+
+  /// ```dart
+  /// "מסנן שבוחרים חל על כל הרשימות."
+  /// ```
+  String get listFiltersSharedHint => """מסנן שבוחרים חל על כל הרשימות.""";
+
+  /// ```dart
   /// "פעולת ברירת מחדל בלחיצה"
   /// ```
   String get defaultItemTapAction => """פעולת ברירת מחדל בלחיצה""";
@@ -10664,6 +10701,15 @@ Map<String, String> get messagesHeMap => {
   """settings.navButtonNames.addNote""": """פתק חדש""",
   """settings.navButtonNames.addPhoto""": """הוספת תמונה""",
   """settings.interfaceBarcodeSection""": """סריקת ברקוד""",
+  """settings.interfaceFiltersSection""": """סינון""",
+  """settings.listFilters""": """זכירת מסננים""",
+  """settings.listFiltersBody""":
+      """האם לרשימות ולרשימות המלאי יש מסננים משלהם.""",
+  """settings.listFiltersSeparate""": """נפרדים לרשימות ולרשימות מלאי""",
+  """settings.listFiltersSeparateHint""":
+      """כל סוג רשימה שומר את המסננים שבחרתם בו.""",
+  """settings.listFiltersShared""": """משותפים לכל הרשימות""",
+  """settings.listFiltersSharedHint""": """מסנן שבוחרים חל על כל הרשימות.""",
   """settings.defaultItemTapAction""": """פעולת ברירת מחדל בלחיצה""",
   """settings.defaultItemTapActionBody""":
       """מה קורה כאשר לוחצים על שורת פריט.""",

@@ -1601,6 +1601,45 @@ class SettingsMessagesFr extends SettingsMessages {
   String get interfaceBarcodeSection => """Lecture de codes-barres""";
 
   /// ```dart
+  /// "Filtres"
+  /// ```
+  String get interfaceFiltersSection => """Filtres""";
+
+  /// ```dart
+  /// "Mémoriser les filtres"
+  /// ```
+  String get listFilters => """Mémoriser les filtres""";
+
+  /// ```dart
+  /// "Si les listes et les inventaires gardent chacun leurs filtres."
+  /// ```
+  String get listFiltersBody =>
+      """Si les listes et les inventaires gardent chacun leurs filtres.""";
+
+  /// ```dart
+  /// "Séparés pour les listes et les inventaires"
+  /// ```
+  String get listFiltersSeparate =>
+      """Séparés pour les listes et les inventaires""";
+
+  /// ```dart
+  /// "Chaque type de liste garde les filtres que vous y choisissez."
+  /// ```
+  String get listFiltersSeparateHint =>
+      """Chaque type de liste garde les filtres que vous y choisissez.""";
+
+  /// ```dart
+  /// "Communs à toutes les listes"
+  /// ```
+  String get listFiltersShared => """Communs à toutes les listes""";
+
+  /// ```dart
+  /// "Un filtre choisi s’applique à toutes les listes."
+  /// ```
+  String get listFiltersSharedHint =>
+      """Un filtre choisi s’applique à toutes les listes.""";
+
+  /// ```dart
   /// "Action par défaut au toucher"
   /// ```
   String get defaultItemTapAction => """Action par défaut au toucher""";
@@ -10820,6 +10859,17 @@ Mot de passe : pantry-rocks""",
   """settings.navButtonNames.addNote""": """Nouvelle note""",
   """settings.navButtonNames.addPhoto""": """Ajouter une photo""",
   """settings.interfaceBarcodeSection""": """Lecture de codes-barres""",
+  """settings.interfaceFiltersSection""": """Filtres""",
+  """settings.listFilters""": """Mémoriser les filtres""",
+  """settings.listFiltersBody""":
+      """Si les listes et les inventaires gardent chacun leurs filtres.""",
+  """settings.listFiltersSeparate""":
+      """Séparés pour les listes et les inventaires""",
+  """settings.listFiltersSeparateHint""":
+      """Chaque type de liste garde les filtres que vous y choisissez.""",
+  """settings.listFiltersShared""": """Communs à toutes les listes""",
+  """settings.listFiltersSharedHint""":
+      """Un filtre choisi s’applique à toutes les listes.""",
   """settings.defaultItemTapAction""": """Action par défaut au toucher""",
   """settings.defaultItemTapActionBody""":
       """Ce qui se passe quand vous touchez la ligne d'un élément.""",

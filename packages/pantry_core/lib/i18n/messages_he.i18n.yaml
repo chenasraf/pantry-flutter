@@ -299,6 +299,13 @@ settings:
     addNote: פתק חדש
     addPhoto: הוספת תמונה
   interfaceBarcodeSection: "סריקת ברקוד"
+  interfaceFiltersSection: "סינון"
+  listFilters: "זכירת מסננים"
+  listFiltersBody: "האם לרשימות ולרשימות המלאי יש מסננים משלהם."
+  listFiltersSeparate: "נפרדים לרשימות ולרשימות מלאי"
+  listFiltersSeparateHint: "כל סוג רשימה שומר את המסננים שבחרתם בו."
+  listFiltersShared: "משותפים לכל הרשימות"
+  listFiltersSharedHint: "מסנן שבוחרים חל על כל הרשימות."
   defaultItemTapAction: פעולת ברירת מחדל בלחיצה
   defaultItemTapActionBody: מה קורה כאשר לוחצים על שורת פריט.
   itemTapActionNames:

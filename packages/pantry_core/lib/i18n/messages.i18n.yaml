@@ -299,6 +299,13 @@ settings:
     addNote: New note
     addPhoto: Add photo
   interfaceBarcodeSection: Barcode scanning
+  interfaceFiltersSection: "Filters"
+  listFilters: "Remember filters"
+  listFiltersBody: "Whether checklists and inventories keep their own filters."
+  listFiltersSeparate: "Separate for checklists and inventories"
+  listFiltersSeparateHint: "Each kind of list keeps the filters you pick on it."
+  listFiltersShared: "Shared by all lists"
+  listFiltersSharedHint: "A filter you pick applies to every list."
   defaultItemTapAction: Default item tap action
   defaultItemTapActionBody: "What happens when you tap an item row."
   itemTapActionNames:

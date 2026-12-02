@@ -87,6 +87,7 @@ class PrefsService extends ChangeNotifier {
   static String _navMainKey(String tab) => 'nav_main_button_$tab';
   static String _navSideKey(String tab) => 'nav_side_button_$tab';
   static const _listMenuStyleKey = 'list_menu_style';
+  static const _listFiltersSharedKey = 'list_filters_shared';
   static const _validListMenuStyles = {'grid', 'list'};
   static const _truncateItemNamesKey = 'truncate_item_names';
   static const _notesCheckedToBottomKey = 'notes_checked_to_bottom';
@@ -303,6 +304,11 @@ class PrefsService extends ChangeNotifier {
   /// every action in one labelled list.
   String _listMenuStyle = 'grid';
   String get listMenuStyle => _listMenuStyle;
+
+  /// When false (default), checklists and inventories each keep the item
+  /// filters picked on them; when true, one set applies to every list.
+  bool _listFiltersShared = false;
+  bool get listFiltersShared => _listFiltersShared;
 
   /// When false (default), long item names wrap onto multiple lines. When true,
   /// each item name is kept to a single line and truncated with an ellipsis.
@@ -639,6 +645,8 @@ class PrefsService extends ChangeNotifier {
 
     _keepScreenOnWhileShopping = all[_keepScreenOnWhileShoppingKey] == 'true';
 
+    _listFiltersShared = all[_listFiltersSharedKey] == 'true';
+
     final listMenuStyle = all[_listMenuStyleKey];
     if (listMenuStyle != null && _validListMenuStyles.contains(listMenuStyle)) {
       _listMenuStyle = listMenuStyle;
@@ -875,6 +883,7 @@ class PrefsService extends ChangeNotifier {
     _navSide.clear();
     _keepScreenOnWhileShopping = false;
     _listMenuStyle = 'grid';
+    _listFiltersShared = false;
     _truncateItemNames = false;
     _smartItemInput = true;
     _notesCheckedToBottom = false;
@@ -933,6 +942,7 @@ class PrefsService extends ChangeNotifier {
       _startShoppingFabEnabledKey,
       _keepScreenOnWhileShoppingKey,
       _listMenuStyleKey,
+      _listFiltersSharedKey,
       _truncateItemNamesKey,
       _smartItemInputKey,
       _notesCheckedToBottomKey,

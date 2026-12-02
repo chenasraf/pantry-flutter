@@ -1594,6 +1594,45 @@ class SettingsMessagesDe extends SettingsMessages {
   String get interfaceBarcodeSection => """Barcode-Scan""";
 
   /// ```dart
+  /// "Filter"
+  /// ```
+  String get interfaceFiltersSection => """Filter""";
+
+  /// ```dart
+  /// "Filter merken"
+  /// ```
+  String get listFilters => """Filter merken""";
+
+  /// ```dart
+  /// "Ob Checklisten und Bestandslisten ihre eigenen Filter behalten."
+  /// ```
+  String get listFiltersBody =>
+      """Ob Checklisten und Bestandslisten ihre eigenen Filter behalten.""";
+
+  /// ```dart
+  /// "Getrennt für Checklisten und Bestandslisten"
+  /// ```
+  String get listFiltersSeparate =>
+      """Getrennt für Checklisten und Bestandslisten""";
+
+  /// ```dart
+  /// "Jede Art von Liste behält die Filter, die du darauf wählst."
+  /// ```
+  String get listFiltersSeparateHint =>
+      """Jede Art von Liste behält die Filter, die du darauf wählst.""";
+
+  /// ```dart
+  /// "Für alle Listen gemeinsam"
+  /// ```
+  String get listFiltersShared => """Für alle Listen gemeinsam""";
+
+  /// ```dart
+  /// "Ein gewählter Filter gilt für jede Liste."
+  /// ```
+  String get listFiltersSharedHint =>
+      """Ein gewählter Filter gilt für jede Liste.""";
+
+  /// ```dart
   /// "Standardaktion beim Tippen"
   /// ```
   String get defaultItemTapAction => """Standardaktion beim Tippen""";
@@ -10820,6 +10859,17 @@ Passwort: pantry-rocks""",
   """settings.navButtonNames.addNote""": """Neue Notiz""",
   """settings.navButtonNames.addPhoto""": """Foto hinzufügen""",
   """settings.interfaceBarcodeSection""": """Barcode-Scan""",
+  """settings.interfaceFiltersSection""": """Filter""",
+  """settings.listFilters""": """Filter merken""",
+  """settings.listFiltersBody""":
+      """Ob Checklisten und Bestandslisten ihre eigenen Filter behalten.""",
+  """settings.listFiltersSeparate""":
+      """Getrennt für Checklisten und Bestandslisten""",
+  """settings.listFiltersSeparateHint""":
+      """Jede Art von Liste behält die Filter, die du darauf wählst.""",
+  """settings.listFiltersShared""": """Für alle Listen gemeinsam""",
+  """settings.listFiltersSharedHint""":
+      """Ein gewählter Filter gilt für jede Liste.""",
   """settings.defaultItemTapAction""": """Standardaktion beim Tippen""",
   """settings.defaultItemTapActionBody""":
       """Was passiert, wenn du eine Eintragszeile antippst.""",

@@ -368,6 +368,13 @@ settings:
     addNote: Nytt notat
     addPhoto: Legg til bilete
   interfaceBarcodeSection:
+  interfaceFiltersSection: "Filter"
+  listFilters: "Hugs filter"
+  listFiltersBody: "Om sjekklister og lagerlister held på sine eigne filter."
+  listFiltersSeparate: "Skilde for sjekklister og lagerlister"
+  listFiltersSeparateHint: "Kvar type liste held på filtera du vel på han."
+  listFiltersShared: "Delte av alle lister"
+  listFiltersSharedHint: "Eit filter du vel, gjeld alle lister."
   defaultItemTapAction: Standardhandling for rad
   defaultItemTapActionBody: "Kva som skjer når du trykkar på ei rad."
   itemTapActionNames:

@@ -191,6 +191,16 @@ extension PrefsServiceChecklistSetters on PrefsService {
     notifyListeners();
   }
 
+  Future<void> setListFiltersShared(bool value) async {
+    if (_listFiltersShared == value) return;
+    _listFiltersShared = value;
+    await _storage.write(
+      key: PrefsService._listFiltersSharedKey,
+      value: value.toString(),
+    );
+    notifyListeners();
+  }
+
   Future<void> setTruncateItemNames(bool value) async {
     if (_truncateItemNames == value) return;
     _truncateItemNames = value;

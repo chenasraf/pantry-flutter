@@ -623,6 +623,26 @@ class InterfacePageView extends StatelessWidget {
       ],
       _swipeTile(context, prefs, 'shopping_right'),
     ]),
+    ..._section(m.settings.interfaceFiltersSection, [
+      ChoiceSettingTile<bool>(
+        icon: Icons.filter_list,
+        title: m.settings.listFilters,
+        subtitle: m.settings.listFiltersBody,
+        value: prefs.listFiltersShared,
+        options: const [false, true],
+        labelOf: (shared) => shared
+            ? m.settings.listFiltersShared
+            : m.settings.listFiltersSeparate,
+        descriptionOf: (shared) => shared
+            ? m.settings.listFiltersSharedHint
+            : m.settings.listFiltersSeparateHint,
+        onChanged: (shared) {
+          if (shared != null) {
+            context.read<PrefsService>().setListFiltersShared(shared);
+          }
+        },
+      ),
+    ]),
     ..._section(m.settings.interfaceAddingSection, [
       SwitchSettingTile(
         icon: Icons.auto_awesome_outlined,

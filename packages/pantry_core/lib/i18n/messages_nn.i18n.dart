@@ -1587,6 +1587,44 @@ class SettingsMessagesNn extends SettingsMessages {
   String get interfaceBarcodeSection => """null""";
 
   /// ```dart
+  /// "Filter"
+  /// ```
+  String get interfaceFiltersSection => """Filter""";
+
+  /// ```dart
+  /// "Hugs filter"
+  /// ```
+  String get listFilters => """Hugs filter""";
+
+  /// ```dart
+  /// "Om sjekklister og lagerlister held på sine eigne filter."
+  /// ```
+  String get listFiltersBody =>
+      """Om sjekklister og lagerlister held på sine eigne filter.""";
+
+  /// ```dart
+  /// "Skilde for sjekklister og lagerlister"
+  /// ```
+  String get listFiltersSeparate => """Skilde for sjekklister og lagerlister""";
+
+  /// ```dart
+  /// "Kvar type liste held på filtera du vel på han."
+  /// ```
+  String get listFiltersSeparateHint =>
+      """Kvar type liste held på filtera du vel på han.""";
+
+  /// ```dart
+  /// "Delte av alle lister"
+  /// ```
+  String get listFiltersShared => """Delte av alle lister""";
+
+  /// ```dart
+  /// "Eit filter du vel, gjeld alle lister."
+  /// ```
+  String get listFiltersSharedHint =>
+      """Eit filter du vel, gjeld alle lister.""";
+
+  /// ```dart
   /// "Standardhandling for rad"
   /// ```
   String get defaultItemTapAction => """Standardhandling for rad""";
@@ -10731,6 +10769,17 @@ Passord: pantry""",
   """settings.navButtonNames.none""": """Ingenting""",
   """settings.navButtonNames.addNote""": """Nytt notat""",
   """settings.navButtonNames.addPhoto""": """Legg til bilete""",
+  """settings.interfaceFiltersSection""": """Filter""",
+  """settings.listFilters""": """Hugs filter""",
+  """settings.listFiltersBody""":
+      """Om sjekklister og lagerlister held på sine eigne filter.""",
+  """settings.listFiltersSeparate""":
+      """Skilde for sjekklister og lagerlister""",
+  """settings.listFiltersSeparateHint""":
+      """Kvar type liste held på filtera du vel på han.""",
+  """settings.listFiltersShared""": """Delte av alle lister""",
+  """settings.listFiltersSharedHint""":
+      """Eit filter du vel, gjeld alle lister.""",
   """settings.defaultItemTapAction""": """Standardhandling for rad""",
   """settings.defaultItemTapActionBody""":
       """Kva som skjer når du trykkar på ei rad.""",

@@ -1591,6 +1591,44 @@ class SettingsMessagesEs extends SettingsMessages {
   String get interfaceBarcodeSection => """Escaneo de códigos de barras""";
 
   /// ```dart
+  /// "Filtros"
+  /// ```
+  String get interfaceFiltersSection => """Filtros""";
+
+  /// ```dart
+  /// "Recordar filtros"
+  /// ```
+  String get listFilters => """Recordar filtros""";
+
+  /// ```dart
+  /// "Si las listas y los inventarios guardan sus propios filtros."
+  /// ```
+  String get listFiltersBody =>
+      """Si las listas y los inventarios guardan sus propios filtros.""";
+
+  /// ```dart
+  /// "Separados para listas e inventarios"
+  /// ```
+  String get listFiltersSeparate => """Separados para listas e inventarios""";
+
+  /// ```dart
+  /// "Cada tipo de lista guarda los filtros que elijas en ella."
+  /// ```
+  String get listFiltersSeparateHint =>
+      """Cada tipo de lista guarda los filtros que elijas en ella.""";
+
+  /// ```dart
+  /// "Compartidos por todas las listas"
+  /// ```
+  String get listFiltersShared => """Compartidos por todas las listas""";
+
+  /// ```dart
+  /// "Un filtro que elijas se aplica a todas las listas."
+  /// ```
+  String get listFiltersSharedHint =>
+      """Un filtro que elijas se aplica a todas las listas.""";
+
+  /// ```dart
   /// "Acción al tocar un elemento"
   /// ```
   String get defaultItemTapAction => """Acción al tocar un elemento""";
@@ -10793,6 +10831,16 @@ Contraseña: pantry-rocks""",
   """settings.navButtonNames.addNote""": """Nueva nota""",
   """settings.navButtonNames.addPhoto""": """Añadir foto""",
   """settings.interfaceBarcodeSection""": """Escaneo de códigos de barras""",
+  """settings.interfaceFiltersSection""": """Filtros""",
+  """settings.listFilters""": """Recordar filtros""",
+  """settings.listFiltersBody""":
+      """Si las listas y los inventarios guardan sus propios filtros.""",
+  """settings.listFiltersSeparate""": """Separados para listas e inventarios""",
+  """settings.listFiltersSeparateHint""":
+      """Cada tipo de lista guarda los filtros que elijas en ella.""",
+  """settings.listFiltersShared""": """Compartidos por todas las listas""",
+  """settings.listFiltersSharedHint""":
+      """Un filtro que elijas se aplica a todas las listas.""",
   """settings.defaultItemTapAction""": """Acción al tocar un elemento""",
   """settings.defaultItemTapActionBody""":
       """Qué ocurre al tocar la fila de un elemento.""",

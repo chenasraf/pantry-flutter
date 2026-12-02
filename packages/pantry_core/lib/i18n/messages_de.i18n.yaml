@@ -299,6 +299,13 @@ settings:
     addNote: Neue Notiz
     addPhoto: Foto hinzufügen
   interfaceBarcodeSection: "Barcode-Scan"
+  interfaceFiltersSection: "Filter"
+  listFilters: "Filter merken"
+  listFiltersBody: "Ob Checklisten und Bestandslisten ihre eigenen Filter behalten."
+  listFiltersSeparate: "Getrennt für Checklisten und Bestandslisten"
+  listFiltersSeparateHint: "Jede Art von Liste behält die Filter, die du darauf wählst."
+  listFiltersShared: "Für alle Listen gemeinsam"
+  listFiltersSharedHint: "Ein gewählter Filter gilt für jede Liste."
   defaultItemTapAction: Standardaktion beim Tippen
   defaultItemTapActionBody: "Was passiert, wenn du eine Eintragszeile antippst."
   itemTapActionNames:

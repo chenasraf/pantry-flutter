@@ -299,6 +299,13 @@ settings:
     addNote: Nueva nota
     addPhoto: Añadir foto
   interfaceBarcodeSection: "Escaneo de códigos de barras"
+  interfaceFiltersSection: "Filtros"
+  listFilters: "Recordar filtros"
+  listFiltersBody: "Si las listas y los inventarios guardan sus propios filtros."
+  listFiltersSeparate: "Separados para listas e inventarios"
+  listFiltersSeparateHint: "Cada tipo de lista guarda los filtros que elijas en ella."
+  listFiltersShared: "Compartidos por todas las listas"
+  listFiltersSharedHint: "Un filtro que elijas se aplica a todas las listas."
   defaultItemTapAction: Acción al tocar un elemento
   defaultItemTapActionBody: "Qué ocurre al tocar la fila de un elemento."
   itemTapActionNames:

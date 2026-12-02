@@ -1583,6 +1583,45 @@ class SettingsMessages {
   String get interfaceBarcodeSection => """Barcode scanning""";
 
   /// ```dart
+  /// "Filters"
+  /// ```
+  String get interfaceFiltersSection => """Filters""";
+
+  /// ```dart
+  /// "Remember filters"
+  /// ```
+  String get listFilters => """Remember filters""";
+
+  /// ```dart
+  /// "Whether checklists and inventories keep their own filters."
+  /// ```
+  String get listFiltersBody =>
+      """Whether checklists and inventories keep their own filters.""";
+
+  /// ```dart
+  /// "Separate for checklists and inventories"
+  /// ```
+  String get listFiltersSeparate =>
+      """Separate for checklists and inventories""";
+
+  /// ```dart
+  /// "Each kind of list keeps the filters you pick on it."
+  /// ```
+  String get listFiltersSeparateHint =>
+      """Each kind of list keeps the filters you pick on it.""";
+
+  /// ```dart
+  /// "Shared by all lists"
+  /// ```
+  String get listFiltersShared => """Shared by all lists""";
+
+  /// ```dart
+  /// "A filter you pick applies to every list."
+  /// ```
+  String get listFiltersSharedHint =>
+      """A filter you pick applies to every list.""";
+
+  /// ```dart
   /// "Default item tap action"
   /// ```
   String get defaultItemTapAction => """Default item tap action""";
@@ -10674,6 +10713,17 @@ Password: pantry-rocks""",
   """settings.navButtonNames.addNote""": """New note""",
   """settings.navButtonNames.addPhoto""": """Add photo""",
   """settings.interfaceBarcodeSection""": """Barcode scanning""",
+  """settings.interfaceFiltersSection""": """Filters""",
+  """settings.listFilters""": """Remember filters""",
+  """settings.listFiltersBody""":
+      """Whether checklists and inventories keep their own filters.""",
+  """settings.listFiltersSeparate""":
+      """Separate for checklists and inventories""",
+  """settings.listFiltersSeparateHint""":
+      """Each kind of list keeps the filters you pick on it.""",
+  """settings.listFiltersShared""": """Shared by all lists""",
+  """settings.listFiltersSharedHint""":
+      """A filter you pick applies to every list.""",
   """settings.defaultItemTapAction""": """Default item tap action""",
   """settings.defaultItemTapActionBody""":
       """What happens when you tap an item row.""",

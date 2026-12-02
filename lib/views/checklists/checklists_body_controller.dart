@@ -50,6 +50,7 @@ import 'package:pantry/widgets/create_store_dialog.dart';
 import 'apply_template_view.dart';
 import 'checklist_switcher_sheet.dart';
 import 'checklists_controller.dart';
+import 'list_filter_store.dart';
 import 'checklists_dev_dialogs.dart';
 import 'checklists_selection_bar.dart';
 import 'item_defaults_view.dart';
@@ -85,7 +86,13 @@ class ChecklistsBodyController extends ChangeNotifier
     required this.domain,
     required this.scrollController,
     required this.appBarSpecHolder,
-  });
+  }) {
+    ListFilterStore.instance
+      ..useHouse(domain.houseId)
+      ..watch(this, () {
+        if (!_disposed) notifyListeners();
+      });
+  }
 
   final ChecklistsController domain;
   final ScrollController? scrollController;
@@ -152,17 +159,29 @@ class ChecklistsBodyController extends ChangeNotifier
   // Anchors the desktop switcher popup under the AppBar title row so it
   // reads as a dropdown rather than a centered modal.
   final switcherAnchorKey = GlobalKey();
-  final Set<int> selectedCategoryIds = {};
-  bool noCategorySelected = false;
-  final Set<int> selectedStoreIds = {};
-  bool noStoreSelected = false;
-  final Set<int> selectedLabelIds = {};
-  bool noLabelSelected = false;
-  PriceFilter priceFilter = PriceFilter.empty;
+
+  /// The item filters for the kind of list on screen, kept in
+  /// [ListFilterStore] so they follow the list-filters setting across tabs.
+  ListFilters get _filters => ListFilterStore.instance.filtersFor(domain.kind);
+
+  Set<int> get selectedCategoryIds => _filters.categoryIds;
+  bool get noCategorySelected => _filters.noCategory;
+  set noCategorySelected(bool value) => _filters.noCategory = value;
+  Set<int> get selectedStoreIds => _filters.storeIds;
+  bool get noStoreSelected => _filters.noStore;
+  set noStoreSelected(bool value) => _filters.noStore = value;
+  Set<int> get selectedLabelIds => _filters.labelIds;
+  bool get noLabelSelected => _filters.noLabel;
+  set noLabelSelected(bool value) => _filters.noLabel = value;
+  PriceFilter get priceFilter => _filters.price;
+  set priceFilter(PriceFilter value) => _filters.price = value;
 
   /// The inventory Stock facet. Neither or both selected shows every item.
-  bool stockNeedsRestockSelected = false;
-  bool stockInStockSelected = false;
+  bool get stockNeedsRestockSelected => _filters.stockNeedsRestock;
+  set stockNeedsRestockSelected(bool value) =>
+      _filters.stockNeedsRestock = value;
+  bool get stockInStockSelected => _filters.stockInStock;
+  set stockInStockSelected(bool value) => _filters.stockInStock = value;
 
   bool get stockFilterActive =>
       stockNeedsRestockSelected != stockInStockSelected;
@@ -213,6 +232,7 @@ class ChecklistsBodyController extends ChangeNotifier
   @override
   void dispose() {
     _disposed = true;
+    ListFilterStore.instance.unwatch(this);
     _stopShoppingPoll();
     WidgetsBinding.instance.removeObserver(this);
     searchCtrl.dispose();
@@ -221,7 +241,10 @@ class ChecklistsBodyController extends ChangeNotifier
   }
 
   void _safeNotify() {
-    if (!_disposed) notifyListeners();
+    if (_disposed) return;
+    notifyListeners();
+    // A filter picked here may be one another tab shares.
+    ListFilterStore.instance.changed(this);
   }
 
   /// A housemate's trip only ever surfaces through a presence read, so the
@@ -588,7 +611,7 @@ class ChecklistsBodyController extends ChangeNotifier
 
   /// Custom-field filters, which only search creates: the fields have no
   /// filter menu of their own.
-  final List<FieldFilter> fieldFilters = [];
+  List<FieldFilter> get fieldFilters => _filters.fields;
 
   void removeFieldFilter(FieldFilter filter) {
     fieldFilters.remove(filter);
