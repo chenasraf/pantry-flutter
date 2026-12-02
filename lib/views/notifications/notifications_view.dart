@@ -9,6 +9,7 @@ import 'package:pantry/utils/form_factor.dart';
 import 'package:pantry/views/checklists/swipe_reveal_row.dart';
 import 'package:pantry/services/background_notification_task.dart';
 import 'notifications_controller.dart';
+import 'package:pantry/widgets/readable_width.dart';
 
 class NotificationsView extends StatefulWidget {
   final NotificationsController controller;
@@ -79,7 +80,7 @@ class _NotificationsBody extends StatelessWidget {
             ),
         ],
       ),
-      body: _buildBody(context, controller),
+      body: ReadableWidth(child: _buildBody(context, controller)),
     );
   }
 

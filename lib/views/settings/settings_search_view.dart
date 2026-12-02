@@ -4,6 +4,7 @@ import 'package:pantry_core/i18n.dart';
 import 'package:pantry_core/utils/search_match.dart';
 import 'package:pantry/views/settings/settings_tiles.dart';
 import 'package:pantry/widgets/search_highlight.dart';
+import 'package:pantry/widgets/readable_width.dart';
 
 /// A settings page search looks through.
 typedef SettingsSearchPage = ({
@@ -55,36 +56,38 @@ class _SettingsSearchResultsState extends State<SettingsSearchResults> {
     final theme = Theme.of(context);
     return SearchHighlightScope(
       query: widget.query,
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.only(top: 4, bottom: 24),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            if (!_anyFound)
-              Padding(
-                padding: const EdgeInsets.all(32),
-                child: Text(
-                  m.settings.searchEmpty,
-                  textAlign: TextAlign.center,
-                  style: theme.textTheme.bodyMedium?.copyWith(
-                    color: theme.colorScheme.onSurfaceVariant,
+      child: ReadableWidth(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.only(top: 4, bottom: 24),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (!_anyFound)
+                Padding(
+                  padding: const EdgeInsets.all(32),
+                  child: Text(
+                    m.settings.searchEmpty,
+                    textAlign: TextAlign.center,
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      color: theme.colorScheme.onSurfaceVariant,
+                    ),
                   ),
                 ),
-              ),
-            if (widget.pageTiles.isNotEmpty)
-              SettingsList(
-                scrolls: false,
-                children: [SettingsGroup(children: widget.pageTiles)],
-              ),
-            for (final page in widget.pages)
-              SettingsSearchScope(
-                query: widget.query,
-                path: page.path,
-                onOpen: page.open,
-                onFound: () => _foundThisFrame = true,
-                child: Builder(builder: page.build),
-              ),
-          ],
+              if (widget.pageTiles.isNotEmpty)
+                SettingsList(
+                  scrolls: false,
+                  children: [SettingsGroup(children: widget.pageTiles)],
+                ),
+              for (final page in widget.pages)
+                SettingsSearchScope(
+                  query: widget.query,
+                  path: page.path,
+                  onOpen: page.open,
+                  onFound: () => _foundThisFrame = true,
+                  child: Builder(builder: page.build),
+                ),
+            ],
+          ),
         ),
       ),
     );

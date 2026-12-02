@@ -12,6 +12,7 @@ import 'package:pantry_core/utils/color.dart';
 import 'package:pantry/utils/form_factor.dart';
 import 'package:pantry_core/utils/store_icons.dart';
 import 'package:pantry/widgets/sync_status.dart';
+import 'package:pantry/widgets/readable_width.dart';
 
 /// Arrange one store's categories into the order its aisles are walked.
 ///
@@ -205,43 +206,55 @@ class _StoreCategoryOrderViewState extends State<StoreCategoryOrderView> {
       ),
       // The picker reads its selection once, at build, so nothing is drawn
       // until the stores have landed and one of them is picked.
-      body: _stores.isEmpty
-          ? _isLoading
-                ? const Center(child: CircularProgressIndicator())
-                : _error != null
-                ? _buildMessage(theme, _error!, onRetry: _load)
-                : _buildMessage(theme, m.categories.storeOrder.noStores)
-          : Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Padding(
-                  padding: const EdgeInsetsDirectional.fromSTEB(16, 16, 16, 8),
-                  child: Text(
-                    m.categories.storeOrder.hint,
-                    style: theme.textTheme.bodySmall?.copyWith(
-                      color: theme.colorScheme.onSurfaceVariant,
+      body: ReadableWidth(
+        child: _stores.isEmpty
+            ? _isLoading
+                  ? const Center(child: CircularProgressIndicator())
+                  : _error != null
+                  ? _buildMessage(theme, _error!, onRetry: _load)
+                  : _buildMessage(theme, m.categories.storeOrder.noStores)
+            : Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Padding(
+                    padding: const EdgeInsetsDirectional.fromSTEB(
+                      16,
+                      16,
+                      16,
+                      8,
                     ),
-                  ),
-                ),
-                Padding(
-                  padding: const EdgeInsetsDirectional.fromSTEB(16, 0, 16, 8),
-                  child: _buildStorePicker(theme),
-                ),
-                if (_arrangedIds.isNotEmpty)
-                  Align(
-                    alignment: AlignmentDirectional.centerStart,
-                    child: Padding(
-                      padding: const EdgeInsetsDirectional.fromSTEB(8, 0, 8, 0),
-                      child: TextButton.icon(
-                        icon: const Icon(Icons.restore, size: 20),
-                        label: Text(m.categories.storeOrder.useSharedOrder),
-                        onPressed: _useSharedOrder,
+                    child: Text(
+                      m.categories.storeOrder.hint,
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: theme.colorScheme.onSurfaceVariant,
                       ),
                     ),
                   ),
-                Expanded(child: _buildBody(theme)),
-              ],
-            ),
+                  Padding(
+                    padding: const EdgeInsetsDirectional.fromSTEB(16, 0, 16, 8),
+                    child: _buildStorePicker(theme),
+                  ),
+                  if (_arrangedIds.isNotEmpty)
+                    Align(
+                      alignment: AlignmentDirectional.centerStart,
+                      child: Padding(
+                        padding: const EdgeInsetsDirectional.fromSTEB(
+                          8,
+                          0,
+                          8,
+                          0,
+                        ),
+                        child: TextButton.icon(
+                          icon: const Icon(Icons.restore, size: 20),
+                          label: Text(m.categories.storeOrder.useSharedOrder),
+                          onPressed: _useSharedOrder,
+                        ),
+                      ),
+                    ),
+                  Expanded(child: _buildBody(theme)),
+                ],
+              ),
+      ),
     );
   }
 

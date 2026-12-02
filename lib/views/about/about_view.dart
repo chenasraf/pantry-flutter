@@ -6,6 +6,7 @@ import 'package:url_launcher/url_launcher.dart';
 import 'package:pantry_core/i18n.dart';
 import 'package:pantry_core/services/server_version_service.dart';
 import 'package:pantry_core/utils/platform_info.dart';
+import 'package:pantry/widgets/readable_width.dart';
 
 class AboutView extends StatefulWidget {
   const AboutView({super.key});
@@ -52,73 +53,80 @@ class _AboutViewState extends State<AboutView> {
               label: Text(a.buyMeACoffee),
             )
           : null,
-      body: ListView(
-        padding: const EdgeInsetsDirectional.fromSTEB(24, 24, 24, 96),
-        children: [
-          Center(
-            child: Column(
-              children: [
-                SvgPicture.asset('assets/logo_icon.svg', width: 96, height: 96),
-                const SizedBox(height: 16),
-                Text(
-                  m.common.appTitle,
-                  style: theme.textTheme.headlineMedium?.copyWith(
-                    fontWeight: FontWeight.bold,
+      body: ReadableWidth(
+        child: ListView(
+          padding: const EdgeInsetsDirectional.fromSTEB(24, 24, 24, 96),
+          children: [
+            Center(
+              child: Column(
+                children: [
+                  SvgPicture.asset(
+                    'assets/logo_icon.svg',
+                    width: 96,
+                    height: 96,
                   ),
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  _version,
-                  style: theme.textTheme.bodyMedium?.copyWith(
-                    color: theme.colorScheme.onSurfaceVariant,
+                  const SizedBox(height: 16),
+                  Text(
+                    m.common.appTitle,
+                    style: theme.textTheme.headlineMedium?.copyWith(
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
-                ),
-              ],
+                  const SizedBox(height: 4),
+                  Text(
+                    _version,
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      color: theme.colorScheme.onSurfaceVariant,
+                    ),
+                  ),
+                ],
+              ),
             ),
-          ),
-          const SizedBox(height: 32),
-          _AboutTile(
-            icon: Icons.dns_outlined,
-            label: a.serverVersion,
-            value: serverVersion?.toString() ?? a.versionUnknown,
-          ),
-          _AboutTile(
-            icon: Icons.extension_outlined,
-            label: a.pantryServerVersion,
-            value: pantryServerVersion?.toString() ?? a.versionUnknown,
-          ),
-          _AboutTile(
-            icon: Icons.person_outlined,
-            label: a.developer,
-            value: 'Chen Asraf',
-          ),
-          _AboutTile(
-            icon: Icons.menu_book_outlined,
-            label: a.documentation,
-            onTap: () => _launch('https://pantry.casraf.dev/docs'),
-          ),
-          _AboutTile(
-            icon: Icons.code,
-            label: a.repository,
-            onTap: () => _launch('https://github.com/chenasraf/pantry-flutter'),
-          ),
-          _AboutTile(
-            icon: Icons.bug_report_outlined,
-            label: a.feedback,
-            onTap: () =>
-                _launch('https://github.com/chenasraf/pantry-flutter/issues'),
-          ),
-          _AboutTile(
-            icon: Icons.cloud_outlined,
-            label: a.nextcloudApp,
-            onTap: () => _launch('https://apps.nextcloud.com/apps/pantry'),
-          ),
-          _AboutTile(
-            icon: Icons.privacy_tip_outlined,
-            label: a.privacyPolicy,
-            onTap: () => _launch('https://pantry.casraf.dev/privacy'),
-          ),
-        ],
+            const SizedBox(height: 32),
+            _AboutTile(
+              icon: Icons.dns_outlined,
+              label: a.serverVersion,
+              value: serverVersion?.toString() ?? a.versionUnknown,
+            ),
+            _AboutTile(
+              icon: Icons.extension_outlined,
+              label: a.pantryServerVersion,
+              value: pantryServerVersion?.toString() ?? a.versionUnknown,
+            ),
+            _AboutTile(
+              icon: Icons.person_outlined,
+              label: a.developer,
+              value: 'Chen Asraf',
+            ),
+            _AboutTile(
+              icon: Icons.menu_book_outlined,
+              label: a.documentation,
+              onTap: () => _launch('https://pantry.casraf.dev/docs'),
+            ),
+            _AboutTile(
+              icon: Icons.code,
+              label: a.repository,
+              onTap: () =>
+                  _launch('https://github.com/chenasraf/pantry-flutter'),
+            ),
+            _AboutTile(
+              icon: Icons.bug_report_outlined,
+              label: a.feedback,
+              onTap: () =>
+                  _launch('https://github.com/chenasraf/pantry-flutter/issues'),
+            ),
+            _AboutTile(
+              icon: Icons.cloud_outlined,
+              label: a.nextcloudApp,
+              onTap: () => _launch('https://apps.nextcloud.com/apps/pantry'),
+            ),
+            _AboutTile(
+              icon: Icons.privacy_tip_outlined,
+              label: a.privacyPolicy,
+              onTap: () => _launch('https://pantry.casraf.dev/privacy'),
+            ),
+          ],
+        ),
       ),
     );
   }

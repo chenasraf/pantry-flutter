@@ -5,6 +5,7 @@ import 'package:pantry_core/utils/search_match.dart';
 import 'package:pantry_core/utils/text_direction.dart';
 
 import 'search_highlight.dart';
+import 'readable_width.dart';
 
 /// The search field the screens outside lists share: the same look as list
 /// search, without its operators and options. It reports the parsed
@@ -99,19 +100,9 @@ class SearchableBody extends StatelessWidget {
     this.trailing,
   });
 
-  /// How wide the field and the list under it grow: a wide window centres
-  /// them rather than stretching rows the length of the screen.
-  static const double maxWidth = 720;
-
   @override
   Widget build(BuildContext context) {
-    return Align(
-      alignment: Alignment.topCenter,
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: maxWidth),
-        child: _body(),
-      ),
-    );
+    return ReadableWidth(child: _body());
   }
 
   Widget _body() {

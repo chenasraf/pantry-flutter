@@ -29,6 +29,7 @@ import 'package:pantry/widgets/member_avatar.dart';
 import 'package:pantry/widgets/search_field.dart';
 import 'package:pantry/widgets/search_highlight.dart';
 import 'package:pantry/widgets/selection_bar.dart';
+import 'package:pantry/widgets/readable_width.dart';
 
 /// List of closed trips. A Mine/House scope toggle selects which trips are
 /// shown; tapping a row opens its per-store summary, which the shopper who
@@ -426,33 +427,38 @@ class _ShoppingHistoryViewState extends State<ShoppingHistoryView> {
         bottomNavigationBar: _selecting && selectionActionsAtBottom(context)
             ? SelectionBar(actions: _selectionActions())
             : null,
-        body: Column(
-          children: [
-            Padding(
-              padding: const EdgeInsets.all(12),
-              child: SegmentedButton<ShoppingHistoryScope>(
-                segments: [
-                  ButtonSegment(
-                    value: ShoppingHistoryScope.mine,
-                    label: Text(m.shopping.scopeMine),
-                  ),
-                  ButtonSegment(
-                    value: ShoppingHistoryScope.house,
-                    label: Text(m.shopping.scopeHouse),
-                  ),
-                ],
-                selected: {_scope},
-                onSelectionChanged: (s) => _setScope(s.first),
+        body: ReadableWidth(
+          child: Column(
+            children: [
+              Padding(
+                padding: const EdgeInsets.all(12),
+                child: SegmentedButton<ShoppingHistoryScope>(
+                  segments: [
+                    ButtonSegment(
+                      value: ShoppingHistoryScope.mine,
+                      label: Text(m.shopping.scopeMine),
+                    ),
+                    ButtonSegment(
+                      value: ShoppingHistoryScope.house,
+                      label: Text(m.shopping.scopeHouse),
+                    ),
+                  ],
+                  selected: {_scope},
+                  onSelectionChanged: (s) => _setScope(s.first),
+                ),
               ),
-            ),
-            Padding(
-              padding: const EdgeInsetsDirectional.fromSTEB(12, 0, 12, 4),
-              child: SearchField(onChanged: _setSearch),
-            ),
-            Expanded(
-              child: SearchHighlightScope(query: _search, child: _buildBody()),
-            ),
-          ],
+              Padding(
+                padding: const EdgeInsetsDirectional.fromSTEB(12, 0, 12, 4),
+                child: SearchField(onChanged: _setSearch),
+              ),
+              Expanded(
+                child: SearchHighlightScope(
+                  query: _search,
+                  child: _buildBody(),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );

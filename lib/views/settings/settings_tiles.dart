@@ -7,6 +7,7 @@ import 'package:pantry_core/utils/search_match.dart';
 import 'package:pantry/theme/app_theme.dart';
 import 'package:pantry/utils/form_factor.dart';
 import 'package:pantry/widgets/search_highlight.dart';
+import 'package:pantry/widgets/readable_width.dart';
 
 /// How far a [SettingsGroup]'s card sits in from the screen's edges.
 const double _groupInset = 12;
@@ -101,9 +102,11 @@ class SettingsList extends StatelessWidget {
         minLeadingWidth: 28,
       ),
       child: scrolls && SettingsSearchScope.maybeOf(context) == null
-          ? ListView(
-              padding: const EdgeInsets.only(top: 4, bottom: 24),
-              children: children,
+          ? ReadableWidth(
+              child: ListView(
+                padding: const EdgeInsets.only(top: 4, bottom: 24),
+                children: children,
+              ),
             )
           : Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,

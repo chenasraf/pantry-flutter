@@ -5,6 +5,7 @@ import 'package:pantry_core/models/shopping_reminder.dart';
 import 'package:pantry_core/services/shopping_service.dart';
 import 'package:pantry_core/utils/text_direction.dart';
 import 'package:pantry/utils/app_toast.dart';
+import 'package:pantry/widgets/readable_width.dart';
 
 /// Full-screen manager for a house's shopping reminders. Three fixed-order
 /// groups by moment (start / between shops / end); each reminder row can be
@@ -191,32 +192,34 @@ class _ShoppingRemindersViewState extends State<ShoppingRemindersView> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: Text(m.shopping.remindersTitle)),
-      body: _loading && _reminders.isEmpty
-          ? const Center(child: CircularProgressIndicator())
-          : _error != null && _reminders.isEmpty
-          ? _ErrorRetry(message: _error!, onRetry: _load)
-          : ListView(
-              padding: const EdgeInsets.symmetric(vertical: 8),
-              children: [
-                for (final moment in ShoppingReminderMoment.values)
-                  _MomentGroup(
-                    label: _momentLabel(moment),
-                    reminders: _group(moment),
-                    controllerFor: _controllerFor,
-                    momentLabelFor: _momentLabel,
-                    onReorder: (o, n) => _reorderWithin(moment, o, n),
-                    onToggle: (r, v) => _persistUpdate(r, enabled: v),
-                    onEditText: (r, t) {
-                      if (t.trim().isNotEmpty && t.trim() != r.text) {
-                        _persistUpdate(r, text: t.trim());
-                      }
-                    },
-                    onChangeMoment: (r, mm) => _persistUpdate(r, showOn: mm),
-                    onDelete: _delete,
-                    onAdd: (t) => _add(t, moment),
-                  ),
-              ],
-            ),
+      body: ReadableWidth(
+        child: _loading && _reminders.isEmpty
+            ? const Center(child: CircularProgressIndicator())
+            : _error != null && _reminders.isEmpty
+            ? _ErrorRetry(message: _error!, onRetry: _load)
+            : ListView(
+                padding: const EdgeInsets.symmetric(vertical: 8),
+                children: [
+                  for (final moment in ShoppingReminderMoment.values)
+                    _MomentGroup(
+                      label: _momentLabel(moment),
+                      reminders: _group(moment),
+                      controllerFor: _controllerFor,
+                      momentLabelFor: _momentLabel,
+                      onReorder: (o, n) => _reorderWithin(moment, o, n),
+                      onToggle: (r, v) => _persistUpdate(r, enabled: v),
+                      onEditText: (r, t) {
+                        if (t.trim().isNotEmpty && t.trim() != r.text) {
+                          _persistUpdate(r, text: t.trim());
+                        }
+                      },
+                      onChangeMoment: (r, mm) => _persistUpdate(r, showOn: mm),
+                      onDelete: _delete,
+                      onAdd: (t) => _add(t, moment),
+                    ),
+                ],
+              ),
+      ),
     );
   }
 }
