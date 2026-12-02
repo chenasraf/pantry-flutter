@@ -26,8 +26,10 @@ android {
         isCoreLibraryDesugaringEnabled = true
     }
 
-    kotlinOptions {
-        jvmTarget = JavaVersion.VERSION_17.toString()
+    // The wear flavor sets its swipe-to-dismiss through resValue, which AGP 9
+    // leaves off unless asked.
+    buildFeatures {
+        resValues = true
     }
 
     defaultConfig {
@@ -173,6 +175,12 @@ androidComponents {
 // https://issuetracker.google.com/issues/231837768.
 tasks.withType<com.android.build.gradle.internal.tasks.CompileArtProfileTask>().configureEach {
     enabled = false
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
+    }
 }
 
 flutter {
