@@ -15,6 +15,7 @@ import 'package:pantry/utils/form_factor.dart';
 import 'package:pantry/widgets/create_label_dialog.dart';
 import 'package:pantry/widgets/search_field.dart';
 import 'package:pantry/widgets/search_highlight.dart';
+import 'package:pantry/widgets/sort_picker.dart';
 
 class LabelsView extends StatefulWidget {
   final int houseId;
@@ -310,29 +311,12 @@ class _LabelsViewState extends State<LabelsView> {
       appBar: AppBar(
         title: Text(m.labels.manageTitle),
         actions: [
-          PopupMenuButton<String>(
-            icon: const Icon(Icons.sort),
-            tooltip: '',
-            onSelected: _setSort,
-            itemBuilder: (context) => [
-              for (final key in _sortKeys)
-                PopupMenuItem<String>(
-                  value: key,
-                  child: Row(
-                    children: [
-                      Icon(
-                        key == _sort
-                            ? Icons.radio_button_checked
-                            : Icons.radio_button_unchecked,
-                        size: 20,
-                        color: key == _sort ? theme.colorScheme.primary : null,
-                      ),
-                      const SizedBox(width: 12),
-                      Text(_sortLabel(key)),
-                    ],
-                  ),
-                ),
+          SortButton(
+            options: [
+              for (final key in _sortKeys) (key: key, label: _sortLabel(key)),
             ],
+            selected: _sort,
+            onSorted: _setSort,
           ),
           if (usesPointer(context))
             IconButton(

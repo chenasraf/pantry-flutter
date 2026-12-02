@@ -440,13 +440,12 @@ extension ChecklistsBodyDialogs on ChecklistsBodyController {
     }
   }
 
-  /// Presents the sort choices in a dialog — the mobile overflow menu is too
-  /// long to inline all of them, so it shows a single "Sort: current" row
-  /// that opens this dialog. Applies the choice immediately on selection.
+  /// Opens the sort picker from the button at [context]. In the All lists
+  /// view "custom" is left out: each list has its own custom order, and there
+  /// is none across lists.
   Future<void> showSortDialog(BuildContext context) async {
-    final picked = await showOverflowSortDialog(
+    final picked = await showSortPicker(
       context,
-      title: m.checklists.sortTooltip,
       options: checklistSortOptions(showCustom: !domain.isMetaMode),
       selected: domain.effectiveSortBy,
     );

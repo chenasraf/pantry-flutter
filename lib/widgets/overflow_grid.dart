@@ -369,7 +369,7 @@ Future<String?> showOverflowGridPopover(
   required List<OverflowGroup> Function() groups,
   required ValueChanged<String> onToggle,
   Listenable? listenable,
-}) => _showPopover(
+}) => showAnchoredPopover(
   anchorContext,
   // Three tiles a row with room for a two-word label on each.
   width: 460,
@@ -394,7 +394,7 @@ Future<String?> showOverflowListPopover(
   required List<OverflowEntry> Function() entries,
   ValueChanged<String>? onToggle,
   Listenable? listenable,
-}) => _showPopover(
+}) => showAnchoredPopover(
   anchorContext,
   width: 280,
   builder: (routeContext) => _OverflowListPanel(
@@ -456,7 +456,10 @@ class _OverflowListPanel extends StatelessWidget {
   }
 }
 
-Future<String?> _showPopover(
+/// Shows what [builder] makes in a popover hanging under the widget that owns
+/// [anchorContext], aligned to its end edge, resolving to what the popover is
+/// closed with.
+Future<T?> showAnchoredPopover<T>(
   BuildContext anchorContext, {
   required double width,
   required WidgetBuilder builder,
@@ -470,7 +473,7 @@ Future<String?> _showPopover(
     box.localToGlobal(box.size.bottomRight(Offset.zero), ancestor: overlayBox),
   );
   return navigator.push(
-    _PopoverRoute<String>(
+    _PopoverRoute<T>(
       anchor: anchor,
       textDirection: Directionality.of(anchorContext),
       barrierLabel: MaterialLocalizations.of(

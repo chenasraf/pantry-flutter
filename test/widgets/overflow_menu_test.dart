@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pantry/widgets/overflow_menu.dart';
-import 'package:pantry_core/utils/note_sort.dart';
-import 'package:pantry_core/utils/photo_sort.dart';
 
 import '../helpers/test_app.dart';
 
@@ -60,38 +58,6 @@ void main() {
 
     expect(entries.length, 3);
     expect(entries[1], isA<OverflowDivider>());
-  });
-
-  testWidgets('sort dialog lists the photo sort options and returns the pick', (
-    tester,
-  ) async {
-    String? picked;
-    await tester.pumpWidget(
-      wrapForTest(
-        opener((context) async {
-          picked = await showOverflowSortDialog(
-            context,
-            title: 'Sort',
-            options: photoSortOptions(),
-            selected: 'custom',
-          );
-        }),
-      ),
-    );
-
-    await tester.tap(find.text('open'));
-    await tester.pumpAndSettle();
-
-    expect(find.text('Newest first'), findsOneWidget);
-    expect(find.text('Oldest first'), findsOneWidget);
-    expect(find.text('Caption A–Z'), findsOneWidget);
-    expect(find.text('Caption Z–A'), findsOneWidget);
-    expect(find.text('Custom'), findsOneWidget);
-
-    await tester.tap(find.text('Newest first'));
-    await tester.pumpAndSettle();
-
-    expect(picked, 'newest');
   });
 
   group('flattenOverflowGroups', () {
@@ -201,31 +167,5 @@ void main() {
           .selected,
       isTrue,
     );
-  });
-
-  testWidgets('sort dialog lists the note sort options', (tester) async {
-    String? picked;
-    await tester.pumpWidget(
-      wrapForTest(
-        opener((context) async {
-          picked = await showOverflowSortDialog(
-            context,
-            title: 'Sort',
-            options: noteSortOptions(),
-            selected: 'newest',
-          );
-        }),
-      ),
-    );
-
-    await tester.tap(find.text('open'));
-    await tester.pumpAndSettle();
-
-    expect(find.text('Title A–Z'), findsOneWidget);
-
-    await tester.tap(find.text('Title Z–A'));
-    await tester.pumpAndSettle();
-
-    expect(picked, 'title_desc');
   });
 }

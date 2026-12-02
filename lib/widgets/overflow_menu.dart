@@ -408,41 +408,14 @@ class OverflowSheetRow extends StatelessWidget {
   }
 }
 
-/// Presents the sort choices in a dialog — an overflow carrying all of them
-/// inline gets long, so it shows a single "Sort: current" row that opens this.
-/// Resolves to the chosen key, or null if the user dismissed it.
-Future<String?> showOverflowSortDialog(
-  BuildContext context, {
-  required String title,
-  required List<({String key, String label})> options,
-  required String selected,
-}) {
-  return showDialog<String>(
-    context: context,
-    builder: (ctx) => SimpleDialog(
-      title: Text(title),
-      children: [
-        for (final o in options)
-          SimpleDialogOption(
-            onPressed: () => Navigator.pop(ctx, o.key),
-            child: Row(
-              children: [
-                OverflowRadioIndicator(selected: selected == o.key),
-                const SizedBox(width: 14),
-                Expanded(child: Text(o.label)),
-              ],
-            ),
-          ),
-      ],
-    ),
-  );
-}
-
 /// AppBar overflow button: an anchored popup menu where the window is wide
 /// enough for one, a bottom sheet where it is narrow.
 class OverflowButton extends StatelessWidget {
   final List<OverflowEntry> entries;
-  final ValueChanged<String> onSelected;
+
+  /// Runs the picked row, given the button's context for anything that opens
+  /// from the button in turn, such as the sort picker.
+  final void Function(String value, BuildContext anchorContext) onSelected;
 
   const OverflowButton({
     super.key,
@@ -463,7 +436,9 @@ class OverflowButton extends StatelessWidget {
               anchorContext,
               entries: () => entries,
             );
-            if (selected != null) onSelected(selected);
+            if (selected != null && anchorContext.mounted) {
+              onSelected(selected, anchorContext);
+            }
           },
         ),
       );
@@ -473,7 +448,7 @@ class OverflowButton extends StatelessWidget {
       tooltip: m.common.more,
       onPressed: () async {
         final selected = await showOverflowMenuSheet(context, entries);
-        if (selected != null) onSelected(selected);
+        if (selected != null && context.mounted) onSelected(selected, context);
       },
     );
   }

@@ -11,6 +11,7 @@ import 'package:pantry/theme/app_theme.dart';
 import 'package:pantry/utils/app_toast.dart';
 import 'package:pantry/views/checklists/checklists_controller.dart';
 import 'package:pantry/widgets/context_menu.dart';
+import 'package:pantry/widgets/sort_picker.dart';
 
 import 'apply_template_view.dart';
 import 'switcher_widgets.dart';
@@ -626,32 +627,13 @@ class _SortMenuButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
     const keys = ['custom', 'name_asc', 'name_desc', 'newest', 'oldest'];
-    return PopupMenuButton<String>(
-      tooltip: m.checklists.sortTooltip,
-      icon: Icon(Icons.sort, size: 20, color: cs.onSurfaceVariant),
-      padding: EdgeInsets.zero,
-      onSelected: controller.setListSort,
-      itemBuilder: (_) => [
-        for (final k in keys)
-          PopupMenuItem<String>(
-            value: k,
-            child: Row(
-              children: [
-                Icon(
-                  k == controller.listSort
-                      ? Icons.radio_button_checked
-                      : Icons.radio_button_unchecked,
-                  size: 18,
-                  color: k == controller.listSort ? cs.primary : null,
-                ),
-                const SizedBox(width: 10),
-                Text(_label(k)),
-              ],
-            ),
-          ),
-      ],
+    return SortButton(
+      options: [for (final k in keys) (key: k, label: _label(k))],
+      selected: controller.listSort,
+      onSorted: controller.setListSort,
+      color: Theme.of(context).colorScheme.onSurfaceVariant,
+      size: 20,
     );
   }
 }

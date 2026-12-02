@@ -20,6 +20,7 @@ import 'package:pantry/views/categories/store_category_order_view.dart';
 import 'package:pantry/widgets/search_field.dart';
 import 'package:pantry/widgets/search_highlight.dart';
 import 'package:pantry/widgets/sync_status.dart';
+import 'package:pantry/widgets/sort_picker.dart';
 
 class CategoriesView extends StatefulWidget {
   final int houseId;
@@ -381,29 +382,12 @@ class _CategoriesViewState extends State<CategoriesView> {
         title: Text(m.categories.manageTitle),
         actions: [
           const SyncActivityIndicator(),
-          PopupMenuButton<String>(
-            icon: const Icon(Icons.sort),
-            tooltip: '',
-            onSelected: _setSort,
-            itemBuilder: (context) => [
-              for (final key in _sortKeys)
-                PopupMenuItem<String>(
-                  value: key,
-                  child: Row(
-                    children: [
-                      Icon(
-                        key == _sort
-                            ? Icons.radio_button_checked
-                            : Icons.radio_button_unchecked,
-                        size: 20,
-                        color: key == _sort ? theme.colorScheme.primary : null,
-                      ),
-                      const SizedBox(width: 12),
-                      Text(_sortLabel(key)),
-                    ],
-                  ),
-                ),
+          SortButton(
+            options: [
+              for (final key in _sortKeys) (key: key, label: _sortLabel(key)),
             ],
+            selected: _sort,
+            onSorted: _setSort,
           ),
           if (ServerFeature.storeCategoryOrder)
             IconButton(

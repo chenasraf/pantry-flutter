@@ -56,6 +56,7 @@ import 'item_defaults_view.dart';
 import 'inventory_settings_view.dart';
 import 'package:pantry/widgets/overflow_grid.dart';
 import 'package:pantry/widgets/overflow_menu.dart';
+import 'package:pantry/widgets/sort_picker.dart';
 import 'package:pantry/widgets/selection_bar.dart';
 import 'package:pantry/views/home/home_app_bar_spec.dart';
 import 'package:pantry/views/home/nav_slots.dart';

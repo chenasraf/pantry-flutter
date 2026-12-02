@@ -14,6 +14,7 @@ import 'package:pantry_core/utils/note_sort.dart';
 import 'package:pantry/widgets/note_selection_actions.dart';
 import 'package:pantry/widgets/note_tile.dart';
 import 'package:pantry/widgets/overflow_menu.dart';
+import 'package:pantry/widgets/sort_picker.dart';
 import 'package:pantry/widgets/search_field.dart';
 import 'package:pantry/widgets/search_highlight.dart';
 import 'package:pantry/views/home/home_app_bar_spec.dart';
@@ -215,7 +216,8 @@ class _NotesWallBody extends StatelessWidget {
       actions: [
         OverflowButton(
           entries: _overflowEntries(context, controller),
-          onSelected: (value) => _onOverflow(context, controller, value),
+          onSelected: (value, anchor) =>
+              _onOverflow(context, controller, value, anchor),
         ),
       ],
     );
@@ -271,6 +273,7 @@ class _NotesWallBody extends StatelessWidget {
     BuildContext context,
     NotesController controller,
     String value,
+    BuildContext anchor,
   ) async {
     if (value.startsWith('add:')) {
       final adds = _addActions(context, controller);
@@ -282,9 +285,8 @@ class _NotesWallBody extends StatelessWidget {
       case 'select':
         controller.toggleSelectMode();
       case 'sort':
-        final picked = await showOverflowSortDialog(
-          context,
-          title: m.common.sort,
+        final picked = await showSortPicker(
+          anchor,
           options: noteSortOptions(),
           selected: controller.sortBy,
         );

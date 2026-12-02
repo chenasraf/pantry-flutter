@@ -26,6 +26,7 @@ import 'package:pantry/widgets/photo_tile.dart';
 import 'package:pantry/widgets/search_field.dart';
 import 'package:pantry/widgets/search_highlight.dart';
 import 'package:pantry/widgets/overflow_menu.dart';
+import 'package:pantry/widgets/sort_picker.dart';
 import 'package:pantry/widgets/upload_tile.dart';
 import 'package:provider/provider.dart';
 import 'package:pantry/views/settings/interface_settings_view.dart';
@@ -227,7 +228,8 @@ class _PhotoBoardBody extends StatelessWidget {
       actions: [
         OverflowButton(
           entries: _overflowEntries(controller),
-          onSelected: (value) => _onOverflow(context, controller, value),
+          onSelected: (value, anchor) =>
+              _onOverflow(context, controller, value, anchor),
         ),
       ],
     );
@@ -287,6 +289,7 @@ class _PhotoBoardBody extends StatelessWidget {
     BuildContext context,
     PhotoBoardController controller,
     String value,
+    BuildContext anchor,
   ) async {
     if (value.startsWith('add:')) {
       final adds = controller.addActions;
@@ -298,9 +301,8 @@ class _PhotoBoardBody extends StatelessWidget {
       case 'select':
         controller.toggleSelectMode();
       case 'sort':
-        final picked = await showOverflowSortDialog(
-          context,
-          title: m.common.sort,
+        final picked = await showSortPicker(
+          anchor,
           options: photoSortOptions(),
           selected: controller.sortBy,
         );

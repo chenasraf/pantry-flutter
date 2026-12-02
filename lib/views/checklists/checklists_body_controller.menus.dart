@@ -285,8 +285,8 @@ extension ChecklistsBodyMenus on ChecklistsBodyController {
           ),
       ]);
     }
-    // Sort choices collapse to one "Sort: current" row that opens a dialog;
-    // inlined, they would make the list menu much longer.
+    // Sort choices collapse to one "Sort: current" row that opens the sort
+    // picker; inlined, they would make the list menu much longer.
     return flattenOverflowGroups([
       for (final g in overflowGroups(inlineSort: false))
         if (!promoted.contains(g.id)) g,
