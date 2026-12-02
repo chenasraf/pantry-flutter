@@ -540,7 +540,7 @@ categories:
     nameZA: "Name Z–A"
     custom: Custom
   storeOrder:
-    title: Per-store order
+    title: Aisle order
     hint: "Arrange the categories in the order you walk this store. Shopping mode follows this order while you're there."
     store: Store
     noStores: "No stores yet. Add a store to give it an order of its own."
@@ -627,6 +627,8 @@ stores:
   location: Location
   locationHint: "e.g. 12 Main Street"
   openingHours: Opening hours
+  aisleOrder: "Aisle order"
+  aisleOrderBody: "The order you walk this store's aisles in"
   addOpeningHours: Add opening hours
   openingHoursStart: Start
   openingHoursEnd: End
@@ -1606,6 +1608,7 @@ shopping:
   loadItemsFailed: Failed to load items.
   tripEndedByHousemate: This shopping trip has ended.
   cancelTrip: Cancel trip
+  reorderAisles: "Reorder aisles"
   cancelTripTitle: Cancel this trip?
   cancelTripBody: The trip ends for everyone on it. Nothing checked off on this trip is checked off on your lists, and no stock is changed.
   keepShopping: Keep shopping

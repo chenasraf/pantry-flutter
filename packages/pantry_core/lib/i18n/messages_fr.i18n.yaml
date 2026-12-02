@@ -540,7 +540,7 @@ categories:
     nameZA: "Nom Z–A"
     custom: "Personnalisé"
   storeOrder:
-    title: "Ordre par magasin"
+    title: "Ordre des rayons"
     hint: "Classez les catégories dans l'ordre où vous parcourez ce magasin. Le mode courses suit cet ordre pendant que vous y êtes."
     store: Magasin
     noStores: "Aucun magasin pour le moment. Ajoutez-en un pour lui donner son propre ordre."
@@ -627,6 +627,8 @@ stores:
   location: Emplacement
   locationHint: "p. ex. 12 rue Principale"
   openingHours: Horaires d'ouverture
+  aisleOrder: "Ordre des rayons"
+  aisleOrderBody: "L'ordre dans lequel vous parcourez les rayons de ce magasin"
   addOpeningHours: Ajouter des horaires
   openingHoursStart: Début
   openingHoursEnd: Fin
@@ -1601,6 +1603,7 @@ shopping:
   loadItemsFailed: Impossible de charger les articles.
   tripEndedByHousemate: Ces courses sont terminées.
   cancelTrip: Annuler les courses
+  reorderAisles: "Réordonner les rayons"
   cancelTripTitle: Annuler ces courses ?
   cancelTripBody: Les courses prennent fin pour tous ceux qui y participent. Rien de ce qui a été coché pendant ces courses n'est coché sur vos listes, et aucun stock n'est modifié.
   keepShopping: Continuer les courses

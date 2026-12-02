@@ -16,7 +16,6 @@ import 'package:pantry/utils/item_modal_route.dart';
 import 'package:pantry_core/utils/search_match.dart';
 import 'package:pantry/utils/form_factor.dart';
 import 'package:pantry/views/categories/category_form_view.dart';
-import 'package:pantry/views/categories/store_category_order_view.dart';
 import 'package:pantry/widgets/search_field.dart';
 import 'package:pantry/widgets/search_highlight.dart';
 import 'package:pantry/widgets/sync_status.dart';
@@ -279,14 +278,6 @@ class _CategoriesViewState extends State<CategoriesView> {
     return groups;
   }
 
-  Future<void> _openStoreOrder() async {
-    await Navigator.of(context).push(
-      MaterialPageRoute(
-        builder: (_) => StoreCategoryOrderView(houseId: widget.houseId),
-      ),
-    );
-  }
-
   Future<void> _create() async {
     final created = await Navigator.of(context).push<Category>(
       itemModalRoute(
@@ -391,12 +382,6 @@ class _CategoriesViewState extends State<CategoriesView> {
             selected: _sort,
             onSorted: _setSort,
           ),
-          if (ServerFeature.storeCategoryOrder)
-            IconButton(
-              icon: const Icon(Icons.storefront),
-              tooltip: m.categories.storeOrder.title,
-              onPressed: _openStoreOrder,
-            ),
           if (usesPointer(context))
             IconButton(
               icon: const Icon(Icons.refresh),

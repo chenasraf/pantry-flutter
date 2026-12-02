@@ -22,7 +22,15 @@ import 'package:pantry/widgets/readable_width.dart';
 class StoreCategoryOrderView extends StatefulWidget {
   final int houseId;
 
-  const StoreCategoryOrderView({super.key, required this.houseId});
+  /// The store to start on, such as the one it was opened from. The first
+  /// store when null.
+  final int? storeId;
+
+  const StoreCategoryOrderView({
+    super.key,
+    required this.houseId,
+    this.storeId,
+  });
 
   @override
   State<StoreCategoryOrderView> createState() => _StoreCategoryOrderViewState();
@@ -32,7 +40,7 @@ class _StoreCategoryOrderViewState extends State<StoreCategoryOrderView> {
   List<Store> _stores = [];
   List<Category> _categories = [];
 
-  int? _storeId;
+  late int? _storeId = widget.storeId;
 
   /// The categories in the order the picked store is walked — what the list
   /// renders and what a drop persists.

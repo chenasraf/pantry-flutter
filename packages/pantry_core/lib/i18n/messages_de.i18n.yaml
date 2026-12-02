@@ -540,7 +540,7 @@ categories:
     nameZA: "Name Z–A"
     custom: Benutzerdefiniert
   storeOrder:
-    title: Reihenfolge pro Geschäft
+    title: Gangreihenfolge
     hint: "Ordne die Kategorien so an, wie du dieses Geschäft abläufst. Der Einkaufsmodus folgt dieser Reihenfolge, solange du dort bist."
     store: "Geschäft"
     noStores: "Noch keine Geschäfte. Füge eines hinzu, um ihm eine eigene Reihenfolge zu geben."
@@ -627,6 +627,8 @@ stores:
   location: Standort
   locationHint: "z. B. Hauptstraße 12"
   openingHours: Öffnungszeiten
+  aisleOrder: "Gangreihenfolge"
+  aisleOrderBody: "Die Reihenfolge, in der du die Gänge dieses Geschäfts abläufst"
   addOpeningHours: Öffnungszeiten hinzufügen
   openingHoursStart: Von
   openingHoursEnd: Bis
@@ -1601,6 +1603,7 @@ shopping:
   loadItemsFailed: Artikel konnten nicht geladen werden.
   tripEndedByHousemate: Dieser Einkauf ist beendet.
   cancelTrip: Einkauf abbrechen
+  reorderAisles: "Gänge neu ordnen"
   cancelTripTitle: Diesen Einkauf abbrechen?
   cancelTripBody: Der Einkauf endet für alle, die dabei sind. Nichts, was bei diesem Einkauf abgehakt wurde, wird auf euren Listen abgehakt, und kein Vorrat wird geändert.
   keepShopping: Weiter einkaufen

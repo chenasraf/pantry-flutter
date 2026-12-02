@@ -540,7 +540,7 @@ categories:
     nameZA: "Nombre Z–A"
     custom: "Personalizado"
   storeOrder:
-    title: Orden por tienda
+    title: Orden de pasillos
     hint: "Ordena las categorías según recorres esta tienda. El modo compra sigue este orden mientras estás allí."
     store: Tienda
     noStores: "Aún no hay tiendas. Añade una para darle un orden propio."
@@ -627,6 +627,8 @@ stores:
   location: Ubicación
   locationHint: "p. ej. Calle Mayor 12"
   openingHours: Horario de apertura
+  aisleOrder: "Orden de pasillos"
+  aisleOrderBody: "El orden en que recorres los pasillos de esta tienda"
   addOpeningHours: Añadir horario
   openingHoursStart: Desde
   openingHoursEnd: Hasta
@@ -1601,6 +1603,7 @@ shopping:
   loadItemsFailed: No se pudieron cargar los artículos.
   tripEndedByHousemate: Esta compra ha terminado.
   cancelTrip: Cancelar compra
+  reorderAisles: "Reordenar pasillos"
   cancelTripTitle: ¿Cancelar esta compra?
   cancelTripBody: La compra termina para todos los que participan. Nada de lo marcado en esta compra se marca en tus listas, y no se cambia ningún stock.
   keepShopping: Seguir comprando

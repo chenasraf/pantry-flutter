@@ -2925,9 +2925,9 @@ class StoreOrderCategoriesMessages {
   const StoreOrderCategoriesMessages(this._parent);
 
   /// ```dart
-  /// "Per-store order"
+  /// "Aisle order"
   /// ```
-  String get title => """Per-store order""";
+  String get title => """Aisle order""";
 
   /// ```dart
   /// "Arrange the categories in the order you walk this store. Shopping mode follows this order while you're there."
@@ -3357,6 +3357,16 @@ class StoresMessages {
   /// "Opening hours"
   /// ```
   String get openingHours => """Opening hours""";
+
+  /// ```dart
+  /// "Aisle order"
+  /// ```
+  String get aisleOrder => """Aisle order""";
+
+  /// ```dart
+  /// "The order you walk this store's aisles in"
+  /// ```
+  String get aisleOrderBody => """The order you walk this store's aisles in""";
 
   /// ```dart
   /// "Add opening hours"
@@ -8387,6 +8397,11 @@ class ShoppingMessages {
   String get cancelTrip => """Cancel trip""";
 
   /// ```dart
+  /// "Reorder aisles"
+  /// ```
+  String get reorderAisles => """Reorder aisles""";
+
+  /// ```dart
   /// "Cancel this trip?"
   /// ```
   String get cancelTripTitle => """Cancel this trip?""";
@@ -10995,7 +11010,7 @@ Password: pantry-rocks""",
   """categories.sort.nameAZ""": """Name A–Z""",
   """categories.sort.nameZA""": """Name Z–A""",
   """categories.sort.custom""": """Custom""",
-  """categories.storeOrder.title""": """Per-store order""",
+  """categories.storeOrder.title""": """Aisle order""",
   """categories.storeOrder.hint""":
       """Arrange the categories in the order you walk this store. Shopping mode follows this order while you're there.""",
   """categories.storeOrder.store""": """Store""",
@@ -11080,6 +11095,8 @@ Password: pantry-rocks""",
   """stores.location""": """Location""",
   """stores.locationHint""": """e.g. 12 Main Street""",
   """stores.openingHours""": """Opening hours""",
+  """stores.aisleOrder""": """Aisle order""",
+  """stores.aisleOrderBody""": """The order you walk this store's aisles in""",
   """stores.addOpeningHours""": """Add opening hours""",
   """stores.openingHoursStart""": """Start""",
   """stores.openingHoursEnd""": """End""",
@@ -11952,6 +11969,7 @@ Password: pantry-rocks""",
   """shopping.loadItemsFailed""": """Failed to load items.""",
   """shopping.tripEndedByHousemate""": """This shopping trip has ended.""",
   """shopping.cancelTrip""": """Cancel trip""",
+  """shopping.reorderAisles""": """Reorder aisles""",
   """shopping.cancelTripTitle""": """Cancel this trip?""",
   """shopping.cancelTripBody""":
       """The trip ends for everyone on it. Nothing checked off on this trip is checked off on your lists, and no stock is changed.""",

@@ -10,6 +10,8 @@ import 'package:pantry_core/sync/sync_op.dart';
 
 import 'package:pantry/theme/app_theme.dart';
 import 'package:pantry/widgets/catalog_form.dart';
+import 'package:pantry/views/categories/store_category_order_view.dart';
+import 'package:pantry_core/services/server_version_service.dart';
 
 const storeColors = [
   '#e11d48',
@@ -259,6 +261,27 @@ class _StoreFormViewState extends State<StoreFormView> {
           onChanged: (_) => setState(() {}),
           decoration: InputDecoration(labelText: m.stores.name),
         ),
+        if (_isEditing &&
+            widget.existing!.id > 0 &&
+            ServerFeature.storeCategoryOrder)
+          Padding(
+            padding: const EdgeInsets.only(top: 8),
+            child: ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: const Icon(Icons.format_list_numbered),
+              title: Text(m.stores.aisleOrder),
+              subtitle: Text(m.stores.aisleOrderBody),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (_) => StoreCategoryOrderView(
+                    houseId: widget.houseId,
+                    storeId: widget.existing!.id,
+                  ),
+                ),
+              ),
+            ),
+          ),
         CatalogFormSection(m.stores.icon),
         CatalogIconPicker(
           icons: storeIconMap,

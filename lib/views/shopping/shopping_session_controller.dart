@@ -581,6 +581,13 @@ class ShoppingSessionController extends ChangeNotifier {
     }
   }
 
+  /// Re-reads the active store's aisle order and re-sorts the trip by it,
+  /// as after it was rearranged mid-trip.
+  Future<void> reloadStoreCategoryOrder() async {
+    await _refreshStoreCategoryOrder();
+    notifyListeners();
+  }
+
   Future<void> _refreshLiveData({required bool includeHeartbeat}) async {
     final storeOrder = _refreshStoreCategoryOrder();
     final results = await Future.wait([

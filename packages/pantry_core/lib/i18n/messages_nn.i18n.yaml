@@ -625,7 +625,7 @@ categories:
     nameZA: "Namn Z-A"
     custom: Sjølvvald
   storeOrder:
-    title: Rekkjefølgje per butikk
+    title: Rekkjefølgje på gangar
     hint: "Sorter kategoriane i den rekkjefølgja du går gjennom denne butikken.
       Handlemodus følgjer denne rekkjefølgja medan du er der."
     store: Butikk
@@ -716,6 +716,8 @@ stores:
   location: Stad
   locationHint: "t.d. Karl Johans gate 22"
   openingHours: Opningstider
+  aisleOrder: "Rekkjefølgje på gangar"
+  aisleOrderBody: "Rekkjefølgja du går gjennom gangane i denne butikken i"
   addOpeningHours: Legg til opningstider
   openingHoursStart: Start
   openingHoursEnd: Slutt
@@ -1736,6 +1738,7 @@ shopping:
   loadItemsFailed: Klarte ikkje å laste varene.
   tripEndedByHousemate: Denne handelen er avslutta.
   cancelTrip: Avbryt handelen
+  reorderAisles: "Endre rekkjefølgja på gangane"
   cancelTripTitle: Avbryte denne handelen?
   cancelTripBody: Handelen tek slutt for alle som er med. Ingenting som er kryssa av på denne handelen, blir kryssa av på listene dine, og ingen lager blir endra.
   keepShopping: Handle vidare

@@ -2967,9 +2967,9 @@ class StoreOrderCategoriesMessagesDe extends StoreOrderCategoriesMessages {
   const StoreOrderCategoriesMessagesDe(this._parent) : super(_parent);
 
   /// ```dart
-  /// "Reihenfolge pro Geschäft"
+  /// "Gangreihenfolge"
   /// ```
-  String get title => """Reihenfolge pro Geschäft""";
+  String get title => """Gangreihenfolge""";
 
   /// ```dart
   /// "Ordne die Kategorien so an, wie du dieses Geschäft abläufst. Der Einkaufsmodus folgt dieser Reihenfolge, solange du dort bist."
@@ -3402,6 +3402,17 @@ class StoresMessagesDe extends StoresMessages {
   /// "Öffnungszeiten"
   /// ```
   String get openingHours => """Öffnungszeiten""";
+
+  /// ```dart
+  /// "Gangreihenfolge"
+  /// ```
+  String get aisleOrder => """Gangreihenfolge""";
+
+  /// ```dart
+  /// "Die Reihenfolge, in der du die Gänge dieses Geschäfts abläufst"
+  /// ```
+  String get aisleOrderBody =>
+      """Die Reihenfolge, in der du die Gänge dieses Geschäfts abläufst""";
 
   /// ```dart
   /// "Öffnungszeiten hinzufügen"
@@ -8503,6 +8514,11 @@ class ShoppingMessagesDe extends ShoppingMessages {
   String get cancelTrip => """Einkauf abbrechen""";
 
   /// ```dart
+  /// "Gänge neu ordnen"
+  /// ```
+  String get reorderAisles => """Gänge neu ordnen""";
+
+  /// ```dart
   /// "Diesen Einkauf abbrechen?"
   /// ```
   String get cancelTripTitle => """Diesen Einkauf abbrechen?""";
@@ -11154,7 +11170,7 @@ Passwort: pantry-rocks""",
   """categories.sort.nameAZ""": """Name A–Z""",
   """categories.sort.nameZA""": """Name Z–A""",
   """categories.sort.custom""": """Benutzerdefiniert""",
-  """categories.storeOrder.title""": """Reihenfolge pro Geschäft""",
+  """categories.storeOrder.title""": """Gangreihenfolge""",
   """categories.storeOrder.hint""":
       """Ordne die Kategorien so an, wie du dieses Geschäft abläufst. Der Einkaufsmodus folgt dieser Reihenfolge, solange du dort bist.""",
   """categories.storeOrder.store""": """Geschäft""",
@@ -11245,6 +11261,9 @@ Passwort: pantry-rocks""",
   """stores.location""": """Standort""",
   """stores.locationHint""": """z. B. Hauptstraße 12""",
   """stores.openingHours""": """Öffnungszeiten""",
+  """stores.aisleOrder""": """Gangreihenfolge""",
+  """stores.aisleOrderBody""":
+      """Die Reihenfolge, in der du die Gänge dieses Geschäfts abläufst""",
   """stores.addOpeningHours""": """Öffnungszeiten hinzufügen""",
   """stores.openingHoursStart""": """Von""",
   """stores.openingHoursEnd""": """Bis""",
@@ -12182,6 +12201,7 @@ Passwort: pantry-rocks""",
   """shopping.loadItemsFailed""": """Artikel konnten nicht geladen werden.""",
   """shopping.tripEndedByHousemate""": """Dieser Einkauf ist beendet.""",
   """shopping.cancelTrip""": """Einkauf abbrechen""",
+  """shopping.reorderAisles""": """Gänge neu ordnen""",
   """shopping.cancelTripTitle""": """Diesen Einkauf abbrechen?""",
   """shopping.cancelTripBody""":
       """Der Einkauf endet für alle, die dabei sind. Nichts, was bei diesem Einkauf abgehakt wurde, wird auf euren Listen abgehakt, und kein Vorrat wird geändert.""",

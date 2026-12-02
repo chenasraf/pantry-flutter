@@ -2975,9 +2975,9 @@ class StoreOrderCategoriesMessagesFr extends StoreOrderCategoriesMessages {
   const StoreOrderCategoriesMessagesFr(this._parent) : super(_parent);
 
   /// ```dart
-  /// "Ordre par magasin"
+  /// "Ordre des rayons"
   /// ```
-  String get title => """Ordre par magasin""";
+  String get title => """Ordre des rayons""";
 
   /// ```dart
   /// "Classez les catégories dans l'ordre où vous parcourez ce magasin. Le mode courses suit cet ordre pendant que vous y êtes."
@@ -3409,6 +3409,17 @@ class StoresMessagesFr extends StoresMessages {
   /// "Horaires d'ouverture"
   /// ```
   String get openingHours => """Horaires d'ouverture""";
+
+  /// ```dart
+  /// "Ordre des rayons"
+  /// ```
+  String get aisleOrder => """Ordre des rayons""";
+
+  /// ```dart
+  /// "L'ordre dans lequel vous parcourez les rayons de ce magasin"
+  /// ```
+  String get aisleOrderBody =>
+      """L'ordre dans lequel vous parcourez les rayons de ce magasin""";
 
   /// ```dart
   /// "Ajouter des horaires"
@@ -8496,6 +8507,11 @@ class ShoppingMessagesFr extends ShoppingMessages {
   String get cancelTrip => """Annuler les courses""";
 
   /// ```dart
+  /// "Réordonner les rayons"
+  /// ```
+  String get reorderAisles => """Réordonner les rayons""";
+
+  /// ```dart
   /// "Annuler ces courses ?"
   /// ```
   String get cancelTripTitle => """Annuler ces courses ?""";
@@ -11155,7 +11171,7 @@ Mot de passe : pantry-rocks""",
   """categories.sort.nameAZ""": """Nom A–Z""",
   """categories.sort.nameZA""": """Nom Z–A""",
   """categories.sort.custom""": """Personnalisé""",
-  """categories.storeOrder.title""": """Ordre par magasin""",
+  """categories.storeOrder.title""": """Ordre des rayons""",
   """categories.storeOrder.hint""":
       """Classez les catégories dans l'ordre où vous parcourez ce magasin. Le mode courses suit cet ordre pendant que vous y êtes.""",
   """categories.storeOrder.store""": """Magasin""",
@@ -11245,6 +11261,9 @@ Mot de passe : pantry-rocks""",
   """stores.location""": """Emplacement""",
   """stores.locationHint""": """p. ex. 12 rue Principale""",
   """stores.openingHours""": """Horaires d'ouverture""",
+  """stores.aisleOrder""": """Ordre des rayons""",
+  """stores.aisleOrderBody""":
+      """L'ordre dans lequel vous parcourez les rayons de ce magasin""",
   """stores.addOpeningHours""": """Ajouter des horaires""",
   """stores.openingHoursStart""": """Début""",
   """stores.openingHoursEnd""": """Fin""",
@@ -12175,6 +12194,7 @@ Mot de passe : pantry-rocks""",
   """shopping.loadItemsFailed""": """Impossible de charger les articles.""",
   """shopping.tripEndedByHousemate""": """Ces courses sont terminées.""",
   """shopping.cancelTrip""": """Annuler les courses""",
+  """shopping.reorderAisles""": """Réordonner les rayons""",
   """shopping.cancelTripTitle""": """Annuler ces courses ?""",
   """shopping.cancelTripBody""":
       """Les courses prennent fin pour tous ceux qui y participent. Rien de ce qui a été coché pendant ces courses n'est coché sur vos listes, et aucun stock n'est modifié.""",

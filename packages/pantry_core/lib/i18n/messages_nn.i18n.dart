@@ -2933,9 +2933,9 @@ class StoreOrderCategoriesMessagesNn extends StoreOrderCategoriesMessages {
   const StoreOrderCategoriesMessagesNn(this._parent) : super(_parent);
 
   /// ```dart
-  /// "Rekkjefølgje per butikk"
+  /// "Rekkjefølgje på gangar"
   /// ```
-  String get title => """Rekkjefølgje per butikk""";
+  String get title => """Rekkjefølgje på gangar""";
 
   /// ```dart
   /// "Sorter kategoriane i den rekkjefølgja du går gjennom denne butikken. Handlemodus følgjer denne rekkjefølgja medan du er der."
@@ -3366,6 +3366,17 @@ class StoresMessagesNn extends StoresMessages {
   /// "Opningstider"
   /// ```
   String get openingHours => """Opningstider""";
+
+  /// ```dart
+  /// "Rekkjefølgje på gangar"
+  /// ```
+  String get aisleOrder => """Rekkjefølgje på gangar""";
+
+  /// ```dart
+  /// "Rekkjefølgja du går gjennom gangane i denne butikken i"
+  /// ```
+  String get aisleOrderBody =>
+      """Rekkjefølgja du går gjennom gangane i denne butikken i""";
 
   /// ```dart
   /// "Legg til opningstider"
@@ -8429,6 +8440,11 @@ class ShoppingMessagesNn extends ShoppingMessages {
   String get cancelTrip => """Avbryt handelen""";
 
   /// ```dart
+  /// "Endre rekkjefølgja på gangane"
+  /// ```
+  String get reorderAisles => """Endre rekkjefølgja på gangane""";
+
+  /// ```dart
   /// "Avbryte denne handelen?"
   /// ```
   String get cancelTripTitle => """Avbryte denne handelen?""";
@@ -11048,7 +11064,7 @@ Passord: pantry""",
   """categories.sort.nameAZ""": """Namn A-Z""",
   """categories.sort.nameZA""": """Namn Z-A""",
   """categories.sort.custom""": """Sjølvvald""",
-  """categories.storeOrder.title""": """Rekkjefølgje per butikk""",
+  """categories.storeOrder.title""": """Rekkjefølgje på gangar""",
   """categories.storeOrder.hint""":
       """Sorter kategoriane i den rekkjefølgja du går gjennom denne butikken. Handlemodus følgjer denne rekkjefølgja medan du er der.""",
   """categories.storeOrder.store""": """Butikk""",
@@ -11135,6 +11151,9 @@ Passord: pantry""",
   """stores.location""": """Stad""",
   """stores.locationHint""": """t.d. Karl Johans gate 22""",
   """stores.openingHours""": """Opningstider""",
+  """stores.aisleOrder""": """Rekkjefølgje på gangar""",
+  """stores.aisleOrderBody""":
+      """Rekkjefølgja du går gjennom gangane i denne butikken i""",
   """stores.addOpeningHours""": """Legg til opningstider""",
   """stores.openingHoursStart""": """Start""",
   """stores.openingHoursEnd""": """Slutt""",
@@ -12031,6 +12050,7 @@ Passord: pantry""",
   """shopping.loadItemsFailed""": """Klarte ikkje å laste varene.""",
   """shopping.tripEndedByHousemate""": """Denne handelen er avslutta.""",
   """shopping.cancelTrip""": """Avbryt handelen""",
+  """shopping.reorderAisles""": """Endre rekkjefølgja på gangane""",
   """shopping.cancelTripTitle""": """Avbryte denne handelen?""",
   """shopping.cancelTripBody""":
       """Handelen tek slutt for alle som er med. Ingenting som er kryssa av på denne handelen, blir kryssa av på listene dine, og ingen lager blir endra.""",

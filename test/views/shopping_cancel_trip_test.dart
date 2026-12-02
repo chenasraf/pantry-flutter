@@ -173,7 +173,11 @@ void main() {
   });
 
   group('the trip screen', () {
-    Future<void> openTrip(WidgetTester tester, String version) async {
+    Future<void> openTrip(
+      WidgetTester tester,
+      String version, {
+      Map<String, dynamic> trip = const {},
+    }) async {
       ServerVersionService.instance.debugSeed(
         pantryVersion: Version.parse(version),
       );
@@ -186,6 +190,7 @@ void main() {
                   ...sessionJson(),
                   'live': true,
                   'closedAt': null,
+                  ...trip,
                 }),
               ),
             ),
@@ -201,7 +206,12 @@ void main() {
             }, 200);
           }
           if (request.url.path.endsWith('/sessions/current')) {
-            return ocs({...sessionJson(), 'live': true, 'closedAt': null}, 200);
+            return ocs({
+              ...sessionJson(),
+              'live': true,
+              'closedAt': null,
+              ...trip,
+            }, 200);
           }
           return ocs(const [], 200);
         }),
@@ -235,6 +245,39 @@ void main() {
       await tester.tap(find.text(m.shopping.keepShopping));
       await tester.pumpAndSettle();
       expect(find.text(m.shopping.cancelTripTitle), findsNothing);
+      await closeTrip(tester);
+    });
+
+    testWidgets('a trip at a store offers to reorder its aisles', (
+      tester,
+    ) async {
+      await openTrip(
+        tester,
+        '0.39.0',
+        trip: {
+          'stores': [
+            {'storeId': 3, 'position': 0},
+          ],
+          'activeStoreId': 3,
+        },
+      );
+
+      await tester.tap(find.byKey(const ValueKey('trip-overflow')));
+      await tester.pumpAndSettle();
+      expect(find.text(m.shopping.reorderAisles), findsOneWidget);
+      await tester.tapAt(Offset.zero);
+      await tester.pumpAndSettle();
+      await closeTrip(tester);
+    });
+
+    testWidgets('a trip at no store has no aisles to reorder', (tester) async {
+      await openTrip(tester, '0.39.0');
+
+      await tester.tap(find.byKey(const ValueKey('trip-overflow')));
+      await tester.pumpAndSettle();
+      expect(find.text(m.shopping.reorderAisles), findsNothing);
+      await tester.tapAt(Offset.zero);
+      await tester.pumpAndSettle();
       await closeTrip(tester);
     });
   });

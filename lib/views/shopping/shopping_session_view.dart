@@ -23,6 +23,7 @@ import 'package:pantry/views/shopping/shopping_session_controller.dart';
 import 'package:pantry/widgets/auto_refresh.dart';
 
 import 'shopping_session_widgets.dart';
+import 'package:pantry/views/categories/store_category_order_view.dart';
 
 /// The live, dense shopping screen. Polls (items + heartbeat + done-today) on
 /// the user-configured shopping interval — which defaults to following the
@@ -255,6 +256,25 @@ class _SessionBodyState extends State<_SessionBody> {
   /// Ends the trip for everyone without anything on it reaching the lists.
   /// Online only: a housemate finishing it first means their checks went
   /// through, and the shopper has to hear that rather than "cancelled".
+  /// A trip at one store can rearrange that store's aisles on the spot, when
+  /// it notices the order is off.
+  bool get _canReorderAisles =>
+      ServerFeature.storeCategoryOrder &&
+      !_c.session.allStores &&
+      _c.session.activeStoreId != null;
+
+  Future<void> _reorderAisles() async {
+    final storeId = _c.session.activeStoreId;
+    if (storeId == null) return;
+    await Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) =>
+            StoreCategoryOrderView(houseId: _c.houseId, storeId: storeId),
+      ),
+    );
+    if (mounted) await _c.reloadStoreCategoryOrder();
+  }
+
   Future<void> _cancelTrip() async {
     if (_busy) return;
     if (!await _confirmCancelTrip()) return;
@@ -415,31 +435,43 @@ class _SessionBodyState extends State<_SessionBody> {
                 tooltip: m.shopping.leaveTrip,
                 onPressed: _busy ? null : _leave,
               ),
-            if (ServerFeature.shoppingCancelTrip)
+            if (ServerFeature.shoppingCancelTrip || _canReorderAisles)
               PopupMenuButton<VoidCallback>(
                 key: const ValueKey('trip-overflow'),
                 enabled: !_busy,
                 onSelected: (action) => action(),
                 itemBuilder: (context) => [
-                  PopupMenuItem(
-                    value: _cancelTrip,
-                    child: Row(
-                      children: [
-                        Icon(
-                          Icons.cancel_outlined,
-                          size: 20,
-                          color: Theme.of(context).colorScheme.error,
-                        ),
-                        const SizedBox(width: 12),
-                        Text(
-                          m.shopping.cancelTrip,
-                          style: TextStyle(
+                  if (_canReorderAisles)
+                    PopupMenuItem(
+                      value: _reorderAisles,
+                      child: Row(
+                        children: [
+                          const Icon(Icons.format_list_numbered, size: 20),
+                          const SizedBox(width: 12),
+                          Text(m.shopping.reorderAisles),
+                        ],
+                      ),
+                    ),
+                  if (ServerFeature.shoppingCancelTrip)
+                    PopupMenuItem(
+                      value: _cancelTrip,
+                      child: Row(
+                        children: [
+                          Icon(
+                            Icons.cancel_outlined,
+                            size: 20,
                             color: Theme.of(context).colorScheme.error,
                           ),
-                        ),
-                      ],
+                          const SizedBox(width: 12),
+                          Text(
+                            m.shopping.cancelTrip,
+                            style: TextStyle(
+                              color: Theme.of(context).colorScheme.error,
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
-                  ),
                 ],
               ),
           ],

@@ -2935,9 +2935,9 @@ class StoreOrderCategoriesMessagesHe extends StoreOrderCategoriesMessages {
   const StoreOrderCategoriesMessagesHe(this._parent) : super(_parent);
 
   /// ```dart
-  /// "סדר לפי חנות"
+  /// "סדר המעברים"
   /// ```
-  String get title => """סדר לפי חנות""";
+  String get title => """סדר המעברים""";
 
   /// ```dart
   /// "סדרו את הקטגוריות לפי הסדר שבו אתם עוברים בחנות הזו. מצב קניות יעקוב אחרי הסדר הזה בזמן שאתם שם."
@@ -3366,6 +3366,16 @@ class StoresMessagesHe extends StoresMessages {
   /// "שעות פתיחה"
   /// ```
   String get openingHours => """שעות פתיחה""";
+
+  /// ```dart
+  /// "סדר המעברים"
+  /// ```
+  String get aisleOrder => """סדר המעברים""";
+
+  /// ```dart
+  /// "הסדר שבו עוברים בין המעברים בחנות הזו"
+  /// ```
+  String get aisleOrderBody => """הסדר שבו עוברים בין המעברים בחנות הזו""";
 
   /// ```dart
   /// "הוספת שעות פתיחה"
@@ -8393,6 +8403,11 @@ class ShoppingMessagesHe extends ShoppingMessages {
   String get cancelTrip => """ביטול קנייה""";
 
   /// ```dart
+  /// "סידור המעברים מחדש"
+  /// ```
+  String get reorderAisles => """סידור המעברים מחדש""";
+
+  /// ```dart
   /// "לבטל את הקנייה הזאת?"
   /// ```
   String get cancelTripTitle => """לבטל את הקנייה הזאת?""";
@@ -10977,7 +10992,7 @@ Map<String, String> get messagesHeMap => {
   """categories.sort.nameAZ""": """שם א'–ת'""",
   """categories.sort.nameZA""": """שם ת'–א'""",
   """categories.sort.custom""": """מותאם אישית""",
-  """categories.storeOrder.title""": """סדר לפי חנות""",
+  """categories.storeOrder.title""": """סדר המעברים""",
   """categories.storeOrder.hint""":
       """סדרו את הקטגוריות לפי הסדר שבו אתם עוברים בחנות הזו. מצב קניות יעקוב אחרי הסדר הזה בזמן שאתם שם.""",
   """categories.storeOrder.store""": """חנות""",
@@ -11060,6 +11075,8 @@ Map<String, String> get messagesHeMap => {
   """stores.location""": """מיקום""",
   """stores.locationHint""": """לדוגמה: רחוב הרצל 12""",
   """stores.openingHours""": """שעות פתיחה""",
+  """stores.aisleOrder""": """סדר המעברים""",
+  """stores.aisleOrderBody""": """הסדר שבו עוברים בין המעברים בחנות הזו""",
   """stores.addOpeningHours""": """הוספת שעות פתיחה""",
   """stores.openingHoursStart""": """התחלה""",
   """stores.openingHoursEnd""": """סיום""",
@@ -11917,6 +11934,7 @@ Map<String, String> get messagesHeMap => {
   """shopping.loadItemsFailed""": """טעינת הפריטים נכשלה.""",
   """shopping.tripEndedByHousemate""": """הקנייה הזאת הסתיימה.""",
   """shopping.cancelTrip""": """ביטול קנייה""",
+  """shopping.reorderAisles""": """סידור המעברים מחדש""",
   """shopping.cancelTripTitle""": """לבטל את הקנייה הזאת?""",
   """shopping.cancelTripBody""":
       """הקנייה תסתיים עבור כל מי שמשתתף בה. שום דבר שסומן בקנייה הזאת לא יסומן ברשימות שלך, והמלאי לא ישתנה.""",
