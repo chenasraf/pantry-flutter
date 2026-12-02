@@ -123,9 +123,9 @@ class _AppTourScopeState extends State<AppTourScope> {
     final cs = theme.colorScheme;
     final ob = m.onboarding;
     final tour = ShowCaseWidget(
-      showProgress: true,
+      // Progress is drawn by _TourActions, as a stepper beside the count.
+      showProgress: false,
       disableMovingAnimation: true,
-      progressStyle: ShowcaseProgressStyle.numeric,
       // The built-in skip is small corner text; Skip sits with Back and Next
       // instead, as a full-size action.
       showSkip: false,
@@ -135,9 +135,7 @@ class _AppTourScopeState extends State<AppTourScope> {
         stop: ob.skip,
         skip: ob.skip,
       ),
-      globalActions: (_) => ShowCaseDefaultActions(
-        stop: ActionButtonConfig(textColor: cs.onSurfaceVariant),
-      ),
+      globalActions: (_) => const _TourActions(),
       actionsPosition: TooltipActionPosition.inside,
       style: ShowcaseStyle(
         tooltipBackgroundColor: cs.surfaceContainerHigh,
@@ -226,6 +224,65 @@ class _AttachState extends State<_Attach> {
   Widget build(BuildContext context) => widget.child;
 }
 
+/// A step's footer: how far along the tour is, then Back, Skip and Next, with
+/// Next the one that stands out. The last step trades Skip and Next for Done.
+class _TourActions extends StatelessWidget {
+  final bool last;
+
+  const _TourActions({this.last = false});
+
+  @override
+  Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
+    final showcase = AppTour.instance._showcase;
+    final index = showcase?.currentIndex ?? 0;
+    final total = showcase?.totalSteps ?? TourStep.values.length;
+    final quiet = ActionButtonConfig(textColor: cs.onSurfaceVariant);
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: const EdgeInsetsDirectional.only(bottom: 8),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                '${index + 1}/$total',
+                style: Theme.of(
+                  context,
+                ).textTheme.labelMedium?.copyWith(color: cs.onSurfaceVariant),
+              ),
+              const SizedBox(width: 8),
+              for (var i = 0; i < total; i++)
+                Container(
+                  width: 20,
+                  height: 4,
+                  margin: const EdgeInsetsDirectional.only(end: 4),
+                  decoration: BoxDecoration(
+                    color: i <= index ? cs.primary : cs.outlineVariant,
+                    borderRadius: BorderRadius.circular(2),
+                  ),
+                ),
+            ],
+          ),
+        ),
+        ShowCaseDefaultActions(
+          previous: index == 0
+              ? const ActionButtonConfig(buttonVisible: false)
+              : quiet,
+          stop: last ? const ActionButtonConfig(buttonVisible: false) : quiet,
+          next: ActionButtonConfig(
+            text: last ? m.onboarding.done : null,
+            textColor: cs.onPrimary,
+            textButtonBgColor: cs.primary,
+          ),
+        ),
+      ],
+    );
+  }
+}
+
 /// Whether the screen under it is the one showing. Home keeps every tab
 /// mounted, each with its own add bar and rows, and only the showing tab's
 /// targets may hold the tour's keys.
@@ -298,10 +355,7 @@ class TourTarget extends StatelessWidget {
       targetPadding: const EdgeInsets.all(4),
       targetBorderRadius: BorderRadius.circular(12),
       actions: step == TourStep.listMenu
-          ? ShowCaseDefaultActions(
-              next: ActionButtonConfig(text: m.onboarding.done),
-              stop: const ActionButtonConfig(buttonVisible: false),
-            )
+          ? const _TourActions(last: true)
           : null,
       child: completesOnTap
           ? Listener(
