@@ -263,7 +263,7 @@ onboarding:
   templateMockSecond: "Mjøl"
   smartInputTitle: "Skriv det slik du seier det"
   smartInputBody: 'Skriv "2 L mjølk", så fyller Pantry inn mengda og føreslår ein kategori ut frå kva hushaldet ditt valde for varen før. Det du skriv eller vel sjølv, går alltid føre.'
-  smartInputHow(String settings, String section, String toggle): "Fjern eit forslag du ikkje vil ha med ✕-en. For å slutte med forslag heilt, slå av ${toggle} under ${settings} → ${section}."
+  smartInputHow(String settings, String section, String page, String toggle): "Fjern eit forslag du ikkje vil ha med ✕-en. For å slutte med forslag heilt, slå av ${toggle} under ${settings} → ${section} → ${page}."
   smartInputMockTyped: "2 L mjølk"
   smartInputMockName: "mjølk"
   smartInputMockAmount: "2 L"
@@ -311,13 +311,35 @@ settings:
   generalSection: Generelt
   generalSectionBody: Språk, tema og fargar
   interfaceSection: Brukargrensesnitt
-  interfaceSectionBody: Navigasjon, lister og handlingar på oppføringar
+  interfaceSectionBody: Navigasjon, lister, notat og bilete
   interfaceNavigationSection: Navigasjon
   interfaceListsSection: Lister
   interfaceItemActionsSection: Handlingar på oppføringar
   interfaceAddingSection: Leggja til oppføringar
   interfaceNotesSection: Notat
   interfacePhotosSection: Bilete
+  interfaceNavigationPage: Navigasjon og menyar
+  interfaceNavigationPageBody: Rekkjefølgja på fanene, knappane nedst og menystil
+  interfaceListsPageBody: Rader, trykk, sveip og å leggje til oppføringar
+  interfaceNotesPageBody: Rekkjefølgje, trykk og langt trykk
+  interfacePhotosPageBody: Trykk og langt trykk
+  interfaceDevicePage: Eining
+  interfaceDevicePageBody: Halde skjermen på
+  interfaceDisplaySection: Vising
+  noteTapAction: Trykk på eit notat
+  noteTapActionBody: Kva som skjer når du trykkar på eit notat.
+  noteLongPressAction: Langt trykk på eit notat
+  noteLongPressActionBody: Kva som skjer når du held inne eit notat utan å dra det.
+  photoTapAction: Trykk på eit bilete
+  photoTapActionBody: Kva som skjer når du trykkar på eit bilete.
+  photoLongPressAction: Langt trykk på eit bilete
+  photoLongPressActionBody: Kva som skjer når du held inne eit bilete utan å dra det.
+  gestureActionNames:
+    open: Opne
+    edit: Rediger
+    menu: Vis handlingar
+    select: Vel
+    none: Ingenting
   mainButton: Hovudknapp
   mainButtonBody: Den store knappen nedst på skjermen.
   sideButton: Sideknapp
@@ -328,7 +350,6 @@ settings:
     addNote: Nytt notat
     addPhoto: Legg til bilete
   interfaceBarcodeSection:
-  interfaceShoppingSection: "Handel"
   defaultItemTapAction: Standardhandling for rad
   defaultItemTapActionBody: "Kva som skjer når du trykkar på ei rad."
   itemTapActionNames:
@@ -340,6 +361,9 @@ settings:
   defaultItemLongPressActionBody:
     "Kva som skjer når du trykkar og hald nede på ei
     rad"
+  itemLongPressActionHints:
+    menu: "Opnar handlingane for oppføringa. Hald inne og dra for å endre rekkjefølgja."
+    multiselect: "Byrjar å velje oppføringar. Hald inne og dra for å endre rekkjefølgja."
   itemLongPressActionNames:
     menu: Vis handlingar/Endre rekkefylgje
     multiselect: Fleirval/Endre rekkefylgje
@@ -364,6 +388,10 @@ settings:
     cards: Kort
   density: Listetettleik
   densityBody: Kor mykje plass kvar oppføring får i listene.
+  densityHints:
+    normal: "Romslege rader som er lette å trykkje på."
+    dense: "Tettare rader, så fleire får plass."
+    compact: "Flest mogleg rader på skjermen, med mindre trykkflater."
   densityNames:
     normal: Normal
     dense: Tett
@@ -389,9 +417,12 @@ settings:
   itemActions: Handlingar
   itemActionsBody: "Vis hurtighandlingar når du peikar på ei oppføring. Når slått av vil handlingane bli flytta til ein menyknapp på kvar oppføring."
   listMenuStyle: Stil på listemenyen
-  listMenuStyleBody: "Korleis listemenyen viser handlingane sine: eit rutenett av kategoriar, eller éi liste med alle handlingane."
+  listMenuStyleBody: "Korleis listemenyen viser handlingane sine: kort etter kategori, eller éi liste med alle handlingane."
+  listMenuStyleHints:
+    grid: "Handlingar samla i kort etter kva dei er til."
+    list: "Alle handlingane i éi rulleliste."
   listMenuStyleNames:
-    grid: Rutenett
+    grid: Kort
     list: Liste
   truncateItemNames: Forkort lange oppføringsnamn
   truncateItemNamesBody:
@@ -405,6 +436,10 @@ settings:
   itemDescriptionBody:
     Kvar skildringa til ei oppføring blir vist i linja hennar. Ei
     skildring som er for lang, sluttar med ellipse i begge tilfelle.
+  itemDescriptionHints:
+    off: "Eit lite ikon viser at oppføringa har ei skildring. Opne oppføringa for å lese ho."
+    line: "Skildringa står under namnet på oppføringa."
+    chip: "Skildringa står i notatbrikka saman med detaljane til oppføringa."
   itemDescriptionNames:
     off: Berre notatikon
     line: På si eiga linje
@@ -413,6 +448,10 @@ settings:
   reuseExistingItemsBody:
     "Når du prøver å leggje til ei oppføring som allereie finst,
     bruk den eksisterande oppføringa på nytt i staden for å lage ei ny oppføring."
+  reuseExistingItemsHints:
+    ask: "Spør om du vil bruke oppføringa på nytt eller leggje til ei ny."
+    reuse: "Brukar oppføringa som alt er i lista, utan å spørje."
+    never: "Legg alltid til ei ny oppføring."
   reuseExistingItemsNames:
     ask: Alltid spør
     reuse: Alltid bruk igjen

@@ -13,6 +13,10 @@ import 'package:pantry/views/settings/fill_from_item_defaults_tile.dart';
 import 'package:pantry/views/settings/nav_order_view.dart';
 import 'package:pantry/views/settings/settings_tiles.dart';
 
+/// The pages Settings → Interface splits into, one per area of the app.
+enum InterfacePage { navigation, lists, notes, photos, device }
+
+/// Settings → Interface: a row per [InterfacePage].
 class InterfaceSettingsView extends StatelessWidget {
   /// Drawn beside the settings sidebar rather than as a screen of its own, so
   /// the row naming it is already on show and a bar repeating that name is
@@ -20,6 +24,78 @@ class InterfaceSettingsView extends StatelessWidget {
   final bool embedded;
 
   const InterfaceSettingsView({super.key, this.embedded = false});
+
+  static ({IconData icon, String title, String subtitle}) _entry(
+    InterfacePage page,
+  ) => switch (page) {
+    InterfacePage.navigation => (
+      icon: Icons.menu_open,
+      title: m.settings.interfaceNavigationPage,
+      subtitle: m.settings.interfaceNavigationPageBody,
+    ),
+    InterfacePage.lists => (
+      icon: Icons.checklist,
+      title: m.settings.interfaceListsSection,
+      subtitle: m.settings.interfaceListsPageBody,
+    ),
+    InterfacePage.notes => (
+      icon: Icons.sticky_note_2_outlined,
+      title: m.settings.interfaceNotesSection,
+      subtitle: m.settings.interfaceNotesPageBody,
+    ),
+    InterfacePage.photos => (
+      icon: Icons.photo_library_outlined,
+      title: m.settings.interfacePhotosSection,
+      subtitle: m.settings.interfacePhotosPageBody,
+    ),
+    InterfacePage.device => (
+      icon: Icons.phone_android,
+      title: m.settings.interfaceDevicePage,
+      subtitle: m.settings.interfaceDevicePageBody,
+    ),
+  };
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: embedded
+          ? null
+          : AppBar(title: Text(m.settings.interfaceSection)),
+      body: SettingsList(
+        children: [
+          SettingsGroup(
+            children: [
+              for (final page in InterfacePage.values)
+                if (InterfacePageView.hasRows(page))
+                  SettingsPageTile(
+                    icon: _entry(page).icon,
+                    title: _entry(page).title,
+                    subtitle: _entry(page).subtitle,
+                    onTap: () => InterfacePageView.open(context, page),
+                  ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// One page of Settings → Interface.
+class InterfacePageView extends StatelessWidget {
+  final InterfacePage page;
+
+  const InterfacePageView({super.key, required this.page});
+
+  static Future<void> open(BuildContext context, InterfacePage page) =>
+      Navigator.of(
+        context,
+      ).push(MaterialPageRoute(builder: (_) => InterfacePageView(page: page)));
+
+  /// Whether [page] has anything to show with this server: the device page's
+  /// only row is about shopping.
+  static bool hasRows(InterfacePage page) =>
+      page != InterfacePage.device || ServerFeature.shopping;
 
   static const _checkboxPositionOptions = ['start', 'end'];
   static const _composeBarPositionOptions = ['bottom', 'top'];
@@ -66,13 +142,22 @@ class InterfaceSettingsView extends StatelessWidget {
     await prefs.setDefaultItemLongPressAction(value);
   }
 
+  static String _itemLongPressActionLabel(String value) => switch (value) {
+    'menu' => m.settings.itemLongPressActionNames.menu,
+    'multiselect' => m.settings.itemLongPressActionNames.multiselect,
+    'done' => m.settings.itemLongPressActionNames.done,
+    'edit' => m.settings.itemLongPressActionNames.edit,
+    'none' => m.settings.itemLongPressActionNames.none,
+    _ => m.settings.itemLongPressActionNames.view,
+  };
+
   static Widget _swipeTile(
     BuildContext context,
     PrefsService prefs,
     String setting,
   ) {
     final names = m.settings.swipeActionNames;
-    return DropdownSettingTile<String>(
+    return ChoiceSettingTile<String>(
       icon: setting.endsWith('_right')
           ? Icons.swipe_right_outlined
           : Icons.swipe_left_outlined,
@@ -105,14 +190,45 @@ class InterfaceSettingsView extends StatelessWidget {
     );
   }
 
-  static String _itemLongPressActionLabel(String value) => switch (value) {
-    'menu' => m.settings.itemLongPressActionNames.menu,
-    'multiselect' => m.settings.itemLongPressActionNames.multiselect,
-    'done' => m.settings.itemLongPressActionNames.done,
-    'edit' => m.settings.itemLongPressActionNames.edit,
-    'none' => m.settings.itemLongPressActionNames.none,
-    _ => m.settings.itemLongPressActionNames.view,
-  };
+  /// A tap or long-press setting for notes or photos, offering
+  /// [PrefsService.gestureChoices] for [setting].
+  static Widget _gestureTile(
+    BuildContext context,
+    PrefsService prefs,
+    String setting,
+  ) {
+    final names = m.settings.gestureActionNames;
+    final longPress = setting.endsWith('_long_press');
+    return ChoiceSettingTile<String>(
+      icon: longPress ? Icons.touch_app : Icons.touch_app_outlined,
+      title: switch (setting) {
+        'notes_tap' => m.settings.noteTapAction,
+        'notes_long_press' => m.settings.noteLongPressAction,
+        'photos_tap' => m.settings.photoTapAction,
+        _ => m.settings.photoLongPressAction,
+      },
+      subtitle: switch (setting) {
+        'notes_tap' => m.settings.noteTapActionBody,
+        'notes_long_press' => m.settings.noteLongPressActionBody,
+        'photos_tap' => m.settings.photoTapActionBody,
+        _ => m.settings.photoLongPressActionBody,
+      },
+      value: prefs.gestureAction(setting),
+      options: PrefsService.gestureChoices[setting]!,
+      labelOf: (value) => switch (value) {
+        'open' => names.open,
+        'edit' => names.edit,
+        'menu' => names.menu,
+        'select' => names.select,
+        _ => names.none,
+      },
+      onChanged: (value) {
+        if (value != null) {
+          context.read<PrefsService>().setGestureAction(setting, value);
+        }
+      },
+    );
+  }
 
   static Future<void> _setCheckboxPosition(
     BuildContext context,
@@ -225,7 +341,7 @@ class InterfaceSettingsView extends StatelessWidget {
     };
     String shown(String value) => options.contains(value) ? value : 'none';
     return [
-      DropdownSettingTile<String>(
+      ChoiceSettingTile<String>(
         icon: Icons.radio_button_checked,
         title: m.settings.mainButton,
         subtitle: m.settings.mainButtonBody,
@@ -243,7 +359,7 @@ class InterfaceSettingsView extends StatelessWidget {
         },
       ),
       if (!pointer)
-        DropdownSettingTile<String>(
+        ChoiceSettingTile<String>(
           icon: Icons.radio_button_unchecked,
           title: m.settings.sideButton,
           subtitle: m.settings.sideButtonBody,
@@ -263,16 +379,68 @@ class InterfaceSettingsView extends StatelessWidget {
     ];
   }
 
-  /// A header plus its rows, or nothing at all when the server or platform
-  /// leaves the section without a single row.
-  static List<Widget> _section(String title, List<Widget> rows) =>
-      rows.isEmpty ? const [] : [SettingsSectionHeader(title), ...rows];
+  static List<Widget> _section(String title, List<Widget> rows) => [
+    SettingsGroup(title: title, children: rows),
+  ];
 
-  @override
-  Widget build(BuildContext context) {
-    final prefs = context.watch<PrefsService>();
+  static List<Widget> _rows(
+    BuildContext context,
+    PrefsService prefs,
+    InterfacePage page,
+  ) => switch (page) {
+    InterfacePage.navigation => _navigationRows(context, prefs),
+    InterfacePage.lists => _listsRows(context, prefs),
+    InterfacePage.notes => [
+      SettingsGroup(
+        children: [
+          SwitchListTile(
+            secondary: const Icon(Icons.checklist),
+            title: Text(m.settings.notesCheckedToBottom),
+            subtitle: Text(m.settings.notesCheckedToBottomBody),
+            value: prefs.notesCheckedToBottom,
+            onChanged: (value) =>
+                context.read<PrefsService>().setNotesCheckedToBottom(value),
+          ),
+        ],
+      ),
+      SettingsGroup(
+        children: [
+          _gestureTile(context, prefs, 'notes_tap'),
+          _gestureTile(context, prefs, 'notes_long_press'),
+        ],
+      ),
+    ],
+    InterfacePage.photos => [
+      SettingsGroup(
+        children: [
+          _gestureTile(context, prefs, 'photos_tap'),
+          _gestureTile(context, prefs, 'photos_long_press'),
+        ],
+      ),
+    ],
+    InterfacePage.device => [
+      SettingsGroup(
+        children: [
+          if (ServerFeature.shopping)
+            SwitchListTile(
+              secondary: const Icon(Icons.light_mode_outlined),
+              title: Text(m.settings.keepScreenOnWhileShopping),
+              subtitle: Text(m.settings.keepScreenOnWhileShoppingBody),
+              value: prefs.keepScreenOnWhileShopping,
+              onChanged: (value) => context
+                  .read<PrefsService>()
+                  .setKeepScreenOnWhileShopping(value),
+            ),
+        ],
+      ),
+    ],
+  };
 
-    final navigation = <Widget>[
+  static List<Widget> _navigationRows(
+    BuildContext context,
+    PrefsService prefs,
+  ) => [
+    ..._section(m.settings.interfaceNavigationSection, [
       SettingsPageTile(
         icon: Icons.reorder,
         title: m.settings.navOrderTitle,
@@ -281,16 +449,68 @@ class InterfaceSettingsView extends StatelessWidget {
           context,
         ).push(MaterialPageRoute(builder: (_) => const NavOrderView())),
       ),
-    ];
-
-    final lists = <Widget>[
-      ..._navButtonTiles(
+      ChoiceSettingTile<String>(
+        icon: Icons.grid_view,
+        title: m.settings.listMenuStyle,
+        subtitle: m.settings.listMenuStyleBody,
+        value: prefs.listMenuStyle,
+        options: _listMenuStyleOptions,
+        labelOf: _listMenuStyleLabel,
+        descriptionOf: (value) => switch (value) {
+          'list' => m.settings.listMenuStyleHints.list,
+          _ => m.settings.listMenuStyleHints.grid,
+        },
+        onChanged: (value) {
+          if (value != null) {
+            context.read<PrefsService>().setListMenuStyle(value);
+          }
+        },
+      ),
+      // Mobile keeps the bar pinned to the bottom, where the keyboard rises to
+      // meet it.
+      if (PlatformInfo.isDesktop)
+        ChoiceSettingTile<String>(
+          icon: Icons.vertical_align_bottom,
+          title: m.settings.composeBarPosition,
+          subtitle: m.settings.composeBarPositionBody,
+          value: prefs.composeBarPosition,
+          options: _composeBarPositionOptions,
+          labelOf: _composeBarPositionLabel,
+          onChanged: (value) => _setComposeBarPosition(context, value),
+        ),
+    ]),
+    ..._section(
+      m.settings.interfaceListsSection,
+      _navButtonTiles(
         context,
         prefs,
         tab: 'lists',
         actionLabel: ServerFeature.shopping ? m.shopping.startShopping : null,
       ),
-      DropdownSettingTile<String>(
+    ),
+    ..._section(
+      m.settings.interfaceNotesSection,
+      _navButtonTiles(
+        context,
+        prefs,
+        tab: 'notes',
+        actionLabel: m.settings.navButtonNames.addNote,
+      ),
+    ),
+    ..._section(
+      m.settings.interfacePhotosSection,
+      _navButtonTiles(
+        context,
+        prefs,
+        tab: 'photos',
+        actionLabel: m.settings.navButtonNames.addPhoto,
+      ),
+    ),
+  ];
+
+  static List<Widget> _listsRows(BuildContext context, PrefsService prefs) => [
+    ..._section(m.settings.interfaceDisplaySection, [
+      ChoiceSettingTile<String>(
         icon: Icons.view_agenda_outlined,
         title: m.settings.itemView,
         subtitle: m.settings.itemViewBody,
@@ -303,16 +523,21 @@ class InterfaceSettingsView extends StatelessWidget {
           }
         },
       ),
-      DropdownSettingTile<String>(
+      ChoiceSettingTile<String>(
         icon: Icons.density_medium,
         title: m.settings.density,
         subtitle: m.settings.densityBody,
         value: prefs.checklistDensity,
         options: _densityOptions,
         labelOf: _densityLabel,
+        descriptionOf: (value) => switch (value) {
+          'dense' => m.settings.densityHints.dense,
+          'compact' => m.settings.densityHints.compact,
+          _ => m.settings.densityHints.normal,
+        },
         onChanged: (value) => _setDensity(context, value),
       ),
-      DropdownSettingTile<String>(
+      ChoiceSettingTile<String>(
         icon: Icons.check_box_outlined,
         title: m.settings.checkboxPosition,
         subtitle: m.settings.checkboxPositionBody,
@@ -329,27 +554,19 @@ class InterfaceSettingsView extends StatelessWidget {
         onChanged: (value) =>
             context.read<PrefsService>().setTruncateItemNames(value),
       ),
-      DropdownSettingTile<String>(
+      ChoiceSettingTile<String>(
         icon: Icons.subject,
         title: m.settings.itemDescription,
         subtitle: m.settings.itemDescriptionBody,
         value: prefs.itemDescriptionDisplay,
         options: _itemDescriptionOptions,
         labelOf: _itemDescriptionLabel,
-        onChanged: (value) => _setItemDescription(context, value),
-      ),
-      DropdownSettingTile<String>(
-        icon: Icons.grid_view,
-        title: m.settings.listMenuStyle,
-        subtitle: m.settings.listMenuStyleBody,
-        value: prefs.listMenuStyle,
-        options: _listMenuStyleOptions,
-        labelOf: _listMenuStyleLabel,
-        onChanged: (value) {
-          if (value != null) {
-            context.read<PrefsService>().setListMenuStyle(value);
-          }
+        descriptionOf: (value) => switch (value) {
+          'line' => m.settings.itemDescriptionHints.line,
+          'chip' => m.settings.itemDescriptionHints.chip,
+          _ => m.settings.itemDescriptionHints.off,
         },
+        onChanged: (value) => _setItemDescription(context, value),
       ),
       SettingsPageTile(
         icon: Icons.label_outline,
@@ -359,10 +576,9 @@ class InterfaceSettingsView extends StatelessWidget {
           context,
         ).push(MaterialPageRoute(builder: (_) => const ChipVisibilityView())),
       ),
-    ];
-
-    final itemActions = <Widget>[
-      DropdownSettingTile<String>(
+    ]),
+    ..._section(m.settings.interfaceItemActionsSection, [
+      ChoiceSettingTile<String>(
         icon: Icons.touch_app_outlined,
         title: m.settings.defaultItemTapAction,
         subtitle: m.settings.defaultItemTapActionBody,
@@ -371,13 +587,18 @@ class InterfaceSettingsView extends StatelessWidget {
         labelOf: _itemTapActionLabel,
         onChanged: (value) => _setItemTapAction(context, value),
       ),
-      DropdownSettingTile<String>(
+      ChoiceSettingTile<String>(
         icon: Icons.touch_app,
         title: m.settings.defaultItemLongPressAction,
         subtitle: m.settings.defaultItemLongPressActionBody,
         value: prefs.defaultItemLongPressAction,
         options: _itemLongPressActionOptions,
         labelOf: _itemLongPressActionLabel,
+        descriptionOf: (value) => switch (value) {
+          'menu' => m.settings.itemLongPressActionHints.menu,
+          'multiselect' => m.settings.itemLongPressActionHints.multiselect,
+          _ => null,
+        },
         onChanged: (value) => _setItemLongPressAction(context, value),
       ),
       SwitchListTile(
@@ -405,21 +626,8 @@ class InterfaceSettingsView extends StatelessWidget {
         _swipeTile(context, prefs, 'inventory_left'),
       ],
       _swipeTile(context, prefs, 'shopping_right'),
-    ];
-
-    final adding = <Widget>[
-      // Mobile keeps the bar pinned to the bottom, where the keyboard rises to
-      // meet it.
-      if (PlatformInfo.isDesktop)
-        DropdownSettingTile<String>(
-          icon: Icons.vertical_align_bottom,
-          title: m.settings.composeBarPosition,
-          subtitle: m.settings.composeBarPositionBody,
-          value: prefs.composeBarPosition,
-          options: _composeBarPositionOptions,
-          labelOf: _composeBarPositionLabel,
-          onChanged: (value) => _setComposeBarPosition(context, value),
-        ),
+    ]),
+    ..._section(m.settings.interfaceAddingSection, [
       SwitchListTile(
         secondary: const Icon(Icons.auto_awesome_outlined),
         title: Text(m.settings.smartItemInput),
@@ -429,13 +637,18 @@ class InterfaceSettingsView extends StatelessWidget {
             context.read<PrefsService>().setSmartItemInput(value),
       ),
       if (ServerFeature.reuseExistingItems)
-        DropdownSettingTile<String>(
+        ChoiceSettingTile<String>(
           icon: Icons.autorenew,
           title: m.settings.reuseExistingItems,
           subtitle: m.settings.reuseExistingItemsBody,
           value: prefs.reuseExistingItems,
           options: _reuseExistingItemsOptions,
           labelOf: _reuseExistingItemsLabel,
+          descriptionOf: (value) => switch (value) {
+            'reuse' => m.settings.reuseExistingItemsHints.reuse,
+            'never' => m.settings.reuseExistingItemsHints.never,
+            _ => m.settings.reuseExistingItemsHints.ask,
+          },
           onChanged: (value) => _setReuseExistingItems(context, value),
         ),
       if (ServerFeature.prefSuggestArchivedItems)
@@ -452,38 +665,8 @@ class InterfaceSettingsView extends StatelessWidget {
           key: ValueKey(prefs.lastHouseId),
           houseId: prefs.lastHouseId!,
         ),
-    ];
-
-    final shopping = <Widget>[
-      if (ServerFeature.shopping)
-        SwitchListTile(
-          secondary: const Icon(Icons.light_mode_outlined),
-          title: Text(m.settings.keepScreenOnWhileShopping),
-          subtitle: Text(m.settings.keepScreenOnWhileShoppingBody),
-          value: prefs.keepScreenOnWhileShopping,
-          onChanged: (value) =>
-              context.read<PrefsService>().setKeepScreenOnWhileShopping(value),
-        ),
-    ];
-
-    final notes = <Widget>[
-      ..._navButtonTiles(
-        context,
-        prefs,
-        tab: 'notes',
-        actionLabel: m.settings.navButtonNames.addNote,
-      ),
-      SwitchListTile(
-        secondary: const Icon(Icons.checklist),
-        title: Text(m.settings.notesCheckedToBottom),
-        subtitle: Text(m.settings.notesCheckedToBottomBody),
-        value: prefs.notesCheckedToBottom,
-        onChanged: (value) =>
-            context.read<PrefsService>().setNotesCheckedToBottom(value),
-      ),
-    ];
-
-    final barcode = <Widget>[
+    ]),
+    ..._section(m.settings.interfaceBarcodeSection, [
       if (ServerFeature.prefBarcodeFill) ...[
         SwitchListTile(
           secondary: const Icon(Icons.label_outline),
@@ -510,32 +693,18 @@ class InterfaceSettingsView extends StatelessWidget {
               UserPrefsService.instance.setBarcodeFill(image: value),
         ),
       ],
-    ];
+    ]),
+  ];
 
+  static String title(InterfacePage page) =>
+      InterfaceSettingsView._entry(page).title;
+
+  @override
+  Widget build(BuildContext context) {
+    final prefs = context.watch<PrefsService>();
     return Scaffold(
-      appBar: embedded
-          ? null
-          : AppBar(title: Text(m.settings.interfaceSection)),
-      body: SettingsList(
-        children: [
-          ..._section(m.settings.interfaceNavigationSection, navigation),
-          ..._section(m.settings.interfaceListsSection, lists),
-          ..._section(m.settings.interfaceItemActionsSection, itemActions),
-          ..._section(m.settings.interfaceAddingSection, adding),
-          ..._section(m.settings.interfaceShoppingSection, shopping),
-          ..._section(m.settings.interfaceNotesSection, notes),
-          ..._section(
-            m.settings.interfacePhotosSection,
-            _navButtonTiles(
-              context,
-              prefs,
-              tab: 'photos',
-              actionLabel: m.settings.navButtonNames.addPhoto,
-            ),
-          ),
-          ..._section(m.settings.interfaceBarcodeSection, barcode),
-        ],
-      ),
+      appBar: AppBar(title: Text(title(page))),
+      body: SettingsList(children: _rows(context, prefs, page)),
     );
   }
 }

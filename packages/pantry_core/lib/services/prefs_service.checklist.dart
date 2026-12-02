@@ -143,6 +143,18 @@ extension PrefsServiceChecklistSetters on PrefsService {
     notifyListeners();
   }
 
+  Future<void> setGestureAction(String setting, String value) async {
+    final choices = PrefsService.gestureChoices[setting];
+    if (choices == null || !choices.contains(value)) return;
+    if (gestureAction(setting) == value) return;
+    _gestureActions[setting] = value;
+    await _storage.write(
+      key: PrefsService._gestureActionKey(setting),
+      value: value,
+    );
+    notifyListeners();
+  }
+
   /// Puts [value] in [tab]'s main button (or its side button when [main] is
   /// false). Picking what the other button already holds swaps the two, so the
   /// same thing is never offered twice.

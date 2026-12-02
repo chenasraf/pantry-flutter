@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:pantry/theme/app_theme.dart';
 import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
+import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import 'package:pantry_core/i18n.dart';
 import 'package:pantry_core/models/note.dart';
+import 'package:pantry_core/services/prefs_service.dart';
 import 'package:pantry_core/utils/color.dart';
 import 'package:pantry_core/services/server_version_service.dart';
 import 'package:pantry/views/checklists/import_to_list.dart';
@@ -59,8 +61,25 @@ class NoteTile extends StatelessWidget {
       );
     }
 
+    final prefs = context.watch<PrefsService>();
+    final canEdit = note.canEditWith(controller.permissions.canUpdateNotes);
+    void open(BuildContext context, Offset _) =>
+        _viewNote(context, bgColor, textColor);
+    GestureAction gesture(String setting) => gestureActionFor(
+      prefs.gestureAction(setting),
+      actions: () => _menuActions(context),
+      others: {
+        'open': open,
+        if (canEdit) 'edit': (context, _) => _editNote(context),
+        'select': (_, _) => controller.selectAll([note.id]),
+      },
+      fallback: open,
+    );
+    final tap = gesture('notes_tap');
+    final hold = gesture('notes_long_press');
+
     final tappableCard = GestureDetector(
-      onTap: () => _viewNote(context, bgColor, textColor),
+      onTapUp: (d) => tap(context, d.globalPosition),
       child: _buildCard(context, bgColor, textColor, showMenu: true),
     );
 
@@ -69,6 +88,7 @@ class NoteTile extends StatelessWidget {
     if (!controller.permissions.canUpdateNotes || !controller.canReorder) {
       return ContextMenuArea(
         actions: () => _menuActions(context),
+        onLongPress: hold,
         child: tappableCard,
       );
     }
@@ -82,6 +102,7 @@ class NoteTile extends StatelessWidget {
         return DraggableWithMenu<int>(
           data: note.id,
           actions: () => _menuActions(context),
+          onHeld: hold,
           onDragStarted: () => controller.startDrag(note.id),
           onDragEnd: controller.endDrag,
           onDragCanceled: controller.cancelDrag,

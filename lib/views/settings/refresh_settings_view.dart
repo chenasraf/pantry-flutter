@@ -43,10 +43,9 @@ class RefreshSettingsView extends StatelessWidget {
     required List<int> options,
     required ValueChanged<int?> onChanged,
   }) {
-    return DropdownSettingTile<int>(
+    return ChoiceSettingTile<int>(
       icon: icon,
       title: title,
-      subtitle: _refreshLabel(value),
       value: value,
       options: options,
       labelOf: _refreshLabel,
@@ -62,47 +61,55 @@ class RefreshSettingsView extends StatelessWidget {
       appBar: embedded ? null : AppBar(title: Text(m.settings.refreshSection)),
       body: SettingsList(
         children: [
-          const SizedBox(height: 16),
-          SettingsSectionBody(m.settings.refreshSectionBody),
-          _refreshTile(
-            icon: EntityIcons.checklists,
-            title: m.settings.checklistRefresh,
-            value: prefs.checklistRefreshSeconds,
-            options: _refreshOptions,
-            onChanged: (seconds) {
-              if (seconds == null) return;
-              context.read<PrefsService>().setChecklistRefreshSeconds(seconds);
-            },
-          ),
-          _refreshTile(
-            icon: EntityIcons.notes,
-            title: m.settings.notesRefresh,
-            value: prefs.notesRefreshSeconds,
-            options: _refreshOptions,
-            onChanged: (seconds) {
-              if (seconds == null) return;
-              context.read<PrefsService>().setNotesRefreshSeconds(seconds);
-            },
-          ),
-          _refreshTile(
-            icon: EntityIcons.photos,
-            title: m.settings.photosRefresh,
-            value: prefs.photosRefreshSeconds,
-            options: _refreshOptions,
-            onChanged: (seconds) {
-              if (seconds == null) return;
-              context.read<PrefsService>().setPhotosRefreshSeconds(seconds);
-            },
-          ),
-          _refreshTile(
-            icon: Icons.shopping_cart_outlined,
-            title: m.settings.shoppingRefresh,
-            value: prefs.shoppingRefreshSeconds,
-            options: _shoppingRefreshOptions,
-            onChanged: (seconds) {
-              if (seconds == null) return;
-              context.read<PrefsService>().setShoppingRefreshSeconds(seconds);
-            },
+          const SizedBox(height: 8),
+          SettingsGroup(
+            body: m.settings.refreshSectionBody,
+            children: [
+              _refreshTile(
+                icon: EntityIcons.checklists,
+                title: m.settings.checklistRefresh,
+                value: prefs.checklistRefreshSeconds,
+                options: _refreshOptions,
+                onChanged: (seconds) {
+                  if (seconds == null) return;
+                  context.read<PrefsService>().setChecklistRefreshSeconds(
+                    seconds,
+                  );
+                },
+              ),
+              _refreshTile(
+                icon: EntityIcons.notes,
+                title: m.settings.notesRefresh,
+                value: prefs.notesRefreshSeconds,
+                options: _refreshOptions,
+                onChanged: (seconds) {
+                  if (seconds == null) return;
+                  context.read<PrefsService>().setNotesRefreshSeconds(seconds);
+                },
+              ),
+              _refreshTile(
+                icon: EntityIcons.photos,
+                title: m.settings.photosRefresh,
+                value: prefs.photosRefreshSeconds,
+                options: _refreshOptions,
+                onChanged: (seconds) {
+                  if (seconds == null) return;
+                  context.read<PrefsService>().setPhotosRefreshSeconds(seconds);
+                },
+              ),
+              _refreshTile(
+                icon: Icons.shopping_cart_outlined,
+                title: m.settings.shoppingRefresh,
+                value: prefs.shoppingRefreshSeconds,
+                options: _shoppingRefreshOptions,
+                onChanged: (seconds) {
+                  if (seconds == null) return;
+                  context.read<PrefsService>().setShoppingRefreshSeconds(
+                    seconds,
+                  );
+                },
+              ),
+            ],
           ),
         ],
       ),

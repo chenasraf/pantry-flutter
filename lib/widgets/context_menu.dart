@@ -92,17 +92,44 @@ Future<void> _show(
   if (picked != null) actions[picked].onSelected();
 }
 
+/// A tap or long-press the user has set to do something other than open the
+/// menu, given a context that is still mounted and where the finger came down.
+typedef GestureAction = void Function(BuildContext context, Offset position);
+
+/// The [GestureAction] for one of the `gestureChoices` a tile's setting holds:
+/// [actions] for 'menu', a no-op for 'none', and [others] for the rest. A
+/// choice [others] can't serve (an edit the user has no rights to) falls back
+/// to [fallback].
+GestureAction gestureActionFor(
+  String choice, {
+  required List<ContextMenuAction> Function() actions,
+  required Map<String, GestureAction> others,
+  required GestureAction fallback,
+}) => switch (choice) {
+  'menu' => (context, position) => showContextMenu(
+    context,
+    position: position,
+    actions: actions(),
+  ),
+  'none' => (_, _) {},
+  _ => others[choice] ?? fallback,
+};
+
 /// Opens a row's or tile's menu on right-click, and on long-press unless
 /// [longPress] is off, which it is where a long-press does something else.
+/// [onLongPress] takes the long-press's place where the user set it to do
+/// something other than open the menu.
 class ContextMenuArea extends StatelessWidget {
   final List<ContextMenuAction> Function() actions;
   final bool longPress;
+  final GestureAction? onLongPress;
   final Widget child;
 
   const ContextMenuArea({
     super.key,
     required this.actions,
     this.longPress = true,
+    this.onLongPress,
     required this.child,
   });
 
@@ -118,7 +145,7 @@ class ContextMenuArea extends StatelessWidget {
       onLongPressStart: longPress
           ? (d) {
               Feedback.forLongPress(context);
-              _open(context, d.globalPosition);
+              (onLongPress ?? _open)(context, d.globalPosition);
             }
           : null,
       child: child,
@@ -156,12 +183,17 @@ class ContextMenuButton extends StatelessWidget {
 }
 
 /// A tile a long-press lifts for dragging. Put back down where it was picked
-/// up, it opens its menu instead, so a long-press means the same here as on
-/// tiles that can't be moved. A right-click opens the menu as well.
+/// up, it opens its menu instead (or runs [onHeld]), so a long-press means the
+/// same here as on tiles that can't be moved. A right-click opens the menu as
+/// well.
 class DraggableWithMenu<T extends Object> extends StatefulWidget {
   final T data;
   final Widget feedback;
   final List<ContextMenuAction> Function() actions;
+
+  /// What putting the tile back down does where the user set long-press to
+  /// something other than the menu.
+  final GestureAction? onHeld;
   final VoidCallback onDragStarted;
 
   /// The tile was dragged somewhere and let go, wherever it landed: the order
@@ -177,6 +209,7 @@ class DraggableWithMenu<T extends Object> extends StatefulWidget {
     required this.data,
     required this.feedback,
     required this.actions,
+    this.onHeld,
     required this.onDragStarted,
     required this.onDragEnd,
     required this.onDragCanceled,
@@ -215,6 +248,10 @@ class _DraggableWithMenuState<T extends Object>
     widget.onDragCanceled();
     final menuContext = _menuContext;
     if (menuContext == null || !menuContext.mounted) return;
+    if (widget.onHeld case final held?) {
+      held(menuContext, _down);
+      return;
+    }
     showContextMenu(menuContext, position: _down, actions: widget.actions());
   }
 

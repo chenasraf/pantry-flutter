@@ -66,7 +66,7 @@ class _FillFromItemDefaultsTileState extends State<FillFromItemDefaultsTile> {
   Widget build(BuildContext context) {
     final value = _value;
     if (value == null) return const SizedBox.shrink();
-    return DropdownSettingTile<FillFromItemDefaults>(
+    return ChoiceSettingTile<FillFromItemDefaults>(
       icon: Icons.library_add_check_outlined,
       title: m.templates.fillPrefLabel,
       subtitle: m.templates.fillPrefHint,

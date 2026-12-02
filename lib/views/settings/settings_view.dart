@@ -128,14 +128,19 @@ class _SettingsViewState extends State<SettingsView> {
           if (!isWideWidth(constraints.maxWidth)) {
             return SettingsList(
               children: [
-                for (final entry in sections)
-                  SettingsPageTile(
-                    icon: entry.icon,
-                    title: entry.title,
-                    subtitle: entry.subtitle,
-                    onTap: () => _open(_page(entry.section, embedded: false)),
-                  ),
-                ?watchTile,
+                SettingsGroup(
+                  children: [
+                    for (final entry in sections)
+                      SettingsPageTile(
+                        icon: entry.icon,
+                        title: entry.title,
+                        subtitle: entry.subtitle,
+                        onTap: () =>
+                            _open(_page(entry.section, embedded: false)),
+                      ),
+                    ?watchTile,
+                  ],
+                ),
               ],
             );
           }
@@ -145,15 +150,20 @@ class _SettingsViewState extends State<SettingsView> {
                 width: _sidebarWidth,
                 child: SettingsList(
                   children: [
-                    for (final entry in sections)
-                      SettingsPageTile(
-                        icon: entry.icon,
-                        title: entry.title,
-                        subtitle: entry.subtitle,
-                        selected: entry.section == selected,
-                        onTap: () => setState(() => _section = entry.section),
-                      ),
-                    ?watchTile,
+                    SettingsGroup(
+                      children: [
+                        for (final entry in sections)
+                          SettingsPageTile(
+                            icon: entry.icon,
+                            title: entry.title,
+                            subtitle: entry.subtitle,
+                            selected: entry.section == selected,
+                            onTap: () =>
+                                setState(() => _section = entry.section),
+                          ),
+                        ?watchTile,
+                      ],
+                    ),
                   ],
                 ),
               ),

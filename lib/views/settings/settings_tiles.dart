@@ -2,6 +2,15 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import 'package:pantry/theme/app_theme.dart';
+import 'package:pantry/utils/form_factor.dart';
+
+/// How far a [SettingsGroup]'s card sits in from the screen's edges.
+const double _groupInset = 12;
+
+/// Where text above a card lines up: with the text of the rows inside it.
+const double _textInset = _groupInset + 16;
+
 /// A settings screen's scrolling body, carrying the muted subtitle styling
 /// every settings row shares.
 class SettingsList extends StatelessWidget {
@@ -17,8 +26,76 @@ class SettingsList extends StatelessWidget {
         subtitleTextStyle: theme.textTheme.bodyMedium?.copyWith(
           color: theme.colorScheme.onSurfaceVariant.withValues(alpha: 0.7),
         ),
+        minVerticalPadding: 14,
+        minLeadingWidth: 28,
       ),
-      child: ListView(children: children),
+      child: ListView(
+        padding: const EdgeInsets.only(top: 4, bottom: 24),
+        children: children,
+      ),
+    );
+  }
+}
+
+/// A set of settings rows sharing one rounded card, divided from each other,
+/// under an optional [title] and [body]. Nothing at all when [children] is
+/// empty, so a section the server or platform leaves bare disappears.
+class SettingsGroup extends StatelessWidget {
+  final String? title;
+  final String? body;
+  final List<Widget> children;
+
+  /// Where the dividers start: past the rows' leading icons by default.
+  final double dividerIndent;
+
+  const SettingsGroup({
+    this.title,
+    this.body,
+    required this.children,
+    this.dividerIndent = 56,
+    super.key,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    if (children.isEmpty) return const SizedBox.shrink();
+    final surfaces = AppSurfaces.of(context);
+    final radius = BorderRadius.circular(SurfaceRadius.card);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (title case final title?)
+          SettingsSectionHeader(title)
+        else
+          const SizedBox(height: 12),
+        if (body case final body?) SettingsSectionBody(body),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: _groupInset),
+          child: DecoratedBox(
+            decoration: surfaces.card(),
+            child: ClipRRect(
+              borderRadius: radius,
+              child: Material(
+                type: MaterialType.transparency,
+                child: Column(
+                  children: [
+                    for (var i = 0; i < children.length; i++) ...[
+                      if (i > 0)
+                        Divider(
+                          height: 1,
+                          thickness: 1,
+                          indent: dividerIndent,
+                          color: surfaces.edge,
+                        ),
+                      children[i],
+                    ],
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ],
     );
   }
 }
@@ -32,11 +109,16 @@ class SettingsSectionHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return Padding(
-      padding: const EdgeInsetsDirectional.fromSTEB(16, 16, 16, 8),
+      padding: const EdgeInsetsDirectional.fromSTEB(
+        _textInset,
+        20,
+        _textInset,
+        8,
+      ),
       child: Text(
         title,
         style: theme.textTheme.titleSmall?.copyWith(
-          color: theme.colorScheme.primary,
+          color: theme.colorScheme.onSurfaceVariant,
           fontWeight: FontWeight.bold,
         ),
       ),
@@ -54,7 +136,12 @@ class SettingsSectionBody extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return Padding(
-      padding: const EdgeInsetsDirectional.fromSTEB(16, 0, 16, 8),
+      padding: const EdgeInsetsDirectional.fromSTEB(
+        _textInset,
+        0,
+        _textInset,
+        8,
+      ),
       child: Text(
         text,
         style: theme.textTheme.bodySmall?.copyWith(
@@ -99,21 +186,23 @@ class SettingsPageTile extends StatelessWidget {
   }
 }
 
-/// A settings row with a value dropdown. The dropdown normally sits at the end
-/// of the row, but drops below the title when the (translated) title would be
-/// squeezed narrower than its longest word — which otherwise forces an ugly
-/// character-by-character wrap in longer locales.
-class DropdownSettingTile<T> extends StatelessWidget {
+/// A settings row that holds one of several [options]. The current pick shows
+/// under the description, so the row reads complete without opening it.
+/// Opening it lists every option, each with its [descriptionOf] where it has
+/// one: in a popover by the row on wide windows, on a screen of its own on
+/// narrow ones.
+class ChoiceSettingTile<T> extends StatelessWidget {
   final IconData icon;
   final String title;
   final String? subtitle;
   final T value;
   final List<T> options;
   final String Function(T value) labelOf;
+  final String? Function(T value)? descriptionOf;
   final ValueChanged<T?>? onChanged;
   final bool enabled;
 
-  const DropdownSettingTile({
+  const ChoiceSettingTile({
     required this.icon,
     required this.title,
     required this.value,
@@ -121,107 +210,213 @@ class DropdownSettingTile<T> extends StatelessWidget {
     required this.labelOf,
     required this.onChanged,
     this.subtitle,
+    this.descriptionOf,
     this.enabled = true,
     super.key,
   });
 
-  static double _measureWidth(
-    String text,
-    TextStyle style,
-    TextScaler textScaler,
-    TextDirection textDirection,
-  ) {
-    final painter = TextPainter(
-      text: TextSpan(text: text, style: style),
-      textDirection: textDirection,
-      textScaler: textScaler,
-      maxLines: 1,
-    )..layout();
-    return painter.width;
+  /// Wide enough for an option's description to wrap over two or three lines.
+  static const double _popoverWidth = 340;
+
+  Future<void> _pick(BuildContext context) async {
+    final picked = isWideWindow(context)
+        ? await _pickFromPopover(context)
+        : await Navigator.of(context).push<({T value})>(
+            MaterialPageRoute(builder: (_) => _ChoicePickerView<T>(tile: this)),
+          );
+    if (picked != null && picked.value != value) onChanged?.call(picked.value);
+  }
+
+  Future<({T value})?> _pickFromPopover(BuildContext context) async {
+    final box = context.findRenderObject() as RenderBox?;
+    final overlay =
+        Navigator.of(context).overlay?.context.findRenderObject() as RenderBox?;
+    if (box == null || overlay == null) return null;
+    final rect = Rect.fromPoints(
+      box.localToGlobal(Offset.zero, ancestor: overlay),
+      box.localToGlobal(box.size.bottomRight(Offset.zero), ancestor: overlay),
+    );
+    // Lined up with the row's trailing edge, where the chevron points.
+    final width = math.min(_popoverWidth, rect.width);
+    final start = Directionality.of(context) == TextDirection.rtl
+        ? rect.left
+        : rect.right - width;
+    final anchor = Rect.fromLTWH(start, rect.bottom, width, 0);
+    final theme = Theme.of(context);
+    final index = await showMenu<int>(
+      context: context,
+      position: RelativeRect.fromRect(anchor, Offset.zero & overlay.size),
+      constraints: BoxConstraints.tightFor(width: width),
+      initialValue: options.indexOf(value),
+      items: [
+        for (var i = 0; i < options.length; i++)
+          PopupMenuItem<int>(
+            value: i,
+            child: _OptionLabel(
+              label: labelOf(options[i]),
+              description: descriptionOf?.call(options[i]),
+              selected: options[i] == value,
+              theme: theme,
+            ),
+          ),
+      ],
+    );
+    return index == null ? null : (value: options[index]);
   }
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final textDirection = Directionality.of(context);
-    final textScaler = MediaQuery.textScalerOf(context);
-    final titleStyle =
-        theme.listTileTheme.titleTextStyle ?? theme.textTheme.bodyLarge!;
-    final dropdownStyle = theme.textTheme.titleMedium!;
-
-    final dropdown = DropdownButton<T>(
-      value: value,
-      onChanged: enabled ? onChanged : null,
-      isExpanded: true,
-      items: [
-        for (final option in options)
-          DropdownMenuItem<T>(value: option, child: Text(labelOf(option))),
-      ],
+    final active = enabled && onChanged != null;
+    return ListTile(
+      enabled: active,
+      leading: Icon(icon),
+      title: Text(title),
+      subtitle: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (subtitle case final subtitle?) Text(subtitle),
+          Padding(
+            padding: EdgeInsetsDirectional.only(top: subtitle == null ? 4 : 8),
+            child: _ValuePill(label: labelOf(value), active: active),
+          ),
+        ],
+      ),
+      trailing: Icon(
+        isWideWindow(context) ? Icons.unfold_more : Icons.chevron_right,
+      ),
+      onTap: active ? () => _pick(context) : null,
     );
+  }
+}
 
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final maxWidth = constraints.maxWidth;
+/// A [ChoiceSettingTile]'s current pick, filled in the theme's container
+/// colours, which keep their text readable whatever the accent.
+class _ValuePill extends StatelessWidget {
+  final String label;
+  final bool active;
 
-        // Footprint of the collapsed dropdown: widest label plus its arrow,
-        // capped at half the row so a long value can't crowd out the title.
-        var widestLabel = 0.0;
-        for (final option in options) {
-          final w = _measureWidth(
-            labelOf(option),
-            dropdownStyle,
-            textScaler,
-            textDirection,
-          );
-          if (w > widestLabel) widestLabel = w;
-        }
-        const arrowWidth = 24.0;
-        final dropdownWidth = math.min(
-          widestLabel + arrowWidth + 8,
-          maxWidth * 0.5,
-        );
+  const _ValuePill({required this.label, required this.active});
 
-        // ListTile overhead beside the title: content padding (16 each side),
-        // the leading icon slot (40) and the gaps around the title (16 each).
-        const overhead = 16.0 + 40.0 + 16.0 + 16.0 + 16.0;
-        final titleColWidth = maxWidth - overhead - dropdownWidth;
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final cs = theme.colorScheme;
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+      decoration: BoxDecoration(
+        color: active
+            ? cs.secondaryContainer
+            : cs.onSurface.withValues(alpha: 0.08),
+        borderRadius: BorderRadius.circular(SurfaceRadius.chip),
+      ),
+      child: Text(
+        label,
+        style: theme.textTheme.labelLarge?.copyWith(
+          color: active ? cs.onSecondaryContainer : theme.disabledColor,
+        ),
+      ),
+    );
+  }
+}
 
-        var longestWord = 0.0;
-        for (final word in title.split(RegExp(r'\s+'))) {
-          final w = _measureWidth(word, titleStyle, textScaler, textDirection);
-          if (w > longestWord) longestWord = w;
-        }
+class _OptionLabel extends StatelessWidget {
+  final String label;
+  final String? description;
+  final bool selected;
+  final ThemeData theme;
 
-        if (longestWord <= titleColWidth) {
-          return ListTile(
-            enabled: enabled,
-            leading: Icon(icon),
-            title: Text(title),
-            subtitle: subtitle == null ? null : Text(subtitle!),
-            trailing: ConstrainedBox(
-              constraints: BoxConstraints(maxWidth: dropdownWidth),
-              child: dropdown,
+  const _OptionLabel({
+    required this.label,
+    required this.description,
+    required this.selected,
+    required this.theme,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 10),
+      child: Row(
+        children: [
+          SizedBox(
+            width: 24,
+            child: selected ? const Icon(Icons.check, size: 20) : null,
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  label,
+                  style: theme.textTheme.bodyLarge?.copyWith(
+                    fontWeight: selected ? FontWeight.w700 : null,
+                  ),
+                ),
+                if (description case final description?)
+                  Text(
+                    description,
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: theme.colorScheme.onSurfaceVariant,
+                    ),
+                  ),
+              ],
             ),
-          );
-        }
+          ),
+        ],
+      ),
+    );
+  }
+}
 
-        return ListTile(
-          enabled: enabled,
-          titleAlignment: ListTileTitleAlignment.top,
-          leading: Icon(icon),
-          title: Text(title),
-          subtitle: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+/// The options of a [ChoiceSettingTile] as a screen, for narrow windows. Picking
+/// one returns it and closes the screen.
+class _ChoicePickerView<T> extends StatelessWidget {
+  final ChoiceSettingTile<T> tile;
+
+  const _ChoicePickerView({required this.tile, super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Scaffold(
+      appBar: AppBar(title: Text(tile.title)),
+      body: SettingsList(
+        children: [
+          SettingsGroup(
+            body: tile.subtitle,
+            dividerIndent: 16,
             children: [
-              if (subtitle != null) Text(subtitle!),
-              Padding(
-                padding: const EdgeInsetsDirectional.only(top: 8),
-                child: dropdown,
-              ),
+              for (final option in tile.options)
+                ListTile(
+                  tileColor: option == tile.value
+                      ? theme.colorScheme.secondaryContainer
+                      : null,
+                  textColor: option == tile.value
+                      ? theme.colorScheme.onSecondaryContainer
+                      : null,
+                  iconColor: theme.colorScheme.onSecondaryContainer,
+                  title: Text(
+                    tile.labelOf(option),
+                    style: option == tile.value
+                        ? const TextStyle(fontWeight: FontWeight.w700)
+                        : null,
+                  ),
+                  subtitle: switch (tile.descriptionOf?.call(option)) {
+                    final description? => Text(description),
+                    null => null,
+                  },
+                  trailing: option == tile.value
+                      ? const Icon(Icons.check)
+                      : null,
+                  onTap: () => Navigator.of(context).pop((value: option)),
+                ),
             ],
           ),
-        );
-      },
+        ],
+      ),
     );
   }
 }

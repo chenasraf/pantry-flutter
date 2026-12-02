@@ -66,4 +66,31 @@ void main() {
     expect(prefs.swipeAction('checklist_left'), 'delete');
     expect(prefs.swipeAction('shopping_right'), 'none');
   });
+
+  group('tap and long-press per area', () {
+    test('notes and photos open on tap and show the menu on long-press', () {
+      expect(prefs.gestureAction('notes_tap'), 'open');
+      expect(prefs.gestureAction('notes_long_press'), 'menu');
+      expect(prefs.gestureAction('photos_tap'), 'open');
+      expect(prefs.gestureAction('photos_long_press'), 'menu');
+    });
+
+    test(
+      'changing long-press in notes leaves lists and photos alone',
+      () async {
+        await prefs.setGestureAction('notes_long_press', 'select');
+        await prefs.load();
+
+        expect(prefs.gestureAction('notes_long_press'), 'select');
+        expect(prefs.gestureAction('photos_long_press'), 'menu');
+        expect(prefs.defaultItemLongPressAction, 'menu');
+      },
+    );
+
+    test('a choice an area does not offer is ignored', () async {
+      await prefs.setGestureAction('photos_tap', 'edit');
+
+      expect(prefs.gestureAction('photos_tap'), 'open');
+    });
+  });
 }

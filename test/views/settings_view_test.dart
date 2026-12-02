@@ -42,7 +42,7 @@ void main() {
     await tester.tap(find.text(m.settings.interfaceSection));
     await tester.pumpAndSettle();
 
-    expect(find.text(m.settings.interfaceNavigationSection), findsOneWidget);
+    expect(find.text(m.settings.interfaceNavigationPage), findsOneWidget);
     expect(find.text(m.settings.language), findsNothing);
   });
 

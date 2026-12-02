@@ -1124,10 +1124,15 @@ Passord: pantry""";
       """Skriv "2 L mjølk", så fyller Pantry inn mengda og føreslår ein kategori ut frå kva hushaldet ditt valde for varen før. Det du skriv eller vel sjølv, går alltid føre.""";
 
   /// ```dart
-  /// "Fjern eit forslag du ikkje vil ha med ✕-en. For å slutte med forslag heilt, slå av ${toggle} under ${settings} → ${section}."
+  /// "Fjern eit forslag du ikkje vil ha med ✕-en. For å slutte med forslag heilt, slå av ${toggle} under ${settings} → ${section} → ${page}."
   /// ```
-  String smartInputHow(String settings, String section, String toggle) =>
-      """Fjern eit forslag du ikkje vil ha med ✕-en. For å slutte med forslag heilt, slå av ${toggle} under ${settings} → ${section}.""";
+  String smartInputHow(
+    String settings,
+    String section,
+    String page,
+    String toggle,
+  ) =>
+      """Fjern eit forslag du ikkje vil ha med ✕-en. For å slutte med forslag heilt, slå av ${toggle} under ${settings} → ${section} → ${page}.""";
 
   /// ```dart
   /// "2 L mjølk"
@@ -1340,10 +1345,9 @@ class SettingsMessagesNn extends SettingsMessages {
   String get interfaceSection => """Brukargrensesnitt""";
 
   /// ```dart
-  /// "Navigasjon, lister og handlingar på oppføringar"
+  /// "Navigasjon, lister, notat og bilete"
   /// ```
-  String get interfaceSectionBody =>
-      """Navigasjon, lister og handlingar på oppføringar""";
+  String get interfaceSectionBody => """Navigasjon, lister, notat og bilete""";
 
   /// ```dart
   /// "Navigasjon"
@@ -1376,6 +1380,94 @@ class SettingsMessagesNn extends SettingsMessages {
   String get interfacePhotosSection => """Bilete""";
 
   /// ```dart
+  /// "Navigasjon og menyar"
+  /// ```
+  String get interfaceNavigationPage => """Navigasjon og menyar""";
+
+  /// ```dart
+  /// "Rekkjefølgja på fanene, knappane nedst og menystil"
+  /// ```
+  String get interfaceNavigationPageBody =>
+      """Rekkjefølgja på fanene, knappane nedst og menystil""";
+
+  /// ```dart
+  /// "Rader, trykk, sveip og å leggje til oppføringar"
+  /// ```
+  String get interfaceListsPageBody =>
+      """Rader, trykk, sveip og å leggje til oppføringar""";
+
+  /// ```dart
+  /// "Rekkjefølgje, trykk og langt trykk"
+  /// ```
+  String get interfaceNotesPageBody => """Rekkjefølgje, trykk og langt trykk""";
+
+  /// ```dart
+  /// "Trykk og langt trykk"
+  /// ```
+  String get interfacePhotosPageBody => """Trykk og langt trykk""";
+
+  /// ```dart
+  /// "Eining"
+  /// ```
+  String get interfaceDevicePage => """Eining""";
+
+  /// ```dart
+  /// "Halde skjermen på"
+  /// ```
+  String get interfaceDevicePageBody => """Halde skjermen på""";
+
+  /// ```dart
+  /// "Vising"
+  /// ```
+  String get interfaceDisplaySection => """Vising""";
+
+  /// ```dart
+  /// "Trykk på eit notat"
+  /// ```
+  String get noteTapAction => """Trykk på eit notat""";
+
+  /// ```dart
+  /// "Kva som skjer når du trykkar på eit notat."
+  /// ```
+  String get noteTapActionBody =>
+      """Kva som skjer når du trykkar på eit notat.""";
+
+  /// ```dart
+  /// "Langt trykk på eit notat"
+  /// ```
+  String get noteLongPressAction => """Langt trykk på eit notat""";
+
+  /// ```dart
+  /// "Kva som skjer når du held inne eit notat utan å dra det."
+  /// ```
+  String get noteLongPressActionBody =>
+      """Kva som skjer når du held inne eit notat utan å dra det.""";
+
+  /// ```dart
+  /// "Trykk på eit bilete"
+  /// ```
+  String get photoTapAction => """Trykk på eit bilete""";
+
+  /// ```dart
+  /// "Kva som skjer når du trykkar på eit bilete."
+  /// ```
+  String get photoTapActionBody =>
+      """Kva som skjer når du trykkar på eit bilete.""";
+
+  /// ```dart
+  /// "Langt trykk på eit bilete"
+  /// ```
+  String get photoLongPressAction => """Langt trykk på eit bilete""";
+
+  /// ```dart
+  /// "Kva som skjer når du held inne eit bilete utan å dra det."
+  /// ```
+  String get photoLongPressActionBody =>
+      """Kva som skjer når du held inne eit bilete utan å dra det.""";
+  GestureActionNamesSettingsMessagesNn get gestureActionNames =>
+      GestureActionNamesSettingsMessagesNn(this);
+
+  /// ```dart
   /// "Hovudknapp"
   /// ```
   String get mainButton => """Hovudknapp""";
@@ -1401,11 +1493,6 @@ class SettingsMessagesNn extends SettingsMessages {
   String get interfaceBarcodeSection => """null""";
 
   /// ```dart
-  /// "Handel"
-  /// ```
-  String get interfaceShoppingSection => """Handel""";
-
-  /// ```dart
   /// "Standardhandling for rad"
   /// ```
   String get defaultItemTapAction => """Standardhandling for rad""";
@@ -1429,6 +1516,8 @@ class SettingsMessagesNn extends SettingsMessages {
   /// ```
   String get defaultItemLongPressActionBody =>
       """Kva som skjer når du trykkar og hald nede på ei rad""";
+  ItemLongPressActionHintsSettingsMessagesNn get itemLongPressActionHints =>
+      ItemLongPressActionHintsSettingsMessagesNn(this);
   ItemLongPressActionNamesSettingsMessagesNn get itemLongPressActionNames =>
       ItemLongPressActionNamesSettingsMessagesNn(this);
 
@@ -1480,6 +1569,8 @@ class SettingsMessagesNn extends SettingsMessages {
   /// "Kor mykje plass kvar oppføring får i listene."
   /// ```
   String get densityBody => """Kor mykje plass kvar oppføring får i listene.""";
+  DensityHintsSettingsMessagesNn get densityHints =>
+      DensityHintsSettingsMessagesNn(this);
   DensityNamesSettingsMessagesNn get densityNames =>
       DensityNamesSettingsMessagesNn(this);
 
@@ -1543,10 +1634,12 @@ class SettingsMessagesNn extends SettingsMessages {
   String get listMenuStyle => """Stil på listemenyen""";
 
   /// ```dart
-  /// "Korleis listemenyen viser handlingane sine: eit rutenett av kategoriar, eller éi liste med alle handlingane."
+  /// "Korleis listemenyen viser handlingane sine: kort etter kategori, eller éi liste med alle handlingane."
   /// ```
   String get listMenuStyleBody =>
-      """Korleis listemenyen viser handlingane sine: eit rutenett av kategoriar, eller éi liste med alle handlingane.""";
+      """Korleis listemenyen viser handlingane sine: kort etter kategori, eller éi liste med alle handlingane.""";
+  ListMenuStyleHintsSettingsMessagesNn get listMenuStyleHints =>
+      ListMenuStyleHintsSettingsMessagesNn(this);
   ListMenuStyleNamesSettingsMessagesNn get listMenuStyleNames =>
       ListMenuStyleNamesSettingsMessagesNn(this);
 
@@ -1593,6 +1686,8 @@ class SettingsMessagesNn extends SettingsMessages {
   /// ```
   String get itemDescriptionBody =>
       """Kvar skildringa til ei oppføring blir vist i linja hennar. Ei skildring som er for lang, sluttar med ellipse i begge tilfelle.""";
+  ItemDescriptionHintsSettingsMessagesNn get itemDescriptionHints =>
+      ItemDescriptionHintsSettingsMessagesNn(this);
   ItemDescriptionNamesSettingsMessagesNn get itemDescriptionNames =>
       ItemDescriptionNamesSettingsMessagesNn(this);
 
@@ -1607,6 +1702,8 @@ class SettingsMessagesNn extends SettingsMessages {
   /// ```
   String get reuseExistingItemsBody =>
       """Når du prøver å leggje til ei oppføring som allereie finst, bruk den eksisterande oppføringa på nytt i staden for å lage ei ny oppføring.""";
+  ReuseExistingItemsHintsSettingsMessagesNn get reuseExistingItemsHints =>
+      ReuseExistingItemsHintsSettingsMessagesNn(this);
   ReuseExistingItemsNamesSettingsMessagesNn get reuseExistingItemsNames =>
       ReuseExistingItemsNamesSettingsMessagesNn(this);
 
@@ -2001,6 +2098,37 @@ class SettingsMessagesNn extends SettingsMessages {
       DiagnosticsSettingsMessagesNn(this);
 }
 
+class GestureActionNamesSettingsMessagesNn
+    extends GestureActionNamesSettingsMessages {
+  final SettingsMessagesNn _parent;
+  const GestureActionNamesSettingsMessagesNn(this._parent) : super(_parent);
+
+  /// ```dart
+  /// "Opne"
+  /// ```
+  String get open => """Opne""";
+
+  /// ```dart
+  /// "Rediger"
+  /// ```
+  String get edit => """Rediger""";
+
+  /// ```dart
+  /// "Vis handlingar"
+  /// ```
+  String get menu => """Vis handlingar""";
+
+  /// ```dart
+  /// "Vel"
+  /// ```
+  String get select => """Vel""";
+
+  /// ```dart
+  /// "Ingenting"
+  /// ```
+  String get none => """Ingenting""";
+}
+
 class NavButtonNamesSettingsMessagesNn extends NavButtonNamesSettingsMessages {
   final SettingsMessagesNn _parent;
   const NavButtonNamesSettingsMessagesNn(this._parent) : super(_parent);
@@ -2050,6 +2178,25 @@ class ItemTapActionNamesSettingsMessagesNn
   /// "Ingen"
   /// ```
   String get none => """Ingen""";
+}
+
+class ItemLongPressActionHintsSettingsMessagesNn
+    extends ItemLongPressActionHintsSettingsMessages {
+  final SettingsMessagesNn _parent;
+  const ItemLongPressActionHintsSettingsMessagesNn(this._parent)
+    : super(_parent);
+
+  /// ```dart
+  /// "Opnar handlingane for oppføringa. Hald inne og dra for å endre rekkjefølgja."
+  /// ```
+  String get menu =>
+      """Opnar handlingane for oppføringa. Hald inne og dra for å endre rekkjefølgja.""";
+
+  /// ```dart
+  /// "Byrjar å velje oppføringar. Hald inne og dra for å endre rekkjefølgja."
+  /// ```
+  String get multiselect =>
+      """Byrjar å velje oppføringar. Hald inne og dra for å endre rekkjefølgja.""";
 }
 
 class ItemLongPressActionNamesSettingsMessagesNn
@@ -2137,6 +2284,27 @@ class ItemViewNamesSettingsMessagesNn extends ItemViewNamesSettingsMessages {
   String get cards => """Kort""";
 }
 
+class DensityHintsSettingsMessagesNn extends DensityHintsSettingsMessages {
+  final SettingsMessagesNn _parent;
+  const DensityHintsSettingsMessagesNn(this._parent) : super(_parent);
+
+  /// ```dart
+  /// "Romslege rader som er lette å trykkje på."
+  /// ```
+  String get normal => """Romslege rader som er lette å trykkje på.""";
+
+  /// ```dart
+  /// "Tettare rader, så fleire får plass."
+  /// ```
+  String get dense => """Tettare rader, så fleire får plass.""";
+
+  /// ```dart
+  /// "Flest mogleg rader på skjermen, med mindre trykkflater."
+  /// ```
+  String get compact =>
+      """Flest mogleg rader på skjermen, med mindre trykkflater.""";
+}
+
 class DensityNamesSettingsMessagesNn extends DensityNamesSettingsMessages {
   final SettingsMessagesNn _parent;
   const DensityNamesSettingsMessagesNn(this._parent) : super(_parent);
@@ -2208,20 +2376,59 @@ class SwipeActionNamesSettingsMessagesNn
   String get none => """Ingenting""";
 }
 
+class ListMenuStyleHintsSettingsMessagesNn
+    extends ListMenuStyleHintsSettingsMessages {
+  final SettingsMessagesNn _parent;
+  const ListMenuStyleHintsSettingsMessagesNn(this._parent) : super(_parent);
+
+  /// ```dart
+  /// "Handlingar samla i kort etter kva dei er til."
+  /// ```
+  String get grid => """Handlingar samla i kort etter kva dei er til.""";
+
+  /// ```dart
+  /// "Alle handlingane i éi rulleliste."
+  /// ```
+  String get list => """Alle handlingane i éi rulleliste.""";
+}
+
 class ListMenuStyleNamesSettingsMessagesNn
     extends ListMenuStyleNamesSettingsMessages {
   final SettingsMessagesNn _parent;
   const ListMenuStyleNamesSettingsMessagesNn(this._parent) : super(_parent);
 
   /// ```dart
-  /// "Rutenett"
+  /// "Kort"
   /// ```
-  String get grid => """Rutenett""";
+  String get grid => """Kort""";
 
   /// ```dart
   /// "Liste"
   /// ```
   String get list => """Liste""";
+}
+
+class ItemDescriptionHintsSettingsMessagesNn
+    extends ItemDescriptionHintsSettingsMessages {
+  final SettingsMessagesNn _parent;
+  const ItemDescriptionHintsSettingsMessagesNn(this._parent) : super(_parent);
+
+  /// ```dart
+  /// "Eit lite ikon viser at oppføringa har ei skildring. Opne oppføringa for å lese ho."
+  /// ```
+  String get off =>
+      """Eit lite ikon viser at oppføringa har ei skildring. Opne oppføringa for å lese ho.""";
+
+  /// ```dart
+  /// "Skildringa står under namnet på oppføringa."
+  /// ```
+  String get line => """Skildringa står under namnet på oppføringa.""";
+
+  /// ```dart
+  /// "Skildringa står i notatbrikka saman med detaljane til oppføringa."
+  /// ```
+  String get chip =>
+      """Skildringa står i notatbrikka saman med detaljane til oppføringa.""";
 }
 
 class ItemDescriptionNamesSettingsMessagesNn
@@ -2243,6 +2450,30 @@ class ItemDescriptionNamesSettingsMessagesNn
   /// "I notatmerkelappen"
   /// ```
   String get chip => """I notatmerkelappen""";
+}
+
+class ReuseExistingItemsHintsSettingsMessagesNn
+    extends ReuseExistingItemsHintsSettingsMessages {
+  final SettingsMessagesNn _parent;
+  const ReuseExistingItemsHintsSettingsMessagesNn(this._parent)
+    : super(_parent);
+
+  /// ```dart
+  /// "Spør om du vil bruke oppføringa på nytt eller leggje til ei ny."
+  /// ```
+  String get ask =>
+      """Spør om du vil bruke oppføringa på nytt eller leggje til ei ny.""";
+
+  /// ```dart
+  /// "Brukar oppføringa som alt er i lista, utan å spørje."
+  /// ```
+  String get reuse =>
+      """Brukar oppføringa som alt er i lista, utan å spørje.""";
+
+  /// ```dart
+  /// "Legg alltid til ei ny oppføring."
+  /// ```
+  String get never => """Legg alltid til ei ny oppføring.""";
 }
 
 class ReuseExistingItemsNamesSettingsMessagesNn
@@ -10326,13 +10557,41 @@ Passord: pantry""",
   """settings.generalSectionBody""": """Språk, tema og fargar""",
   """settings.interfaceSection""": """Brukargrensesnitt""",
   """settings.interfaceSectionBody""":
-      """Navigasjon, lister og handlingar på oppføringar""",
+      """Navigasjon, lister, notat og bilete""",
   """settings.interfaceNavigationSection""": """Navigasjon""",
   """settings.interfaceListsSection""": """Lister""",
   """settings.interfaceItemActionsSection""": """Handlingar på oppføringar""",
   """settings.interfaceAddingSection""": """Leggja til oppføringar""",
   """settings.interfaceNotesSection""": """Notat""",
   """settings.interfacePhotosSection""": """Bilete""",
+  """settings.interfaceNavigationPage""": """Navigasjon og menyar""",
+  """settings.interfaceNavigationPageBody""":
+      """Rekkjefølgja på fanene, knappane nedst og menystil""",
+  """settings.interfaceListsPageBody""":
+      """Rader, trykk, sveip og å leggje til oppføringar""",
+  """settings.interfaceNotesPageBody""":
+      """Rekkjefølgje, trykk og langt trykk""",
+  """settings.interfacePhotosPageBody""": """Trykk og langt trykk""",
+  """settings.interfaceDevicePage""": """Eining""",
+  """settings.interfaceDevicePageBody""": """Halde skjermen på""",
+  """settings.interfaceDisplaySection""": """Vising""",
+  """settings.noteTapAction""": """Trykk på eit notat""",
+  """settings.noteTapActionBody""":
+      """Kva som skjer når du trykkar på eit notat.""",
+  """settings.noteLongPressAction""": """Langt trykk på eit notat""",
+  """settings.noteLongPressActionBody""":
+      """Kva som skjer når du held inne eit notat utan å dra det.""",
+  """settings.photoTapAction""": """Trykk på eit bilete""",
+  """settings.photoTapActionBody""":
+      """Kva som skjer når du trykkar på eit bilete.""",
+  """settings.photoLongPressAction""": """Langt trykk på eit bilete""",
+  """settings.photoLongPressActionBody""":
+      """Kva som skjer når du held inne eit bilete utan å dra det.""",
+  """settings.gestureActionNames.open""": """Opne""",
+  """settings.gestureActionNames.edit""": """Rediger""",
+  """settings.gestureActionNames.menu""": """Vis handlingar""",
+  """settings.gestureActionNames.select""": """Vel""",
+  """settings.gestureActionNames.none""": """Ingenting""",
   """settings.mainButton""": """Hovudknapp""",
   """settings.mainButtonBody""": """Den store knappen nedst på skjermen.""",
   """settings.sideButton""": """Sideknapp""",
@@ -10342,7 +10601,6 @@ Passord: pantry""",
   """settings.navButtonNames.none""": """Ingenting""",
   """settings.navButtonNames.addNote""": """Nytt notat""",
   """settings.navButtonNames.addPhoto""": """Legg til bilete""",
-  """settings.interfaceShoppingSection""": """Handel""",
   """settings.defaultItemTapAction""": """Standardhandling for rad""",
   """settings.defaultItemTapActionBody""":
       """Kva som skjer når du trykkar på ei rad.""",
@@ -10354,6 +10612,10 @@ Passord: pantry""",
       """Standardhandling for trykk-og-hald""",
   """settings.defaultItemLongPressActionBody""":
       """Kva som skjer når du trykkar og hald nede på ei rad""",
+  """settings.itemLongPressActionHints.menu""":
+      """Opnar handlingane for oppføringa. Hald inne og dra for å endre rekkjefølgja.""",
+  """settings.itemLongPressActionHints.multiselect""":
+      """Byrjar å velje oppføringar. Hald inne og dra for å endre rekkjefølgja.""",
   """settings.itemLongPressActionNames.menu""":
       """Vis handlingar/Endre rekkefylgje""",
   """settings.itemLongPressActionNames.multiselect""":
@@ -10380,6 +10642,11 @@ Passord: pantry""",
   """settings.density""": """Listetettleik""",
   """settings.densityBody""":
       """Kor mykje plass kvar oppføring får i listene.""",
+  """settings.densityHints.normal""":
+      """Romslege rader som er lette å trykkje på.""",
+  """settings.densityHints.dense""": """Tettare rader, så fleire får plass.""",
+  """settings.densityHints.compact""":
+      """Flest mogleg rader på skjermen, med mindre trykkflater.""",
   """settings.densityNames.normal""": """Normal""",
   """settings.densityNames.dense""": """Tett""",
   """settings.densityNames.compact""": """Ekstra tett""",
@@ -10406,8 +10673,12 @@ Passord: pantry""",
       """Vis hurtighandlingar når du peikar på ei oppføring. Når slått av vil handlingane bli flytta til ein menyknapp på kvar oppføring.""",
   """settings.listMenuStyle""": """Stil på listemenyen""",
   """settings.listMenuStyleBody""":
-      """Korleis listemenyen viser handlingane sine: eit rutenett av kategoriar, eller éi liste med alle handlingane.""",
-  """settings.listMenuStyleNames.grid""": """Rutenett""",
+      """Korleis listemenyen viser handlingane sine: kort etter kategori, eller éi liste med alle handlingane.""",
+  """settings.listMenuStyleHints.grid""":
+      """Handlingar samla i kort etter kva dei er til.""",
+  """settings.listMenuStyleHints.list""":
+      """Alle handlingane i éi rulleliste.""",
+  """settings.listMenuStyleNames.grid""": """Kort""",
   """settings.listMenuStyleNames.list""": """Liste""",
   """settings.truncateItemNames""": """Forkort lange oppføringsnamn""",
   """settings.truncateItemNamesBody""":
@@ -10422,6 +10693,12 @@ Passord: pantry""",
   """settings.itemDescription""": """Skildring på oppføringar""",
   """settings.itemDescriptionBody""":
       """Kvar skildringa til ei oppføring blir vist i linja hennar. Ei skildring som er for lang, sluttar med ellipse i begge tilfelle.""",
+  """settings.itemDescriptionHints.off""":
+      """Eit lite ikon viser at oppføringa har ei skildring. Opne oppføringa for å lese ho.""",
+  """settings.itemDescriptionHints.line""":
+      """Skildringa står under namnet på oppføringa.""",
+  """settings.itemDescriptionHints.chip""":
+      """Skildringa står i notatbrikka saman med detaljane til oppføringa.""",
   """settings.itemDescriptionNames.off""": """Berre notatikon""",
   """settings.itemDescriptionNames.line""": """På si eiga linje""",
   """settings.itemDescriptionNames.chip""": """I notatmerkelappen""",
@@ -10429,6 +10706,12 @@ Passord: pantry""",
       """Bruk eksisterande oppføringar på nytt når du leggjer til nye""",
   """settings.reuseExistingItemsBody""":
       """Når du prøver å leggje til ei oppføring som allereie finst, bruk den eksisterande oppføringa på nytt i staden for å lage ei ny oppføring.""",
+  """settings.reuseExistingItemsHints.ask""":
+      """Spør om du vil bruke oppføringa på nytt eller leggje til ei ny.""",
+  """settings.reuseExistingItemsHints.reuse""":
+      """Brukar oppføringa som alt er i lista, utan å spørje.""",
+  """settings.reuseExistingItemsHints.never""":
+      """Legg alltid til ei ny oppføring.""",
   """settings.reuseExistingItemsNames.ask""": """Alltid spør""",
   """settings.reuseExistingItemsNames.reuse""": """Alltid bruk igjen""",
   """settings.reuseExistingItemsNames.never""": """Aldri bruk igjen""",

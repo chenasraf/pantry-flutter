@@ -1131,10 +1131,15 @@ Mot de passe : pantry-rocks""";
       """Tapez « 2 L de lait » et Pantry remplit la quantité, puis propose une catégorie d'après ce que votre foyer a choisi pour cet article auparavant. Ce que vous tapez ou choisissez vous-même l'emporte toujours.""";
 
   /// ```dart
-  /// "Écartez une suggestion dont vous ne voulez pas avec son ✕. Pour ne plus recevoir de suggestions, désactivez ${toggle} dans ${settings} → ${section}."
+  /// "Écartez une suggestion dont vous ne voulez pas avec son ✕. Pour ne plus recevoir de suggestions, désactivez ${toggle} dans ${settings} → ${section} → ${page}."
   /// ```
-  String smartInputHow(String settings, String section, String toggle) =>
-      """Écartez une suggestion dont vous ne voulez pas avec son ✕. Pour ne plus recevoir de suggestions, désactivez ${toggle} dans ${settings} → ${section}.""";
+  String smartInputHow(
+    String settings,
+    String section,
+    String page,
+    String toggle,
+  ) =>
+      """Écartez une suggestion dont vous ne voulez pas avec son ✕. Pour ne plus recevoir de suggestions, désactivez ${toggle} dans ${settings} → ${section} → ${page}.""";
 
   /// ```dart
   /// "2 L de lait"
@@ -1347,10 +1352,9 @@ class SettingsMessagesFr extends SettingsMessages {
   String get interfaceSection => """Interface""";
 
   /// ```dart
-  /// "Navigation, listes et actions sur les éléments"
+  /// "Navigation, listes, notes et photos"
   /// ```
-  String get interfaceSectionBody =>
-      """Navigation, listes et actions sur les éléments""";
+  String get interfaceSectionBody => """Navigation, listes, notes et photos""";
 
   /// ```dart
   /// "Navigation"
@@ -1383,6 +1387,94 @@ class SettingsMessagesFr extends SettingsMessages {
   String get interfacePhotosSection => """Photos""";
 
   /// ```dart
+  /// "Navigation et menus"
+  /// ```
+  String get interfaceNavigationPage => """Navigation et menus""";
+
+  /// ```dart
+  /// "Ordre des onglets, boutons du bas et style de menu"
+  /// ```
+  String get interfaceNavigationPageBody =>
+      """Ordre des onglets, boutons du bas et style de menu""";
+
+  /// ```dart
+  /// "Lignes d'éléments, toucher, balayer et ajouter des éléments"
+  /// ```
+  String get interfaceListsPageBody =>
+      """Lignes d'éléments, toucher, balayer et ajouter des éléments""";
+
+  /// ```dart
+  /// "Ordre, toucher et appui long"
+  /// ```
+  String get interfaceNotesPageBody => """Ordre, toucher et appui long""";
+
+  /// ```dart
+  /// "Toucher et appui long"
+  /// ```
+  String get interfacePhotosPageBody => """Toucher et appui long""";
+
+  /// ```dart
+  /// "Appareil"
+  /// ```
+  String get interfaceDevicePage => """Appareil""";
+
+  /// ```dart
+  /// "Garder l'écran allumé"
+  /// ```
+  String get interfaceDevicePageBody => """Garder l'écran allumé""";
+
+  /// ```dart
+  /// "Affichage"
+  /// ```
+  String get interfaceDisplaySection => """Affichage""";
+
+  /// ```dart
+  /// "Toucher une note"
+  /// ```
+  String get noteTapAction => """Toucher une note""";
+
+  /// ```dart
+  /// "Ce qui se passe quand vous touchez une note."
+  /// ```
+  String get noteTapActionBody =>
+      """Ce qui se passe quand vous touchez une note.""";
+
+  /// ```dart
+  /// "Appui long sur une note"
+  /// ```
+  String get noteLongPressAction => """Appui long sur une note""";
+
+  /// ```dart
+  /// "Ce qui se passe quand vous appuyez longuement sur une note sans la faire glisser."
+  /// ```
+  String get noteLongPressActionBody =>
+      """Ce qui se passe quand vous appuyez longuement sur une note sans la faire glisser.""";
+
+  /// ```dart
+  /// "Toucher une photo"
+  /// ```
+  String get photoTapAction => """Toucher une photo""";
+
+  /// ```dart
+  /// "Ce qui se passe quand vous touchez une photo."
+  /// ```
+  String get photoTapActionBody =>
+      """Ce qui se passe quand vous touchez une photo.""";
+
+  /// ```dart
+  /// "Appui long sur une photo"
+  /// ```
+  String get photoLongPressAction => """Appui long sur une photo""";
+
+  /// ```dart
+  /// "Ce qui se passe quand vous appuyez longuement sur une photo sans la faire glisser."
+  /// ```
+  String get photoLongPressActionBody =>
+      """Ce qui se passe quand vous appuyez longuement sur une photo sans la faire glisser.""";
+  GestureActionNamesSettingsMessagesFr get gestureActionNames =>
+      GestureActionNamesSettingsMessagesFr(this);
+
+  /// ```dart
   /// "Bouton principal"
   /// ```
   String get mainButton => """Bouton principal""";
@@ -1411,11 +1503,6 @@ class SettingsMessagesFr extends SettingsMessages {
   String get interfaceBarcodeSection => """Lecture de codes-barres""";
 
   /// ```dart
-  /// "Courses"
-  /// ```
-  String get interfaceShoppingSection => """Courses""";
-
-  /// ```dart
   /// "Action par défaut au toucher"
   /// ```
   String get defaultItemTapAction => """Action par défaut au toucher""";
@@ -1439,6 +1526,8 @@ class SettingsMessagesFr extends SettingsMessages {
   /// ```
   String get defaultItemLongPressActionBody =>
       """Ce qui se passe quand vous appuyez longuement sur la ligne d'un élément.""";
+  ItemLongPressActionHintsSettingsMessagesFr get itemLongPressActionHints =>
+      ItemLongPressActionHintsSettingsMessagesFr(this);
   ItemLongPressActionNamesSettingsMessagesFr get itemLongPressActionNames =>
       ItemLongPressActionNamesSettingsMessagesFr(this);
 
@@ -1491,6 +1580,8 @@ class SettingsMessagesFr extends SettingsMessages {
   /// ```
   String get densityBody =>
       """L'espace occupé par chaque article dans vos listes.""";
+  DensityHintsSettingsMessagesFr get densityHints =>
+      DensityHintsSettingsMessagesFr(this);
   DensityNamesSettingsMessagesFr get densityNames =>
       DensityNamesSettingsMessagesFr(this);
 
@@ -1555,10 +1646,12 @@ class SettingsMessagesFr extends SettingsMessages {
   String get listMenuStyle => """Style du menu de liste""";
 
   /// ```dart
-  /// "Comment le menu de liste présente ses actions : une grille de catégories, ou une seule liste avec toutes les actions."
+  /// "Comment le menu de liste présente ses actions : des cartes regroupées par catégorie, ou une seule liste avec toutes les actions."
   /// ```
   String get listMenuStyleBody =>
-      """Comment le menu de liste présente ses actions : une grille de catégories, ou une seule liste avec toutes les actions.""";
+      """Comment le menu de liste présente ses actions : des cartes regroupées par catégorie, ou une seule liste avec toutes les actions.""";
+  ListMenuStyleHintsSettingsMessagesFr get listMenuStyleHints =>
+      ListMenuStyleHintsSettingsMessagesFr(this);
   ListMenuStyleNamesSettingsMessagesFr get listMenuStyleNames =>
       ListMenuStyleNamesSettingsMessagesFr(this);
 
@@ -1606,6 +1699,8 @@ class SettingsMessagesFr extends SettingsMessages {
   /// ```
   String get itemDescriptionBody =>
       """Où la description d'un article apparaît sur sa ligne. Une description trop longue se termine par des points de suspension dans les deux cas.""";
+  ItemDescriptionHintsSettingsMessagesFr get itemDescriptionHints =>
+      ItemDescriptionHintsSettingsMessagesFr(this);
   ItemDescriptionNamesSettingsMessagesFr get itemDescriptionNames =>
       ItemDescriptionNamesSettingsMessagesFr(this);
 
@@ -1620,6 +1715,8 @@ class SettingsMessagesFr extends SettingsMessages {
   /// ```
   String get reuseExistingItemsBody =>
       """Lorsque vous ajoutez un article qui existe déjà dans la liste, réutiliser cet article.""";
+  ReuseExistingItemsHintsSettingsMessagesFr get reuseExistingItemsHints =>
+      ReuseExistingItemsHintsSettingsMessagesFr(this);
   ReuseExistingItemsNamesSettingsMessagesFr get reuseExistingItemsNames =>
       ReuseExistingItemsNamesSettingsMessagesFr(this);
 
@@ -2037,6 +2134,37 @@ class SettingsMessagesFr extends SettingsMessages {
       DiagnosticsSettingsMessagesFr(this);
 }
 
+class GestureActionNamesSettingsMessagesFr
+    extends GestureActionNamesSettingsMessages {
+  final SettingsMessagesFr _parent;
+  const GestureActionNamesSettingsMessagesFr(this._parent) : super(_parent);
+
+  /// ```dart
+  /// "Ouvrir"
+  /// ```
+  String get open => """Ouvrir""";
+
+  /// ```dart
+  /// "Modifier"
+  /// ```
+  String get edit => """Modifier""";
+
+  /// ```dart
+  /// "Afficher les actions"
+  /// ```
+  String get menu => """Afficher les actions""";
+
+  /// ```dart
+  /// "Sélectionner"
+  /// ```
+  String get select => """Sélectionner""";
+
+  /// ```dart
+  /// "Rien"
+  /// ```
+  String get none => """Rien""";
+}
+
 class NavButtonNamesSettingsMessagesFr extends NavButtonNamesSettingsMessages {
   final SettingsMessagesFr _parent;
   const NavButtonNamesSettingsMessagesFr(this._parent) : super(_parent);
@@ -2086,6 +2214,25 @@ class ItemTapActionNamesSettingsMessagesFr
   /// "Aucune"
   /// ```
   String get none => """Aucune""";
+}
+
+class ItemLongPressActionHintsSettingsMessagesFr
+    extends ItemLongPressActionHintsSettingsMessages {
+  final SettingsMessagesFr _parent;
+  const ItemLongPressActionHintsSettingsMessagesFr(this._parent)
+    : super(_parent);
+
+  /// ```dart
+  /// "Ouvre les actions de l'élément. Maintenez et faites glisser pour réordonner."
+  /// ```
+  String get menu =>
+      """Ouvre les actions de l'élément. Maintenez et faites glisser pour réordonner.""";
+
+  /// ```dart
+  /// "Commence la sélection d'éléments. Maintenez et faites glisser pour réordonner."
+  /// ```
+  String get multiselect =>
+      """Commence la sélection d'éléments. Maintenez et faites glisser pour réordonner.""";
 }
 
 class ItemLongPressActionNamesSettingsMessagesFr
@@ -2173,6 +2320,28 @@ class ItemViewNamesSettingsMessagesFr extends ItemViewNamesSettingsMessages {
   String get cards => """Cartes""";
 }
 
+class DensityHintsSettingsMessagesFr extends DensityHintsSettingsMessages {
+  final SettingsMessagesFr _parent;
+  const DensityHintsSettingsMessagesFr(this._parent) : super(_parent);
+
+  /// ```dart
+  /// "Des lignes aérées, faciles à toucher."
+  /// ```
+  String get normal => """Des lignes aérées, faciles à toucher.""";
+
+  /// ```dart
+  /// "Des lignes plus serrées, pour en afficher davantage."
+  /// ```
+  String get dense =>
+      """Des lignes plus serrées, pour en afficher davantage.""";
+
+  /// ```dart
+  /// "Le plus de lignes possible à l'écran, avec des zones de toucher plus petites."
+  /// ```
+  String get compact =>
+      """Le plus de lignes possible à l'écran, avec des zones de toucher plus petites.""";
+}
+
 class DensityNamesSettingsMessagesFr extends DensityNamesSettingsMessages {
   final SettingsMessagesFr _parent;
   const DensityNamesSettingsMessagesFr(this._parent) : super(_parent);
@@ -2244,20 +2413,59 @@ class SwipeActionNamesSettingsMessagesFr
   String get none => """Rien""";
 }
 
+class ListMenuStyleHintsSettingsMessagesFr
+    extends ListMenuStyleHintsSettingsMessages {
+  final SettingsMessagesFr _parent;
+  const ListMenuStyleHintsSettingsMessagesFr(this._parent) : super(_parent);
+
+  /// ```dart
+  /// "Actions regroupées en cartes selon leur usage."
+  /// ```
+  String get grid => """Actions regroupées en cartes selon leur usage.""";
+
+  /// ```dart
+  /// "Toutes les actions dans une seule liste défilante."
+  /// ```
+  String get list => """Toutes les actions dans une seule liste défilante.""";
+}
+
 class ListMenuStyleNamesSettingsMessagesFr
     extends ListMenuStyleNamesSettingsMessages {
   final SettingsMessagesFr _parent;
   const ListMenuStyleNamesSettingsMessagesFr(this._parent) : super(_parent);
 
   /// ```dart
-  /// "Grille"
+  /// "Cartes"
   /// ```
-  String get grid => """Grille""";
+  String get grid => """Cartes""";
 
   /// ```dart
   /// "Liste"
   /// ```
   String get list => """Liste""";
+}
+
+class ItemDescriptionHintsSettingsMessagesFr
+    extends ItemDescriptionHintsSettingsMessages {
+  final SettingsMessagesFr _parent;
+  const ItemDescriptionHintsSettingsMessagesFr(this._parent) : super(_parent);
+
+  /// ```dart
+  /// "Une petite icône signale qu'un élément a une description. Ouvrez l'élément pour la lire."
+  /// ```
+  String get off =>
+      """Une petite icône signale qu'un élément a une description. Ouvrez l'élément pour la lire.""";
+
+  /// ```dart
+  /// "La description s'affiche sous le nom de l'élément."
+  /// ```
+  String get line => """La description s'affiche sous le nom de l'élément.""";
+
+  /// ```dart
+  /// "La description s'affiche dans la puce de note, parmi les détails de l'élément."
+  /// ```
+  String get chip =>
+      """La description s'affiche dans la puce de note, parmi les détails de l'élément.""";
 }
 
 class ItemDescriptionNamesSettingsMessagesFr
@@ -2279,6 +2487,30 @@ class ItemDescriptionNamesSettingsMessagesFr
   /// "Dans l'étiquette de note"
   /// ```
   String get chip => """Dans l'étiquette de note""";
+}
+
+class ReuseExistingItemsHintsSettingsMessagesFr
+    extends ReuseExistingItemsHintsSettingsMessages {
+  final SettingsMessagesFr _parent;
+  const ReuseExistingItemsHintsSettingsMessagesFr(this._parent)
+    : super(_parent);
+
+  /// ```dart
+  /// "Demande s'il faut réutiliser l'élément ou en ajouter un nouveau."
+  /// ```
+  String get ask =>
+      """Demande s'il faut réutiliser l'élément ou en ajouter un nouveau.""";
+
+  /// ```dart
+  /// "Réutilise l'élément déjà dans la liste sans demander."
+  /// ```
+  String get reuse =>
+      """Réutilise l'élément déjà dans la liste sans demander.""";
+
+  /// ```dart
+  /// "Ajoute toujours un nouvel élément."
+  /// ```
+  String get never => """Ajoute toujours un nouvel élément.""";
 }
 
 class ReuseExistingItemsNamesSettingsMessagesFr
@@ -10407,13 +10639,40 @@ Mot de passe : pantry-rocks""",
   """settings.generalSectionBody""": """Langue, thème et couleurs""",
   """settings.interfaceSection""": """Interface""",
   """settings.interfaceSectionBody""":
-      """Navigation, listes et actions sur les éléments""",
+      """Navigation, listes, notes et photos""",
   """settings.interfaceNavigationSection""": """Navigation""",
   """settings.interfaceListsSection""": """Listes""",
   """settings.interfaceItemActionsSection""": """Actions sur les éléments""",
   """settings.interfaceAddingSection""": """Ajout d'éléments""",
   """settings.interfaceNotesSection""": """Notes""",
   """settings.interfacePhotosSection""": """Photos""",
+  """settings.interfaceNavigationPage""": """Navigation et menus""",
+  """settings.interfaceNavigationPageBody""":
+      """Ordre des onglets, boutons du bas et style de menu""",
+  """settings.interfaceListsPageBody""":
+      """Lignes d'éléments, toucher, balayer et ajouter des éléments""",
+  """settings.interfaceNotesPageBody""": """Ordre, toucher et appui long""",
+  """settings.interfacePhotosPageBody""": """Toucher et appui long""",
+  """settings.interfaceDevicePage""": """Appareil""",
+  """settings.interfaceDevicePageBody""": """Garder l'écran allumé""",
+  """settings.interfaceDisplaySection""": """Affichage""",
+  """settings.noteTapAction""": """Toucher une note""",
+  """settings.noteTapActionBody""":
+      """Ce qui se passe quand vous touchez une note.""",
+  """settings.noteLongPressAction""": """Appui long sur une note""",
+  """settings.noteLongPressActionBody""":
+      """Ce qui se passe quand vous appuyez longuement sur une note sans la faire glisser.""",
+  """settings.photoTapAction""": """Toucher une photo""",
+  """settings.photoTapActionBody""":
+      """Ce qui se passe quand vous touchez une photo.""",
+  """settings.photoLongPressAction""": """Appui long sur une photo""",
+  """settings.photoLongPressActionBody""":
+      """Ce qui se passe quand vous appuyez longuement sur une photo sans la faire glisser.""",
+  """settings.gestureActionNames.open""": """Ouvrir""",
+  """settings.gestureActionNames.edit""": """Modifier""",
+  """settings.gestureActionNames.menu""": """Afficher les actions""",
+  """settings.gestureActionNames.select""": """Sélectionner""",
+  """settings.gestureActionNames.none""": """Rien""",
   """settings.mainButton""": """Bouton principal""",
   """settings.mainButtonBody""": """Le grand bouton en bas de l’écran.""",
   """settings.sideButton""": """Bouton secondaire""",
@@ -10424,7 +10683,6 @@ Mot de passe : pantry-rocks""",
   """settings.navButtonNames.addNote""": """Nouvelle note""",
   """settings.navButtonNames.addPhoto""": """Ajouter une photo""",
   """settings.interfaceBarcodeSection""": """Lecture de codes-barres""",
-  """settings.interfaceShoppingSection""": """Courses""",
   """settings.defaultItemTapAction""": """Action par défaut au toucher""",
   """settings.defaultItemTapActionBody""":
       """Ce qui se passe quand vous touchez la ligne d'un élément.""",
@@ -10436,6 +10694,10 @@ Mot de passe : pantry-rocks""",
       """Action par défaut à l'appui long""",
   """settings.defaultItemLongPressActionBody""":
       """Ce qui se passe quand vous appuyez longuement sur la ligne d'un élément.""",
+  """settings.itemLongPressActionHints.menu""":
+      """Ouvre les actions de l'élément. Maintenez et faites glisser pour réordonner.""",
+  """settings.itemLongPressActionHints.multiselect""":
+      """Commence la sélection d'éléments. Maintenez et faites glisser pour réordonner.""",
   """settings.itemLongPressActionNames.menu""":
       """Afficher les actions/Réorganiser""",
   """settings.itemLongPressActionNames.multiselect""":
@@ -10462,6 +10724,12 @@ Mot de passe : pantry-rocks""",
   """settings.density""": """Densité de la liste""",
   """settings.densityBody""":
       """L'espace occupé par chaque article dans vos listes.""",
+  """settings.densityHints.normal""":
+      """Des lignes aérées, faciles à toucher.""",
+  """settings.densityHints.dense""":
+      """Des lignes plus serrées, pour en afficher davantage.""",
+  """settings.densityHints.compact""":
+      """Le plus de lignes possible à l'écran, avec des zones de toucher plus petites.""",
   """settings.densityNames.normal""": """Normale""",
   """settings.densityNames.dense""": """Compacte""",
   """settings.densityNames.compact""": """Très compacte""",
@@ -10489,8 +10757,12 @@ Mot de passe : pantry-rocks""",
       """Affiche des actions rapides quand vous survolez un élément. Désactivé, les actions passent dans un menu sur chaque élément.""",
   """settings.listMenuStyle""": """Style du menu de liste""",
   """settings.listMenuStyleBody""":
-      """Comment le menu de liste présente ses actions : une grille de catégories, ou une seule liste avec toutes les actions.""",
-  """settings.listMenuStyleNames.grid""": """Grille""",
+      """Comment le menu de liste présente ses actions : des cartes regroupées par catégorie, ou une seule liste avec toutes les actions.""",
+  """settings.listMenuStyleHints.grid""":
+      """Actions regroupées en cartes selon leur usage.""",
+  """settings.listMenuStyleHints.list""":
+      """Toutes les actions dans une seule liste défilante.""",
+  """settings.listMenuStyleNames.grid""": """Cartes""",
   """settings.listMenuStyleNames.list""": """Liste""",
   """settings.truncateItemNames""": """Tronquer les noms d'articles longs""",
   """settings.truncateItemNamesBody""":
@@ -10506,6 +10778,12 @@ Mot de passe : pantry-rocks""",
   """settings.itemDescription""": """Description sur les articles""",
   """settings.itemDescriptionBody""":
       """Où la description d'un article apparaît sur sa ligne. Une description trop longue se termine par des points de suspension dans les deux cas.""",
+  """settings.itemDescriptionHints.off""":
+      """Une petite icône signale qu'un élément a une description. Ouvrez l'élément pour la lire.""",
+  """settings.itemDescriptionHints.line""":
+      """La description s'affiche sous le nom de l'élément.""",
+  """settings.itemDescriptionHints.chip""":
+      """La description s'affiche dans la puce de note, parmi les détails de l'élément.""",
   """settings.itemDescriptionNames.off""": """Icône de note seule""",
   """settings.itemDescriptionNames.line""": """Sur sa propre ligne""",
   """settings.itemDescriptionNames.chip""": """Dans l'étiquette de note""",
@@ -10513,6 +10791,12 @@ Mot de passe : pantry-rocks""",
       """Réutiliser les articles existants lors de l'ajout""",
   """settings.reuseExistingItemsBody""":
       """Lorsque vous ajoutez un article qui existe déjà dans la liste, réutiliser cet article.""",
+  """settings.reuseExistingItemsHints.ask""":
+      """Demande s'il faut réutiliser l'élément ou en ajouter un nouveau.""",
+  """settings.reuseExistingItemsHints.reuse""":
+      """Réutilise l'élément déjà dans la liste sans demander.""",
+  """settings.reuseExistingItemsHints.never""":
+      """Ajoute toujours un nouvel élément.""",
   """settings.reuseExistingItemsNames.ask""": """Toujours demander""",
   """settings.reuseExistingItemsNames.reuse""": """Toujours réutiliser""",
   """settings.reuseExistingItemsNames.never""": """Ne jamais réutiliser""",

@@ -40,6 +40,7 @@ void main() {
         ob.smartInputHow(
           m.settings.title,
           m.settings.interfaceSection,
+          m.settings.interfaceListsSection,
           m.settings.smartItemInput,
         ),
       ),

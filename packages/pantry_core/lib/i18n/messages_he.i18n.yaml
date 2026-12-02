@@ -197,7 +197,7 @@ onboarding:
   templateMockSecond: "חלה"
   smartInputTitle: "כתבו כמו שאתם אומרים"
   smartInputBody: 'כתבו "2 ליטר חלב" ו־Pantry ימלא את הכמות ויציע קטגוריה לפי מה שבני הבית בחרו בעבר לפריט הזה. מה שאתם מקלידים או בוחרים בעצמכם תמיד קובע.'
-  smartInputHow(String settings, String section, String toggle): "הסירו הצעה שאינכם רוצים עם ה־✕ שלה. כדי להפסיק את ההצעות לגמרי, כבו את ${toggle} ב־${settings} ← ${section}."
+  smartInputHow(String settings, String section, String page, String toggle): "הסירו הצעה שאינכם רוצים עם ה־✕ שלה. כדי להפסיק את ההצעות לגמרי, כבו את ${toggle} ב־${settings} ← ${section} ← ${page}."
   smartInputMockTyped: "2 ליטר חלב"
   smartInputMockName: "חלב"
   smartInputMockAmount: "2 ליטר"
@@ -242,13 +242,35 @@ settings:
   generalSection: כללי
   generalSectionBody: שפה, ערכת נושא וצבעים
   interfaceSection: ממשק
-  interfaceSectionBody: ניווט, רשימות ופעולות על פריטים
+  interfaceSectionBody: ניווט, רשימות, פתקים ותמונות
   interfaceNavigationSection: ניווט
   interfaceListsSection: רשימות
   interfaceItemActionsSection: פעולות על פריטים
   interfaceAddingSection: הוספת פריטים
   interfaceNotesSection: פתקים
   interfacePhotosSection: תמונות
+  interfaceNavigationPage: ניווט ותפריטים
+  interfaceNavigationPageBody: סדר הלשוניות, הכפתורים התחתונים וסגנון התפריט
+  interfaceListsPageBody: שורות פריטים, לחיצה, החלקה והוספת פריטים
+  interfaceNotesPageBody: סדר, לחיצה ולחיצה ארוכה
+  interfacePhotosPageBody: לחיצה ולחיצה ארוכה
+  interfaceDevicePage: מכשיר
+  interfaceDevicePageBody: השארת המסך דולק
+  interfaceDisplaySection: תצוגה
+  noteTapAction: לחיצה על פתק
+  noteTapActionBody: מה קורה כשלוחצים על פתק.
+  noteLongPressAction: לחיצה ארוכה על פתק
+  noteLongPressActionBody: מה קורה כשלוחצים לחיצה ארוכה על פתק בלי לגרור אותו.
+  photoTapAction: לחיצה על תמונה
+  photoTapActionBody: מה קורה כשלוחצים על תמונה.
+  photoLongPressAction: לחיצה ארוכה על תמונה
+  photoLongPressActionBody: מה קורה כשלוחצים לחיצה ארוכה על תמונה בלי לגרור אותה.
+  gestureActionNames:
+    open: פתיחה
+    edit: עריכה
+    menu: הצגת פעולות
+    select: בחירה
+    none: כלום
   mainButton: כפתור ראשי
   mainButtonBody: הכפתור הגדול בתחתית המסך.
   sideButton: כפתור צדדי
@@ -259,7 +281,6 @@ settings:
     addNote: פתק חדש
     addPhoto: הוספת תמונה
   interfaceBarcodeSection: "סריקת ברקוד"
-  interfaceShoppingSection: "קניות"
   defaultItemTapAction: פעולת ברירת מחדל בלחיצה
   defaultItemTapActionBody: מה קורה כאשר לוחצים על שורת פריט.
   itemTapActionNames:
@@ -269,6 +290,9 @@ settings:
     none: ללא
   defaultItemLongPressAction: פעולת ברירת מחדל בלחיצה ארוכה
   defaultItemLongPressActionBody: מה קורה כאשר לוחצים לחיצה ארוכה על שורת פריט.
+  itemLongPressActionHints:
+    menu: "פותח את הפעולות של הפריט. החזיקו וגררו כדי לשנות את הסדר."
+    multiselect: "מתחיל בחירה של פריטים. החזיקו וגררו כדי לשנות את הסדר."
   itemLongPressActionNames:
     menu: הצגת פעולות/סידור מחדש
     multiselect: בחירה מרובה/סידור מחדש
@@ -293,6 +317,10 @@ settings:
     cards: כרטיסים
   density: צפיפות הרשימה
   densityBody: כמה מקום כל פריט תופס ברשימות שלך.
+  densityHints:
+    normal: "שורות מרווחות שקל ללחוץ עליהן."
+    dense: "שורות צפופות יותר, כך שיותר נכנסות למסך."
+    compact: "הכי הרבה שורות על המסך, עם אזורי לחיצה קטנים יותר."
   densityNames:
     normal: רגילה
     dense: צפופה
@@ -318,9 +346,12 @@ settings:
   itemActions: פעולות פריט
   itemActionsBody: "הצגת פעולות מהירות כשמצביעים על פריט. כשמכובה, הפעולות עוברות לכפתור תפריט בכל פריט."
   listMenuStyle: סגנון תפריט הרשימה
-  listMenuStyleBody: "איך תפריט הרשימה מציג את הפעולות שלו: רשת של קטגוריות, או רשימה אחת עם כל הפעולות."
+  listMenuStyleBody: "איך תפריט הרשימה מציג את הפעולות שלו: כרטיסים לפי קטגוריה, או רשימה אחת עם כל הפעולות."
+  listMenuStyleHints:
+    grid: "פעולות מקובצות לכרטיסים לפי מטרתן."
+    list: "כל הפעולות ברשימה נגללת אחת."
   listMenuStyleNames:
-    grid: רשת
+    grid: כרטיסים
     list: רשימה
   truncateItemNames: קיצור שמות פריטים ארוכים
   truncateItemNamesBody: שמירת כל שם פריט בשורה אחת, המסתיימת בשלוש נקודות. כשמכובה, שמות ארוכים נשברים לכמה שורות.
@@ -330,12 +361,20 @@ settings:
   keepScreenOnWhileShoppingBody: "המסך לא ייכבה מעצמו במהלך קנייה. כפתור ההפעלה עדיין מכבה אותו."
   itemDescription: תיאור על פריטים
   itemDescriptionBody: היכן מוצג התיאור של פריט בשורה שלו. תיאור ארוך מדי מסתיים בשלוש נקודות בשני המקרים.
+  itemDescriptionHints:
+    off: "סמל קטן מראה שלפריט יש תיאור. פתחו את הפריט כדי לקרוא אותו."
+    line: "התיאור מופיע מתחת לשם הפריט."
+    chip: "התיאור מופיע בתוך שבב ההערה, בין פרטי הפריט."
   itemDescriptionNames:
     off: סמל פתק בלבד
     line: בשורה נפרדת
     chip: בתגית הפתק
   reuseExistingItems: שימוש חוזר בפריטים קיימים בעת הוספה
   reuseExistingItemsBody: "כשמנסים להוסיף פריט שכבר קיים ברשימה, השתמש בפריט הקיים."
+  reuseExistingItemsHints:
+    ask: "שואל אם להשתמש בפריט הקיים או להוסיף חדש."
+    reuse: "משתמש בפריט שכבר ברשימה בלי לשאול."
+    never: "תמיד מוסיף פריט חדש."
   reuseExistingItemsNames:
     ask: תמיד לשאול
     reuse: תמיד להשתמש מחדש

@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:pantry/theme/app_theme.dart';
+import 'package:provider/provider.dart';
 
 import 'package:pantry_core/i18n.dart';
 import 'package:pantry_core/models/photo.dart';
 import 'package:pantry_core/services/auth_service.dart';
 import 'package:pantry_core/services/photo_service.dart';
+import 'package:pantry_core/services/prefs_service.dart';
 import 'package:pantry_core/services/server_version_service.dart';
 import 'package:pantry/utils/app_toast.dart';
 import 'package:pantry/views/photos/photo_board_controller.dart';
@@ -99,12 +101,28 @@ class PhotoTile extends StatelessWidget {
       );
     }
 
+    final prefs = context.watch<PrefsService>();
+    void open(BuildContext context, Offset _) =>
+        _showPhotoDetail(context, uri, headers);
+    GestureAction gesture(String setting) => gestureActionFor(
+      prefs.gestureAction(setting),
+      actions: () => _menuActions(context),
+      others: {
+        'open': open,
+        'select': (_, _) => controller.selectAll([photo.id]),
+      },
+      fallback: open,
+    );
+    final tap = gesture('photos_tap');
+    final hold = gesture('photos_long_press');
+
     // Reordering moves the photo within/between folders — gated by
     // canMovePhotos, and by a sort the stored order is actually read by.
     if (!controller.permissions.canMovePhotos || !controller.canReorder) {
       return ContextMenuArea(
         actions: () => _menuActions(context),
-        child: _buildTileContent(context, theme, uri, headers),
+        onLongPress: hold,
+        child: _buildTileContent(context, theme, uri, headers, tap),
       );
     }
 
@@ -118,6 +136,7 @@ class PhotoTile extends StatelessWidget {
         return DraggableWithMenu<int>(
           data: photo.id,
           actions: () => _menuActions(context),
+          onHeld: hold,
           onDragStarted: () => controller.startDrag(photo.id),
           onDragEnd: controller.endDrag,
           onDragCanceled: controller.cancelDrag,
@@ -137,7 +156,7 @@ class PhotoTile extends StatelessWidget {
               ),
             ),
           ),
-          child: _buildTileContent(context, theme, uri, headers),
+          child: _buildTileContent(context, theme, uri, headers, tap),
         );
       },
     );
@@ -148,9 +167,10 @@ class PhotoTile extends StatelessWidget {
     ThemeData theme,
     Uri uri,
     Map<String, String> headers,
+    GestureAction tap,
   ) {
     return GestureDetector(
-      onTap: () => _showPhotoDetail(context, uri, headers),
+      onTapUp: (d) => tap(context, d.globalPosition),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(SurfaceRadius.tile),
         child: Stack(

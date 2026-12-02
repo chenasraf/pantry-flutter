@@ -339,4 +339,63 @@ void main() {
       expect(_menuLabels(tester).first, m.common.select);
     });
   });
+
+  group('a long-press set to something other than the menu', () {
+    Future<List<String>> pumpArea(WidgetTester tester, String choice) async {
+      final ran = <String>[];
+      await tester.pumpWidget(
+        wrapForTest(
+          ContextMenuArea(
+            actions: () => [
+              ContextMenuAction(
+                icon: Icons.edit,
+                label: 'Edit',
+                onSelected: () => ran.add('menu edit'),
+              ),
+            ],
+            onLongPress: gestureActionFor(
+              choice,
+              actions: () => const [],
+              others: {'select': (_, _) => ran.add('select')},
+              fallback: (_, _) => ran.add('open'),
+            ),
+            child: const SizedBox(width: 200, height: 80, child: Text('Tile')),
+          ),
+        ),
+      );
+      return ran;
+    }
+
+    testWidgets('runs that action instead', (tester) async {
+      final ran = await pumpArea(tester, 'select');
+
+      await tester.longPress(find.text('Tile'));
+      await tester.pumpAndSettle();
+
+      expect(ran, ['select']);
+      expect(find.byType(PopupMenuItem<int>), findsNothing);
+    });
+
+    testWidgets('falls back where the action is not on offer', (tester) async {
+      final ran = await pumpArea(tester, 'edit');
+
+      await tester.longPress(find.text('Tile'));
+      await tester.pumpAndSettle();
+
+      expect(ran, ['open']);
+    });
+
+    testWidgets('does nothing when set to nothing, and right-click still '
+        'opens the menu', (tester) async {
+      final ran = await pumpArea(tester, 'none');
+
+      await tester.longPress(find.text('Tile'));
+      await tester.pumpAndSettle();
+      expect(ran, isEmpty);
+      expect(find.byType(PopupMenuItem<int>), findsNothing);
+
+      await _rightClick(tester, find.text('Tile'));
+      expect(_menuLabels(tester), ['Edit']);
+    });
+  });
 }

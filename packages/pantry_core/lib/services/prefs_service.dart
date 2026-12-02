@@ -71,6 +71,15 @@ class PrefsService extends ChangeNotifier {
     'inventory_left': ['delete', 'archive'],
     'shopping_right': ['none', 'done'],
   };
+
+  /// What a tap or long-press on a note or photo does: the default first, then
+  /// every other choice. List items keep their own, older settings.
+  static const gestureChoices = <String, List<String>>{
+    'notes_tap': ['open', 'edit', 'menu', 'none'],
+    'notes_long_press': ['menu', 'select', 'open', 'edit', 'none'],
+    'photos_tap': ['open', 'menu', 'none'],
+    'photos_long_press': ['menu', 'select', 'open', 'none'],
+  };
   static const _startShoppingFabEnabledKey = 'start_shopping_fab_enabled';
   static const _keepScreenOnWhileShoppingKey = 'keep_screen_on_while_shopping';
   static const navButtonTabs = {'lists', 'notes', 'photos'};
@@ -255,6 +264,12 @@ class PrefsService extends ChangeNotifier {
   /// The action [setting] (a key of [swipeChoices]) has the swipe run.
   String swipeAction(String setting) =>
       _swipeActions[setting] ?? swipeChoices[setting]!.first;
+
+  final Map<String, String> _gestureActions = {};
+
+  /// What [setting] (a key of [gestureChoices]) has the tap or long-press do.
+  String gestureAction(String setting) =>
+      _gestureActions[setting] ?? gestureChoices[setting]!.first;
 
   /// When true (default), the "Start shopping" floating action button shows on
   /// the checklists screen. When false, the button is hidden and the action
@@ -602,6 +617,13 @@ class PrefsService extends ChangeNotifier {
         _swipeActions[setting] = stored;
       }
     }
+    for (final MapEntry(key: setting, value: choices)
+        in gestureChoices.entries) {
+      final stored = all[_gestureActionKey(setting)];
+      if (stored != null && choices.contains(stored)) {
+        _gestureActions[setting] = stored;
+      }
+    }
 
     final startShoppingFab = all[_startShoppingFabEnabledKey];
     if (startShoppingFab != null) {
@@ -794,6 +816,8 @@ class PrefsService extends ChangeNotifier {
 
   static String _swipeActionKey(String setting) => 'swipe_$setting';
 
+  static String _gestureActionKey(String setting) => 'gesture_$setting';
+
   static bool _isValidLongPressAction(String value) =>
       value == 'menu' ||
       value == 'multiselect' ||
@@ -845,6 +869,7 @@ class PrefsService extends ChangeNotifier {
     _checklistDensity = 'normal';
     _swipeActionsEnabled = true;
     _swipeActions.clear();
+    _gestureActions.clear();
     _startShoppingFabEnabled = true;
     _navMain.clear();
     _navSide.clear();
@@ -904,6 +929,7 @@ class PrefsService extends ChangeNotifier {
       _checklistDensityKey,
       _swipeActionsEnabledKey,
       for (final setting in swipeChoices.keys) _swipeActionKey(setting),
+      for (final setting in gestureChoices.keys) _gestureActionKey(setting),
       _startShoppingFabEnabledKey,
       _keepScreenOnWhileShoppingKey,
       _listMenuStyleKey,

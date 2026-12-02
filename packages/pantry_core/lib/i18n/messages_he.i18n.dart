@@ -1121,10 +1121,15 @@ class OnboardingMessagesHe extends OnboardingMessages {
       """כתבו "2 ליטר חלב" ו־Pantry ימלא את הכמות ויציע קטגוריה לפי מה שבני הבית בחרו בעבר לפריט הזה. מה שאתם מקלידים או בוחרים בעצמכם תמיד קובע.""";
 
   /// ```dart
-  /// "הסירו הצעה שאינכם רוצים עם ה־✕ שלה. כדי להפסיק את ההצעות לגמרי, כבו את ${toggle} ב־${settings} ← ${section}."
+  /// "הסירו הצעה שאינכם רוצים עם ה־✕ שלה. כדי להפסיק את ההצעות לגמרי, כבו את ${toggle} ב־${settings} ← ${section} ← ${page}."
   /// ```
-  String smartInputHow(String settings, String section, String toggle) =>
-      """הסירו הצעה שאינכם רוצים עם ה־✕ שלה. כדי להפסיק את ההצעות לגמרי, כבו את ${toggle} ב־${settings} ← ${section}.""";
+  String smartInputHow(
+    String settings,
+    String section,
+    String page,
+    String toggle,
+  ) =>
+      """הסירו הצעה שאינכם רוצים עם ה־✕ שלה. כדי להפסיק את ההצעות לגמרי, כבו את ${toggle} ב־${settings} ← ${section} ← ${page}.""";
 
   /// ```dart
   /// "2 ליטר חלב"
@@ -1337,9 +1342,9 @@ class SettingsMessagesHe extends SettingsMessages {
   String get interfaceSection => """ממשק""";
 
   /// ```dart
-  /// "ניווט, רשימות ופעולות על פריטים"
+  /// "ניווט, רשימות, פתקים ותמונות"
   /// ```
-  String get interfaceSectionBody => """ניווט, רשימות ופעולות על פריטים""";
+  String get interfaceSectionBody => """ניווט, רשימות, פתקים ותמונות""";
 
   /// ```dart
   /// "ניווט"
@@ -1372,6 +1377,92 @@ class SettingsMessagesHe extends SettingsMessages {
   String get interfacePhotosSection => """תמונות""";
 
   /// ```dart
+  /// "ניווט ותפריטים"
+  /// ```
+  String get interfaceNavigationPage => """ניווט ותפריטים""";
+
+  /// ```dart
+  /// "סדר הלשוניות, הכפתורים התחתונים וסגנון התפריט"
+  /// ```
+  String get interfaceNavigationPageBody =>
+      """סדר הלשוניות, הכפתורים התחתונים וסגנון התפריט""";
+
+  /// ```dart
+  /// "שורות פריטים, לחיצה, החלקה והוספת פריטים"
+  /// ```
+  String get interfaceListsPageBody =>
+      """שורות פריטים, לחיצה, החלקה והוספת פריטים""";
+
+  /// ```dart
+  /// "סדר, לחיצה ולחיצה ארוכה"
+  /// ```
+  String get interfaceNotesPageBody => """סדר, לחיצה ולחיצה ארוכה""";
+
+  /// ```dart
+  /// "לחיצה ולחיצה ארוכה"
+  /// ```
+  String get interfacePhotosPageBody => """לחיצה ולחיצה ארוכה""";
+
+  /// ```dart
+  /// "מכשיר"
+  /// ```
+  String get interfaceDevicePage => """מכשיר""";
+
+  /// ```dart
+  /// "השארת המסך דולק"
+  /// ```
+  String get interfaceDevicePageBody => """השארת המסך דולק""";
+
+  /// ```dart
+  /// "תצוגה"
+  /// ```
+  String get interfaceDisplaySection => """תצוגה""";
+
+  /// ```dart
+  /// "לחיצה על פתק"
+  /// ```
+  String get noteTapAction => """לחיצה על פתק""";
+
+  /// ```dart
+  /// "מה קורה כשלוחצים על פתק."
+  /// ```
+  String get noteTapActionBody => """מה קורה כשלוחצים על פתק.""";
+
+  /// ```dart
+  /// "לחיצה ארוכה על פתק"
+  /// ```
+  String get noteLongPressAction => """לחיצה ארוכה על פתק""";
+
+  /// ```dart
+  /// "מה קורה כשלוחצים לחיצה ארוכה על פתק בלי לגרור אותו."
+  /// ```
+  String get noteLongPressActionBody =>
+      """מה קורה כשלוחצים לחיצה ארוכה על פתק בלי לגרור אותו.""";
+
+  /// ```dart
+  /// "לחיצה על תמונה"
+  /// ```
+  String get photoTapAction => """לחיצה על תמונה""";
+
+  /// ```dart
+  /// "מה קורה כשלוחצים על תמונה."
+  /// ```
+  String get photoTapActionBody => """מה קורה כשלוחצים על תמונה.""";
+
+  /// ```dart
+  /// "לחיצה ארוכה על תמונה"
+  /// ```
+  String get photoLongPressAction => """לחיצה ארוכה על תמונה""";
+
+  /// ```dart
+  /// "מה קורה כשלוחצים לחיצה ארוכה על תמונה בלי לגרור אותה."
+  /// ```
+  String get photoLongPressActionBody =>
+      """מה קורה כשלוחצים לחיצה ארוכה על תמונה בלי לגרור אותה.""";
+  GestureActionNamesSettingsMessagesHe get gestureActionNames =>
+      GestureActionNamesSettingsMessagesHe(this);
+
+  /// ```dart
   /// "כפתור ראשי"
   /// ```
   String get mainButton => """כפתור ראשי""";
@@ -1399,11 +1490,6 @@ class SettingsMessagesHe extends SettingsMessages {
   String get interfaceBarcodeSection => """סריקת ברקוד""";
 
   /// ```dart
-  /// "קניות"
-  /// ```
-  String get interfaceShoppingSection => """קניות""";
-
-  /// ```dart
   /// "פעולת ברירת מחדל בלחיצה"
   /// ```
   String get defaultItemTapAction => """פעולת ברירת מחדל בלחיצה""";
@@ -1426,6 +1512,8 @@ class SettingsMessagesHe extends SettingsMessages {
   /// ```
   String get defaultItemLongPressActionBody =>
       """מה קורה כאשר לוחצים לחיצה ארוכה על שורת פריט.""";
+  ItemLongPressActionHintsSettingsMessagesHe get itemLongPressActionHints =>
+      ItemLongPressActionHintsSettingsMessagesHe(this);
   ItemLongPressActionNamesSettingsMessagesHe get itemLongPressActionNames =>
       ItemLongPressActionNamesSettingsMessagesHe(this);
 
@@ -1475,6 +1563,8 @@ class SettingsMessagesHe extends SettingsMessages {
   /// "כמה מקום כל פריט תופס ברשימות שלך."
   /// ```
   String get densityBody => """כמה מקום כל פריט תופס ברשימות שלך.""";
+  DensityHintsSettingsMessagesHe get densityHints =>
+      DensityHintsSettingsMessagesHe(this);
   DensityNamesSettingsMessagesHe get densityNames =>
       DensityNamesSettingsMessagesHe(this);
 
@@ -1538,10 +1628,12 @@ class SettingsMessagesHe extends SettingsMessages {
   String get listMenuStyle => """סגנון תפריט הרשימה""";
 
   /// ```dart
-  /// "איך תפריט הרשימה מציג את הפעולות שלו: רשת של קטגוריות, או רשימה אחת עם כל הפעולות."
+  /// "איך תפריט הרשימה מציג את הפעולות שלו: כרטיסים לפי קטגוריה, או רשימה אחת עם כל הפעולות."
   /// ```
   String get listMenuStyleBody =>
-      """איך תפריט הרשימה מציג את הפעולות שלו: רשת של קטגוריות, או רשימה אחת עם כל הפעולות.""";
+      """איך תפריט הרשימה מציג את הפעולות שלו: כרטיסים לפי קטגוריה, או רשימה אחת עם כל הפעולות.""";
+  ListMenuStyleHintsSettingsMessagesHe get listMenuStyleHints =>
+      ListMenuStyleHintsSettingsMessagesHe(this);
   ListMenuStyleNamesSettingsMessagesHe get listMenuStyleNames =>
       ListMenuStyleNamesSettingsMessagesHe(this);
 
@@ -1588,6 +1680,8 @@ class SettingsMessagesHe extends SettingsMessages {
   /// ```
   String get itemDescriptionBody =>
       """היכן מוצג התיאור של פריט בשורה שלו. תיאור ארוך מדי מסתיים בשלוש נקודות בשני המקרים.""";
+  ItemDescriptionHintsSettingsMessagesHe get itemDescriptionHints =>
+      ItemDescriptionHintsSettingsMessagesHe(this);
   ItemDescriptionNamesSettingsMessagesHe get itemDescriptionNames =>
       ItemDescriptionNamesSettingsMessagesHe(this);
 
@@ -1601,6 +1695,8 @@ class SettingsMessagesHe extends SettingsMessages {
   /// ```
   String get reuseExistingItemsBody =>
       """כשמנסים להוסיף פריט שכבר קיים ברשימה, השתמש בפריט הקיים.""";
+  ReuseExistingItemsHintsSettingsMessagesHe get reuseExistingItemsHints =>
+      ReuseExistingItemsHintsSettingsMessagesHe(this);
   ReuseExistingItemsNamesSettingsMessagesHe get reuseExistingItemsNames =>
       ReuseExistingItemsNamesSettingsMessagesHe(this);
 
@@ -2013,6 +2109,37 @@ class SettingsMessagesHe extends SettingsMessages {
       DiagnosticsSettingsMessagesHe(this);
 }
 
+class GestureActionNamesSettingsMessagesHe
+    extends GestureActionNamesSettingsMessages {
+  final SettingsMessagesHe _parent;
+  const GestureActionNamesSettingsMessagesHe(this._parent) : super(_parent);
+
+  /// ```dart
+  /// "פתיחה"
+  /// ```
+  String get open => """פתיחה""";
+
+  /// ```dart
+  /// "עריכה"
+  /// ```
+  String get edit => """עריכה""";
+
+  /// ```dart
+  /// "הצגת פעולות"
+  /// ```
+  String get menu => """הצגת פעולות""";
+
+  /// ```dart
+  /// "בחירה"
+  /// ```
+  String get select => """בחירה""";
+
+  /// ```dart
+  /// "כלום"
+  /// ```
+  String get none => """כלום""";
+}
+
 class NavButtonNamesSettingsMessagesHe extends NavButtonNamesSettingsMessages {
   final SettingsMessagesHe _parent;
   const NavButtonNamesSettingsMessagesHe(this._parent) : super(_parent);
@@ -2062,6 +2189,25 @@ class ItemTapActionNamesSettingsMessagesHe
   /// "ללא"
   /// ```
   String get none => """ללא""";
+}
+
+class ItemLongPressActionHintsSettingsMessagesHe
+    extends ItemLongPressActionHintsSettingsMessages {
+  final SettingsMessagesHe _parent;
+  const ItemLongPressActionHintsSettingsMessagesHe(this._parent)
+    : super(_parent);
+
+  /// ```dart
+  /// "פותח את הפעולות של הפריט. החזיקו וגררו כדי לשנות את הסדר."
+  /// ```
+  String get menu =>
+      """פותח את הפעולות של הפריט. החזיקו וגררו כדי לשנות את הסדר.""";
+
+  /// ```dart
+  /// "מתחיל בחירה של פריטים. החזיקו וגררו כדי לשנות את הסדר."
+  /// ```
+  String get multiselect =>
+      """מתחיל בחירה של פריטים. החזיקו וגררו כדי לשנות את הסדר.""";
 }
 
 class ItemLongPressActionNamesSettingsMessagesHe
@@ -2149,6 +2295,27 @@ class ItemViewNamesSettingsMessagesHe extends ItemViewNamesSettingsMessages {
   String get cards => """כרטיסים""";
 }
 
+class DensityHintsSettingsMessagesHe extends DensityHintsSettingsMessages {
+  final SettingsMessagesHe _parent;
+  const DensityHintsSettingsMessagesHe(this._parent) : super(_parent);
+
+  /// ```dart
+  /// "שורות מרווחות שקל ללחוץ עליהן."
+  /// ```
+  String get normal => """שורות מרווחות שקל ללחוץ עליהן.""";
+
+  /// ```dart
+  /// "שורות צפופות יותר, כך שיותר נכנסות למסך."
+  /// ```
+  String get dense => """שורות צפופות יותר, כך שיותר נכנסות למסך.""";
+
+  /// ```dart
+  /// "הכי הרבה שורות על המסך, עם אזורי לחיצה קטנים יותר."
+  /// ```
+  String get compact =>
+      """הכי הרבה שורות על המסך, עם אזורי לחיצה קטנים יותר.""";
+}
+
 class DensityNamesSettingsMessagesHe extends DensityNamesSettingsMessages {
   final SettingsMessagesHe _parent;
   const DensityNamesSettingsMessagesHe(this._parent) : super(_parent);
@@ -2220,20 +2387,58 @@ class SwipeActionNamesSettingsMessagesHe
   String get none => """כלום""";
 }
 
+class ListMenuStyleHintsSettingsMessagesHe
+    extends ListMenuStyleHintsSettingsMessages {
+  final SettingsMessagesHe _parent;
+  const ListMenuStyleHintsSettingsMessagesHe(this._parent) : super(_parent);
+
+  /// ```dart
+  /// "פעולות מקובצות לכרטיסים לפי מטרתן."
+  /// ```
+  String get grid => """פעולות מקובצות לכרטיסים לפי מטרתן.""";
+
+  /// ```dart
+  /// "כל הפעולות ברשימה נגללת אחת."
+  /// ```
+  String get list => """כל הפעולות ברשימה נגללת אחת.""";
+}
+
 class ListMenuStyleNamesSettingsMessagesHe
     extends ListMenuStyleNamesSettingsMessages {
   final SettingsMessagesHe _parent;
   const ListMenuStyleNamesSettingsMessagesHe(this._parent) : super(_parent);
 
   /// ```dart
-  /// "רשת"
+  /// "כרטיסים"
   /// ```
-  String get grid => """רשת""";
+  String get grid => """כרטיסים""";
 
   /// ```dart
   /// "רשימה"
   /// ```
   String get list => """רשימה""";
+}
+
+class ItemDescriptionHintsSettingsMessagesHe
+    extends ItemDescriptionHintsSettingsMessages {
+  final SettingsMessagesHe _parent;
+  const ItemDescriptionHintsSettingsMessagesHe(this._parent) : super(_parent);
+
+  /// ```dart
+  /// "סמל קטן מראה שלפריט יש תיאור. פתחו את הפריט כדי לקרוא אותו."
+  /// ```
+  String get off =>
+      """סמל קטן מראה שלפריט יש תיאור. פתחו את הפריט כדי לקרוא אותו.""";
+
+  /// ```dart
+  /// "התיאור מופיע מתחת לשם הפריט."
+  /// ```
+  String get line => """התיאור מופיע מתחת לשם הפריט.""";
+
+  /// ```dart
+  /// "התיאור מופיע בתוך שבב ההערה, בין פרטי הפריט."
+  /// ```
+  String get chip => """התיאור מופיע בתוך שבב ההערה, בין פרטי הפריט.""";
 }
 
 class ItemDescriptionNamesSettingsMessagesHe
@@ -2255,6 +2460,28 @@ class ItemDescriptionNamesSettingsMessagesHe
   /// "בתגית הפתק"
   /// ```
   String get chip => """בתגית הפתק""";
+}
+
+class ReuseExistingItemsHintsSettingsMessagesHe
+    extends ReuseExistingItemsHintsSettingsMessages {
+  final SettingsMessagesHe _parent;
+  const ReuseExistingItemsHintsSettingsMessagesHe(this._parent)
+    : super(_parent);
+
+  /// ```dart
+  /// "שואל אם להשתמש בפריט הקיים או להוסיף חדש."
+  /// ```
+  String get ask => """שואל אם להשתמש בפריט הקיים או להוסיף חדש.""";
+
+  /// ```dart
+  /// "משתמש בפריט שכבר ברשימה בלי לשאול."
+  /// ```
+  String get reuse => """משתמש בפריט שכבר ברשימה בלי לשאול.""";
+
+  /// ```dart
+  /// "תמיד מוסיף פריט חדש."
+  /// ```
+  String get never => """תמיד מוסיף פריט חדש.""";
 }
 
 class ReuseExistingItemsNamesSettingsMessagesHe
@@ -10274,13 +10501,38 @@ Map<String, String> get messagesHeMap => {
   """settings.generalSection""": """כללי""",
   """settings.generalSectionBody""": """שפה, ערכת נושא וצבעים""",
   """settings.interfaceSection""": """ממשק""",
-  """settings.interfaceSectionBody""": """ניווט, רשימות ופעולות על פריטים""",
+  """settings.interfaceSectionBody""": """ניווט, רשימות, פתקים ותמונות""",
   """settings.interfaceNavigationSection""": """ניווט""",
   """settings.interfaceListsSection""": """רשימות""",
   """settings.interfaceItemActionsSection""": """פעולות על פריטים""",
   """settings.interfaceAddingSection""": """הוספת פריטים""",
   """settings.interfaceNotesSection""": """פתקים""",
   """settings.interfacePhotosSection""": """תמונות""",
+  """settings.interfaceNavigationPage""": """ניווט ותפריטים""",
+  """settings.interfaceNavigationPageBody""":
+      """סדר הלשוניות, הכפתורים התחתונים וסגנון התפריט""",
+  """settings.interfaceListsPageBody""":
+      """שורות פריטים, לחיצה, החלקה והוספת פריטים""",
+  """settings.interfaceNotesPageBody""": """סדר, לחיצה ולחיצה ארוכה""",
+  """settings.interfacePhotosPageBody""": """לחיצה ולחיצה ארוכה""",
+  """settings.interfaceDevicePage""": """מכשיר""",
+  """settings.interfaceDevicePageBody""": """השארת המסך דולק""",
+  """settings.interfaceDisplaySection""": """תצוגה""",
+  """settings.noteTapAction""": """לחיצה על פתק""",
+  """settings.noteTapActionBody""": """מה קורה כשלוחצים על פתק.""",
+  """settings.noteLongPressAction""": """לחיצה ארוכה על פתק""",
+  """settings.noteLongPressActionBody""":
+      """מה קורה כשלוחצים לחיצה ארוכה על פתק בלי לגרור אותו.""",
+  """settings.photoTapAction""": """לחיצה על תמונה""",
+  """settings.photoTapActionBody""": """מה קורה כשלוחצים על תמונה.""",
+  """settings.photoLongPressAction""": """לחיצה ארוכה על תמונה""",
+  """settings.photoLongPressActionBody""":
+      """מה קורה כשלוחצים לחיצה ארוכה על תמונה בלי לגרור אותה.""",
+  """settings.gestureActionNames.open""": """פתיחה""",
+  """settings.gestureActionNames.edit""": """עריכה""",
+  """settings.gestureActionNames.menu""": """הצגת פעולות""",
+  """settings.gestureActionNames.select""": """בחירה""",
+  """settings.gestureActionNames.none""": """כלום""",
   """settings.mainButton""": """כפתור ראשי""",
   """settings.mainButtonBody""": """הכפתור הגדול בתחתית המסך.""",
   """settings.sideButton""": """כפתור צדדי""",
@@ -10290,7 +10542,6 @@ Map<String, String> get messagesHeMap => {
   """settings.navButtonNames.addNote""": """פתק חדש""",
   """settings.navButtonNames.addPhoto""": """הוספת תמונה""",
   """settings.interfaceBarcodeSection""": """סריקת ברקוד""",
-  """settings.interfaceShoppingSection""": """קניות""",
   """settings.defaultItemTapAction""": """פעולת ברירת מחדל בלחיצה""",
   """settings.defaultItemTapActionBody""":
       """מה קורה כאשר לוחצים על שורת פריט.""",
@@ -10302,6 +10553,10 @@ Map<String, String> get messagesHeMap => {
       """פעולת ברירת מחדל בלחיצה ארוכה""",
   """settings.defaultItemLongPressActionBody""":
       """מה קורה כאשר לוחצים לחיצה ארוכה על שורת פריט.""",
+  """settings.itemLongPressActionHints.menu""":
+      """פותח את הפעולות של הפריט. החזיקו וגררו כדי לשנות את הסדר.""",
+  """settings.itemLongPressActionHints.multiselect""":
+      """מתחיל בחירה של פריטים. החזיקו וגררו כדי לשנות את הסדר.""",
   """settings.itemLongPressActionNames.menu""": """הצגת פעולות/סידור מחדש""",
   """settings.itemLongPressActionNames.multiselect""":
       """בחירה מרובה/סידור מחדש""",
@@ -10325,6 +10580,11 @@ Map<String, String> get messagesHeMap => {
   """settings.itemViewNames.cards""": """כרטיסים""",
   """settings.density""": """צפיפות הרשימה""",
   """settings.densityBody""": """כמה מקום כל פריט תופס ברשימות שלך.""",
+  """settings.densityHints.normal""": """שורות מרווחות שקל ללחוץ עליהן.""",
+  """settings.densityHints.dense""":
+      """שורות צפופות יותר, כך שיותר נכנסות למסך.""",
+  """settings.densityHints.compact""":
+      """הכי הרבה שורות על המסך, עם אזורי לחיצה קטנים יותר.""",
   """settings.densityNames.normal""": """רגילה""",
   """settings.densityNames.dense""": """צפופה""",
   """settings.densityNames.compact""": """צפופה מאוד""",
@@ -10351,8 +10611,11 @@ Map<String, String> get messagesHeMap => {
       """הצגת פעולות מהירות כשמצביעים על פריט. כשמכובה, הפעולות עוברות לכפתור תפריט בכל פריט.""",
   """settings.listMenuStyle""": """סגנון תפריט הרשימה""",
   """settings.listMenuStyleBody""":
-      """איך תפריט הרשימה מציג את הפעולות שלו: רשת של קטגוריות, או רשימה אחת עם כל הפעולות.""",
-  """settings.listMenuStyleNames.grid""": """רשת""",
+      """איך תפריט הרשימה מציג את הפעולות שלו: כרטיסים לפי קטגוריה, או רשימה אחת עם כל הפעולות.""",
+  """settings.listMenuStyleHints.grid""":
+      """פעולות מקובצות לכרטיסים לפי מטרתן.""",
+  """settings.listMenuStyleHints.list""": """כל הפעולות ברשימה נגללת אחת.""",
+  """settings.listMenuStyleNames.grid""": """כרטיסים""",
   """settings.listMenuStyleNames.list""": """רשימה""",
   """settings.truncateItemNames""": """קיצור שמות פריטים ארוכים""",
   """settings.truncateItemNamesBody""":
@@ -10366,12 +10629,22 @@ Map<String, String> get messagesHeMap => {
   """settings.itemDescription""": """תיאור על פריטים""",
   """settings.itemDescriptionBody""":
       """היכן מוצג התיאור של פריט בשורה שלו. תיאור ארוך מדי מסתיים בשלוש נקודות בשני המקרים.""",
+  """settings.itemDescriptionHints.off""":
+      """סמל קטן מראה שלפריט יש תיאור. פתחו את הפריט כדי לקרוא אותו.""",
+  """settings.itemDescriptionHints.line""": """התיאור מופיע מתחת לשם הפריט.""",
+  """settings.itemDescriptionHints.chip""":
+      """התיאור מופיע בתוך שבב ההערה, בין פרטי הפריט.""",
   """settings.itemDescriptionNames.off""": """סמל פתק בלבד""",
   """settings.itemDescriptionNames.line""": """בשורה נפרדת""",
   """settings.itemDescriptionNames.chip""": """בתגית הפתק""",
   """settings.reuseExistingItems""": """שימוש חוזר בפריטים קיימים בעת הוספה""",
   """settings.reuseExistingItemsBody""":
       """כשמנסים להוסיף פריט שכבר קיים ברשימה, השתמש בפריט הקיים.""",
+  """settings.reuseExistingItemsHints.ask""":
+      """שואל אם להשתמש בפריט הקיים או להוסיף חדש.""",
+  """settings.reuseExistingItemsHints.reuse""":
+      """משתמש בפריט שכבר ברשימה בלי לשאול.""",
+  """settings.reuseExistingItemsHints.never""": """תמיד מוסיף פריט חדש.""",
   """settings.reuseExistingItemsNames.ask""": """תמיד לשאול""",
   """settings.reuseExistingItemsNames.reuse""": """תמיד להשתמש מחדש""",
   """settings.reuseExistingItemsNames.never""": """לעולם לא להשתמש מחדש""",

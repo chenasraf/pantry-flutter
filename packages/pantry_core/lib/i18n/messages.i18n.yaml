@@ -197,7 +197,7 @@ onboarding:
   templateMockSecond: "Mince"
   smartInputTitle: "Type it the way you'd say it"
   smartInputBody: 'Write "2 L milk" and Pantry fills in the amount, then suggests a category from what your household picked for that item before. Anything you type or pick yourself always wins.'
-  smartInputHow(String settings, String section, String toggle): "Drop a guess you don't want with its ✕. To stop the guessing altogether, turn off ${toggle} in ${settings} → ${section}."
+  smartInputHow(String settings, String section, String page, String toggle): "Drop a guess you don't want with its ✕. To stop the guessing altogether, turn off ${toggle} in ${settings} → ${section} → ${page}."
   smartInputMockTyped: "2 L milk"
   smartInputMockName: "milk"
   smartInputMockAmount: "2 L"
@@ -242,13 +242,35 @@ settings:
   generalSection: General
   generalSectionBody: Language, theme and colors
   interfaceSection: Interface
-  interfaceSectionBody: Navigation, lists and item actions
+  interfaceSectionBody: Navigation, lists, notes and photos
   interfaceNavigationSection: Navigation
   interfaceListsSection: Lists
   interfaceItemActionsSection: Item actions
   interfaceAddingSection: Adding items
   interfaceNotesSection: Notes
   interfacePhotosSection: Photos
+  interfaceNavigationPage: Navigation & menus
+  interfaceNavigationPageBody: Tab order, bottom buttons and menu style
+  interfaceListsPageBody: Item rows, tapping, swiping and adding items
+  interfaceNotesPageBody: Order, tapping and long-pressing
+  interfacePhotosPageBody: Tapping and long-pressing
+  interfaceDevicePage: Device
+  interfaceDevicePageBody: Keeping the screen on
+  interfaceDisplaySection: Display
+  noteTapAction: Tapping a note
+  noteTapActionBody: What happens when you tap a note.
+  noteLongPressAction: Long-pressing a note
+  noteLongPressActionBody: What happens when you long-press a note without dragging it.
+  photoTapAction: Tapping a photo
+  photoTapActionBody: What happens when you tap a photo.
+  photoLongPressAction: Long-pressing a photo
+  photoLongPressActionBody: What happens when you long-press a photo without dragging it.
+  gestureActionNames:
+    open: Open
+    edit: Edit
+    menu: Show actions
+    select: Select
+    none: Nothing
   mainButton: Main button
   mainButtonBody: The big button at the bottom of the screen.
   sideButton: Side button
@@ -259,7 +281,6 @@ settings:
     addNote: New note
     addPhoto: Add photo
   interfaceBarcodeSection: Barcode scanning
-  interfaceShoppingSection: "Shopping"
   defaultItemTapAction: Default item tap action
   defaultItemTapActionBody: "What happens when you tap an item row."
   itemTapActionNames:
@@ -269,6 +290,9 @@ settings:
     none: None
   defaultItemLongPressAction: Default item long-press action
   defaultItemLongPressActionBody: "What happens when you long-press an item row."
+  itemLongPressActionHints:
+    menu: "Opens the item's actions. Hold and drag to reorder."
+    multiselect: "Starts selecting items. Hold and drag to reorder."
   itemLongPressActionNames:
     menu: Show actions/Reorder
     multiselect: Multi-select/Reorder
@@ -293,6 +317,10 @@ settings:
     cards: Cards
   density: List density
   densityBody: How much space each item takes up in your lists.
+  densityHints:
+    normal: "Roomy rows that are easy to tap."
+    dense: "Tighter rows, so more fit on screen."
+    compact: "The most rows on screen, with smaller tap targets."
   densityNames:
     normal: Normal
     dense: Dense
@@ -318,9 +346,12 @@ settings:
   itemActions: Item actions
   itemActionsBody: "Show quick actions when you point at an item. When off, actions move to a menu button on each item."
   listMenuStyle: List menu style
-  listMenuStyleBody: "How the list menu presents its actions: a grid of categories, or one list with every action."
+  listMenuStyleBody: "How the list menu presents its actions: cards grouped by category, or one list with every action."
+  listMenuStyleHints:
+    grid: "Actions grouped into cards by what they're for."
+    list: "Every action in one scrolling list."
   listMenuStyleNames:
-    grid: Grid
+    grid: Cards
     list: List
   truncateItemNames: Truncate long item names
   truncateItemNamesBody: Keep each item name on a single line, ending with an ellipsis. When off, long names wrap onto multiple lines.
@@ -330,12 +361,20 @@ settings:
   keepScreenOnWhileShoppingBody: "Stop the screen from turning off by itself during a shopping trip. The power button still turns it off."
   itemDescription: Description on items
   itemDescriptionBody: Where an item's description is shown on its row. A description too long to fit ends with an ellipsis either way.
+  itemDescriptionHints:
+    off: "A small icon shows an item has a description. Open the item to read it."
+    line: "The description shows under the item's name."
+    chip: "The description shows inside the note chip, among the item's details."
   itemDescriptionNames:
     off: Note icon only
     line: On its own line
     chip: In the note chip
   reuseExistingItems: Reuse existing items when adding
   reuseExistingItemsBody: "When you try to add an item that already exists in the list, reuse that item."
+  reuseExistingItemsHints:
+    ask: "Asks whether to reuse the item or add a new one."
+    reuse: "Reuses the item already in the list without asking."
+    never: "Always adds a new item."
   reuseExistingItemsNames:
     ask: Always ask
     reuse: Always reuse

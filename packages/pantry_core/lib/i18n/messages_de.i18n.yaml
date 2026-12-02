@@ -197,7 +197,7 @@ onboarding:
   templateMockSecond: "Mineralwasser"
   smartInputTitle: "Schreib es, wie du es sagst"
   smartInputBody: "Schreib „2 L Milch“, und Pantry trägt die Menge ein und schlägt eine Kategorie vor – nach dem, was dein Haushalt zuvor für diesen Artikel gewählt hat. Was du selbst eingibst oder auswählst, hat immer Vorrang."
-  smartInputHow(String settings, String section, String toggle): "Einen Vorschlag, den du nicht willst, entfernst du mit seinem ✕. Um gar keine Vorschläge mehr zu bekommen, schalte ${toggle} unter ${settings} → ${section} aus."
+  smartInputHow(String settings, String section, String page, String toggle): "Einen Vorschlag, den du nicht willst, entfernst du mit seinem ✕. Um gar keine Vorschläge mehr zu bekommen, schalte ${toggle} unter ${settings} → ${section} → ${page} aus."
   smartInputMockTyped: "2 L Milch"
   smartInputMockName: "Milch"
   smartInputMockAmount: "2 L"
@@ -242,13 +242,35 @@ settings:
   generalSection: Allgemein
   generalSectionBody: Sprache, Design und Farben
   interfaceSection: Oberfläche
-  interfaceSectionBody: Navigation, Listen und Eintragsaktionen
+  interfaceSectionBody: Navigation, Listen, Notizen und Fotos
   interfaceNavigationSection: Navigation
   interfaceListsSection: Listen
   interfaceItemActionsSection: Eintragsaktionen
   interfaceAddingSection: Einträge hinzufügen
   interfaceNotesSection: Notizen
   interfacePhotosSection: Fotos
+  interfaceNavigationPage: Navigation & Menüs
+  interfaceNavigationPageBody: Reihenfolge der Tabs, untere Schaltflächen und Menüstil
+  interfaceListsPageBody: Eintragszeilen, Tippen, Wischen und Hinzufügen
+  interfaceNotesPageBody: Reihenfolge, Tippen und langes Drücken
+  interfacePhotosPageBody: Tippen und langes Drücken
+  interfaceDevicePage: Gerät
+  interfaceDevicePageBody: Bildschirm eingeschaltet lassen
+  interfaceDisplaySection: Darstellung
+  noteTapAction: Tippen auf eine Notiz
+  noteTapActionBody: Was passiert, wenn du eine Notiz antippst.
+  noteLongPressAction: Langes Drücken auf eine Notiz
+  noteLongPressActionBody: Was passiert, wenn du eine Notiz lange drückst, ohne sie zu ziehen.
+  photoTapAction: Tippen auf ein Foto
+  photoTapActionBody: Was passiert, wenn du ein Foto antippst.
+  photoLongPressAction: Langes Drücken auf ein Foto
+  photoLongPressActionBody: Was passiert, wenn du ein Foto lange drückst, ohne es zu ziehen.
+  gestureActionNames:
+    open: Öffnen
+    edit: Bearbeiten
+    menu: Aktionen anzeigen
+    select: Auswählen
+    none: Nichts
   mainButton: Haupttaste
   mainButtonBody: Die große Taste unten am Bildschirm.
   sideButton: Seitentaste
@@ -259,7 +281,6 @@ settings:
     addNote: Neue Notiz
     addPhoto: Foto hinzufügen
   interfaceBarcodeSection: "Barcode-Scan"
-  interfaceShoppingSection: "Einkaufen"
   defaultItemTapAction: Standardaktion beim Tippen
   defaultItemTapActionBody: "Was passiert, wenn du eine Eintragszeile antippst."
   itemTapActionNames:
@@ -269,6 +290,9 @@ settings:
     none: Keine
   defaultItemLongPressAction: Standardaktion beim langen Drücken
   defaultItemLongPressActionBody: "Was passiert, wenn du eine Eintragszeile lange gedrückt hältst."
+  itemLongPressActionHints:
+    menu: "Öffnet die Aktionen des Eintrags. Halten und ziehen zum Umsortieren."
+    multiselect: "Startet die Auswahl von Einträgen. Halten und ziehen zum Umsortieren."
   itemLongPressActionNames:
     menu: Aktionen anzeigen/Neu anordnen
     multiselect: Mehrfachauswahl/Neu anordnen
@@ -293,6 +317,10 @@ settings:
     cards: Karten
   density: Listendichte
   densityBody: Wie viel Platz jeder Eintrag in deinen Listen einnimmt.
+  densityHints:
+    normal: "Großzügige Zeilen, leicht anzutippen."
+    dense: "Engere Zeilen, damit mehr auf den Bildschirm passen."
+    compact: "Die meisten Zeilen auf dem Bildschirm, mit kleineren Tippflächen."
   densityNames:
     normal: Normal
     dense: Kompakt
@@ -318,9 +346,12 @@ settings:
   itemActions: Eintragsaktionen
   itemActionsBody: "Schnellaktionen anzeigen, wenn du auf einen Eintrag zeigst. Wenn aus, erscheinen die Aktionen über eine Menütaste an jedem Eintrag."
   listMenuStyle: Stil des Listenmenüs
-  listMenuStyleBody: "Wie das Listenmenü seine Aktionen zeigt: als Raster aus Kategorien oder als eine Liste mit allen Aktionen."
+  listMenuStyleBody: "Wie das Listenmenü seine Aktionen zeigt: als Karten nach Kategorie oder als eine Liste mit allen Aktionen."
+  listMenuStyleHints:
+    grid: "Aktionen nach Zweck in Karten gruppiert."
+    list: "Alle Aktionen in einer scrollbaren Liste."
   listMenuStyleNames:
-    grid: Raster
+    grid: Karten
     list: Liste
   truncateItemNames: Lange Eintragsnamen kürzen
   truncateItemNamesBody: Jeden Eintragsnamen einzeilig halten und mit Auslassungspunkten kürzen. Wenn aus, werden lange Namen auf mehrere Zeilen umgebrochen.
@@ -330,12 +361,20 @@ settings:
   keepScreenOnWhileShoppingBody: "Der Bildschirm schaltet sich während eines Einkaufs nicht von selbst aus. Mit der Ein-/Aus-Taste kannst du ihn weiterhin ausschalten."
   itemDescription: Beschreibung bei Einträgen
   itemDescriptionBody: Wo die Beschreibung eines Eintrags in seiner Zeile erscheint. Eine zu lange Beschreibung endet in beiden Fällen mit Auslassungspunkten.
+  itemDescriptionHints:
+    off: "Ein kleines Symbol zeigt, dass ein Eintrag eine Beschreibung hat. Öffne den Eintrag, um sie zu lesen."
+    line: "Die Beschreibung steht unter dem Namen des Eintrags."
+    chip: "Die Beschreibung steht im Notiz-Chip bei den Details des Eintrags."
   itemDescriptionNames:
     off: Nur Notizsymbol
     line: In einer eigenen Zeile
     chip: Im Notiz-Chip
   reuseExistingItems: Vorhandene Einträge beim Hinzufügen wiederverwenden
   reuseExistingItemsBody: "Wenn du einen Eintrag hinzufügst, der bereits in der Liste vorhanden ist, wird dieser Eintrag wiederverwendet."
+  reuseExistingItemsHints:
+    ask: "Fragt, ob der vorhandene Eintrag verwendet oder ein neuer hinzugefügt werden soll."
+    reuse: "Verwendet den vorhandenen Eintrag ohne Nachfrage."
+    never: "Fügt immer einen neuen Eintrag hinzu."
   reuseExistingItemsNames:
     ask: Immer fragen
     reuse: Immer wiederverwenden

@@ -197,7 +197,7 @@ onboarding:
   templateMockSecond: "Lechuga"
   smartInputTitle: "Escríbelo como lo dirías"
   smartInputBody: 'Escribe "2 L de leche" y Pantry rellena la cantidad y sugiere una categoría según lo que tu hogar eligió antes para ese artículo. Lo que escribas o elijas tú siempre tiene prioridad.'
-  smartInputHow(String settings, String section, String toggle): "Descarta una sugerencia que no quieras con su ✕. Para dejar de recibir sugerencias, desactiva ${toggle} en ${settings} → ${section}."
+  smartInputHow(String settings, String section, String page, String toggle): "Descarta una sugerencia que no quieras con su ✕. Para dejar de recibir sugerencias, desactiva ${toggle} en ${settings} → ${section} → ${page}."
   smartInputMockTyped: "2 L de leche"
   smartInputMockName: "leche"
   smartInputMockAmount: "2 L"
@@ -242,13 +242,35 @@ settings:
   generalSection: General
   generalSectionBody: Idioma, tema y colores
   interfaceSection: Interfaz
-  interfaceSectionBody: Navegación, listas y acciones de elementos
+  interfaceSectionBody: Navegación, listas, notas y fotos
   interfaceNavigationSection: Navegación
   interfaceListsSection: Listas
   interfaceItemActionsSection: Acciones de elementos
   interfaceAddingSection: Añadir elementos
   interfaceNotesSection: Notas
   interfacePhotosSection: Fotos
+  interfaceNavigationPage: Navegación y menús
+  interfaceNavigationPageBody: Orden de las pestañas, botones inferiores y estilo del menú
+  interfaceListsPageBody: Filas de elementos, tocar, deslizar y añadir elementos
+  interfaceNotesPageBody: Orden, tocar y mantener pulsado
+  interfacePhotosPageBody: Tocar y mantener pulsado
+  interfaceDevicePage: Dispositivo
+  interfaceDevicePageBody: Mantener la pantalla encendida
+  interfaceDisplaySection: Visualización
+  noteTapAction: Tocar una nota
+  noteTapActionBody: Qué ocurre al tocar una nota.
+  noteLongPressAction: Mantener pulsada una nota
+  noteLongPressActionBody: Qué ocurre al mantener pulsada una nota sin arrastrarla.
+  photoTapAction: Tocar una foto
+  photoTapActionBody: Qué ocurre al tocar una foto.
+  photoLongPressAction: Mantener pulsada una foto
+  photoLongPressActionBody: Qué ocurre al mantener pulsada una foto sin arrastrarla.
+  gestureActionNames:
+    open: Abrir
+    edit: Editar
+    menu: Mostrar acciones
+    select: Seleccionar
+    none: Nada
   mainButton: Botón principal
   mainButtonBody: El botón grande de la parte inferior de la pantalla.
   sideButton: Botón lateral
@@ -259,7 +281,6 @@ settings:
     addNote: Nueva nota
     addPhoto: Añadir foto
   interfaceBarcodeSection: "Escaneo de códigos de barras"
-  interfaceShoppingSection: "Compras"
   defaultItemTapAction: Acción al tocar un elemento
   defaultItemTapActionBody: "Qué ocurre al tocar la fila de un elemento."
   itemTapActionNames:
@@ -269,6 +290,9 @@ settings:
     none: Ninguna
   defaultItemLongPressAction: Acción al mantener pulsado un elemento
   defaultItemLongPressActionBody: "Qué ocurre al mantener pulsada la fila de un elemento."
+  itemLongPressActionHints:
+    menu: "Abre las acciones del elemento. Mantén pulsado y arrastra para reordenar."
+    multiselect: "Empieza a seleccionar elementos. Mantén pulsado y arrastra para reordenar."
   itemLongPressActionNames:
     menu: Mostrar acciones/Reordenar
     multiselect: Selección múltiple/Reordenar
@@ -293,6 +317,10 @@ settings:
     cards: Tarjetas
   density: Densidad de la lista
   densityBody: Cuánto espacio ocupa cada artículo en tus listas.
+  densityHints:
+    normal: "Filas amplias, fáciles de tocar."
+    dense: "Filas más juntas, para que quepan más en pantalla."
+    compact: "El máximo de filas en pantalla, con zonas táctiles más pequeñas."
   densityNames:
     normal: Normal
     dense: Compacta
@@ -318,9 +346,12 @@ settings:
   itemActions: Acciones de elementos
   itemActionsBody: "Muestra acciones rápidas al pasar el puntero sobre un elemento. Si se desactiva, las acciones pasan a un botón de menú en cada elemento."
   listMenuStyle: Estilo del menú de lista
-  listMenuStyleBody: "Cómo muestra el menú de lista sus acciones: una cuadrícula de categorías o una lista con todas las acciones."
+  listMenuStyleBody: "Cómo muestra el menú de lista sus acciones: tarjetas agrupadas por categoría o una lista con todas las acciones."
+  listMenuStyleHints:
+    grid: "Acciones agrupadas en tarjetas según su uso."
+    list: "Todas las acciones en una sola lista desplazable."
   listMenuStyleNames:
-    grid: Cuadrícula
+    grid: Tarjetas
     list: Lista
   truncateItemNames: Truncar nombres de artículos largos
   truncateItemNamesBody: Mantén cada nombre de artículo en una sola línea, terminando con puntos suspensivos. Si se desactiva, los nombres largos se ajustan en varias líneas.
@@ -330,12 +361,20 @@ settings:
   keepScreenOnWhileShoppingBody: "La pantalla no se apaga sola durante una compra. El botón de encendido la sigue apagando."
   itemDescription: Descripción en los artículos
   itemDescriptionBody: Dónde se muestra la descripción de un artículo en su fila. Una descripción demasiado larga termina con puntos suspensivos en ambos casos.
+  itemDescriptionHints:
+    off: "Un pequeño icono indica que el elemento tiene descripción. Ábrelo para leerla."
+    line: "La descripción aparece debajo del nombre del elemento."
+    chip: "La descripción aparece dentro del chip de nota, entre los detalles del elemento."
   itemDescriptionNames:
     off: Solo el icono de nota
     line: En su propia línea
     chip: En la etiqueta de nota
   reuseExistingItems: Reutilizar artículos existentes al añadir
   reuseExistingItemsBody: "Cuando intentes añadir un artículo que ya existe en la lista, reutiliza ese artículo."
+  reuseExistingItemsHints:
+    ask: "Pregunta si reutilizar el elemento o añadir uno nuevo."
+    reuse: "Reutiliza el elemento que ya está en la lista sin preguntar."
+    never: "Siempre añade un elemento nuevo."
   reuseExistingItemsNames:
     ask: Preguntar siempre
     reuse: Reutilizar siempre
