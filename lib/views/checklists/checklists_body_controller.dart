@@ -135,8 +135,17 @@ class ChecklistsBodyController extends ChangeNotifier
   /// back on any upward scroll, and stays put while a search is in progress.
   bool filterBarShown = true;
 
+  /// How much further than the screen a list has to scroll before scrolling
+  /// it down hides the bar: more than the bar's own height, with room to spare.
+  static const _filterBarHideRoom = 160.0;
+
+  /// Kept on screen while a search is in progress, and always with a pointer:
+  /// there it is the only place search lives, and a wheel or trackpad has no
+  /// thumb's reach to make room for.
   bool get filterBarPinned =>
-      searchFocus.hasFocus || searchCtrl.text.trim().isNotEmpty;
+      InputKindService.instance.isPointer ||
+      searchFocus.hasFocus ||
+      searchCtrl.text.trim().isNotEmpty;
   final composeKey = GlobalKey<ItemComposeBarState>();
   // Anchors the desktop switcher popup under the AppBar title row so it
   // reads as a dropdown rather than a centered modal.
@@ -349,7 +358,18 @@ class ChecklistsBodyController extends ChangeNotifier
     final bool shown;
     if (n.metrics.pixels <= n.metrics.minScrollExtent) {
       shown = true;
+    } else if (n.metrics.pixels >= n.metrics.maxScrollExtent) {
+      // At the end, an overscroll bouncing back, or the list settling after
+      // the bar's own height came or went, moves upward without the user
+      // asking for the bar; acting on it would show and hide it in a loop.
+      return false;
     } else if (delta > 2) {
+      // A list only a little longer than the screen would fit once the bar
+      // went, snap back to the top and bring it back, over and over.
+      if (n.metrics.maxScrollExtent - n.metrics.minScrollExtent <
+          _filterBarHideRoom) {
+        return false;
+      }
       shown = filterBarPinned;
     } else if (delta < -2) {
       shown = true;
