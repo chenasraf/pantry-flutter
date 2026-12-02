@@ -414,6 +414,8 @@ extension ChecklistsBodyDialogs on ChecklistsBodyController {
         await openImport(context);
       case 'refresh':
         await domain.refresh();
+      case 'dev_show_onboarding':
+        await devShowOnboarding(context);
       case 'dev_force_all_features':
         await prefs.setDevForceAllFeatures(!prefs.devForceAllFeatures);
       case 'dev_pretend_touch':
@@ -495,6 +497,37 @@ extension ChecklistsBodyDialogs on ChecklistsBodyController {
         kind: ToastKind.success,
       );
     }
+  }
+
+  /// Dev-only: replays onboarding as someone who saw it last at a picked
+  /// version would get it — the tour for a new user, or What's new from that
+  /// version on — without uninstalling the app.
+  Future<void> devShowOnboarding(BuildContext context) async {
+    final picked = await showDialog<ChecklistsDevLastSeenChoice>(
+      context: context,
+      builder: (ctx) => const ChecklistsDevLastSeenPickerDialog(),
+    );
+    if (picked == null || !context.mounted) return;
+    final version = picked.value;
+    final prefs = PrefsService.instance;
+    if (version == null) {
+      await prefs.setLastSeenOnboardingVersion(null);
+      if (!context.mounted) return;
+      await Navigator.of(context).push(
+        MaterialPageRoute(
+          builder: (_) => OnboardingView(
+            appVersion: appVersion,
+            onDone: () => Navigator.of(context).pop(),
+          ),
+        ),
+      );
+      return;
+    }
+    await prefs.setLastSeenOnboardingVersion(
+      onboardingPreviewLastSeen(version),
+    );
+    if (!context.mounted) return;
+    await showWhatsNewIfPending(context, appVersion: appVersion);
   }
 
   Future<void> copyListLink(BuildContext context) async {

@@ -551,6 +551,11 @@ extension ChecklistsBodyMenus on ChecklistsBodyController {
         label: m.checklists.menu.developer,
         entries: [
           if (kDebugMode) ...[
+            OverflowAction(
+              value: 'dev_show_onboarding',
+              icon: Icons.bug_report_outlined,
+              label: m.onboarding.dev.showOnboarding,
+            ),
             OverflowCheckboxAction(
               value: 'dev_force_all_features',
               label: m.onboarding.dev.forceAllFeatures,

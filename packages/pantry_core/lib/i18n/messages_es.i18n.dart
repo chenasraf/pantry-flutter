@@ -1217,6 +1217,27 @@ class DevOnboardingMessagesEs extends DevOnboardingMessages {
   const DevOnboardingMessagesEs(this._parent) : super(_parent);
 
   /// ```dart
+  /// "Mostrar introducción"
+  /// ```
+  String get showOnboarding => """Mostrar introducción""";
+
+  /// ```dart
+  /// "Ver novedades"
+  /// ```
+  String get pickLastSeenTitle => """Ver novedades""";
+
+  /// ```dart
+  /// "Elige la versión cuyas novedades quieres ver, tal como las vería quien actualiza a esa versión."
+  /// ```
+  String get pickLastSeenBody =>
+      """Elige la versión cuyas novedades quieres ver, tal como las vería quien actualiza a esa versión.""";
+
+  /// ```dart
+  /// "Nunca vista (usuario nuevo)"
+  /// ```
+  String get neverSeen => """Nunca vista (usuario nuevo)""";
+
+  /// ```dart
   /// "Forzar todas las funciones"
   /// ```
   String get forceAllFeatures => """Forzar todas las funciones""";
@@ -10831,6 +10852,11 @@ Contraseña: pantry-rocks""",
   """onboarding.smartInputMockName""": """leche""",
   """onboarding.smartInputMockAmount""": """2 L""",
   """onboarding.smartInputMockCategory""": """Lácteos""",
+  """onboarding.dev.showOnboarding""": """Mostrar introducción""",
+  """onboarding.dev.pickLastSeenTitle""": """Ver novedades""",
+  """onboarding.dev.pickLastSeenBody""":
+      """Elige la versión cuyas novedades quieres ver, tal como las vería quien actualiza a esa versión.""",
+  """onboarding.dev.neverSeen""": """Nunca vista (usuario nuevo)""",
   """onboarding.dev.forceAllFeatures""": """Forzar todas las funciones""",
   """onboarding.dev.sendTestNotification""":
       """Enviar notificación de prueba""",

@@ -1217,6 +1217,27 @@ class DevOnboardingMessagesDe extends DevOnboardingMessages {
   const DevOnboardingMessagesDe(this._parent) : super(_parent);
 
   /// ```dart
+  /// "Onboarding anzeigen"
+  /// ```
+  String get showOnboarding => """Onboarding anzeigen""";
+
+  /// ```dart
+  /// "Neuigkeiten ansehen"
+  /// ```
+  String get pickLastSeenTitle => """Neuigkeiten ansehen""";
+
+  /// ```dart
+  /// "Wähle die Version, deren Neuigkeiten du sehen möchtest – so, wie sie ein Nutzer beim Upgrade auf diese Version sähe."
+  /// ```
+  String get pickLastSeenBody =>
+      """Wähle die Version, deren Neuigkeiten du sehen möchtest – so, wie sie ein Nutzer beim Upgrade auf diese Version sähe.""";
+
+  /// ```dart
+  /// "Noch nie gesehen (neuer Benutzer)"
+  /// ```
+  String get neverSeen => """Noch nie gesehen (neuer Benutzer)""";
+
+  /// ```dart
   /// "Alle Funktionen erzwingen"
   /// ```
   String get forceAllFeatures => """Alle Funktionen erzwingen""";
@@ -10857,6 +10878,11 @@ Passwort: pantry-rocks""",
   """onboarding.smartInputMockName""": """Milch""",
   """onboarding.smartInputMockAmount""": """2 L""",
   """onboarding.smartInputMockCategory""": """Milchprodukte""",
+  """onboarding.dev.showOnboarding""": """Onboarding anzeigen""",
+  """onboarding.dev.pickLastSeenTitle""": """Neuigkeiten ansehen""",
+  """onboarding.dev.pickLastSeenBody""":
+      """Wähle die Version, deren Neuigkeiten du sehen möchtest – so, wie sie ein Nutzer beim Upgrade auf diese Version sähe.""",
+  """onboarding.dev.neverSeen""": """Noch nie gesehen (neuer Benutzer)""",
   """onboarding.dev.forceAllFeatures""": """Alle Funktionen erzwingen""",
   """onboarding.dev.sendTestNotification""": """Testbenachrichtigung senden""",
   """onboarding.dev.pretendTouch""": """Touch-Bedienung vortäuschen""",

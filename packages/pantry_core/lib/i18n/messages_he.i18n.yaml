@@ -213,6 +213,10 @@ onboarding:
   smartInputMockCategory: "מוצרי חלב"
   smartInputMemoryNote(String version): "* הצעות קטגוריה דורשות את Pantry ל-Nextcloud בגרסה ${version}+"
   dev:
+    showOnboarding: "הצג היכרות"
+    pickLastSeenTitle: "תצוגה מקדימה של החדש"
+    pickLastSeenBody: "בחר את הגרסה שברצונך לראות מה חדש בה, כפי שמשתמש שמשדרג לגרסה הזו היה רואה."
+    neverSeen: "מעולם לא נצפה (משתמש חדש)"
     forceAllFeatures: "הפעל את כל התכונות"
     sendTestNotification: "שלח התראת בדיקה"
     pretendTouch: "הדמיית מגע"

@@ -1211,6 +1211,27 @@ class DevOnboardingMessages {
   const DevOnboardingMessages(this._parent);
 
   /// ```dart
+  /// "Show onboarding"
+  /// ```
+  String get showOnboarding => """Show onboarding""";
+
+  /// ```dart
+  /// "Preview what's new"
+  /// ```
+  String get pickLastSeenTitle => """Preview what's new""";
+
+  /// ```dart
+  /// "Pick the version whose what's-new you want to see, as an upgrader to that version would."
+  /// ```
+  String get pickLastSeenBody =>
+      """Pick the version whose what's-new you want to see, as an upgrader to that version would.""";
+
+  /// ```dart
+  /// "Never seen (new user)"
+  /// ```
+  String get neverSeen => """Never seen (new user)""";
+
+  /// ```dart
   /// "Force-enable all features"
   /// ```
   String get forceAllFeatures => """Force-enable all features""";
@@ -10714,6 +10735,11 @@ Password: pantry-rocks""",
   """onboarding.smartInputMockName""": """milk""",
   """onboarding.smartInputMockAmount""": """2 L""",
   """onboarding.smartInputMockCategory""": """Dairy""",
+  """onboarding.dev.showOnboarding""": """Show onboarding""",
+  """onboarding.dev.pickLastSeenTitle""": """Preview what's new""",
+  """onboarding.dev.pickLastSeenBody""":
+      """Pick the version whose what's-new you want to see, as an upgrader to that version would.""",
+  """onboarding.dev.neverSeen""": """Never seen (new user)""",
   """onboarding.dev.forceAllFeatures""": """Force-enable all features""",
   """onboarding.dev.sendTestNotification""": """Send test notification""",
   """onboarding.dev.pretendTouch""": """Pretend to use touch""",

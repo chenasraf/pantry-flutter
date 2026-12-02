@@ -1214,6 +1214,27 @@ class DevOnboardingMessagesNn extends DevOnboardingMessages {
   const DevOnboardingMessagesNn(this._parent) : super(_parent);
 
   /// ```dart
+  /// "Vis oppstartshjelp"
+  /// ```
+  String get showOnboarding => """Vis oppstartshjelp""";
+
+  /// ```dart
+  /// "Førehandsvis kva som er nytt"
+  /// ```
+  String get pickLastSeenTitle => """Førehandsvis kva som er nytt""";
+
+  /// ```dart
+  /// "Vel versjonen du vil sjå endringar sidan."
+  /// ```
+  String get pickLastSeenBody =>
+      """Vel versjonen du vil sjå endringar sidan.""";
+
+  /// ```dart
+  /// "Aldri sett (ny brukar)"
+  /// ```
+  String get neverSeen => """Aldri sett (ny brukar)""";
+
+  /// ```dart
   /// "Tving alle funksjonar på"
   /// ```
   String get forceAllFeatures => """Tving alle funksjonar på""";
@@ -10767,6 +10788,11 @@ Passord: pantry""",
   """onboarding.smartInputMockName""": """mjølk""",
   """onboarding.smartInputMockAmount""": """2 L""",
   """onboarding.smartInputMockCategory""": """Meieri""",
+  """onboarding.dev.showOnboarding""": """Vis oppstartshjelp""",
+  """onboarding.dev.pickLastSeenTitle""": """Førehandsvis kva som er nytt""",
+  """onboarding.dev.pickLastSeenBody""":
+      """Vel versjonen du vil sjå endringar sidan.""",
+  """onboarding.dev.neverSeen""": """Aldri sett (ny brukar)""",
   """onboarding.dev.forceAllFeatures""": """Tving alle funksjonar på""",
   """onboarding.dev.sendTestNotification""": """Send ein testvarsling""",
   """onboarding.dev.pretendTouch""": """Lat som det er berøring""",

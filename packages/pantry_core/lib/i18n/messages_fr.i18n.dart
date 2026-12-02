@@ -1221,6 +1221,27 @@ class DevOnboardingMessagesFr extends DevOnboardingMessages {
   const DevOnboardingMessagesFr(this._parent) : super(_parent);
 
   /// ```dart
+  /// "Afficher l'intro"
+  /// ```
+  String get showOnboarding => """Afficher l'intro""";
+
+  /// ```dart
+  /// "Aperçu des nouveautés"
+  /// ```
+  String get pickLastSeenTitle => """Aperçu des nouveautés""";
+
+  /// ```dart
+  /// "Choisis la version dont tu veux voir les nouveautés, telles qu'un utilisateur les verrait en passant à cette version."
+  /// ```
+  String get pickLastSeenBody =>
+      """Choisis la version dont tu veux voir les nouveautés, telles qu'un utilisateur les verrait en passant à cette version.""";
+
+  /// ```dart
+  /// "Jamais vue (nouvel utilisateur)"
+  /// ```
+  String get neverSeen => """Jamais vue (nouvel utilisateur)""";
+
+  /// ```dart
   /// "Forcer toutes les fonctionnalités"
   /// ```
   String get forceAllFeatures => """Forcer toutes les fonctionnalités""";
@@ -10852,6 +10873,11 @@ Mot de passe : pantry-rocks""",
   """onboarding.smartInputMockName""": """lait""",
   """onboarding.smartInputMockAmount""": """2 L""",
   """onboarding.smartInputMockCategory""": """Produits laitiers""",
+  """onboarding.dev.showOnboarding""": """Afficher l'intro""",
+  """onboarding.dev.pickLastSeenTitle""": """Aperçu des nouveautés""",
+  """onboarding.dev.pickLastSeenBody""":
+      """Choisis la version dont tu veux voir les nouveautés, telles qu'un utilisateur les verrait en passant à cette version.""",
+  """onboarding.dev.neverSeen""": """Jamais vue (nouvel utilisateur)""",
   """onboarding.dev.forceAllFeatures""":
       """Forcer toutes les fonctionnalités""",
   """onboarding.dev.sendTestNotification""":

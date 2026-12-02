@@ -185,6 +185,29 @@ final Map<String, List<OnboardingPageEntry>> kAppOnboardingPages = {
   ],
 };
 
+/// Versions offered by the dev-only "Show onboarding" picker — the
+/// [kAppOnboardingPages] keys, newest first.
+List<String> get kDevOnboardingPickableVersions {
+  final keys = kAppOnboardingPages.keys.toList()
+    ..sort((a, b) => Version.parse(b).compareTo(Version.parse(a)));
+  return keys;
+}
+
+/// Dev-only: the `lastSeenOnboardingVersion` to persist so a preview of
+/// [targetVersion] starts at its What's new — the greatest page version
+/// strictly below [targetVersion] (or a below-everything sentinel when it's
+/// the earliest).
+String onboardingPreviewLastSeen(String targetVersion) {
+  final target = Version.parse(targetVersion);
+  Version? predecessor;
+  for (final key in kAppOnboardingPages.keys) {
+    final v = Version.tryParse(key);
+    if (v == null || v.compareTo(target) >= 0) continue;
+    if (predecessor == null || v.compareTo(predecessor) > 0) predecessor = v;
+  }
+  return (predecessor ?? Version.parse('0.0.0')).toString();
+}
+
 /// The version to persist when the user finishes the tour or sees What's new
 /// on build [appVersion]: the higher of [appVersion] and the newest
 /// [kAppOnboardingPages] key. The `max` guards a platform quirk — Android can

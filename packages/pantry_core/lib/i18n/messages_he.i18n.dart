@@ -1211,6 +1211,27 @@ class DevOnboardingMessagesHe extends DevOnboardingMessages {
   const DevOnboardingMessagesHe(this._parent) : super(_parent);
 
   /// ```dart
+  /// "הצג היכרות"
+  /// ```
+  String get showOnboarding => """הצג היכרות""";
+
+  /// ```dart
+  /// "תצוגה מקדימה של החדש"
+  /// ```
+  String get pickLastSeenTitle => """תצוגה מקדימה של החדש""";
+
+  /// ```dart
+  /// "בחר את הגרסה שברצונך לראות מה חדש בה, כפי שמשתמש שמשדרג לגרסה הזו היה רואה."
+  /// ```
+  String get pickLastSeenBody =>
+      """בחר את הגרסה שברצונך לראות מה חדש בה, כפי שמשתמש שמשדרג לגרסה הזו היה רואה.""";
+
+  /// ```dart
+  /// "מעולם לא נצפה (משתמש חדש)"
+  /// ```
+  String get neverSeen => """מעולם לא נצפה (משתמש חדש)""";
+
+  /// ```dart
   /// "הפעל את כל התכונות"
   /// ```
   String get forceAllFeatures => """הפעל את כל התכונות""";
@@ -10707,6 +10728,11 @@ Map<String, String> get messagesHeMap => {
   """onboarding.smartInputMockName""": """חלב""",
   """onboarding.smartInputMockAmount""": """2 ליטר""",
   """onboarding.smartInputMockCategory""": """מוצרי חלב""",
+  """onboarding.dev.showOnboarding""": """הצג היכרות""",
+  """onboarding.dev.pickLastSeenTitle""": """תצוגה מקדימה של החדש""",
+  """onboarding.dev.pickLastSeenBody""":
+      """בחר את הגרסה שברצונך לראות מה חדש בה, כפי שמשתמש שמשדרג לגרסה הזו היה רואה.""",
+  """onboarding.dev.neverSeen""": """מעולם לא נצפה (משתמש חדש)""",
   """onboarding.dev.forceAllFeatures""": """הפעל את כל התכונות""",
   """onboarding.dev.sendTestNotification""": """שלח התראת בדיקה""",
   """onboarding.dev.pretendTouch""": """הדמיית מגע""",

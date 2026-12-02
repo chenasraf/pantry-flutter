@@ -213,6 +213,10 @@ onboarding:
   smartInputMockCategory: "Lácteos"
   smartInputMemoryNote(String version): "* Las sugerencias de categoría requieren Pantry para Nextcloud v${version}+"
   dev:
+    showOnboarding: "Mostrar introducción"
+    pickLastSeenTitle: "Ver novedades"
+    pickLastSeenBody: "Elige la versión cuyas novedades quieres ver, tal como las vería quien actualiza a esa versión."
+    neverSeen: "Nunca vista (usuario nuevo)"
     forceAllFeatures: "Forzar todas las funciones"
     sendTestNotification: "Enviar notificación de prueba"
     pretendTouch: "Simular pantalla táctil"

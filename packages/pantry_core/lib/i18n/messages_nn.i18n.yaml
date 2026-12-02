@@ -270,6 +270,10 @@ onboarding:
   smartInputMockCategory: "Meieri"
   smartInputMemoryNote(String version): "* Kategoriforslag krev Pantry for Nextcloud v${version}+"
   dev:
+    showOnboarding: Vis oppstartshjelp
+    pickLastSeenTitle: Førehandsvis kva som er nytt
+    pickLastSeenBody: Vel versjonen du vil sjå endringar sidan.
+    neverSeen: Aldri sett (ny brukar)
     forceAllFeatures: Tving alle funksjonar på
     sendTestNotification: Send ein testvarsling
     pretendTouch: "Lat som det er berøring"

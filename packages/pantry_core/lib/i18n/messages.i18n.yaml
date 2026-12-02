@@ -213,6 +213,10 @@ onboarding:
   smartInputMockCategory: "Dairy"
   smartInputMemoryNote(String version): "* Category suggestions require Pantry for Nextcloud v${version}+"
   dev:
+    showOnboarding: "Show onboarding"
+    pickLastSeenTitle: "Preview what's new"
+    pickLastSeenBody: "Pick the version whose what's-new you want to see, as an upgrader to that version would."
+    neverSeen: "Never seen (new user)"
     forceAllFeatures: "Force-enable all features"
     sendTestNotification: "Send test notification"
     pretendTouch: "Pretend to use touch"
