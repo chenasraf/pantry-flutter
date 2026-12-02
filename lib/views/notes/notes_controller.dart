@@ -155,6 +155,10 @@ class NotesController extends ChangeNotifier {
   int? _draggingId;
   int? get draggingId => _draggingId;
 
+  /// Whether the held note has actually landed somewhere else. A lift that
+  /// ends where it started owes the server nothing.
+  bool _dragMoved = false;
+
   /// [notes] as they should be seen: each body with every tick still waiting in
   /// the queue laid back over it.
   ///
@@ -530,6 +534,7 @@ class NotesController extends ChangeNotifier {
 
   void startDrag(int noteId) {
     _draggingId = noteId;
+    _dragMoved = false;
     notifyListeners();
   }
 
@@ -542,6 +547,7 @@ class NotesController extends ChangeNotifier {
 
     final item = _notes.removeAt(fromIndex);
     _notes.insert(toIndex, item);
+    _dragMoved = true;
     notifyListeners();
   }
 
@@ -561,6 +567,11 @@ class NotesController extends ChangeNotifier {
   void endDrag() {
     if (_draggingId == null) return;
     _draggingId = null;
+    if (!_dragMoved) {
+      notifyListeners();
+      return;
+    }
+    _dragMoved = false;
 
     final order = <Map<String, int>>[];
     for (var i = 0; i < _notes.length; i++) {
@@ -582,6 +593,7 @@ class NotesController extends ChangeNotifier {
 
   void cancelDrag() {
     _draggingId = null;
+    _dragMoved = false;
     notifyListeners();
   }
 

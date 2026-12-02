@@ -164,11 +164,11 @@ class DraggableWithMenu<T extends Object> extends StatefulWidget {
   final List<ContextMenuAction> Function() actions;
   final VoidCallback onDragStarted;
 
-  /// The tile was dragged somewhere and let go.
+  /// The tile was dragged somewhere and let go, wherever it landed: the order
+  /// it was dragged into is the one to keep.
   final VoidCallback onDragEnd;
 
-  /// The drag ended without a drop target taking it, including a tile put
-  /// back down in place.
+  /// The tile was put back down where it was picked up.
   final VoidCallback onDragCanceled;
   final Widget child;
 
@@ -194,8 +194,9 @@ class _DraggableWithMenuState<T extends Object>
   BuildContext? _menuContext;
 
   // Screens swap a lifted tile for a placeholder, which unmounts this state
-  // mid-drag; the draggable then skips its mounted-only callbacks. So the
-  // move is measured from where the drop lands, and the menu opens from the
+  // mid-drag; the draggable then skips its mounted-only callbacks (onDragEnd,
+  // onDragUpdate). So the drop is read from the two that always run, the move
+  // is measured from where the drop lands, and the menu opens from the
   // overlay rather than this tile's context.
   void _started() {
     final box = context.findRenderObject() as RenderBox?;
@@ -204,14 +205,16 @@ class _DraggableWithMenuState<T extends Object>
     widget.onDragStarted();
   }
 
-  bool _movedTo(Offset dropped) => (dropped - _origin).distance > kTouchSlop;
-
+  // A drop mostly lands on the placeholder, which no target accepts, so a
+  // drop nobody took still ends a real move when the tile travelled.
   void _canceled(Offset dropped) {
-    widget.onDragCanceled();
-    final menuContext = _menuContext;
-    if (_movedTo(dropped) || menuContext == null || !menuContext.mounted) {
+    if ((dropped - _origin).distance > kTouchSlop) {
+      widget.onDragEnd();
       return;
     }
+    widget.onDragCanceled();
+    final menuContext = _menuContext;
+    if (menuContext == null || !menuContext.mounted) return;
     showContextMenu(menuContext, position: _down, actions: widget.actions());
   }
 
@@ -226,9 +229,6 @@ class _DraggableWithMenuState<T extends Object>
           data: widget.data,
           feedback: widget.feedback,
           onDragStarted: _started,
-          onDragEnd: (d) {
-            if (!d.wasAccepted && _movedTo(d.offset)) widget.onDragEnd();
-          },
           onDragCompleted: widget.onDragEnd,
           onDraggableCanceled: (_, offset) => _canceled(offset),
           child: widget.child,

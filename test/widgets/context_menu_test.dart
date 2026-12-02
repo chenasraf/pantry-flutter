@@ -169,8 +169,7 @@ void main() {
       await gesture.up();
       await tester.pumpAndSettle();
 
-      // Nothing here accepts the drop, so the drag ends canceled as well.
-      expect(events, ['start', 'end', 'cancel']);
+      expect(events, ['start', 'end']);
       expect(find.byType(PopupMenuItem<int>), findsNothing);
     });
   });
@@ -213,6 +212,46 @@ void main() {
 
     expect(lifted, isFalse);
     expect(_menuLabels(tester), ['Edit']);
+  });
+
+  testWidgets('A lifted tile its screen swaps for a placeholder keeps the '
+      'order it was dragged into', (tester) async {
+    var lifted = false;
+    final events = <String>[];
+    await tester.pumpWidget(
+      wrapForTest(
+        Center(
+          child: StatefulBuilder(
+            builder: (context, setState) => lifted
+                ? const SizedBox(width: 100, height: 100)
+                : DraggableWithMenu<int>(
+                    data: 1,
+                    feedback: const SizedBox(width: 40, height: 40),
+                    actions: () => [],
+                    onDragStarted: () => setState(() => lifted = true),
+                    onDragEnd: () => events.add('end'),
+                    onDragCanceled: () => events.add('cancel'),
+                    child: const SizedBox(
+                      width: 100,
+                      height: 100,
+                      child: Text('Tile'),
+                    ),
+                  ),
+          ),
+        ),
+      ),
+    );
+
+    final gesture = await tester.startGesture(
+      tester.getCenter(find.text('Tile')),
+    );
+    await tester.pump(kLongPressTimeout + const Duration(milliseconds: 50));
+    await gesture.moveBy(const Offset(0, 80));
+    await tester.pump();
+    await gesture.up();
+    await tester.pumpAndSettle();
+
+    expect(events, ['end']);
   });
 
   group('A list item', () {
