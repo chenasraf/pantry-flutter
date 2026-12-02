@@ -298,7 +298,23 @@ settings:
     dense: Compacta
     compact: Muy compacta
   swipeActions: Acciones al deslizar
-  swipeActionsBody: Desliza los elementos hacia la izquierda para ver acciones rápidas. Si se desactiva, las acciones pasan a un botón de menú en cada elemento.
+  swipeActionsBody: "Desliza los elementos hacia cualquier lado para ver acciones rápidas. Si está desactivado, las acciones pasan a un botón de menú en cada elemento."
+  swipeChecklistRight: "Deslizar a la derecha en una lista"
+  swipeChecklistLeft: "Deslizar a la izquierda en una lista"
+  swipeInventoryRight: "Deslizar a la derecha en un inventario"
+  swipeInventoryLeft: "Deslizar a la izquierda en un inventario"
+  swipeShoppingRight: "Deslizar a la derecha al comprar"
+  swipeSideBody: "Un deslizamiento completo lo ejecuta al instante."
+  swipeActionNames:
+    done: "Marcar"
+    renew: "Renovar"
+    view: "Ver"
+    edit: "Editar"
+    move: "Mover"
+    copy: "Copiar"
+    archive: "Archivar"
+    delete: "Quitar"
+    none: "Nada"
   itemActions: Acciones de elementos
   itemActionsBody: Muestra acciones rápidas en cada elemento. Si se desactiva, las acciones pasan a un botón de menú en cada elemento.
   listMenuStyle: Estilo del menú de lista
@@ -435,6 +451,7 @@ notifications:
   failedToLoad: No se pudieron cargar las notificaciones.
   dismissAll: Descartar todas
   justNow: ahora mismo
+  dismissed: "Notificación descartada"
   minutesAgo(int count): "hace ${count} min"
   hoursAgo(int count): "hace ${count} h"
   daysAgo(int count): "hace ${count} d"
@@ -912,6 +929,9 @@ checklists:
   swipeCopy: Copiar
   swipeDelete: Quitar
   swipeArchive: Archivar
+  swipeCheck: "Marcar"
+  swipeUncheck: "Desmarcar"
+  progressHeroHidden: "Tarjeta de progreso oculta"
   moreActions: Más acciones
   listColor: Color
   listRecurrence:
@@ -1577,6 +1597,7 @@ shopping:
   deleteTrip: Eliminar compra
   deleteTripTitle: Eliminar compra
   deleteTripBody: Esta compra y sus totales se eliminarán permanentemente del historial de compras. Esta acción no se puede deshacer.
+  tripDeleted: "Compra eliminada"
   deleteTripFailed: No se pudo eliminar la compra.
   cancelledBadge: Cancelada
   undoTrip: Deshacer compra

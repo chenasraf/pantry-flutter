@@ -1489,10 +1489,42 @@ class SettingsMessagesNn extends SettingsMessages {
   String get swipeActions => """Sveiphandlingar""";
 
   /// ```dart
-  /// "Sveip på oppføringar for å vise hurtighandlingar. Når slått av vil desse handlingane bli flytta til ein menyknapp på kvar oppføring."
+  /// "Sveip oppføringar til éi av sidene for å vise hurtighandlingar. Når slått av vil handlingane bli flytta til ein menyknapp på kvar oppføring."
   /// ```
   String get swipeActionsBody =>
-      """Sveip på oppføringar for å vise hurtighandlingar. Når slått av vil desse handlingane bli flytta til ein menyknapp på kvar oppføring.""";
+      """Sveip oppføringar til éi av sidene for å vise hurtighandlingar. Når slått av vil handlingane bli flytta til ein menyknapp på kvar oppføring.""";
+
+  /// ```dart
+  /// "Sveip til høgre i ei sjekkliste"
+  /// ```
+  String get swipeChecklistRight => """Sveip til høgre i ei sjekkliste""";
+
+  /// ```dart
+  /// "Sveip til venstre i ei sjekkliste"
+  /// ```
+  String get swipeChecklistLeft => """Sveip til venstre i ei sjekkliste""";
+
+  /// ```dart
+  /// "Sveip til høgre i eit lager"
+  /// ```
+  String get swipeInventoryRight => """Sveip til høgre i eit lager""";
+
+  /// ```dart
+  /// "Sveip til venstre i eit lager"
+  /// ```
+  String get swipeInventoryLeft => """Sveip til venstre i eit lager""";
+
+  /// ```dart
+  /// "Sveip til høgre medan du handlar"
+  /// ```
+  String get swipeShoppingRight => """Sveip til høgre medan du handlar""";
+
+  /// ```dart
+  /// "Eit heilt sveip køyrer det med ein gong."
+  /// ```
+  String get swipeSideBody => """Eit heilt sveip køyrer det med ein gong.""";
+  SwipeActionNamesSettingsMessagesNn get swipeActionNames =>
+      SwipeActionNamesSettingsMessagesNn(this);
 
   /// ```dart
   /// "Handlingar"
@@ -2125,6 +2157,57 @@ class DensityNamesSettingsMessagesNn extends DensityNamesSettingsMessages {
   String get compact => """Ekstra tett""";
 }
 
+class SwipeActionNamesSettingsMessagesNn
+    extends SwipeActionNamesSettingsMessages {
+  final SettingsMessagesNn _parent;
+  const SwipeActionNamesSettingsMessagesNn(this._parent) : super(_parent);
+
+  /// ```dart
+  /// "Hak av"
+  /// ```
+  String get done => """Hak av""";
+
+  /// ```dart
+  /// "Forny"
+  /// ```
+  String get renew => """Forny""";
+
+  /// ```dart
+  /// "Vis"
+  /// ```
+  String get view => """Vis""";
+
+  /// ```dart
+  /// "Rediger"
+  /// ```
+  String get edit => """Rediger""";
+
+  /// ```dart
+  /// "Flytt"
+  /// ```
+  String get move => """Flytt""";
+
+  /// ```dart
+  /// "Kopier"
+  /// ```
+  String get copy => """Kopier""";
+
+  /// ```dart
+  /// "Arkiver"
+  /// ```
+  String get archive => """Arkiver""";
+
+  /// ```dart
+  /// "Fjern"
+  /// ```
+  String get delete => """Fjern""";
+
+  /// ```dart
+  /// "Ingenting"
+  /// ```
+  String get none => """Ingenting""";
+}
+
 class ListMenuStyleNamesSettingsMessagesNn
     extends ListMenuStyleNamesSettingsMessages {
   final SettingsMessagesNn _parent;
@@ -2361,6 +2444,11 @@ class NotificationsMessagesNn extends NotificationsMessages {
   /// "nett no"
   /// ```
   String get justNow => """nett no""";
+
+  /// ```dart
+  /// "Varsel avvist"
+  /// ```
+  String get dismissed => """Varsel avvist""";
 
   /// ```dart
   /// "${count}m sidan"
@@ -3770,6 +3858,21 @@ class ChecklistsMessagesNn extends ChecklistsMessages {
   /// "Arkiver"
   /// ```
   String get swipeArchive => """Arkiver""";
+
+  /// ```dart
+  /// "Hak av"
+  /// ```
+  String get swipeCheck => """Hak av""";
+
+  /// ```dart
+  /// "Fjern hak"
+  /// ```
+  String get swipeUncheck => """Fjern hak""";
+
+  /// ```dart
+  /// "Framdriftskortet er gøymt"
+  /// ```
+  String get progressHeroHidden => """Framdriftskortet er gøymt""";
 
   /// ```dart
   /// "Fleire handlingar"
@@ -8272,6 +8375,11 @@ class ShoppingMessagesNn extends ShoppingMessages {
       """Denne handelen og summane hennar blir fjerna for godt frå handlehistorikken. Dette kan ikkje angrast.""";
 
   /// ```dart
+  /// "Handletur sletta"
+  /// ```
+  String get tripDeleted => """Handletur sletta""";
+
+  /// ```dart
   /// "Klarte ikkje å slette handelen."
   /// ```
   String get deleteTripFailed => """Klarte ikkje å slette handelen.""";
@@ -10271,7 +10379,22 @@ Passord: pantry""",
   """settings.densityNames.compact""": """Ekstra tett""",
   """settings.swipeActions""": """Sveiphandlingar""",
   """settings.swipeActionsBody""":
-      """Sveip på oppføringar for å vise hurtighandlingar. Når slått av vil desse handlingane bli flytta til ein menyknapp på kvar oppføring.""",
+      """Sveip oppføringar til éi av sidene for å vise hurtighandlingar. Når slått av vil handlingane bli flytta til ein menyknapp på kvar oppføring.""",
+  """settings.swipeChecklistRight""": """Sveip til høgre i ei sjekkliste""",
+  """settings.swipeChecklistLeft""": """Sveip til venstre i ei sjekkliste""",
+  """settings.swipeInventoryRight""": """Sveip til høgre i eit lager""",
+  """settings.swipeInventoryLeft""": """Sveip til venstre i eit lager""",
+  """settings.swipeShoppingRight""": """Sveip til høgre medan du handlar""",
+  """settings.swipeSideBody""": """Eit heilt sveip køyrer det med ein gong.""",
+  """settings.swipeActionNames.done""": """Hak av""",
+  """settings.swipeActionNames.renew""": """Forny""",
+  """settings.swipeActionNames.view""": """Vis""",
+  """settings.swipeActionNames.edit""": """Rediger""",
+  """settings.swipeActionNames.move""": """Flytt""",
+  """settings.swipeActionNames.copy""": """Kopier""",
+  """settings.swipeActionNames.archive""": """Arkiver""",
+  """settings.swipeActionNames.delete""": """Fjern""",
+  """settings.swipeActionNames.none""": """Ingenting""",
   """settings.itemActions""": """Handlingar""",
   """settings.itemActionsBody""":
       """Vis hurtighandlingar på kvar oppføring. Når slått av vil handlingane bli flytta til ein menyknapp på kvar oppføring.""",
@@ -10428,6 +10551,7 @@ Passord: pantry""",
   """notifications.failedToLoad""": """Klart ikkje laste varslingar.""",
   """notifications.dismissAll""": """Avvis alle""",
   """notifications.justNow""": """nett no""",
+  """notifications.dismissed""": """Varsel avvist""",
   """categories.manageTitle""": """Behandle kategoriar""",
   """categories.noCategories""": """Ingen kategoriar enno.""",
   """categories.editTitle""": """Rediger kategori""",
@@ -10880,6 +11004,9 @@ Passord: pantry""",
   """checklists.swipeCopy""": """Kopier""",
   """checklists.swipeDelete""": """Fjern""",
   """checklists.swipeArchive""": """Arkiver""",
+  """checklists.swipeCheck""": """Hak av""",
+  """checklists.swipeUncheck""": """Fjern hak""",
+  """checklists.progressHeroHidden""": """Framdriftskortet er gøymt""",
   """checklists.moreActions""": """Fleire handlingar""",
   """checklists.listColor""": """Farge""",
   """checklists.listRecurrence.label""": """Standard gjentaking""",
@@ -11483,6 +11610,7 @@ Passord: pantry""",
   """shopping.deleteTripTitle""": """Slett handelen""",
   """shopping.deleteTripBody""":
       """Denne handelen og summane hennar blir fjerna for godt frå handlehistorikken. Dette kan ikkje angrast.""",
+  """shopping.tripDeleted""": """Handletur sletta""",
   """shopping.deleteTripFailed""": """Klarte ikkje å slette handelen.""",
   """shopping.cancelledBadge""": """Avbroten""",
   """shopping.undoTrip""": """Angre handelen""",

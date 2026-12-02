@@ -131,6 +131,18 @@ extension PrefsServiceChecklistSetters on PrefsService {
     notifyListeners();
   }
 
+  Future<void> setSwipeAction(String setting, String value) async {
+    final choices = PrefsService.swipeChoices[setting];
+    if (choices == null || !choices.contains(value)) return;
+    if (swipeAction(setting) == value) return;
+    _swipeActions[setting] = value;
+    await _storage.write(
+      key: PrefsService._swipeActionKey(setting),
+      value: value,
+    );
+    notifyListeners();
+  }
+
   /// Puts [value] in [tab]'s main button (or its side button when [main] is
   /// false). Picking what the other button already holds swaps the two, so the
   /// same thing is never offered twice.

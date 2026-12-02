@@ -45,6 +45,32 @@ class PrefsService extends ChangeNotifier {
   static const _checklistDensityKey = 'checklist_density';
   static const _validDensities = {'normal', 'dense', 'compact'};
   static const _swipeActionsEnabledKey = 'swipe_actions_enabled';
+
+  /// What a swipe runs, per screen and side, where the user gets a choice: the
+  /// default first, then every other choice.
+  static const swipeChoices = <String, List<String>>{
+    'checklist_right': [
+      'done',
+      'view',
+      'edit',
+      'move',
+      'copy',
+      'archive',
+      'none',
+    ],
+    'checklist_left': ['delete', 'archive'],
+    'inventory_right': [
+      'renew',
+      'view',
+      'edit',
+      'move',
+      'copy',
+      'archive',
+      'none',
+    ],
+    'inventory_left': ['delete', 'archive'],
+    'shopping_right': ['none', 'done'],
+  };
   static const _startShoppingFabEnabledKey = 'start_shopping_fab_enabled';
   static const _keepScreenOnWhileShoppingKey = 'keep_screen_on_while_shopping';
   static const navButtonTabs = {'lists', 'notes', 'photos'};
@@ -223,6 +249,12 @@ class PrefsService extends ChangeNotifier {
   /// gesture accidentally while scrolling.
   bool _swipeActionsEnabled = true;
   bool get swipeActionsEnabled => _swipeActionsEnabled;
+
+  final Map<String, String> _swipeActions = {};
+
+  /// The action [setting] (a key of [swipeChoices]) has the swipe run.
+  String swipeAction(String setting) =>
+      _swipeActions[setting] ?? swipeChoices[setting]!.first;
 
   /// When true (default), the "Start shopping" floating action button shows on
   /// the checklists screen. When false, the button is hidden and the action
@@ -564,6 +596,12 @@ class PrefsService extends ChangeNotifier {
 
     final swipeActions = all[_swipeActionsEnabledKey];
     if (swipeActions != null) _swipeActionsEnabled = swipeActions == 'true';
+    for (final MapEntry(key: setting, value: choices) in swipeChoices.entries) {
+      final stored = all[_swipeActionKey(setting)];
+      if (stored != null && choices.contains(stored)) {
+        _swipeActions[setting] = stored;
+      }
+    }
 
     final startShoppingFab = all[_startShoppingFabEnabledKey];
     if (startShoppingFab != null) {
@@ -754,6 +792,8 @@ class PrefsService extends ChangeNotifier {
   static bool _isValidTapAction(String value) =>
       value == 'done' || value == 'view' || value == 'edit' || value == 'none';
 
+  static String _swipeActionKey(String setting) => 'swipe_$setting';
+
   static bool _isValidLongPressAction(String value) =>
       value == 'menu' ||
       value == 'multiselect' ||
@@ -804,6 +844,7 @@ class PrefsService extends ChangeNotifier {
     _composeBarPosition = 'bottom';
     _checklistDensity = 'normal';
     _swipeActionsEnabled = true;
+    _swipeActions.clear();
     _startShoppingFabEnabled = true;
     _navMain.clear();
     _navSide.clear();
@@ -862,6 +903,7 @@ class PrefsService extends ChangeNotifier {
       _composeBarPositionKey,
       _checklistDensityKey,
       _swipeActionsEnabledKey,
+      for (final setting in swipeChoices.keys) _swipeActionKey(setting),
       _startShoppingFabEnabledKey,
       _keepScreenOnWhileShoppingKey,
       _listMenuStyleKey,

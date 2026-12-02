@@ -298,7 +298,23 @@ settings:
     dense: צפופה
     compact: צפופה מאוד
   swipeActions: פעולות החלקה
-  swipeActionsBody: החליקו פריטים כדי לחשוף פעולות מהירות. כשמכובה, הפעולות עוברות לכפתור תפריט בכל פריט.
+  swipeActionsBody: "החליקו פריט לאחד הצדדים כדי לראות פעולות מהירות. כשכבוי, הפעולות עוברות לכפתור תפריט בכל פריט."
+  swipeChecklistRight: "החלקה שמאלה על פריט ברשימה"
+  swipeChecklistLeft: "החלקה ימינה על פריט ברשימה"
+  swipeInventoryRight: "החלקה שמאלה על פריט במלאי"
+  swipeInventoryLeft: "החלקה ימינה על פריט במלאי"
+  swipeShoppingRight: "החלקה שמאלה בזמן קנייה"
+  swipeSideBody: "החלקה עד הסוף מפעילה את הפעולה מיד."
+  swipeActionNames:
+    done: "סימון"
+    renew: "חידוש"
+    view: "צפייה"
+    edit: "עריכה"
+    move: "העברה"
+    copy: "העתקה"
+    archive: "העברה לארכיון"
+    delete: "הסרה"
+    none: "כלום"
   itemActions: פעולות פריט
   itemActionsBody: הצגת פעולות מהירות בכל פריט. כשמכובה, הפעולות עוברות לכפתור תפריט בכל פריט.
   listMenuStyle: סגנון תפריט הרשימה
@@ -435,6 +451,7 @@ notifications:
   failedToLoad: טעינת ההתראות נכשלה.
   dismissAll: סגור הכל
   justNow: הרגע
+  dismissed: "ההתראה נדחתה"
   minutesAgo(int count): "לפני ${count} ד׳"
   hoursAgo(int count): "לפני ${count} שע׳"
   daysAgo(int count): "לפני ${count} י׳"
@@ -912,6 +929,9 @@ checklists:
   swipeCopy: העתקה
   swipeDelete: הסר
   swipeArchive: העבר לארכיון
+  swipeCheck: "סימון"
+  swipeUncheck: "ביטול סימון"
+  progressHeroHidden: "כרטיס ההתקדמות הוסתר"
   moreActions: פעולות נוספות
   listColor: צבע
   listRecurrence:
@@ -1577,6 +1597,7 @@ shopping:
   deleteTrip: מחיקת קנייה
   deleteTripTitle: מחיקת קנייה
   deleteTripBody: הקנייה והסכומים שלה יוסרו לצמיתות מהיסטוריית הקניות. לא ניתן לבטל פעולה זו.
+  tripDeleted: "הקנייה נמחקה"
   deleteTripFailed: מחיקת הקנייה נכשלה.
   cancelledBadge: בוטלה
   undoTrip: החזרת הקנייה לאחור

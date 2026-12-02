@@ -4,7 +4,9 @@ import 'package:provider/provider.dart';
 import 'package:pantry_core/i18n.dart';
 import 'package:pantry_core/models/notification.dart';
 import 'package:pantry_core/services/deep_link_service.dart';
+import 'package:pantry/utils/app_toast.dart';
 import 'package:pantry/utils/form_factor.dart';
+import 'package:pantry/views/checklists/swipe_reveal_row.dart';
 import 'package:pantry/services/background_notification_task.dart';
 import 'notifications_controller.dart';
 
@@ -35,6 +37,17 @@ class _NotificationsViewState extends State<NotificationsView> {
 
 class _NotificationsBody extends StatelessWidget {
   const _NotificationsBody();
+
+  void _dismiss(NotificationsController controller, NcNotification n) {
+    final index = controller.hide(n);
+    if (index == -1) return;
+    showDeferredUndoToast(
+      message: m.notifications.dismissed,
+      undoLabel: m.checklists.undo,
+      onUndo: () => controller.restore(n, index),
+      commit: () => controller.commitDismiss(n),
+    );
+  }
 
   void _openNotification(BuildContext context, NcNotification n) {
     final link = notificationDeepLinkFor(n);
@@ -115,7 +128,7 @@ class _NotificationsBody extends StatelessWidget {
           final n = controller.notifications[index];
           return _NotificationTile(
             notification: n,
-            onDismiss: () => controller.dismiss(n),
+            onDismiss: () => _dismiss(controller, n),
             onTap: () => _openNotification(context, n),
           );
         },
@@ -139,16 +152,20 @@ class _NotificationTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
 
-    return Dismissible(
+    final cs = theme.colorScheme;
+    return SwipeRevealRow(
       key: ValueKey(notification.notificationId),
-      direction: DismissDirection.endToStart,
-      onDismissed: (_) => onDismiss(),
-      background: Container(
-        color: theme.colorScheme.errorContainer,
-        alignment: AlignmentDirectional.centerEnd,
-        padding: const EdgeInsets.symmetric(horizontal: 24),
-        child: Icon(Icons.delete, color: theme.colorScheme.onErrorContainer),
-      ),
+      pinWithPointer: false,
+      endActions: [
+        SwipeAction(
+          icon: Icons.delete_outline,
+          label: m.common.dismiss,
+          tint: cs.onErrorContainer,
+          background: cs.errorContainer,
+          onPressed: onDismiss,
+          carriesRow: true,
+        ),
+      ],
       child: ListTile(
         onTap: notification.target != null ? onTap : null,
         leading: CircleAvatar(

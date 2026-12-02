@@ -61,7 +61,10 @@ class NotificationsController extends ChangeNotifier {
     );
     _etag = fetch.etag;
     if (fetch.unchanged) return false;
-    _notifications = fetch.notifications;
+    _notifications = [
+      for (final n in fetch.notifications)
+        if (!_dismissing.contains(n.notificationId)) n,
+    ];
     return true;
   }
 
@@ -74,18 +77,41 @@ class NotificationsController extends ChangeNotifier {
     }
   }
 
-  Future<void> dismiss(NcNotification notification) async {
-    _notifications = _notifications
-        .where((n) => n.notificationId != notification.notificationId)
-        .toList();
+  /// Dismissed on screen but not yet on the server, while Undo is still on
+  /// offer. A fetch in that window would otherwise bring them back.
+  final Set<int> _dismissing = {};
+
+  /// Takes [notification] off the list without telling the server, and
+  /// returns where it was, for [restore]. [commitDismiss] sends it.
+  int hide(NcNotification notification) {
+    final index = _notifications.indexWhere(
+      (n) => n.notificationId == notification.notificationId,
+    );
+    if (index == -1) return -1;
+    _notifications = [..._notifications]..removeAt(index);
+    _dismissing.add(notification.notificationId);
+    notifyListeners();
+    return index;
+  }
+
+  void restore(NcNotification notification, int index) {
+    if (!_dismissing.remove(notification.notificationId)) return;
+    _notifications = [..._notifications]
+      ..insert(index.clamp(0, _notifications.length), notification);
+    notifyListeners();
+  }
+
+  Future<void> commitDismiss(NcNotification notification) async {
+    if (!_dismissing.contains(notification.notificationId)) return;
     // The held list no longer matches what the token describes, and a dismissal
     // the server rejected would otherwise stay hidden behind a `304`.
     _etag = null;
-    notifyListeners();
     try {
       await NotificationService.instance.dismiss(notification.notificationId);
     } catch (e) {
       debugPrint('[NotificationsController] Failed to dismiss: $e');
+    } finally {
+      _dismissing.remove(notification.notificationId);
     }
   }
 

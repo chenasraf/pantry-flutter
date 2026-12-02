@@ -298,7 +298,23 @@ settings:
     dense: Dense
     compact: Extra dense
   swipeActions: Swipe actions
-  swipeActionsBody: Swipe items left to reveal quick actions. When off, actions move to a menu button on each item.
+  swipeActionsBody: "Swipe items either way to reveal quick actions. When off, actions move to a menu button on each item."
+  swipeChecklistRight: "Swipe right on a checklist item"
+  swipeChecklistLeft: "Swipe left on a checklist item"
+  swipeInventoryRight: "Swipe right on an inventory item"
+  swipeInventoryLeft: "Swipe left on an inventory item"
+  swipeShoppingRight: "Swipe right while shopping"
+  swipeSideBody: "A full swipe runs it right away."
+  swipeActionNames:
+    done: "Check"
+    renew: "Renew"
+    view: "View"
+    edit: "Edit"
+    move: "Move"
+    copy: "Copy"
+    archive: "Archive"
+    delete: "Remove"
+    none: "Nothing"
   itemActions: Item actions
   itemActionsBody: Show quick actions on each item. When off, actions move to a menu button on each item.
   listMenuStyle: List menu style
@@ -435,6 +451,7 @@ notifications:
   failedToLoad: Failed to load notifications.
   dismissAll: Dismiss all
   justNow: just now
+  dismissed: "Notification dismissed"
   minutesAgo(int count): "${count}m ago"
   hoursAgo(int count): "${count}h ago"
   daysAgo(int count): "${count}d ago"
@@ -912,6 +929,9 @@ checklists:
   swipeCopy: Copy
   swipeDelete: Remove
   swipeArchive: Archive
+  swipeCheck: "Check"
+  swipeUncheck: "Uncheck"
+  progressHeroHidden: "Progress card hidden"
   moreActions: More actions
   listColor: Color
   listRecurrence:
@@ -1586,6 +1606,7 @@ shopping:
   deleteTrip: Delete trip
   deleteTripTitle: Delete trip
   deleteTripBody: This trip and its totals will be permanently removed from shopping history. This cannot be undone.
+  tripDeleted: "Trip deleted"
   deleteTripFailed: Could not delete the trip.
   cancelledBadge: Cancelled
   undoTrip: Undo trip

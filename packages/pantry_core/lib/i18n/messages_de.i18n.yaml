@@ -298,7 +298,23 @@ settings:
     dense: Kompakt
     compact: Sehr kompakt
   swipeActions: Wischgesten
-  swipeActionsBody: Wische Einträge nach links, um Schnellaktionen anzuzeigen. Wenn aus, erscheinen die Aktionen über eine Menütaste an jedem Eintrag.
+  swipeActionsBody: "Wische Einträge in eine der beiden Richtungen, um Schnellaktionen anzuzeigen. Wenn aus, wandern die Aktionen in ein Menü an jedem Eintrag."
+  swipeChecklistRight: "Nach rechts wischen (Checkliste)"
+  swipeChecklistLeft: "Nach links wischen (Checkliste)"
+  swipeInventoryRight: "Nach rechts wischen (Vorrat)"
+  swipeInventoryLeft: "Nach links wischen (Vorrat)"
+  swipeShoppingRight: "Beim Einkaufen nach rechts wischen"
+  swipeSideBody: "Ganz durchgewischt wird es sofort ausgeführt."
+  swipeActionNames:
+    done: "Abhaken"
+    renew: "Erneuern"
+    view: "Anzeigen"
+    edit: "Bearbeiten"
+    move: "Verschieben"
+    copy: "Kopieren"
+    archive: "Archivieren"
+    delete: "Entfernen"
+    none: "Nichts"
   itemActions: Eintragsaktionen
   itemActionsBody: Schnellaktionen an jedem Eintrag anzeigen. Wenn aus, erscheinen die Aktionen über eine Menütaste an jedem Eintrag.
   listMenuStyle: Stil des Listenmenüs
@@ -435,6 +451,7 @@ notifications:
   failedToLoad: Benachrichtigungen konnten nicht geladen werden.
   dismissAll: Alle verwerfen
   justNow: gerade eben
+  dismissed: "Benachrichtigung verworfen"
   minutesAgo(int count): "vor ${count} Min."
   hoursAgo(int count): "vor ${count} Std."
   daysAgo(int count): "vor ${count} T."
@@ -912,6 +929,9 @@ checklists:
   swipeCopy: Kopieren
   swipeDelete: Entfernen
   swipeArchive: Archivieren
+  swipeCheck: "Abhaken"
+  swipeUncheck: "Haken entfernen"
+  progressHeroHidden: "Fortschrittskarte ausgeblendet"
   moreActions: Weitere Aktionen
   listColor: Farbe
   listRecurrence:
@@ -1577,6 +1597,7 @@ shopping:
   deleteTrip: Einkauf löschen
   deleteTripTitle: Einkauf löschen
   deleteTripBody: Dieser Einkauf und seine Summen werden dauerhaft aus dem Einkaufsverlauf entfernt. Das kann nicht rückgängig gemacht werden.
+  tripDeleted: "Einkauf gelöscht"
   deleteTripFailed: Der Einkauf konnte nicht gelöscht werden.
   cancelledBadge: Abgebrochen
   undoTrip: Einkauf rückgängig machen

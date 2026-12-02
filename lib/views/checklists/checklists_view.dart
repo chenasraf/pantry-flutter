@@ -40,6 +40,8 @@ import 'checklists_selection_bar.dart';
 import 'item_compose_bar.dart';
 import 'item_defaults_view.dart';
 import 'progress_hero.dart';
+import 'swipe_reveal_row.dart';
+import 'package:pantry/utils/app_toast.dart';
 
 class ChecklistsView extends StatefulWidget {
   final int houseId;
@@ -979,16 +981,10 @@ class _BodyState extends State<_Body> {
                             !controller.isSoftView &&
                             controller.isChecklistKind &&
                             !(list?.hideProgressHero ?? false))
-                          Dismissible(
-                            key: const ValueKey('progress-hero'),
-                            direction: DismissDirection.horizontal,
-                            // Hides the card for the current list (the All-lists
-                            // view persists this locally under id 0). Bring it
-                            // back from the list's overflow menu.
-                            onDismissed: (_) =>
-                                controller.setListHideProgressHero(true),
-                            background: const SizedBox.shrink(),
-                            child: ProgressHero(
+                          _progressHeroSwipe(
+                            context,
+                            controller,
+                            ProgressHero(
                               total: total,
                               done: done,
                               lastCompletedAt:
@@ -996,8 +992,8 @@ class _BodyState extends State<_Body> {
                                   ? list?.lastCompletedAt
                                   : null,
                               // A mouse can't reliably swipe. Surface a tap
-                              // affordance there; the Dismissible above still
-                              // works for anyone who can swipe.
+                              // affordance there; the swipe still works for
+                              // anyone who can.
                               onDismiss: usesPointer(context)
                                   ? () =>
                                         controller.setListHideProgressHero(true)
@@ -1292,4 +1288,39 @@ class _BodyState extends State<_Body> {
       ),
     );
   }
+}
+
+/// Swiping the progress card either way hides it for the current list (the
+/// All-lists view keeps this locally under id 0), with Undo. It can also be
+/// brought back from the list's overflow menu.
+Widget _progressHeroSwipe(
+  BuildContext context,
+  ChecklistsController controller,
+  Widget hero,
+) {
+  final cs = Theme.of(context).colorScheme;
+  void hide() {
+    controller.setListHideProgressHero(true);
+    showUndoToast(
+      message: m.checklists.progressHeroHidden,
+      undoLabel: m.checklists.undo,
+      onUndo: () async => controller.setListHideProgressHero(false),
+    );
+  }
+
+  final action = SwipeAction(
+    icon: Icons.visibility_off_outlined,
+    label: m.common.dismiss,
+    tint: cs.onSurfaceVariant,
+    background: cs.surfaceContainerHighest,
+    onPressed: hide,
+    carriesRow: true,
+  );
+  return SwipeRevealRow(
+    key: const ValueKey('progress-hero'),
+    pinWithPointer: false,
+    startActions: [action],
+    endActions: [action],
+    child: hero,
+  );
 }

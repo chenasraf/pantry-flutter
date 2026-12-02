@@ -210,10 +210,9 @@ class ChecklistItemTile extends StatefulWidget {
 
   static void _noop(ListItem _) {}
 
-  /// Everything the row can do, in the order its menu lists them. Swipe shows
-  /// the same set less whatever the row tap already does, named by
-  /// [tapAction].
-  List<SwipeAction> rowActions(BuildContext context, {String? tapAction}) {
+  /// Everything the row can do, in the order its menu lists them, keyed by the
+  /// names the swipe settings use.
+  Map<String, SwipeAction> rowActions(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
     final surfaces = AppSurfaces.of(context);
     // Pre-blend each tint onto cs.surface for an opaque background: a
@@ -223,54 +222,56 @@ class ChecklistItemTile extends StatefulWidget {
         Color.alphaBlend(tint.withValues(alpha: alpha), cs.surface);
 
     if (trashMode || archiveMode) {
-      return [
+      return {
         if (trashMode && onRestore != null)
-          SwipeAction(
+          'restore': SwipeAction(
             icon: Icons.restore_from_trash,
             label: m.checklists.restoreItem,
             tint: surfaces.success,
             background: tintedSurface(surfaces.success, 0.16),
             onPressed: () => onRestore!(item),
+            carriesRow: true,
           ),
         if (archiveMode && onUnarchive != null)
-          SwipeAction(
+          'unarchive': SwipeAction(
             icon: Icons.unarchive_outlined,
             label: m.checklists.unarchiveItem,
             tint: surfaces.success,
             background: tintedSurface(surfaces.success, 0.16),
             onPressed: () => onUnarchive!(item),
+            carriesRow: true,
           ),
         if (onPermanentDelete != null)
-          SwipeAction(
+          'deleteForever': SwipeAction(
             icon: Icons.delete_forever,
             label: m.checklists.permanentlyDeleteItem,
             tint: SwipeActionColors.delete,
             background: tintedSurface(SwipeActionColors.delete, 0.2),
             onPressed: () => onPermanentDelete!(item),
+            carriesRow: true,
           ),
-      ];
+      };
     }
 
     final onRenew = inventory?.onRenew;
-    return [
+    return {
       if (inventory?.renewTo != null && onRenew != null)
-        SwipeAction(
+        'renew': SwipeAction(
           icon: Icons.autorenew,
           label: m.stock.renewAction,
           tint: cs.primary,
           background: tintedSurface(cs.primary, 0.14),
           onPressed: onRenew,
         ),
-      if (tapAction != 'view')
-        SwipeAction(
-          icon: Icons.visibility_outlined,
-          label: m.checklists.swipeView,
-          tint: SwipeActionColors.view,
-          background: tintedSurface(SwipeActionColors.view, 0.16),
-          onPressed: () => onView(item),
-        ),
-      if (tapAction != 'edit' && onEdit != null)
-        SwipeAction(
+      'view': SwipeAction(
+        icon: Icons.visibility_outlined,
+        label: m.checklists.swipeView,
+        tint: SwipeActionColors.view,
+        background: tintedSurface(SwipeActionColors.view, 0.16),
+        onPressed: () => onView(item),
+      ),
+      if (onEdit != null)
+        'edit': SwipeAction(
           icon: Icons.edit_outlined,
           label: m.checklists.swipeEdit,
           tint: cs.onSurfaceVariant,
@@ -278,7 +279,7 @@ class ChecklistItemTile extends StatefulWidget {
           onPressed: () => onEdit!(item),
         ),
       if (onMove != null)
-        SwipeAction(
+        'move': SwipeAction(
           icon: Icons.drive_file_move_outlined,
           label: m.checklists.swipeMove,
           tint: SwipeActionColors.move,
@@ -286,7 +287,7 @@ class ChecklistItemTile extends StatefulWidget {
           onPressed: () => onMove!(item),
         ),
       if (onCopy != null)
-        SwipeAction(
+        'copy': SwipeAction(
           icon: Icons.copy_outlined,
           label: m.checklists.swipeCopy,
           tint: SwipeActionColors.copy,
@@ -294,7 +295,7 @@ class ChecklistItemTile extends StatefulWidget {
           onPressed: () => onCopy!(item),
         ),
       if (onSyncToTasks != null)
-        SwipeAction(
+        'tasks': SwipeAction(
           icon: Icons.event_repeat,
           label: m.checklists.tasksSync.swipeSyncToTasks,
           tint: SwipeActionColors.tasks,
@@ -302,22 +303,24 @@ class ChecklistItemTile extends StatefulWidget {
           onPressed: () => onSyncToTasks!(item),
         ),
       if (onArchive != null)
-        SwipeAction(
+        'archive': SwipeAction(
           icon: Icons.archive_outlined,
           label: m.checklists.swipeArchive,
           tint: SwipeActionColors.archive,
           background: tintedSurface(SwipeActionColors.archive, 0.18),
           onPressed: () => onArchive!(item),
+          carriesRow: true,
         ),
       if (onDelete != null)
-        SwipeAction(
+        'delete': SwipeAction(
           icon: Icons.delete_outline,
           label: m.checklists.swipeDelete,
           tint: SwipeActionColors.delete,
           background: tintedSurface(SwipeActionColors.delete, 0.2),
           onPressed: () => onDelete!(item),
+          carriesRow: true,
         ),
-    ];
+    };
   }
 
   /// The row's menu, the same from a long-press, a right-click or its ⋮.
@@ -328,12 +331,12 @@ class ChecklistItemTile extends StatefulWidget {
         label: m.common.select,
         onSelected: () => select(item),
       ),
-    for (final a in rowActions(context))
+    for (final a in rowActions(context).values)
       ContextMenuAction(
         icon: a.icon,
         label: a.label,
         destructive: a.tint == SwipeActionColors.delete,
-        onSelected: a.onPressed,
+        onSelected: a.run,
       ),
   ];
 
@@ -347,6 +350,59 @@ class _ChecklistItemTileState extends State<ChecklistItemTile> {
   void _toggleAndCloseSwipe() {
     _swipeKey.currentState?.close();
     widget.onToggle(widget.item);
+  }
+
+  /// What the row reveals swiped toward its end (start) and its start (end).
+  /// A full swipe runs the first of a side, so each side leads with the action
+  /// its swipe setting picks for this kind of list.
+  (List<SwipeAction>, List<SwipeAction>) _swipeSides(
+    BuildContext context,
+    PrefsService prefs, {
+    required bool canCheck,
+  }) {
+    final item = widget.item;
+    final actions = widget.rowActions(context);
+    if (widget.trashMode || widget.archiveMode) {
+      return (
+        [?actions['restore'], ?actions['unarchive']],
+        [?actions['deleteForever']],
+      );
+    }
+
+    final cs = Theme.of(context).colorScheme;
+    final surfaces = AppSurfaces.of(context);
+    Color tintedSurface(Color tint, double alpha) =>
+        Color.alphaBlend(tint.withValues(alpha: alpha), cs.surface);
+    final kind = widget.inventory != null ? 'inventory' : 'checklist';
+
+    final right = prefs.swipeAction('${kind}_right');
+    final SwipeAction? start = switch (right) {
+      'done' when canCheck => SwipeAction(
+        icon: item.done ? Icons.radio_button_unchecked : Icons.check,
+        label: item.done ? m.checklists.swipeUncheck : m.checklists.swipeCheck,
+        tint: surfaces.success,
+        background: tintedSurface(surfaces.success, 0.16),
+        onPressed: () => widget.onToggle(item),
+        carriesRow: true,
+      ),
+      _ => actions[right],
+    };
+
+    final left = prefs.swipeAction('${kind}_left');
+    final other = left == 'delete' ? 'archive' : 'delete';
+    return (
+      [?start],
+      [
+        ?actions[left],
+        ?actions[other],
+        SwipeAction.more(
+          label: m.common.more,
+          tint: cs.onSurfaceVariant,
+          background: tintedSurface(cs.onSurface, 0.07),
+          menu: () => widget.menuActions(context),
+        ),
+      ],
+    );
   }
 
   @override
@@ -401,15 +457,10 @@ class _ChecklistItemTileState extends State<ChecklistItemTile> {
     final selecting = widget.selectionMode;
 
     // Swipe actions are suppressed while selecting — the row tap toggles
-    // selection and there's no foreground gesture to reveal them. Swipe drops
-    // whatever the row tap already does; the overflow menu has no such
-    // overlap, so it keeps every action.
-    final actions = selecting
-        ? const <SwipeAction>[]
-        : widget.rowActions(
-            context,
-            tapAction: swipeEnabled ? tapAction : null,
-          );
+    // selection and there's no foreground gesture to reveal them.
+    final (startActions, endActions) = selecting
+        ? (const <SwipeAction>[], const <SwipeAction>[])
+        : _swipeSides(context, prefs, canCheck: canCheck);
 
     final VoidCallback? rowTap;
     if (selecting) {
@@ -493,7 +544,8 @@ class _ChecklistItemTileState extends State<ChecklistItemTile> {
         child: swipeEnabled
             ? SwipeRevealRow(
                 key: _swipeKey,
-                actions: actions,
+                startActions: startActions,
+                endActions: endActions,
                 density: density,
                 child: content,
               )

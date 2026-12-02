@@ -1496,10 +1496,43 @@ class SettingsMessagesDe extends SettingsMessages {
   String get swipeActions => """Wischgesten""";
 
   /// ```dart
-  /// "Wische Einträge nach links, um Schnellaktionen anzuzeigen. Wenn aus, erscheinen die Aktionen über eine Menütaste an jedem Eintrag."
+  /// "Wische Einträge in eine der beiden Richtungen, um Schnellaktionen anzuzeigen. Wenn aus, wandern die Aktionen in ein Menü an jedem Eintrag."
   /// ```
   String get swipeActionsBody =>
-      """Wische Einträge nach links, um Schnellaktionen anzuzeigen. Wenn aus, erscheinen die Aktionen über eine Menütaste an jedem Eintrag.""";
+      """Wische Einträge in eine der beiden Richtungen, um Schnellaktionen anzuzeigen. Wenn aus, wandern die Aktionen in ein Menü an jedem Eintrag.""";
+
+  /// ```dart
+  /// "Nach rechts wischen (Checkliste)"
+  /// ```
+  String get swipeChecklistRight => """Nach rechts wischen (Checkliste)""";
+
+  /// ```dart
+  /// "Nach links wischen (Checkliste)"
+  /// ```
+  String get swipeChecklistLeft => """Nach links wischen (Checkliste)""";
+
+  /// ```dart
+  /// "Nach rechts wischen (Vorrat)"
+  /// ```
+  String get swipeInventoryRight => """Nach rechts wischen (Vorrat)""";
+
+  /// ```dart
+  /// "Nach links wischen (Vorrat)"
+  /// ```
+  String get swipeInventoryLeft => """Nach links wischen (Vorrat)""";
+
+  /// ```dart
+  /// "Beim Einkaufen nach rechts wischen"
+  /// ```
+  String get swipeShoppingRight => """Beim Einkaufen nach rechts wischen""";
+
+  /// ```dart
+  /// "Ganz durchgewischt wird es sofort ausgeführt."
+  /// ```
+  String get swipeSideBody =>
+      """Ganz durchgewischt wird es sofort ausgeführt.""";
+  SwipeActionNamesSettingsMessagesDe get swipeActionNames =>
+      SwipeActionNamesSettingsMessagesDe(this);
 
   /// ```dart
   /// "Eintragsaktionen"
@@ -2155,6 +2188,57 @@ class DensityNamesSettingsMessagesDe extends DensityNamesSettingsMessages {
   String get compact => """Sehr kompakt""";
 }
 
+class SwipeActionNamesSettingsMessagesDe
+    extends SwipeActionNamesSettingsMessages {
+  final SettingsMessagesDe _parent;
+  const SwipeActionNamesSettingsMessagesDe(this._parent) : super(_parent);
+
+  /// ```dart
+  /// "Abhaken"
+  /// ```
+  String get done => """Abhaken""";
+
+  /// ```dart
+  /// "Erneuern"
+  /// ```
+  String get renew => """Erneuern""";
+
+  /// ```dart
+  /// "Anzeigen"
+  /// ```
+  String get view => """Anzeigen""";
+
+  /// ```dart
+  /// "Bearbeiten"
+  /// ```
+  String get edit => """Bearbeiten""";
+
+  /// ```dart
+  /// "Verschieben"
+  /// ```
+  String get move => """Verschieben""";
+
+  /// ```dart
+  /// "Kopieren"
+  /// ```
+  String get copy => """Kopieren""";
+
+  /// ```dart
+  /// "Archivieren"
+  /// ```
+  String get archive => """Archivieren""";
+
+  /// ```dart
+  /// "Entfernen"
+  /// ```
+  String get delete => """Entfernen""";
+
+  /// ```dart
+  /// "Nichts"
+  /// ```
+  String get none => """Nichts""";
+}
+
 class ListMenuStyleNamesSettingsMessagesDe
     extends ListMenuStyleNamesSettingsMessages {
   final SettingsMessagesDe _parent;
@@ -2392,6 +2476,11 @@ class NotificationsMessagesDe extends NotificationsMessages {
   /// "gerade eben"
   /// ```
   String get justNow => """gerade eben""";
+
+  /// ```dart
+  /// "Benachrichtigung verworfen"
+  /// ```
+  String get dismissed => """Benachrichtigung verworfen""";
 
   /// ```dart
   /// "vor ${count} Min."
@@ -3810,6 +3899,21 @@ class ChecklistsMessagesDe extends ChecklistsMessages {
   /// "Archivieren"
   /// ```
   String get swipeArchive => """Archivieren""";
+
+  /// ```dart
+  /// "Abhaken"
+  /// ```
+  String get swipeCheck => """Abhaken""";
+
+  /// ```dart
+  /// "Haken entfernen"
+  /// ```
+  String get swipeUncheck => """Haken entfernen""";
+
+  /// ```dart
+  /// "Fortschrittskarte ausgeblendet"
+  /// ```
+  String get progressHeroHidden => """Fortschrittskarte ausgeblendet""";
 
   /// ```dart
   /// "Weitere Aktionen"
@@ -8348,6 +8452,11 @@ class ShoppingMessagesDe extends ShoppingMessages {
       """Dieser Einkauf und seine Summen werden dauerhaft aus dem Einkaufsverlauf entfernt. Das kann nicht rückgängig gemacht werden.""";
 
   /// ```dart
+  /// "Einkauf gelöscht"
+  /// ```
+  String get tripDeleted => """Einkauf gelöscht""";
+
+  /// ```dart
   /// "Der Einkauf konnte nicht gelöscht werden."
   /// ```
   String get deleteTripFailed =>
@@ -10359,7 +10468,23 @@ Passwort: pantry-rocks""",
   """settings.densityNames.compact""": """Sehr kompakt""",
   """settings.swipeActions""": """Wischgesten""",
   """settings.swipeActionsBody""":
-      """Wische Einträge nach links, um Schnellaktionen anzuzeigen. Wenn aus, erscheinen die Aktionen über eine Menütaste an jedem Eintrag.""",
+      """Wische Einträge in eine der beiden Richtungen, um Schnellaktionen anzuzeigen. Wenn aus, wandern die Aktionen in ein Menü an jedem Eintrag.""",
+  """settings.swipeChecklistRight""": """Nach rechts wischen (Checkliste)""",
+  """settings.swipeChecklistLeft""": """Nach links wischen (Checkliste)""",
+  """settings.swipeInventoryRight""": """Nach rechts wischen (Vorrat)""",
+  """settings.swipeInventoryLeft""": """Nach links wischen (Vorrat)""",
+  """settings.swipeShoppingRight""": """Beim Einkaufen nach rechts wischen""",
+  """settings.swipeSideBody""":
+      """Ganz durchgewischt wird es sofort ausgeführt.""",
+  """settings.swipeActionNames.done""": """Abhaken""",
+  """settings.swipeActionNames.renew""": """Erneuern""",
+  """settings.swipeActionNames.view""": """Anzeigen""",
+  """settings.swipeActionNames.edit""": """Bearbeiten""",
+  """settings.swipeActionNames.move""": """Verschieben""",
+  """settings.swipeActionNames.copy""": """Kopieren""",
+  """settings.swipeActionNames.archive""": """Archivieren""",
+  """settings.swipeActionNames.delete""": """Entfernen""",
+  """settings.swipeActionNames.none""": """Nichts""",
   """settings.itemActions""": """Eintragsaktionen""",
   """settings.itemActionsBody""":
       """Schnellaktionen an jedem Eintrag anzeigen. Wenn aus, erscheinen die Aktionen über eine Menütaste an jedem Eintrag.""",
@@ -10529,6 +10654,7 @@ Passwort: pantry-rocks""",
       """Benachrichtigungen konnten nicht geladen werden.""",
   """notifications.dismissAll""": """Alle verwerfen""",
   """notifications.justNow""": """gerade eben""",
+  """notifications.dismissed""": """Benachrichtigung verworfen""",
   """categories.manageTitle""": """Kategorien verwalten""",
   """categories.noCategories""": """Noch keine Kategorien.""",
   """categories.editTitle""": """Kategorie bearbeiten""",
@@ -11003,6 +11129,9 @@ Passwort: pantry-rocks""",
   """checklists.swipeCopy""": """Kopieren""",
   """checklists.swipeDelete""": """Entfernen""",
   """checklists.swipeArchive""": """Archivieren""",
+  """checklists.swipeCheck""": """Abhaken""",
+  """checklists.swipeUncheck""": """Haken entfernen""",
+  """checklists.progressHeroHidden""": """Fortschrittskarte ausgeblendet""",
   """checklists.moreActions""": """Weitere Aktionen""",
   """checklists.listColor""": """Farbe""",
   """checklists.listRecurrence.label""": """Standard-Wiederholung""",
@@ -11633,6 +11762,7 @@ Passwort: pantry-rocks""",
   """shopping.deleteTripTitle""": """Einkauf löschen""",
   """shopping.deleteTripBody""":
       """Dieser Einkauf und seine Summen werden dauerhaft aus dem Einkaufsverlauf entfernt. Das kann nicht rückgängig gemacht werden.""",
+  """shopping.tripDeleted""": """Einkauf gelöscht""",
   """shopping.deleteTripFailed""":
       """Der Einkauf konnte nicht gelöscht werden.""",
   """shopping.cancelledBadge""": """Abgebrochen""",

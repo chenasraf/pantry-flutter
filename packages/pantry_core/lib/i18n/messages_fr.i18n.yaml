@@ -298,7 +298,23 @@ settings:
     dense: Compacte
     compact: Très compacte
   swipeActions: Actions par balayage
-  swipeActionsBody: Balayez les éléments vers la gauche pour afficher des actions rapides. Désactivé, les actions passent dans un menu sur chaque élément.
+  swipeActionsBody: "Balayez un élément d'un côté ou de l'autre pour afficher des actions rapides. Désactivé, les actions passent dans un bouton de menu sur chaque élément."
+  swipeChecklistRight: "Balayer vers la droite (liste)"
+  swipeChecklistLeft: "Balayer vers la gauche (liste)"
+  swipeInventoryRight: "Balayer vers la droite (inventaire)"
+  swipeInventoryLeft: "Balayer vers la gauche (inventaire)"
+  swipeShoppingRight: "Balayer vers la droite pendant les courses"
+  swipeSideBody: "Un balayage complet l'exécute aussitôt."
+  swipeActionNames:
+    done: "Cocher"
+    renew: "Renouveler"
+    view: "Voir"
+    edit: "Modifier"
+    move: "Déplacer"
+    copy: "Copier"
+    archive: "Archiver"
+    delete: "Retirer"
+    none: "Rien"
   itemActions: Actions des éléments
   itemActionsBody: Affiche des actions rapides sur chaque élément. Désactivé, les actions passent dans un menu sur chaque élément.
   listMenuStyle: Style du menu de liste
@@ -435,6 +451,7 @@ notifications:
   failedToLoad: Impossible de charger les notifications.
   dismissAll: Tout ignorer
   justNow: "à l'instant"
+  dismissed: "Notification ignorée"
   minutesAgo(int count): "il y a ${count} min"
   hoursAgo(int count): "il y a ${count} h"
   daysAgo(int count): "il y a ${count} j"
@@ -912,6 +929,9 @@ checklists:
   swipeCopy: Copier
   swipeDelete: Retirer
   swipeArchive: Archiver
+  swipeCheck: "Cocher"
+  swipeUncheck: "Décocher"
+  progressHeroHidden: "Carte de progression masquée"
   moreActions: Plus d'actions
   listColor: Couleur
   listRecurrence:
@@ -1577,6 +1597,7 @@ shopping:
   deleteTrip: Supprimer la course
   deleteTripTitle: Supprimer la course
   deleteTripBody: Cette course et ses totaux seront définitivement supprimés de l'historique des courses. Cette action est irréversible.
+  tripDeleted: "Course supprimée"
   deleteTripFailed: Impossible de supprimer la course.
   cancelledBadge: Annulées
   undoTrip: Défaire les courses

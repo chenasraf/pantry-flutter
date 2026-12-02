@@ -369,9 +369,23 @@ settings:
     dense: Tett
     compact: Ekstra tett
   swipeActions: Sveiphandlingar
-  swipeActionsBody:
-    Sveip på oppføringar for å vise hurtighandlingar. Når slått av
-    vil desse handlingane bli flytta til ein menyknapp på kvar oppføring.
+  swipeActionsBody: "Sveip oppføringar til éi av sidene for å vise hurtighandlingar. Når slått av vil handlingane bli flytta til ein menyknapp på kvar oppføring."
+  swipeChecklistRight: "Sveip til høgre i ei sjekkliste"
+  swipeChecklistLeft: "Sveip til venstre i ei sjekkliste"
+  swipeInventoryRight: "Sveip til høgre i eit lager"
+  swipeInventoryLeft: "Sveip til venstre i eit lager"
+  swipeShoppingRight: "Sveip til høgre medan du handlar"
+  swipeSideBody: "Eit heilt sveip køyrer det med ein gong."
+  swipeActionNames:
+    done: "Hak av"
+    renew: "Forny"
+    view: "Vis"
+    edit: "Rediger"
+    move: "Flytt"
+    copy: "Kopier"
+    archive: "Arkiver"
+    delete: "Fjern"
+    none: "Ingenting"
   itemActions: Handlingar
   itemActionsBody:
     Vis hurtighandlingar på kvar oppføring. Når slått av vil handlingane
@@ -523,6 +537,7 @@ notifications:
   failedToLoad: Klart ikkje laste varslingar.
   dismissAll: Avvis alle
   justNow: nett no
+  dismissed: "Varsel avvist"
   minutesAgo(int count): "${count}m sidan"
   hoursAgo(int count): "${count}t sidan"
   daysAgo(int count): "${count}d sidan"
@@ -1037,6 +1052,9 @@ checklists:
   swipeCopy: Kopier
   swipeDelete: Fjern
   swipeArchive: Arkiver
+  swipeCheck: "Hak av"
+  swipeUncheck: "Fjern hak"
+  progressHeroHidden: "Framdriftskortet er gøymt"
   moreActions: Fleire handlingar
   listColor: Farge
   listRecurrence:
@@ -1716,6 +1734,7 @@ shopping:
   deleteTrip: Slett handelen
   deleteTripTitle: Slett handelen
   deleteTripBody: Denne handelen og summane hennar blir fjerna for godt frå handlehistorikken. Dette kan ikkje angrast.
+  tripDeleted: "Handletur sletta"
   deleteTripFailed: Klarte ikkje å slette handelen.
   cancelledBadge: Avbroten
   undoTrip: Angre handelen

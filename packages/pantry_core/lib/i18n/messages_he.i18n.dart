@@ -1484,10 +1484,42 @@ class SettingsMessagesHe extends SettingsMessages {
   String get swipeActions => """פעולות החלקה""";
 
   /// ```dart
-  /// "החליקו פריטים כדי לחשוף פעולות מהירות. כשמכובה, הפעולות עוברות לכפתור תפריט בכל פריט."
+  /// "החליקו פריט לאחד הצדדים כדי לראות פעולות מהירות. כשכבוי, הפעולות עוברות לכפתור תפריט בכל פריט."
   /// ```
   String get swipeActionsBody =>
-      """החליקו פריטים כדי לחשוף פעולות מהירות. כשמכובה, הפעולות עוברות לכפתור תפריט בכל פריט.""";
+      """החליקו פריט לאחד הצדדים כדי לראות פעולות מהירות. כשכבוי, הפעולות עוברות לכפתור תפריט בכל פריט.""";
+
+  /// ```dart
+  /// "החלקה שמאלה על פריט ברשימה"
+  /// ```
+  String get swipeChecklistRight => """החלקה שמאלה על פריט ברשימה""";
+
+  /// ```dart
+  /// "החלקה ימינה על פריט ברשימה"
+  /// ```
+  String get swipeChecklistLeft => """החלקה ימינה על פריט ברשימה""";
+
+  /// ```dart
+  /// "החלקה שמאלה על פריט במלאי"
+  /// ```
+  String get swipeInventoryRight => """החלקה שמאלה על פריט במלאי""";
+
+  /// ```dart
+  /// "החלקה ימינה על פריט במלאי"
+  /// ```
+  String get swipeInventoryLeft => """החלקה ימינה על פריט במלאי""";
+
+  /// ```dart
+  /// "החלקה שמאלה בזמן קנייה"
+  /// ```
+  String get swipeShoppingRight => """החלקה שמאלה בזמן קנייה""";
+
+  /// ```dart
+  /// "החלקה עד הסוף מפעילה את הפעולה מיד."
+  /// ```
+  String get swipeSideBody => """החלקה עד הסוף מפעילה את הפעולה מיד.""";
+  SwipeActionNamesSettingsMessagesHe get swipeActionNames =>
+      SwipeActionNamesSettingsMessagesHe(this);
 
   /// ```dart
   /// "פעולות פריט"
@@ -2137,6 +2169,57 @@ class DensityNamesSettingsMessagesHe extends DensityNamesSettingsMessages {
   String get compact => """צפופה מאוד""";
 }
 
+class SwipeActionNamesSettingsMessagesHe
+    extends SwipeActionNamesSettingsMessages {
+  final SettingsMessagesHe _parent;
+  const SwipeActionNamesSettingsMessagesHe(this._parent) : super(_parent);
+
+  /// ```dart
+  /// "סימון"
+  /// ```
+  String get done => """סימון""";
+
+  /// ```dart
+  /// "חידוש"
+  /// ```
+  String get renew => """חידוש""";
+
+  /// ```dart
+  /// "צפייה"
+  /// ```
+  String get view => """צפייה""";
+
+  /// ```dart
+  /// "עריכה"
+  /// ```
+  String get edit => """עריכה""";
+
+  /// ```dart
+  /// "העברה"
+  /// ```
+  String get move => """העברה""";
+
+  /// ```dart
+  /// "העתקה"
+  /// ```
+  String get copy => """העתקה""";
+
+  /// ```dart
+  /// "העברה לארכיון"
+  /// ```
+  String get archive => """העברה לארכיון""";
+
+  /// ```dart
+  /// "הסרה"
+  /// ```
+  String get delete => """הסרה""";
+
+  /// ```dart
+  /// "כלום"
+  /// ```
+  String get none => """כלום""";
+}
+
 class ListMenuStyleNamesSettingsMessagesHe
     extends ListMenuStyleNamesSettingsMessages {
   final SettingsMessagesHe _parent;
@@ -2372,6 +2455,11 @@ class NotificationsMessagesHe extends NotificationsMessages {
   /// "הרגע"
   /// ```
   String get justNow => """הרגע""";
+
+  /// ```dart
+  /// "ההתראה נדחתה"
+  /// ```
+  String get dismissed => """ההתראה נדחתה""";
 
   /// ```dart
   /// "לפני ${count} ד׳"
@@ -3773,6 +3861,21 @@ class ChecklistsMessagesHe extends ChecklistsMessages {
   /// "העבר לארכיון"
   /// ```
   String get swipeArchive => """העבר לארכיון""";
+
+  /// ```dart
+  /// "סימון"
+  /// ```
+  String get swipeCheck => """סימון""";
+
+  /// ```dart
+  /// "ביטול סימון"
+  /// ```
+  String get swipeUncheck => """ביטול סימון""";
+
+  /// ```dart
+  /// "כרטיס ההתקדמות הוסתר"
+  /// ```
+  String get progressHeroHidden => """כרטיס ההתקדמות הוסתר""";
 
   /// ```dart
   /// "פעולות נוספות"
@@ -8245,6 +8348,11 @@ class ShoppingMessagesHe extends ShoppingMessages {
       """הקנייה והסכומים שלה יוסרו לצמיתות מהיסטוריית הקניות. לא ניתן לבטל פעולה זו.""";
 
   /// ```dart
+  /// "הקנייה נמחקה"
+  /// ```
+  String get tripDeleted => """הקנייה נמחקה""";
+
+  /// ```dart
   /// "מחיקת הקנייה נכשלה."
   /// ```
   String get deleteTripFailed => """מחיקת הקנייה נכשלה.""";
@@ -10216,7 +10324,22 @@ Map<String, String> get messagesHeMap => {
   """settings.densityNames.compact""": """צפופה מאוד""",
   """settings.swipeActions""": """פעולות החלקה""",
   """settings.swipeActionsBody""":
-      """החליקו פריטים כדי לחשוף פעולות מהירות. כשמכובה, הפעולות עוברות לכפתור תפריט בכל פריט.""",
+      """החליקו פריט לאחד הצדדים כדי לראות פעולות מהירות. כשכבוי, הפעולות עוברות לכפתור תפריט בכל פריט.""",
+  """settings.swipeChecklistRight""": """החלקה שמאלה על פריט ברשימה""",
+  """settings.swipeChecklistLeft""": """החלקה ימינה על פריט ברשימה""",
+  """settings.swipeInventoryRight""": """החלקה שמאלה על פריט במלאי""",
+  """settings.swipeInventoryLeft""": """החלקה ימינה על פריט במלאי""",
+  """settings.swipeShoppingRight""": """החלקה שמאלה בזמן קנייה""",
+  """settings.swipeSideBody""": """החלקה עד הסוף מפעילה את הפעולה מיד.""",
+  """settings.swipeActionNames.done""": """סימון""",
+  """settings.swipeActionNames.renew""": """חידוש""",
+  """settings.swipeActionNames.view""": """צפייה""",
+  """settings.swipeActionNames.edit""": """עריכה""",
+  """settings.swipeActionNames.move""": """העברה""",
+  """settings.swipeActionNames.copy""": """העתקה""",
+  """settings.swipeActionNames.archive""": """העברה לארכיון""",
+  """settings.swipeActionNames.delete""": """הסרה""",
+  """settings.swipeActionNames.none""": """כלום""",
   """settings.itemActions""": """פעולות פריט""",
   """settings.itemActionsBody""":
       """הצגת פעולות מהירות בכל פריט. כשמכובה, הפעולות עוברות לכפתור תפריט בכל פריט.""",
@@ -10378,6 +10501,7 @@ Map<String, String> get messagesHeMap => {
   """notifications.failedToLoad""": """טעינת ההתראות נכשלה.""",
   """notifications.dismissAll""": """סגור הכל""",
   """notifications.justNow""": """הרגע""",
+  """notifications.dismissed""": """ההתראה נדחתה""",
   """categories.manageTitle""": """ניהול קטגוריות""",
   """categories.noCategories""": """אין קטגוריות עדיין.""",
   """categories.editTitle""": """עריכת קטגוריה""",
@@ -10811,6 +10935,9 @@ Map<String, String> get messagesHeMap => {
   """checklists.swipeCopy""": """העתקה""",
   """checklists.swipeDelete""": """הסר""",
   """checklists.swipeArchive""": """העבר לארכיון""",
+  """checklists.swipeCheck""": """סימון""",
+  """checklists.swipeUncheck""": """ביטול סימון""",
+  """checklists.progressHeroHidden""": """כרטיס ההתקדמות הוסתר""",
   """checklists.moreActions""": """פעולות נוספות""",
   """checklists.listColor""": """צבע""",
   """checklists.listRecurrence.label""": """חזרתיות ברירת מחדל""",
@@ -11389,6 +11516,7 @@ Map<String, String> get messagesHeMap => {
   """shopping.deleteTripTitle""": """מחיקת קנייה""",
   """shopping.deleteTripBody""":
       """הקנייה והסכומים שלה יוסרו לצמיתות מהיסטוריית הקניות. לא ניתן לבטל פעולה זו.""",
+  """shopping.tripDeleted""": """הקנייה נמחקה""",
   """shopping.deleteTripFailed""": """מחיקת הקנייה נכשלה.""",
   """shopping.cancelledBadge""": """בוטלה""",
   """shopping.undoTrip""": """החזרת הקנייה לאחור""",

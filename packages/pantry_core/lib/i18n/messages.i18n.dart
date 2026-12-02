@@ -1489,10 +1489,42 @@ class SettingsMessages {
   String get swipeActions => """Swipe actions""";
 
   /// ```dart
-  /// "Swipe items left to reveal quick actions. When off, actions move to a menu button on each item."
+  /// "Swipe items either way to reveal quick actions. When off, actions move to a menu button on each item."
   /// ```
   String get swipeActionsBody =>
-      """Swipe items left to reveal quick actions. When off, actions move to a menu button on each item.""";
+      """Swipe items either way to reveal quick actions. When off, actions move to a menu button on each item.""";
+
+  /// ```dart
+  /// "Swipe right on a checklist item"
+  /// ```
+  String get swipeChecklistRight => """Swipe right on a checklist item""";
+
+  /// ```dart
+  /// "Swipe left on a checklist item"
+  /// ```
+  String get swipeChecklistLeft => """Swipe left on a checklist item""";
+
+  /// ```dart
+  /// "Swipe right on an inventory item"
+  /// ```
+  String get swipeInventoryRight => """Swipe right on an inventory item""";
+
+  /// ```dart
+  /// "Swipe left on an inventory item"
+  /// ```
+  String get swipeInventoryLeft => """Swipe left on an inventory item""";
+
+  /// ```dart
+  /// "Swipe right while shopping"
+  /// ```
+  String get swipeShoppingRight => """Swipe right while shopping""";
+
+  /// ```dart
+  /// "A full swipe runs it right away."
+  /// ```
+  String get swipeSideBody => """A full swipe runs it right away.""";
+  SwipeActionNamesSettingsMessages get swipeActionNames =>
+      SwipeActionNamesSettingsMessages(this);
 
   /// ```dart
   /// "Item actions"
@@ -2136,6 +2168,56 @@ class DensityNamesSettingsMessages {
   String get compact => """Extra dense""";
 }
 
+class SwipeActionNamesSettingsMessages {
+  final SettingsMessages _parent;
+  const SwipeActionNamesSettingsMessages(this._parent);
+
+  /// ```dart
+  /// "Check"
+  /// ```
+  String get done => """Check""";
+
+  /// ```dart
+  /// "Renew"
+  /// ```
+  String get renew => """Renew""";
+
+  /// ```dart
+  /// "View"
+  /// ```
+  String get view => """View""";
+
+  /// ```dart
+  /// "Edit"
+  /// ```
+  String get edit => """Edit""";
+
+  /// ```dart
+  /// "Move"
+  /// ```
+  String get move => """Move""";
+
+  /// ```dart
+  /// "Copy"
+  /// ```
+  String get copy => """Copy""";
+
+  /// ```dart
+  /// "Archive"
+  /// ```
+  String get archive => """Archive""";
+
+  /// ```dart
+  /// "Remove"
+  /// ```
+  String get delete => """Remove""";
+
+  /// ```dart
+  /// "Nothing"
+  /// ```
+  String get none => """Nothing""";
+}
+
 class ListMenuStyleNamesSettingsMessages {
   final SettingsMessages _parent;
   const ListMenuStyleNamesSettingsMessages(this._parent);
@@ -2367,6 +2449,11 @@ class NotificationsMessages {
   /// "just now"
   /// ```
   String get justNow => """just now""";
+
+  /// ```dart
+  /// "Notification dismissed"
+  /// ```
+  String get dismissed => """Notification dismissed""";
 
   /// ```dart
   /// "${count}m ago"
@@ -3768,6 +3855,21 @@ class ChecklistsMessages {
   /// "Archive"
   /// ```
   String get swipeArchive => """Archive""";
+
+  /// ```dart
+  /// "Check"
+  /// ```
+  String get swipeCheck => """Check""";
+
+  /// ```dart
+  /// "Uncheck"
+  /// ```
+  String get swipeUncheck => """Uncheck""";
+
+  /// ```dart
+  /// "Progress card hidden"
+  /// ```
+  String get progressHeroHidden => """Progress card hidden""";
 
   /// ```dart
   /// "More actions"
@@ -8244,6 +8346,11 @@ class ShoppingMessages {
       """This trip and its totals will be permanently removed from shopping history. This cannot be undone.""";
 
   /// ```dart
+  /// "Trip deleted"
+  /// ```
+  String get tripDeleted => """Trip deleted""";
+
+  /// ```dart
   /// "Could not delete the trip."
   /// ```
   String get deleteTripFailed => """Could not delete the trip.""";
@@ -10232,7 +10339,22 @@ Password: pantry-rocks""",
   """settings.densityNames.compact""": """Extra dense""",
   """settings.swipeActions""": """Swipe actions""",
   """settings.swipeActionsBody""":
-      """Swipe items left to reveal quick actions. When off, actions move to a menu button on each item.""",
+      """Swipe items either way to reveal quick actions. When off, actions move to a menu button on each item.""",
+  """settings.swipeChecklistRight""": """Swipe right on a checklist item""",
+  """settings.swipeChecklistLeft""": """Swipe left on a checklist item""",
+  """settings.swipeInventoryRight""": """Swipe right on an inventory item""",
+  """settings.swipeInventoryLeft""": """Swipe left on an inventory item""",
+  """settings.swipeShoppingRight""": """Swipe right while shopping""",
+  """settings.swipeSideBody""": """A full swipe runs it right away.""",
+  """settings.swipeActionNames.done""": """Check""",
+  """settings.swipeActionNames.renew""": """Renew""",
+  """settings.swipeActionNames.view""": """View""",
+  """settings.swipeActionNames.edit""": """Edit""",
+  """settings.swipeActionNames.move""": """Move""",
+  """settings.swipeActionNames.copy""": """Copy""",
+  """settings.swipeActionNames.archive""": """Archive""",
+  """settings.swipeActionNames.delete""": """Remove""",
+  """settings.swipeActionNames.none""": """Nothing""",
   """settings.itemActions""": """Item actions""",
   """settings.itemActionsBody""":
       """Show quick actions on each item. When off, actions move to a menu button on each item.""",
@@ -10395,6 +10517,7 @@ Password: pantry-rocks""",
   """notifications.failedToLoad""": """Failed to load notifications.""",
   """notifications.dismissAll""": """Dismiss all""",
   """notifications.justNow""": """just now""",
+  """notifications.dismissed""": """Notification dismissed""",
   """categories.manageTitle""": """Manage categories""",
   """categories.noCategories""": """No categories yet.""",
   """categories.editTitle""": """Edit category""",
@@ -10834,6 +10957,9 @@ Password: pantry-rocks""",
   """checklists.swipeCopy""": """Copy""",
   """checklists.swipeDelete""": """Remove""",
   """checklists.swipeArchive""": """Archive""",
+  """checklists.swipeCheck""": """Check""",
+  """checklists.swipeUncheck""": """Uncheck""",
+  """checklists.progressHeroHidden""": """Progress card hidden""",
   """checklists.moreActions""": """More actions""",
   """checklists.listColor""": """Color""",
   """checklists.listRecurrence.label""": """Default recurrence""",
@@ -11423,6 +11549,7 @@ Password: pantry-rocks""",
   """shopping.deleteTripTitle""": """Delete trip""",
   """shopping.deleteTripBody""":
       """This trip and its totals will be permanently removed from shopping history. This cannot be undone.""",
+  """shopping.tripDeleted""": """Trip deleted""",
   """shopping.deleteTripFailed""": """Could not delete the trip.""",
   """shopping.cancelledBadge""": """Cancelled""",
   """shopping.undoTrip""": """Undo trip""",

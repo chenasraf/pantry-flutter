@@ -1500,10 +1500,43 @@ class SettingsMessagesFr extends SettingsMessages {
   String get swipeActions => """Actions par balayage""";
 
   /// ```dart
-  /// "Balayez les éléments vers la gauche pour afficher des actions rapides. Désactivé, les actions passent dans un menu sur chaque élément."
+  /// "Balayez un élément d'un côté ou de l'autre pour afficher des actions rapides. Désactivé, les actions passent dans un bouton de menu sur chaque élément."
   /// ```
   String get swipeActionsBody =>
-      """Balayez les éléments vers la gauche pour afficher des actions rapides. Désactivé, les actions passent dans un menu sur chaque élément.""";
+      """Balayez un élément d'un côté ou de l'autre pour afficher des actions rapides. Désactivé, les actions passent dans un bouton de menu sur chaque élément.""";
+
+  /// ```dart
+  /// "Balayer vers la droite (liste)"
+  /// ```
+  String get swipeChecklistRight => """Balayer vers la droite (liste)""";
+
+  /// ```dart
+  /// "Balayer vers la gauche (liste)"
+  /// ```
+  String get swipeChecklistLeft => """Balayer vers la gauche (liste)""";
+
+  /// ```dart
+  /// "Balayer vers la droite (inventaire)"
+  /// ```
+  String get swipeInventoryRight => """Balayer vers la droite (inventaire)""";
+
+  /// ```dart
+  /// "Balayer vers la gauche (inventaire)"
+  /// ```
+  String get swipeInventoryLeft => """Balayer vers la gauche (inventaire)""";
+
+  /// ```dart
+  /// "Balayer vers la droite pendant les courses"
+  /// ```
+  String get swipeShoppingRight =>
+      """Balayer vers la droite pendant les courses""";
+
+  /// ```dart
+  /// "Un balayage complet l'exécute aussitôt."
+  /// ```
+  String get swipeSideBody => """Un balayage complet l'exécute aussitôt.""";
+  SwipeActionNamesSettingsMessagesFr get swipeActionNames =>
+      SwipeActionNamesSettingsMessagesFr(this);
 
   /// ```dart
   /// "Actions des éléments"
@@ -2160,6 +2193,57 @@ class DensityNamesSettingsMessagesFr extends DensityNamesSettingsMessages {
   String get compact => """Très compacte""";
 }
 
+class SwipeActionNamesSettingsMessagesFr
+    extends SwipeActionNamesSettingsMessages {
+  final SettingsMessagesFr _parent;
+  const SwipeActionNamesSettingsMessagesFr(this._parent) : super(_parent);
+
+  /// ```dart
+  /// "Cocher"
+  /// ```
+  String get done => """Cocher""";
+
+  /// ```dart
+  /// "Renouveler"
+  /// ```
+  String get renew => """Renouveler""";
+
+  /// ```dart
+  /// "Voir"
+  /// ```
+  String get view => """Voir""";
+
+  /// ```dart
+  /// "Modifier"
+  /// ```
+  String get edit => """Modifier""";
+
+  /// ```dart
+  /// "Déplacer"
+  /// ```
+  String get move => """Déplacer""";
+
+  /// ```dart
+  /// "Copier"
+  /// ```
+  String get copy => """Copier""";
+
+  /// ```dart
+  /// "Archiver"
+  /// ```
+  String get archive => """Archiver""";
+
+  /// ```dart
+  /// "Retirer"
+  /// ```
+  String get delete => """Retirer""";
+
+  /// ```dart
+  /// "Rien"
+  /// ```
+  String get none => """Rien""";
+}
+
 class ListMenuStyleNamesSettingsMessagesFr
     extends ListMenuStyleNamesSettingsMessages {
   final SettingsMessagesFr _parent;
@@ -2396,6 +2480,11 @@ class NotificationsMessagesFr extends NotificationsMessages {
   /// "à l'instant"
   /// ```
   String get justNow => """à l'instant""";
+
+  /// ```dart
+  /// "Notification ignorée"
+  /// ```
+  String get dismissed => """Notification ignorée""";
 
   /// ```dart
   /// "il y a ${count} min"
@@ -3807,6 +3896,21 @@ class ChecklistsMessagesFr extends ChecklistsMessages {
   /// "Archiver"
   /// ```
   String get swipeArchive => """Archiver""";
+
+  /// ```dart
+  /// "Cocher"
+  /// ```
+  String get swipeCheck => """Cocher""";
+
+  /// ```dart
+  /// "Décocher"
+  /// ```
+  String get swipeUncheck => """Décocher""";
+
+  /// ```dart
+  /// "Carte de progression masquée"
+  /// ```
+  String get progressHeroHidden => """Carte de progression masquée""";
 
   /// ```dart
   /// "Plus d'actions"
@@ -8334,6 +8438,11 @@ class ShoppingMessagesFr extends ShoppingMessages {
       """Cette course et ses totaux seront définitivement supprimés de l'historique des courses. Cette action est irréversible.""";
 
   /// ```dart
+  /// "Course supprimée"
+  /// ```
+  String get tripDeleted => """Course supprimée""";
+
+  /// ```dart
   /// "Impossible de supprimer la course."
   /// ```
   String get deleteTripFailed => """Impossible de supprimer la course.""";
@@ -10352,7 +10461,23 @@ Mot de passe : pantry-rocks""",
   """settings.densityNames.compact""": """Très compacte""",
   """settings.swipeActions""": """Actions par balayage""",
   """settings.swipeActionsBody""":
-      """Balayez les éléments vers la gauche pour afficher des actions rapides. Désactivé, les actions passent dans un menu sur chaque élément.""",
+      """Balayez un élément d'un côté ou de l'autre pour afficher des actions rapides. Désactivé, les actions passent dans un bouton de menu sur chaque élément.""",
+  """settings.swipeChecklistRight""": """Balayer vers la droite (liste)""",
+  """settings.swipeChecklistLeft""": """Balayer vers la gauche (liste)""",
+  """settings.swipeInventoryRight""": """Balayer vers la droite (inventaire)""",
+  """settings.swipeInventoryLeft""": """Balayer vers la gauche (inventaire)""",
+  """settings.swipeShoppingRight""":
+      """Balayer vers la droite pendant les courses""",
+  """settings.swipeSideBody""": """Un balayage complet l'exécute aussitôt.""",
+  """settings.swipeActionNames.done""": """Cocher""",
+  """settings.swipeActionNames.renew""": """Renouveler""",
+  """settings.swipeActionNames.view""": """Voir""",
+  """settings.swipeActionNames.edit""": """Modifier""",
+  """settings.swipeActionNames.move""": """Déplacer""",
+  """settings.swipeActionNames.copy""": """Copier""",
+  """settings.swipeActionNames.archive""": """Archiver""",
+  """settings.swipeActionNames.delete""": """Retirer""",
+  """settings.swipeActionNames.none""": """Rien""",
   """settings.itemActions""": """Actions des éléments""",
   """settings.itemActionsBody""":
       """Affiche des actions rapides sur chaque élément. Désactivé, les actions passent dans un menu sur chaque élément.""",
@@ -10524,6 +10649,7 @@ Mot de passe : pantry-rocks""",
       """Impossible de charger les notifications.""",
   """notifications.dismissAll""": """Tout ignorer""",
   """notifications.justNow""": """à l'instant""",
+  """notifications.dismissed""": """Notification ignorée""",
   """categories.manageTitle""": """Gérer les catégories""",
   """categories.noCategories""": """Aucune catégorie pour le moment.""",
   """categories.editTitle""": """Modifier la catégorie""",
@@ -10990,6 +11116,9 @@ Mot de passe : pantry-rocks""",
   """checklists.swipeCopy""": """Copier""",
   """checklists.swipeDelete""": """Retirer""",
   """checklists.swipeArchive""": """Archiver""",
+  """checklists.swipeCheck""": """Cocher""",
+  """checklists.swipeUncheck""": """Décocher""",
+  """checklists.progressHeroHidden""": """Carte de progression masquée""",
   """checklists.moreActions""": """Plus d'actions""",
   """checklists.listColor""": """Couleur""",
   """checklists.listRecurrence.label""": """Récurrence par défaut""",
@@ -11616,6 +11745,7 @@ Mot de passe : pantry-rocks""",
   """shopping.deleteTripTitle""": """Supprimer la course""",
   """shopping.deleteTripBody""":
       """Cette course et ses totaux seront définitivement supprimés de l'historique des courses. Cette action est irréversible.""",
+  """shopping.tripDeleted""": """Course supprimée""",
   """shopping.deleteTripFailed""": """Impossible de supprimer la course.""",
   """shopping.cancelledBadge""": """Annulées""",
   """shopping.undoTrip""": """Défaire les courses""",

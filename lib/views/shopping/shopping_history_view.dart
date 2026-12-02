@@ -20,6 +20,7 @@ import 'package:pantry_core/utils/text_direction.dart';
 import 'package:pantry/theme/app_theme.dart';
 import 'package:pantry/utils/app_toast.dart';
 import 'package:pantry_core/utils/search_match.dart';
+import 'package:pantry/views/checklists/swipe_reveal_row.dart';
 import 'package:pantry/views/shopping/delete_trip_dialog.dart';
 import 'package:pantry/views/shopping/shopping_review_view.dart';
 import 'package:pantry/views/shopping/undo_trip_dialog.dart';
@@ -162,7 +163,10 @@ class _ShoppingHistoryViewState extends State<ShoppingHistoryView> {
       );
       if (!mounted) return;
       setState(() {
-        _rows.addAll(rows);
+        _rows.addAll([
+          for (final r in rows)
+            if (!_deleting.contains(r.id)) r,
+        ]);
         _hasMore = rows.length == _pageSize;
         _loading = false;
         _loadingMore = false;
@@ -235,6 +239,37 @@ class _ShoppingHistoryViewState extends State<ShoppingHistoryView> {
   void _removeRow(int sessionId) {
     if (!mounted) return;
     setState(() => _rows.removeWhere((r) => r.id == sessionId));
+  }
+
+  /// Swiped away but not yet deleted on the server, while Undo is still on
+  /// offer. A fetch in that window would otherwise bring them back.
+  final Set<int> _deleting = {};
+
+  /// A swiped trip leaves the list at once and is deleted only once its Undo
+  /// toast has closed, since a deleted trip can't be brought back.
+  void _swipeDelete(ShoppingHistoryRow row) {
+    final index = _rows.indexWhere((r) => r.id == row.id);
+    if (index == -1) return;
+    _deleting.add(row.id);
+    setState(() => _rows.removeAt(index));
+    void putBack() {
+      _deleting.remove(row.id);
+      if (!mounted || _rows.any((r) => r.id == row.id)) return;
+      setState(() => _rows.insert(index.clamp(0, _rows.length), row));
+    }
+
+    showDeferredUndoToast(
+      message: m.shopping.tripDeleted,
+      undoLabel: m.shopping.undo,
+      onUndo: putBack,
+      commit: () async {
+        if (await _delete(row)) {
+          _deleting.remove(row.id);
+        } else {
+          putBack();
+        }
+      },
+    );
   }
 
   /// Selecting trips works as it does for list items: entered from a trip's
@@ -487,13 +522,20 @@ class _ShoppingHistoryViewState extends State<ShoppingHistoryView> {
           // A swipe is awkward with a mouse or trackpad; a pointer reaches the
           // same action through the card's menu instead.
           if (!canDelete || usesPointer(context) || _selecting) return card;
-          return Dismissible(
+          final cs = Theme.of(context).colorScheme;
+          return SwipeRevealRow(
             key: ValueKey('trip-${row.id}'),
-            direction: DismissDirection.endToStart,
-            confirmDismiss: (_) async =>
-                await confirmDeleteTrip(context) && await _delete(row),
-            onDismissed: (_) => _removeRow(row.id),
-            background: const _DeleteBackground(),
+            pinWithPointer: false,
+            endActions: [
+              SwipeAction(
+                icon: Icons.delete_outline,
+                label: m.common.delete,
+                tint: cs.onErrorContainer,
+                background: cs.errorContainer,
+                onPressed: () => _swipeDelete(row),
+                carriesRow: true,
+              ),
+            ],
             child: card,
           );
         },
@@ -677,38 +719,6 @@ class _HistoryCard extends StatelessWidget {
 
     if (!hasMenu) return card;
     return ContextMenuArea(actions: _menuActions, child: card);
-  }
-}
-
-class _DeleteBackground extends StatelessWidget {
-  const _DeleteBackground();
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final cs = theme.colorScheme;
-    return Container(
-      margin: const EdgeInsets.symmetric(vertical: 4),
-      decoration: BoxDecoration(
-        color: cs.errorContainer,
-        borderRadius: BorderRadius.circular(SurfaceRadius.card),
-      ),
-      alignment: AlignmentDirectional.centerEnd,
-      padding: const EdgeInsetsDirectional.symmetric(horizontal: 20),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(
-            m.shopping.deleteTrip,
-            style: theme.textTheme.labelLarge?.copyWith(
-              color: cs.onErrorContainer,
-            ),
-          ),
-          const SizedBox(width: 8),
-          Icon(Icons.delete_outline, color: cs.onErrorContainer),
-        ],
-      ),
-    );
   }
 }
 

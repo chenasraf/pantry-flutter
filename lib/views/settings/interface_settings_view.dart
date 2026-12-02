@@ -66,6 +66,45 @@ class InterfaceSettingsView extends StatelessWidget {
     await prefs.setDefaultItemLongPressAction(value);
   }
 
+  static Widget _swipeTile(
+    BuildContext context,
+    PrefsService prefs,
+    String setting,
+  ) {
+    final names = m.settings.swipeActionNames;
+    return DropdownSettingTile<String>(
+      icon: setting.endsWith('_right')
+          ? Icons.swipe_right_outlined
+          : Icons.swipe_left_outlined,
+      title: switch (setting) {
+        'checklist_right' => m.settings.swipeChecklistRight,
+        'checklist_left' => m.settings.swipeChecklistLeft,
+        'inventory_right' => m.settings.swipeInventoryRight,
+        'inventory_left' => m.settings.swipeInventoryLeft,
+        _ => m.settings.swipeShoppingRight,
+      },
+      subtitle: m.settings.swipeSideBody,
+      value: prefs.swipeAction(setting),
+      options: PrefsService.swipeChoices[setting]!,
+      labelOf: (value) => switch (value) {
+        'done' => names.done,
+        'renew' => names.renew,
+        'view' => names.view,
+        'edit' => names.edit,
+        'move' => names.move,
+        'copy' => names.copy,
+        'archive' => names.archive,
+        'delete' => names.delete,
+        _ => names.none,
+      },
+      onChanged: (value) {
+        if (value != null) {
+          context.read<PrefsService>().setSwipeAction(setting, value);
+        }
+      },
+    );
+  }
+
   static String _itemLongPressActionLabel(String value) => switch (value) {
     'menu' => m.settings.itemLongPressActionNames.menu,
     'multiselect' => m.settings.itemLongPressActionNames.multiselect,
@@ -359,6 +398,13 @@ class InterfaceSettingsView extends StatelessWidget {
         onChanged: (value) =>
             context.read<PrefsService>().setSwipeActionsEnabled(value),
       ),
+      if (prefs.swipeActionsEnabled) ...[
+        _swipeTile(context, prefs, 'checklist_right'),
+        _swipeTile(context, prefs, 'checklist_left'),
+        _swipeTile(context, prefs, 'inventory_right'),
+        _swipeTile(context, prefs, 'inventory_left'),
+      ],
+      _swipeTile(context, prefs, 'shopping_right'),
     ];
 
     final adding = <Widget>[

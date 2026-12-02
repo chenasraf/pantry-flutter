@@ -1497,10 +1497,45 @@ class SettingsMessagesEs extends SettingsMessages {
   String get swipeActions => """Acciones al deslizar""";
 
   /// ```dart
-  /// "Desliza los elementos hacia la izquierda para ver acciones rápidas. Si se desactiva, las acciones pasan a un botón de menú en cada elemento."
+  /// "Desliza los elementos hacia cualquier lado para ver acciones rápidas. Si está desactivado, las acciones pasan a un botón de menú en cada elemento."
   /// ```
   String get swipeActionsBody =>
-      """Desliza los elementos hacia la izquierda para ver acciones rápidas. Si se desactiva, las acciones pasan a un botón de menú en cada elemento.""";
+      """Desliza los elementos hacia cualquier lado para ver acciones rápidas. Si está desactivado, las acciones pasan a un botón de menú en cada elemento.""";
+
+  /// ```dart
+  /// "Deslizar a la derecha en una lista"
+  /// ```
+  String get swipeChecklistRight => """Deslizar a la derecha en una lista""";
+
+  /// ```dart
+  /// "Deslizar a la izquierda en una lista"
+  /// ```
+  String get swipeChecklistLeft => """Deslizar a la izquierda en una lista""";
+
+  /// ```dart
+  /// "Deslizar a la derecha en un inventario"
+  /// ```
+  String get swipeInventoryRight =>
+      """Deslizar a la derecha en un inventario""";
+
+  /// ```dart
+  /// "Deslizar a la izquierda en un inventario"
+  /// ```
+  String get swipeInventoryLeft =>
+      """Deslizar a la izquierda en un inventario""";
+
+  /// ```dart
+  /// "Deslizar a la derecha al comprar"
+  /// ```
+  String get swipeShoppingRight => """Deslizar a la derecha al comprar""";
+
+  /// ```dart
+  /// "Un deslizamiento completo lo ejecuta al instante."
+  /// ```
+  String get swipeSideBody =>
+      """Un deslizamiento completo lo ejecuta al instante.""";
+  SwipeActionNamesSettingsMessagesEs get swipeActionNames =>
+      SwipeActionNamesSettingsMessagesEs(this);
 
   /// ```dart
   /// "Acciones de elementos"
@@ -2158,6 +2193,57 @@ class DensityNamesSettingsMessagesEs extends DensityNamesSettingsMessages {
   String get compact => """Muy compacta""";
 }
 
+class SwipeActionNamesSettingsMessagesEs
+    extends SwipeActionNamesSettingsMessages {
+  final SettingsMessagesEs _parent;
+  const SwipeActionNamesSettingsMessagesEs(this._parent) : super(_parent);
+
+  /// ```dart
+  /// "Marcar"
+  /// ```
+  String get done => """Marcar""";
+
+  /// ```dart
+  /// "Renovar"
+  /// ```
+  String get renew => """Renovar""";
+
+  /// ```dart
+  /// "Ver"
+  /// ```
+  String get view => """Ver""";
+
+  /// ```dart
+  /// "Editar"
+  /// ```
+  String get edit => """Editar""";
+
+  /// ```dart
+  /// "Mover"
+  /// ```
+  String get move => """Mover""";
+
+  /// ```dart
+  /// "Copiar"
+  /// ```
+  String get copy => """Copiar""";
+
+  /// ```dart
+  /// "Archivar"
+  /// ```
+  String get archive => """Archivar""";
+
+  /// ```dart
+  /// "Quitar"
+  /// ```
+  String get delete => """Quitar""";
+
+  /// ```dart
+  /// "Nada"
+  /// ```
+  String get none => """Nada""";
+}
+
 class ListMenuStyleNamesSettingsMessagesEs
     extends ListMenuStyleNamesSettingsMessages {
   final SettingsMessagesEs _parent;
@@ -2394,6 +2480,11 @@ class NotificationsMessagesEs extends NotificationsMessages {
   /// "ahora mismo"
   /// ```
   String get justNow => """ahora mismo""";
+
+  /// ```dart
+  /// "Notificación descartada"
+  /// ```
+  String get dismissed => """Notificación descartada""";
 
   /// ```dart
   /// "hace ${count} min"
@@ -3805,6 +3896,21 @@ class ChecklistsMessagesEs extends ChecklistsMessages {
   /// "Archivar"
   /// ```
   String get swipeArchive => """Archivar""";
+
+  /// ```dart
+  /// "Marcar"
+  /// ```
+  String get swipeCheck => """Marcar""";
+
+  /// ```dart
+  /// "Desmarcar"
+  /// ```
+  String get swipeUncheck => """Desmarcar""";
+
+  /// ```dart
+  /// "Tarjeta de progreso oculta"
+  /// ```
+  String get progressHeroHidden => """Tarjeta de progreso oculta""";
 
   /// ```dart
   /// "Más acciones"
@@ -8326,6 +8432,11 @@ class ShoppingMessagesEs extends ShoppingMessages {
       """Esta compra y sus totales se eliminarán permanentemente del historial de compras. Esta acción no se puede deshacer.""";
 
   /// ```dart
+  /// "Compra eliminada"
+  /// ```
+  String get tripDeleted => """Compra eliminada""";
+
+  /// ```dart
   /// "No se pudo eliminar la compra."
   /// ```
   String get deleteTripFailed => """No se pudo eliminar la compra.""";
@@ -10337,7 +10448,25 @@ Contraseña: pantry-rocks""",
   """settings.densityNames.compact""": """Muy compacta""",
   """settings.swipeActions""": """Acciones al deslizar""",
   """settings.swipeActionsBody""":
-      """Desliza los elementos hacia la izquierda para ver acciones rápidas. Si se desactiva, las acciones pasan a un botón de menú en cada elemento.""",
+      """Desliza los elementos hacia cualquier lado para ver acciones rápidas. Si está desactivado, las acciones pasan a un botón de menú en cada elemento.""",
+  """settings.swipeChecklistRight""": """Deslizar a la derecha en una lista""",
+  """settings.swipeChecklistLeft""": """Deslizar a la izquierda en una lista""",
+  """settings.swipeInventoryRight""":
+      """Deslizar a la derecha en un inventario""",
+  """settings.swipeInventoryLeft""":
+      """Deslizar a la izquierda en un inventario""",
+  """settings.swipeShoppingRight""": """Deslizar a la derecha al comprar""",
+  """settings.swipeSideBody""":
+      """Un deslizamiento completo lo ejecuta al instante.""",
+  """settings.swipeActionNames.done""": """Marcar""",
+  """settings.swipeActionNames.renew""": """Renovar""",
+  """settings.swipeActionNames.view""": """Ver""",
+  """settings.swipeActionNames.edit""": """Editar""",
+  """settings.swipeActionNames.move""": """Mover""",
+  """settings.swipeActionNames.copy""": """Copiar""",
+  """settings.swipeActionNames.archive""": """Archivar""",
+  """settings.swipeActionNames.delete""": """Quitar""",
+  """settings.swipeActionNames.none""": """Nada""",
   """settings.itemActions""": """Acciones de elementos""",
   """settings.itemActionsBody""":
       """Muestra acciones rápidas en cada elemento. Si se desactiva, las acciones pasan a un botón de menú en cada elemento.""",
@@ -10508,6 +10637,7 @@ Contraseña: pantry-rocks""",
       """No se pudieron cargar las notificaciones.""",
   """notifications.dismissAll""": """Descartar todas""",
   """notifications.justNow""": """ahora mismo""",
+  """notifications.dismissed""": """Notificación descartada""",
   """categories.manageTitle""": """Gestionar categorías""",
   """categories.noCategories""": """Aún no hay categorías.""",
   """categories.editTitle""": """Editar categoría""",
@@ -10969,6 +11099,9 @@ Contraseña: pantry-rocks""",
   """checklists.swipeCopy""": """Copiar""",
   """checklists.swipeDelete""": """Quitar""",
   """checklists.swipeArchive""": """Archivar""",
+  """checklists.swipeCheck""": """Marcar""",
+  """checklists.swipeUncheck""": """Desmarcar""",
+  """checklists.progressHeroHidden""": """Tarjeta de progreso oculta""",
   """checklists.moreActions""": """Más acciones""",
   """checklists.listColor""": """Color""",
   """checklists.listRecurrence.label""": """Recurrencia predeterminada""",
@@ -11592,6 +11725,7 @@ Contraseña: pantry-rocks""",
   """shopping.deleteTripTitle""": """Eliminar compra""",
   """shopping.deleteTripBody""":
       """Esta compra y sus totales se eliminarán permanentemente del historial de compras. Esta acción no se puede deshacer.""",
+  """shopping.tripDeleted""": """Compra eliminada""",
   """shopping.deleteTripFailed""": """No se pudo eliminar la compra.""",
   """shopping.cancelledBadge""": """Cancelada""",
   """shopping.undoTrip""": """Deshacer compra""",
