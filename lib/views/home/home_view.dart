@@ -45,7 +45,6 @@ import 'package:pantry/views/share/share_router_view.dart';
 import 'package:pantry/widgets/create_house_dialog.dart';
 import 'package:pantry/widgets/no_access_view.dart';
 import 'package:pantry/widgets/no_houses_view.dart';
-import 'package:pantry/widgets/notifications_bell.dart';
 import 'package:pantry/widgets/server_app_missing_view.dart';
 import 'package:pantry/widgets/user_menu_button.dart';
 import 'home_floating_nav.dart';
@@ -712,18 +711,7 @@ class _HomeViewBodyState extends State<_HomeViewBody>
       value: permissions,
       child: LayoutBuilder(
         builder: (context, constraints) {
-          final notificationsBell = NotificationsBell(
-            controller: _notificationsController,
-            onTap: () {
-              Navigator.of(context).push(
-                MaterialPageRoute(
-                  builder: (_) =>
-                      NotificationsView(controller: _notificationsController),
-                ),
-              );
-            },
-          );
-          final userMenuButton = UserMenuButton(
+          UserMenuButton userMenu({bool showName = false}) => UserMenuButton(
             houses: controller.houses,
             currentHouse: controller.currentHouse,
             onHouseSelected: controller.selectHouse,
@@ -736,6 +724,16 @@ class _HomeViewBodyState extends State<_HomeViewBody>
               );
             },
             onLogout: widget.onLogout,
+            notifications: _notificationsController,
+            onOpenNotifications: () {
+              Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (_) =>
+                      NotificationsView(controller: _notificationsController),
+                ),
+              );
+            },
+            showName: showName,
           );
 
           // The current house grants no viewable sections at all: show an
@@ -745,7 +743,7 @@ class _HomeViewBodyState extends State<_HomeViewBody>
             return Scaffold(
               appBar: AppBar(
                 title: Text(controller.currentHouse?.name ?? m.common.appTitle),
-                actions: [notificationsBell, userMenuButton],
+                actions: [userMenu()],
               ),
               body: const NoAccessView(),
             );
@@ -756,6 +754,8 @@ class _HomeViewBodyState extends State<_HomeViewBody>
           // With a single visible section there's nothing to switch between,
           // so drop the rail / bottom bar and give the tab the full space.
           final showNav = order.length > 1;
+          // With the side rail, the profile sits at its foot instead.
+          final railHoldsUser = useRail && showNav;
           final tabIndex = _tabIndex.clamp(0, order.length - 1);
           final body = _buildBody(controller, useRail: useRail, order: order);
 
@@ -774,6 +774,9 @@ class _HomeViewBodyState extends State<_HomeViewBody>
                   leadingWidth: spec?.leadingWidth,
                   title: spec?.title ?? Text(_sectionTitle(currentSection)),
                   titleSpacing: spec?.titleSpacing,
+                  // Apple platforms center the title once fewer than two
+                  // actions are left, as on a wide window without the avatar.
+                  centerTitle: false,
                   actions: [
                     ...?spec?.actions,
                     if (usesPointer(context) && (spec?.hostRefresh ?? true))
@@ -785,8 +788,7 @@ class _HomeViewBodyState extends State<_HomeViewBody>
                           onPressed: refresh,
                         ),
                       ),
-                    notificationsBell,
-                    userMenuButton,
+                    if (!railHoldsUser) userMenu(),
                   ],
                 );
               },
@@ -807,6 +809,7 @@ class _HomeViewBodyState extends State<_HomeViewBody>
                           listenable: Listenable.merge(_navLists.values),
                           builder: (context, _) => HomeNavRail(
                             extended: extendedRail,
+                            trailing: userMenu(showName: extendedRail),
                             selectedIndex: tabIndex,
                             onDestinationSelected: _goToTab,
                             destinations: [

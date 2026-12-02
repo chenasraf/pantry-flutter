@@ -5,9 +5,14 @@ import 'package:pantry_core/i18n.dart';
 import 'package:pantry_core/models/house.dart';
 import 'package:pantry_core/services/auth_service.dart';
 import 'package:pantry_core/sync/sync_manager.dart';
+import 'package:pantry/theme/app_theme.dart';
 import 'package:pantry/views/about/about_view.dart';
+import 'package:pantry/views/notifications/notifications_controller.dart';
 import 'package:pantry/widgets/sync_status.dart';
+import 'package:pantry/widgets/unread_badge.dart';
 
+/// The avatar, badged with unread notifications and the sync state, opening
+/// the menu with notifications, houses, settings and the account.
 class UserMenuButton extends StatelessWidget {
   final List<House> houses;
   final House? currentHouse;
@@ -15,6 +20,11 @@ class UserMenuButton extends StatelessWidget {
   final VoidCallback onCreateHouse;
   final VoidCallback onOpenSettings;
   final VoidCallback onLogout;
+  final NotificationsController notifications;
+  final VoidCallback onOpenNotifications;
+
+  /// Shows the display name beside the avatar, for an extended side rail.
+  final bool showName;
 
   const UserMenuButton({
     super.key,
@@ -24,6 +34,9 @@ class UserMenuButton extends StatelessWidget {
     required this.onCreateHouse,
     required this.onOpenSettings,
     required this.onLogout,
+    required this.notifications,
+    required this.onOpenNotifications,
+    this.showName = false,
   });
 
   @override
@@ -55,14 +68,51 @@ class UserMenuButton extends StatelessWidget {
         : const CircleAvatar(radius: 18, child: Icon(Icons.person, size: 22));
 
     final theme = Theme.of(context);
-    final badgedAvatar = SyncStatusAvatarBadge(
-      ringColor: theme.appBarTheme.backgroundColor ?? theme.colorScheme.surface,
-      child: avatar,
+    final ring = theme.appBarTheme.backgroundColor ?? theme.colorScheme.surface;
+    final badgedAvatar = ListenableBuilder(
+      listenable: notifications,
+      builder: (context, child) => Stack(
+        clipBehavior: Clip.none,
+        children: [
+          child!,
+          if (notifications.unreadCount > 0)
+            PositionedDirectional(
+              top: -4,
+              end: -6,
+              child: UnreadBadge(
+                count: notifications.unreadCount,
+                ringColor: ring,
+              ),
+            ),
+        ],
+      ),
+      child: SyncStatusAvatarBadge(ringColor: ring, child: avatar),
     );
 
-    return IconButton(
-      onPressed: () => _showMenu(context, displayName, loginName, avatar),
-      icon: badgedAvatar,
+    void open() => _showMenu(context, displayName, loginName, avatar);
+
+    if (!showName) {
+      return IconButton(onPressed: open, icon: badgedAvatar);
+    }
+    return InkWell(
+      onTap: open,
+      borderRadius: BorderRadius.circular(SurfaceRadius.tile),
+      child: Padding(
+        padding: const EdgeInsetsDirectional.fromSTEB(12, 8, 12, 8),
+        child: Row(
+          children: [
+            badgedAvatar,
+            const SizedBox(width: 12),
+            Expanded(
+              child: Text(
+                displayName,
+                style: theme.textTheme.titleSmall,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 
@@ -133,6 +183,19 @@ class UserMenuButton extends StatelessWidget {
             ),
           ),
         ),
+        const PopupMenuDivider(),
+        PopupMenuItem<String>(
+          value: 'notifications',
+          child: Row(
+            children: [
+              const Icon(Icons.notifications_outlined, size: 18),
+              const SizedBox(width: 8),
+              Expanded(child: Text(m.notifications.title)),
+              if (notifications.unreadCount > 0)
+                UnreadBadge(count: notifications.unreadCount),
+            ],
+          ),
+        ),
         if (houses.isNotEmpty) ...[
           const PopupMenuDivider(),
           ...houses.map(
@@ -200,7 +263,9 @@ class UserMenuButton extends StatelessWidget {
       ],
     );
 
-    if (value is House) {
+    if (value == 'notifications') {
+      onOpenNotifications();
+    } else if (value is House) {
       onHouseSelected(value);
     } else if (value == 'create_house') {
       onCreateHouse();
