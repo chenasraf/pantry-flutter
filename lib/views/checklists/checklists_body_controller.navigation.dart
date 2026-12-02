@@ -14,6 +14,7 @@ extension ChecklistsBodyNavigation on ChecklistsBodyController {
       );
     } else {
       final currentId = domain.currentList?.id;
+      var tripUndone = false;
       final created = await Navigator.of(context).push<ShoppingSession?>(
         MaterialPageRoute(
           builder: (_) => ShoppingStartView(
@@ -21,9 +22,11 @@ extension ChecklistsBodyNavigation on ChecklistsBodyController {
             preselectListId: (currentId != null && currentId > 0)
                 ? currentId
                 : null,
+            onTripUndone: () => tripUndone = true,
           ),
         ),
       );
+      if (tripUndone) await domain.refresh();
       if (created != null && context.mounted) {
         await Navigator.of(context).push(
           MaterialPageRoute(
