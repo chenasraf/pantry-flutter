@@ -1308,6 +1308,17 @@ class AboutMessagesEs extends AboutMessages {
   String get tour => """Ver el recorrido""";
 
   /// ```dart
+  /// "Esto te lleva de vuelta a tus listas y empieza allí el recorrido. Los consejos de inventarios y compras vuelven a aparecer la próxima vez que los abras."
+  /// ```
+  String get tourConfirmBody =>
+      """Esto te lleva de vuelta a tus listas y empieza allí el recorrido. Los consejos de inventarios y compras vuelven a aparecer la próxima vez que los abras.""";
+
+  /// ```dart
+  /// "Empezar el recorrido"
+  /// ```
+  String get tourConfirmStart => """Empezar el recorrido""";
+
+  /// ```dart
   /// "Novedades"
   /// ```
   String get whatsNew => """Novedades""";
@@ -10657,6 +10668,67 @@ class TourMessagesEs extends TourMessages {
   /// ```
   String get listMenuBody =>
       """Toca ⋮ para el orden y la vista, seleccionar artículos, los ajustes de la lista y sus categorías, tiendas y etiquetas.""";
+
+  /// ```dart
+  /// "Cuenta lo que tienes"
+  /// ```
+  String get stockStepperTitle => """Cuenta lo que tienes""";
+
+  /// ```dart
+  /// "Toca − o + para contar de uno en uno. Mantén − cuando se acabe, o mantén + para reponer hasta el máximo."
+  /// ```
+  String get stockStepperBody =>
+      """Toca − o + para contar de uno en uno. Mantén − cuando se acabe, o mantén + para reponer hasta el máximo.""";
+
+  /// ```dart
+  /// "Escribe una cantidad"
+  /// ```
+  String get stockAmountTitle => """Escribe una cantidad""";
+
+  /// ```dart
+  /// "Mantén pulsada la cantidad para escribirla a mano."
+  /// ```
+  String get stockAmountBody =>
+      """Mantén pulsada la cantidad para escribirla a mano.""";
+
+  /// ```dart
+  /// "¿Ya en el carrito?"
+  /// ```
+  String get tripCheckTitle => """¿Ya en el carrito?""";
+
+  /// ```dart
+  /// "Desliza el artículo a la derecha para marcarlo."
+  /// ```
+  String get tripCheckBodyTouch =>
+      """Desliza el artículo a la derecha para marcarlo.""";
+
+  /// ```dart
+  /// "Arrastra el artículo a la derecha para marcarlo."
+  /// ```
+  String get tripCheckBodyPointer =>
+      """Arrastra el artículo a la derecha para marcarlo.""";
+
+  /// ```dart
+  /// "¿Esta vez no?"
+  /// ```
+  String get tripDropTitle => """¿Esta vez no?""";
+
+  /// ```dart
+  /// "Desliza el artículo a la izquierda para quitarlo de esta compra. Sigue en tu lista."
+  /// ```
+  String get tripDropBodyTouch =>
+      """Desliza el artículo a la izquierda para quitarlo de esta compra. Sigue en tu lista.""";
+
+  /// ```dart
+  /// "Arrastra el artículo a la izquierda para quitarlo de esta compra. Sigue en tu lista."
+  /// ```
+  String get tripDropBodyPointer =>
+      """Arrastra el artículo a la izquierda para quitarlo de esta compra. Sigue en tu lista.""";
+
+  /// ```dart
+  /// "Entendido"
+  /// ```
+  String get gotIt => """Entendido""";
 }
 
 Map<String, String> get messagesEsMap => {
@@ -10919,6 +10991,9 @@ Contraseña: pantry-rocks""",
   """about.developer""": """Desarrollador""",
   """about.documentation""": """Documentación""",
   """about.tour""": """Ver el recorrido""",
+  """about.tourConfirmBody""":
+      """Esto te lleva de vuelta a tus listas y empieza allí el recorrido. Los consejos de inventarios y compras vuelven a aparecer la próxima vez que los abras.""",
+  """about.tourConfirmStart""": """Empezar el recorrido""",
   """about.whatsNew""": """Novedades""",
   """about.repository""": """Código fuente""",
   """about.nextcloudApp""": """App de Nextcloud""",
@@ -12721,4 +12796,21 @@ Contraseña: pantry-rocks""",
   """tour.listMenuTitle""": """El menú de tu lista""",
   """tour.listMenuBody""":
       """Toca ⋮ para el orden y la vista, seleccionar artículos, los ajustes de la lista y sus categorías, tiendas y etiquetas.""",
+  """tour.stockStepperTitle""": """Cuenta lo que tienes""",
+  """tour.stockStepperBody""":
+      """Toca − o + para contar de uno en uno. Mantén − cuando se acabe, o mantén + para reponer hasta el máximo.""",
+  """tour.stockAmountTitle""": """Escribe una cantidad""",
+  """tour.stockAmountBody""":
+      """Mantén pulsada la cantidad para escribirla a mano.""",
+  """tour.tripCheckTitle""": """¿Ya en el carrito?""",
+  """tour.tripCheckBodyTouch""":
+      """Desliza el artículo a la derecha para marcarlo.""",
+  """tour.tripCheckBodyPointer""":
+      """Arrastra el artículo a la derecha para marcarlo.""",
+  """tour.tripDropTitle""": """¿Esta vez no?""",
+  """tour.tripDropBodyTouch""":
+      """Desliza el artículo a la izquierda para quitarlo de esta compra. Sigue en tu lista.""",
+  """tour.tripDropBodyPointer""":
+      """Arrastra el artículo a la izquierda para quitarlo de esta compra. Sigue en tu lista.""",
+  """tour.gotIt""": """Entendido""",
 };

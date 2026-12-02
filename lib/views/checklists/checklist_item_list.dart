@@ -649,9 +649,11 @@ class _ChecklistItemListState extends State<ChecklistItemList> {
         !item.done &&
         widget.activeItems.firstOrNull?.id == item.id;
     if (!isTourRow) return tile;
-    return TourTarget(
-      step: TourStep.rowMenu,
-      child: TourTarget(step: TourStep.rowActions, child: tile),
+    return TourRow(
+      child: TourTarget(
+        step: TourStep.rowMenu,
+        child: TourTarget(step: TourStep.rowActions, child: tile),
+      ),
     );
   }
 

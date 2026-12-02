@@ -103,6 +103,7 @@ class PrefsService extends ChangeNotifier {
       'restock_notice_hidden_list_ids';
   static const _putAwayOpenHouseIdsKey = 'put_away_open_house_ids';
   static const _lastSeenOnboardingVersionKey = 'last_seen_onboarding_version';
+  static const _pendingToursKey = 'pending_tours';
   static const _navOrderKey = 'nav_order';
   static const _navDisabledKey = 'nav_disabled';
   static const _themeColorKey = 'theme_color';
@@ -381,6 +382,11 @@ class PrefsService extends ChangeNotifier {
   /// pages still need to be shown.
   String? _lastSeenOnboardingVersion;
   String? get lastSeenOnboardingVersion => _lastSeenOnboardingVersion;
+
+  /// Names of the page tours still to run, each the first time its page
+  /// shows. Filled for a new user, and again by resetting the tour.
+  Set<String> _pendingTours = {};
+  Set<String> get pendingTours => Set.unmodifiable(_pendingTours);
 
   /// Order of primary navigation destinations (bottom bar on mobile, rail on
   /// desktop). The first entry is also the section opened by default at
@@ -726,6 +732,10 @@ class PrefsService extends ChangeNotifier {
     }
 
     _lastSeenOnboardingVersion = all[_lastSeenOnboardingVersionKey];
+    final pendingTours = all[_pendingToursKey];
+    if (pendingTours != null && pendingTours.isNotEmpty) {
+      _pendingTours = pendingTours.split(',').toSet();
+    }
 
     _navOrder = decodeNavOrder(all[_navOrderKey]);
     _navDisabled = decodeNavDisabled(all[_navDisabledKey]);
@@ -847,6 +857,16 @@ class PrefsService extends ChangeNotifier {
     notifyListeners();
   }
 
+  Future<void> setPendingTours(Set<String> tours) async {
+    _pendingTours = Set.of(tours);
+    if (tours.isEmpty) {
+      await _storage.delete(key: _pendingToursKey);
+    } else {
+      await _storage.write(key: _pendingToursKey, value: tours.join(','));
+    }
+    notifyListeners();
+  }
+
   Future<void> setDevForceAllFeatures(bool value) async {
     if (_devForceAllFeatures == value) return;
     _devForceAllFeatures = value;
@@ -896,6 +916,7 @@ class PrefsService extends ChangeNotifier {
     _restockNoticeHiddenListIds = {};
     _putAwayOpenHouseIds = {};
     _lastSeenOnboardingVersion = null;
+    _pendingTours = {};
     _navOrder = List.of(kDefaultNavOrder);
     _navDisabled = {};
     _themeColorHex = null;
@@ -955,6 +976,7 @@ class PrefsService extends ChangeNotifier {
       _restockNoticeHiddenListIdsKey,
       _putAwayOpenHouseIdsKey,
       _lastSeenOnboardingVersionKey,
+      _pendingToursKey,
       _navOrderKey,
       _navDisabledKey,
       _themeColorKey,

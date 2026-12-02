@@ -75,6 +75,9 @@ extension ChecklistsBodyMenus on ChecklistsBodyController {
           : TourTarget(
               step: TourStep.switcher,
               completesOnTap: true,
+              // The list tour runs on the Lists page, which an inventory's
+              // switcher would otherwise start it on.
+              enabled: domain.kind.isChecklist,
               child: InkWell(
                 key: switcherAnchorKey,
                 onTap: () => openSwitcher(context),

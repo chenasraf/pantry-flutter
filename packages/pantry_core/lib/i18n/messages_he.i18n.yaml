@@ -233,6 +233,8 @@ about:
   developer: מפתח
   documentation: תיעוד
   tour: "סיור היכרות"
+  tourConfirmBody: "פעולה זו מחזירה אותך לרשימות שלך ומתחילה שם את הסיור. הטיפים למלאים ולקניות יוצגו שוב בפעם הבאה שתפתח אותם."
+  tourConfirmStart: "התחלת הסיור"
   whatsNew: "מה חדש"
   repository: קוד מקור
   nextcloudApp: אפליקציית Nextcloud
@@ -2029,3 +2031,14 @@ tour:
   hoverBody: "הצבע על הפריט והפעולות המהירות שלו יופיעו בפינה שלו."
   listMenuTitle: "התפריט של הרשימה"
   listMenuBody: "הקש על ⋮ למיון ולתצוגה, לבחירת פריטים, להגדרות הרשימה, ולקטגוריות, החנויות והתוויות שלה."
+  stockStepperTitle: "ספירת מה שיש"
+  stockStepperBody: "הקש על − או + כדי לספור אחד-אחד. החזק את − כשהכול נגמר, או החזק את + כדי למלא בחזרה עד המקסימום."
+  stockAmountTitle: "הקלדת כמות"
+  stockAmountBody: "החזק את הכמות כדי להקליד אותה ידנית."
+  tripCheckTitle: "כבר בעגלה?"
+  tripCheckBodyTouch: "החלק את הפריט שמאלה כדי לסמן אותו."
+  tripCheckBodyPointer: "גרור את הפריט שמאלה כדי לסמן אותו."
+  tripDropTitle: "לא הפעם?"
+  tripDropBodyTouch: "החלק את הפריט ימינה כדי להוציא אותו מהקנייה הזו. הוא נשאר ברשימה שלך."
+  tripDropBodyPointer: "גרור את הפריט ימינה כדי להוציא אותו מהקנייה הזו. הוא נשאר ברשימה שלך."
+  gotIt: "הבנתי"

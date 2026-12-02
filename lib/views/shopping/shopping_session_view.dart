@@ -17,6 +17,7 @@ import 'package:pantry/utils/app_toast.dart';
 import 'package:pantry/utils/item_modal_route.dart';
 import 'package:pantry/views/checklists/checklists_controller.dart';
 import 'package:pantry/views/checklists/item_detail_view.dart';
+import 'package:pantry/views/onboarding/app_tour.dart';
 import 'package:pantry/views/shopping/shopping_reminders_view.dart';
 import 'package:pantry/views/shopping/shopping_review_view.dart';
 import 'package:pantry/views/shopping/shopping_session_controller.dart';
@@ -90,7 +91,7 @@ class _ShoppingSessionViewState extends State<ShoppingSessionView> {
   Widget build(BuildContext context) {
     return ChangeNotifierProvider.value(
       value: _controller,
-      child: const _SessionBody(),
+      child: const AppTourScope(child: _SessionBody()),
     );
   }
 }

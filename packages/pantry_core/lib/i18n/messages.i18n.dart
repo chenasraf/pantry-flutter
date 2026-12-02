@@ -1302,6 +1302,17 @@ class AboutMessages {
   String get tour => """Take the tour""";
 
   /// ```dart
+  /// "This takes you back to your lists and starts the tour there. The tips for inventories and shopping trips show again the next time you open them."
+  /// ```
+  String get tourConfirmBody =>
+      """This takes you back to your lists and starts the tour there. The tips for inventories and shopping trips show again the next time you open them.""";
+
+  /// ```dart
+  /// "Start the tour"
+  /// ```
+  String get tourConfirmStart => """Start the tour""";
+
+  /// ```dart
   /// "What's new"
   /// ```
   String get whatsNew => """What's new""";
@@ -10547,6 +10558,65 @@ class TourMessages {
   /// ```
   String get listMenuBody =>
       """Tap ⋮ for sorting and views, selecting items, the list's settings, and its categories, stores and labels.""";
+
+  /// ```dart
+  /// "Count what you have"
+  /// ```
+  String get stockStepperTitle => """Count what you have""";
+
+  /// ```dart
+  /// "Tap − or + to count one at a time. Hold − when it's all gone, or hold + to fill it back up to max."
+  /// ```
+  String get stockStepperBody =>
+      """Tap − or + to count one at a time. Hold − when it's all gone, or hold + to fill it back up to max.""";
+
+  /// ```dart
+  /// "Type an amount"
+  /// ```
+  String get stockAmountTitle => """Type an amount""";
+
+  /// ```dart
+  /// "Hold the amount to manually type the amount."
+  /// ```
+  String get stockAmountBody =>
+      """Hold the amount to manually type the amount.""";
+
+  /// ```dart
+  /// "In the cart?"
+  /// ```
+  String get tripCheckTitle => """In the cart?""";
+
+  /// ```dart
+  /// "Swipe the item right to check it off."
+  /// ```
+  String get tripCheckBodyTouch => """Swipe the item right to check it off.""";
+
+  /// ```dart
+  /// "Drag the item right to check it off."
+  /// ```
+  String get tripCheckBodyPointer => """Drag the item right to check it off.""";
+
+  /// ```dart
+  /// "Not this time?"
+  /// ```
+  String get tripDropTitle => """Not this time?""";
+
+  /// ```dart
+  /// "Swipe the item left to drop it from this trip. It stays on your list."
+  /// ```
+  String get tripDropBodyTouch =>
+      """Swipe the item left to drop it from this trip. It stays on your list.""";
+
+  /// ```dart
+  /// "Drag the item left to drop it from this trip. It stays on your list."
+  /// ```
+  String get tripDropBodyPointer =>
+      """Drag the item left to drop it from this trip. It stays on your list.""";
+
+  /// ```dart
+  /// "Got it"
+  /// ```
+  String get gotIt => """Got it""";
 }
 
 Map<String, String> get messagesMap => {
@@ -10801,6 +10871,9 @@ Password: pantry-rocks""",
   """about.developer""": """Developer""",
   """about.documentation""": """Documentation""",
   """about.tour""": """Take the tour""",
+  """about.tourConfirmBody""":
+      """This takes you back to your lists and starts the tour there. The tips for inventories and shopping trips show again the next time you open them.""",
+  """about.tourConfirmStart""": """Start the tour""",
   """about.whatsNew""": """What's new""",
   """about.repository""": """Source code""",
   """about.nextcloudApp""": """Nextcloud app""",
@@ -12519,4 +12592,19 @@ Password: pantry-rocks""",
   """tour.listMenuTitle""": """Your list's own menu""",
   """tour.listMenuBody""":
       """Tap ⋮ for sorting and views, selecting items, the list's settings, and its categories, stores and labels.""",
+  """tour.stockStepperTitle""": """Count what you have""",
+  """tour.stockStepperBody""":
+      """Tap − or + to count one at a time. Hold − when it's all gone, or hold + to fill it back up to max.""",
+  """tour.stockAmountTitle""": """Type an amount""",
+  """tour.stockAmountBody""":
+      """Hold the amount to manually type the amount.""",
+  """tour.tripCheckTitle""": """In the cart?""",
+  """tour.tripCheckBodyTouch""": """Swipe the item right to check it off.""",
+  """tour.tripCheckBodyPointer""": """Drag the item right to check it off.""",
+  """tour.tripDropTitle""": """Not this time?""",
+  """tour.tripDropBodyTouch""":
+      """Swipe the item left to drop it from this trip. It stays on your list.""",
+  """tour.tripDropBodyPointer""":
+      """Drag the item left to drop it from this trip. It stays on your list.""",
+  """tour.gotIt""": """Got it""",
 };

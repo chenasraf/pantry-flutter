@@ -290,6 +290,8 @@ about:
   developer: Utviklar
   documentation: Dokumentasjon
   tour: "Ta omvisinga"
+  tourConfirmBody: "Dette tek deg attende til listene dine og startar omvisinga der. Tipsa for lager og handleturar blir viste att neste gong du opnar dei."
+  tourConfirmStart: "Start omvisinga"
   whatsNew: "Kva er nytt"
   repository: Kjeldekode
   nextcloudApp: Nextcloud-app
@@ -2156,3 +2158,14 @@ tour:
   hoverBody: "Peik på oppføringa, så dukkar snarhandlingane opp i hjørnet hennar."
   listMenuTitle: "Menyen til lista"
   listMenuBody: "Trykk på ⋮ for sortering og vising, å velje oppføringar, innstillingane til lista, og kategoriane, butikkane og etikettane hennar."
+  stockStepperTitle: "Tel det du har"
+  stockStepperBody: "Trykk på − eller + for å telje ein og ein. Hald inne − når alt er borte, eller hald inne + for å fylle opp att til maks."
+  stockAmountTitle: "Skriv inn ei mengd"
+  stockAmountBody: "Hald inne mengda for å skrive ho inn for hand."
+  tripCheckTitle: "I vogna?"
+  tripCheckBodyTouch: "Sveip oppføringa mot høgre for å hake henne av."
+  tripCheckBodyPointer: "Dra oppføringa mot høgre for å hake henne av."
+  tripDropTitle: "Ikkje denne gongen?"
+  tripDropBodyTouch: "Sveip oppføringa mot venstre for å ta henne ut av denne handleturen. Ho blir verande på lista di."
+  tripDropBodyPointer: "Dra oppføringa mot venstre for å ta henne ut av denne handleturen. Ho blir verande på lista di."
+  gotIt: "Skjønar"

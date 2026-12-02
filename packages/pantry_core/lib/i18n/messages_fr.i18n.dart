@@ -1312,6 +1312,17 @@ class AboutMessagesFr extends AboutMessages {
   String get tour => """Revoir la visite""";
 
   /// ```dart
+  /// "Tu reviens à tes listes et la visite commence là. Les astuces des inventaires et des courses réapparaissent la prochaine fois que tu les ouvres."
+  /// ```
+  String get tourConfirmBody =>
+      """Tu reviens à tes listes et la visite commence là. Les astuces des inventaires et des courses réapparaissent la prochaine fois que tu les ouvres.""";
+
+  /// ```dart
+  /// "Commencer la visite"
+  /// ```
+  String get tourConfirmStart => """Commencer la visite""";
+
+  /// ```dart
   /// "Nouveautés"
   /// ```
   String get whatsNew => """Nouveautés""";
@@ -10672,6 +10683,67 @@ class TourMessagesFr extends TourMessages {
   /// ```
   String get listMenuBody =>
       """Touche ⋮ pour le tri et l'affichage, la sélection, les réglages de la liste, et ses catégories, magasins et étiquettes.""";
+
+  /// ```dart
+  /// "Compte ce que tu as"
+  /// ```
+  String get stockStepperTitle => """Compte ce que tu as""";
+
+  /// ```dart
+  /// "Touche − ou + pour compter un par un. Maintiens − quand il n'y en a plus, ou maintiens + pour remplir jusqu'au maximum."
+  /// ```
+  String get stockStepperBody =>
+      """Touche − ou + pour compter un par un. Maintiens − quand il n'y en a plus, ou maintiens + pour remplir jusqu'au maximum.""";
+
+  /// ```dart
+  /// "Saisir une quantité"
+  /// ```
+  String get stockAmountTitle => """Saisir une quantité""";
+
+  /// ```dart
+  /// "Maintiens la quantité pour la saisir à la main."
+  /// ```
+  String get stockAmountBody =>
+      """Maintiens la quantité pour la saisir à la main.""";
+
+  /// ```dart
+  /// "Dans le chariot ?"
+  /// ```
+  String get tripCheckTitle => """Dans le chariot ?""";
+
+  /// ```dart
+  /// "Balaie l'élément vers la droite pour le cocher."
+  /// ```
+  String get tripCheckBodyTouch =>
+      """Balaie l'élément vers la droite pour le cocher.""";
+
+  /// ```dart
+  /// "Fais glisser l'élément vers la droite pour le cocher."
+  /// ```
+  String get tripCheckBodyPointer =>
+      """Fais glisser l'élément vers la droite pour le cocher.""";
+
+  /// ```dart
+  /// "Pas cette fois ?"
+  /// ```
+  String get tripDropTitle => """Pas cette fois ?""";
+
+  /// ```dart
+  /// "Balaie l'élément vers la gauche pour le retirer de ces courses. Il reste sur ta liste."
+  /// ```
+  String get tripDropBodyTouch =>
+      """Balaie l'élément vers la gauche pour le retirer de ces courses. Il reste sur ta liste.""";
+
+  /// ```dart
+  /// "Fais glisser l'élément vers la gauche pour le retirer de ces courses. Il reste sur ta liste."
+  /// ```
+  String get tripDropBodyPointer =>
+      """Fais glisser l'élément vers la gauche pour le retirer de ces courses. Il reste sur ta liste.""";
+
+  /// ```dart
+  /// "Compris"
+  /// ```
+  String get gotIt => """Compris""";
 }
 
 Map<String, String> get messagesFrMap => {
@@ -10943,6 +11015,9 @@ Mot de passe : pantry-rocks""",
   """about.developer""": """Développeur""",
   """about.documentation""": """Documentation""",
   """about.tour""": """Revoir la visite""",
+  """about.tourConfirmBody""":
+      """Tu reviens à tes listes et la visite commence là. Les astuces des inventaires et des courses réapparaissent la prochaine fois que tu les ouvres.""",
+  """about.tourConfirmStart""": """Commencer la visite""",
   """about.whatsNew""": """Nouveautés""",
   """about.repository""": """Code source""",
   """about.nextcloudApp""": """App Nextcloud""",
@@ -12761,4 +12836,21 @@ Mot de passe : pantry-rocks""",
   """tour.listMenuTitle""": """Le menu de ta liste""",
   """tour.listMenuBody""":
       """Touche ⋮ pour le tri et l'affichage, la sélection, les réglages de la liste, et ses catégories, magasins et étiquettes.""",
+  """tour.stockStepperTitle""": """Compte ce que tu as""",
+  """tour.stockStepperBody""":
+      """Touche − ou + pour compter un par un. Maintiens − quand il n'y en a plus, ou maintiens + pour remplir jusqu'au maximum.""",
+  """tour.stockAmountTitle""": """Saisir une quantité""",
+  """tour.stockAmountBody""":
+      """Maintiens la quantité pour la saisir à la main.""",
+  """tour.tripCheckTitle""": """Dans le chariot ?""",
+  """tour.tripCheckBodyTouch""":
+      """Balaie l'élément vers la droite pour le cocher.""",
+  """tour.tripCheckBodyPointer""":
+      """Fais glisser l'élément vers la droite pour le cocher.""",
+  """tour.tripDropTitle""": """Pas cette fois ?""",
+  """tour.tripDropBodyTouch""":
+      """Balaie l'élément vers la gauche pour le retirer de ces courses. Il reste sur ta liste.""",
+  """tour.tripDropBodyPointer""":
+      """Fais glisser l'élément vers la gauche pour le retirer de ces courses. Il reste sur ta liste.""",
+  """tour.gotIt""": """Compris""",
 };

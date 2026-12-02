@@ -1308,6 +1308,17 @@ class AboutMessagesDe extends AboutMessages {
   String get tour => """Tour starten""";
 
   /// ```dart
+  /// "Das bringt dich zurück zu deinen Listen und startet dort die Tour. Die Tipps für Vorräte und Einkäufe erscheinen beim nächsten Öffnen wieder."
+  /// ```
+  String get tourConfirmBody =>
+      """Das bringt dich zurück zu deinen Listen und startet dort die Tour. Die Tipps für Vorräte und Einkäufe erscheinen beim nächsten Öffnen wieder.""";
+
+  /// ```dart
+  /// "Tour starten"
+  /// ```
+  String get tourConfirmStart => """Tour starten""";
+
+  /// ```dart
   /// "Was ist neu"
   /// ```
   String get whatsNew => """Was ist neu""";
@@ -10683,6 +10694,67 @@ class TourMessagesDe extends TourMessages {
   /// ```
   String get listMenuBody =>
       """Tippe auf ⋮ für Sortierung und Ansicht, Auswahl, die Einstellungen der Liste sowie ihre Kategorien, Geschäfte und Labels.""";
+
+  /// ```dart
+  /// "Zähle, was du hast"
+  /// ```
+  String get stockStepperTitle => """Zähle, was du hast""";
+
+  /// ```dart
+  /// "Tippe auf − oder +, um einzeln zu zählen. Halte − gedrückt, wenn alles weg ist, oder halte + gedrückt, um bis zum Maximum aufzufüllen."
+  /// ```
+  String get stockStepperBody =>
+      """Tippe auf − oder +, um einzeln zu zählen. Halte − gedrückt, wenn alles weg ist, oder halte + gedrückt, um bis zum Maximum aufzufüllen.""";
+
+  /// ```dart
+  /// "Menge eintippen"
+  /// ```
+  String get stockAmountTitle => """Menge eintippen""";
+
+  /// ```dart
+  /// "Halte die Menge gedrückt, um sie von Hand einzutippen."
+  /// ```
+  String get stockAmountBody =>
+      """Halte die Menge gedrückt, um sie von Hand einzutippen.""";
+
+  /// ```dart
+  /// "Im Wagen?"
+  /// ```
+  String get tripCheckTitle => """Im Wagen?""";
+
+  /// ```dart
+  /// "Wische den Eintrag nach rechts, um ihn abzuhaken."
+  /// ```
+  String get tripCheckBodyTouch =>
+      """Wische den Eintrag nach rechts, um ihn abzuhaken.""";
+
+  /// ```dart
+  /// "Ziehe den Eintrag nach rechts, um ihn abzuhaken."
+  /// ```
+  String get tripCheckBodyPointer =>
+      """Ziehe den Eintrag nach rechts, um ihn abzuhaken.""";
+
+  /// ```dart
+  /// "Diesmal nicht?"
+  /// ```
+  String get tripDropTitle => """Diesmal nicht?""";
+
+  /// ```dart
+  /// "Wische den Eintrag nach links, um ihn aus diesem Einkauf zu nehmen. Er bleibt auf deiner Liste."
+  /// ```
+  String get tripDropBodyTouch =>
+      """Wische den Eintrag nach links, um ihn aus diesem Einkauf zu nehmen. Er bleibt auf deiner Liste.""";
+
+  /// ```dart
+  /// "Ziehe den Eintrag nach links, um ihn aus diesem Einkauf zu nehmen. Er bleibt auf deiner Liste."
+  /// ```
+  String get tripDropBodyPointer =>
+      """Ziehe den Eintrag nach links, um ihn aus diesem Einkauf zu nehmen. Er bleibt auf deiner Liste.""";
+
+  /// ```dart
+  /// "Verstanden"
+  /// ```
+  String get gotIt => """Verstanden""";
 }
 
 Map<String, String> get messagesDeMap => {
@@ -10946,6 +11018,9 @@ Passwort: pantry-rocks""",
   """about.developer""": """Entwickler""",
   """about.documentation""": """Dokumentation""",
   """about.tour""": """Tour starten""",
+  """about.tourConfirmBody""":
+      """Das bringt dich zurück zu deinen Listen und startet dort die Tour. Die Tipps für Vorräte und Einkäufe erscheinen beim nächsten Öffnen wieder.""",
+  """about.tourConfirmStart""": """Tour starten""",
   """about.whatsNew""": """Was ist neu""",
   """about.repository""": """Quellcode""",
   """about.nextcloudApp""": """Nextcloud-App""",
@@ -12772,4 +12847,21 @@ Passwort: pantry-rocks""",
   """tour.listMenuTitle""": """Das Menü deiner Liste""",
   """tour.listMenuBody""":
       """Tippe auf ⋮ für Sortierung und Ansicht, Auswahl, die Einstellungen der Liste sowie ihre Kategorien, Geschäfte und Labels.""",
+  """tour.stockStepperTitle""": """Zähle, was du hast""",
+  """tour.stockStepperBody""":
+      """Tippe auf − oder +, um einzeln zu zählen. Halte − gedrückt, wenn alles weg ist, oder halte + gedrückt, um bis zum Maximum aufzufüllen.""",
+  """tour.stockAmountTitle""": """Menge eintippen""",
+  """tour.stockAmountBody""":
+      """Halte die Menge gedrückt, um sie von Hand einzutippen.""",
+  """tour.tripCheckTitle""": """Im Wagen?""",
+  """tour.tripCheckBodyTouch""":
+      """Wische den Eintrag nach rechts, um ihn abzuhaken.""",
+  """tour.tripCheckBodyPointer""":
+      """Ziehe den Eintrag nach rechts, um ihn abzuhaken.""",
+  """tour.tripDropTitle""": """Diesmal nicht?""",
+  """tour.tripDropBodyTouch""":
+      """Wische den Eintrag nach links, um ihn aus diesem Einkauf zu nehmen. Er bleibt auf deiner Liste.""",
+  """tour.tripDropBodyPointer""":
+      """Ziehe den Eintrag nach links, um ihn aus diesem Einkauf zu nehmen. Er bleibt auf deiner Liste.""",
+  """tour.gotIt""": """Verstanden""",
 };

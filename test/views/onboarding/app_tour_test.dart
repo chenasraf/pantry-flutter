@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pantry_core/i18n.dart';
+import 'package:pantry_core/services/prefs_service.dart';
 import 'package:pantry/views/onboarding/app_tour.dart';
 
 void main() {
@@ -13,7 +15,7 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(
         home: AppTourScope(
-          onEnded: () => ended++,
+          onEnded: (_) => ended++,
           child: Scaffold(
             appBar: AppBar(
               title: TourTarget(
@@ -112,6 +114,87 @@ void main() {
 
     expect(AppTour.instance.isRunning, isFalse);
     expect(ended, 1);
+  });
+
+  group('page tours', () {
+    const storageChannel = MethodChannel(
+      'plugins.it_nomads.com/flutter_secure_storage',
+    );
+
+    setUp(() async {
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(storageChannel, (_) async => null);
+      await PrefsService.instance.clear();
+    });
+
+    /// An inventory row with its stepper, and its amount when [withAmount].
+    Future<List<Tour>> pumpRow(WidgetTester tester, {bool withAmount = true}) {
+      final ended = <Tour>[];
+      return tester
+          .pumpWidget(
+            MaterialApp(
+              home: AppTourScope(
+                onEnded: ended.add,
+                child: Scaffold(
+                  body: TourRow(
+                    child: Row(
+                      children: [
+                        const TourTarget(
+                          step: TourStep.stockStepper,
+                          child: Text('−  +'),
+                        ),
+                        if (withAmount)
+                          const TourTarget(
+                            step: TourStep.stockAmount,
+                            child: Text('4'),
+                          ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          )
+          .then((_) => ended);
+    }
+
+    testWidgets('a pending page tour runs when its row shows, then is done', (
+      tester,
+    ) async {
+      await PrefsService.instance.setPendingTours({Tour.inventory.name});
+      final ended = await pumpRow(tester);
+      await settle(tester);
+
+      expect(find.text(m.tour.stockStepperTitle), findsOneWidget);
+      expect(find.text('1/2'), findsOneWidget);
+
+      AppTour.instance.reached(TourStep.stockStepper);
+      await settle(tester);
+      expect(find.text(m.tour.stockAmountTitle), findsOneWidget);
+
+      await tester.tap(find.text(m.tour.gotIt));
+      await settle(tester);
+
+      expect(ended, [Tour.inventory]);
+      expect(PrefsService.instance.pendingTours, isEmpty);
+    });
+
+    testWidgets('a page tour shows only the steps its row has', (tester) async {
+      await PrefsService.instance.setPendingTours({Tour.inventory.name});
+      await pumpRow(tester, withAmount: false);
+      await settle(tester);
+
+      expect(find.text('1/1'), findsOneWidget);
+      expect(find.text(m.tour.gotIt), findsOneWidget);
+    });
+
+    testWidgets('a page tour that is not pending stays away', (tester) async {
+      await pumpRow(tester);
+      await settle(tester);
+
+      expect(AppTour.instance.isRunning, isFalse);
+      expect(find.text(m.tour.stockStepperTitle), findsNothing);
+    });
   });
 
   testWidgets('a target outside a tour is its child alone', (tester) async {

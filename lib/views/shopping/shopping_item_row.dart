@@ -20,6 +20,7 @@ import 'package:pantry_core/widgets/entity_chip.dart';
 import 'package:pantry/theme/app_theme.dart';
 import 'package:pantry/views/checklists/restock_markers.dart';
 import 'package:pantry/views/checklists/swipe_reveal_row.dart';
+import 'package:pantry/views/onboarding/app_tour.dart';
 import 'package:pantry/views/shopping/shopping_session_controller.dart';
 import 'package:pantry/widgets/amount_stepper.dart';
 import 'package:pantry/widgets/item_description.dart';
@@ -92,11 +93,12 @@ class ShoppingItemRow extends StatelessWidget {
     final cs = theme.colorScheme;
     Color tinted(Color tint, double alpha) =>
         Color.alphaBlend(tint.withValues(alpha: alpha), cs.surface);
-    return SwipeRevealRow(
+    final checksBySwipe = prefs.swipeAction('shopping_right') == 'done';
+    final row = SwipeRevealRow(
       key: ValueKey('skip-${item.id}'),
       hoverWithPointer: false,
       startActions: [
-        if (prefs.swipeAction('shopping_right') == 'done')
+        if (checksBySwipe)
           SwipeAction(
             icon: Icons.check,
             label: m.checklists.swipeCheck,
@@ -184,6 +186,10 @@ class ShoppingItemRow extends StatelessWidget {
         ),
       ),
     );
+    if (!TourRow.of(context)) return row;
+    final drop = TourTarget(step: TourStep.tripDrop, child: row);
+    if (!checksBySwipe) return drop;
+    return TourTarget(step: TourStep.tripCheck, child: drop);
   }
 
   /// How much of the item is being bought, for a shopper picking up more or

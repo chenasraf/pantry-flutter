@@ -1305,6 +1305,17 @@ class AboutMessagesNn extends AboutMessages {
   String get tour => """Ta omvisinga""";
 
   /// ```dart
+  /// "Dette tek deg attende til listene dine og startar omvisinga der. Tipsa for lager og handleturar blir viste att neste gong du opnar dei."
+  /// ```
+  String get tourConfirmBody =>
+      """Dette tek deg attende til listene dine og startar omvisinga der. Tipsa for lager og handleturar blir viste att neste gong du opnar dei.""";
+
+  /// ```dart
+  /// "Start omvisinga"
+  /// ```
+  String get tourConfirmStart => """Start omvisinga""";
+
+  /// ```dart
   /// "Kva er nytt"
   /// ```
   String get whatsNew => """Kva er nytt""";
@@ -10596,6 +10607,67 @@ class TourMessagesNn extends TourMessages {
   /// ```
   String get listMenuBody =>
       """Trykk på ⋮ for sortering og vising, å velje oppføringar, innstillingane til lista, og kategoriane, butikkane og etikettane hennar.""";
+
+  /// ```dart
+  /// "Tel det du har"
+  /// ```
+  String get stockStepperTitle => """Tel det du har""";
+
+  /// ```dart
+  /// "Trykk på − eller + for å telje ein og ein. Hald inne − når alt er borte, eller hald inne + for å fylle opp att til maks."
+  /// ```
+  String get stockStepperBody =>
+      """Trykk på − eller + for å telje ein og ein. Hald inne − når alt er borte, eller hald inne + for å fylle opp att til maks.""";
+
+  /// ```dart
+  /// "Skriv inn ei mengd"
+  /// ```
+  String get stockAmountTitle => """Skriv inn ei mengd""";
+
+  /// ```dart
+  /// "Hald inne mengda for å skrive ho inn for hand."
+  /// ```
+  String get stockAmountBody =>
+      """Hald inne mengda for å skrive ho inn for hand.""";
+
+  /// ```dart
+  /// "I vogna?"
+  /// ```
+  String get tripCheckTitle => """I vogna?""";
+
+  /// ```dart
+  /// "Sveip oppføringa mot høgre for å hake henne av."
+  /// ```
+  String get tripCheckBodyTouch =>
+      """Sveip oppføringa mot høgre for å hake henne av.""";
+
+  /// ```dart
+  /// "Dra oppføringa mot høgre for å hake henne av."
+  /// ```
+  String get tripCheckBodyPointer =>
+      """Dra oppføringa mot høgre for å hake henne av.""";
+
+  /// ```dart
+  /// "Ikkje denne gongen?"
+  /// ```
+  String get tripDropTitle => """Ikkje denne gongen?""";
+
+  /// ```dart
+  /// "Sveip oppføringa mot venstre for å ta henne ut av denne handleturen. Ho blir verande på lista di."
+  /// ```
+  String get tripDropBodyTouch =>
+      """Sveip oppføringa mot venstre for å ta henne ut av denne handleturen. Ho blir verande på lista di.""";
+
+  /// ```dart
+  /// "Dra oppføringa mot venstre for å ta henne ut av denne handleturen. Ho blir verande på lista di."
+  /// ```
+  String get tripDropBodyPointer =>
+      """Dra oppføringa mot venstre for å ta henne ut av denne handleturen. Ho blir verande på lista di.""";
+
+  /// ```dart
+  /// "Skjønar"
+  /// ```
+  String get gotIt => """Skjønar""";
 }
 
 Map<String, String> get messagesNnMap => {
@@ -10854,6 +10926,9 @@ Passord: pantry""",
   """about.developer""": """Utviklar""",
   """about.documentation""": """Dokumentasjon""",
   """about.tour""": """Ta omvisinga""",
+  """about.tourConfirmBody""":
+      """Dette tek deg attende til listene dine og startar omvisinga der. Tipsa for lager og handleturar blir viste att neste gong du opnar dei.""",
+  """about.tourConfirmStart""": """Start omvisinga""",
   """about.whatsNew""": """Kva er nytt""",
   """about.repository""": """Kjeldekode""",
   """about.nextcloudApp""": """Nextcloud-app""",
@@ -12605,4 +12680,21 @@ Passord: pantry""",
   """tour.listMenuTitle""": """Menyen til lista""",
   """tour.listMenuBody""":
       """Trykk på ⋮ for sortering og vising, å velje oppføringar, innstillingane til lista, og kategoriane, butikkane og etikettane hennar.""",
+  """tour.stockStepperTitle""": """Tel det du har""",
+  """tour.stockStepperBody""":
+      """Trykk på − eller + for å telje ein og ein. Hald inne − når alt er borte, eller hald inne + for å fylle opp att til maks.""",
+  """tour.stockAmountTitle""": """Skriv inn ei mengd""",
+  """tour.stockAmountBody""":
+      """Hald inne mengda for å skrive ho inn for hand.""",
+  """tour.tripCheckTitle""": """I vogna?""",
+  """tour.tripCheckBodyTouch""":
+      """Sveip oppføringa mot høgre for å hake henne av.""",
+  """tour.tripCheckBodyPointer""":
+      """Dra oppføringa mot høgre for å hake henne av.""",
+  """tour.tripDropTitle""": """Ikkje denne gongen?""",
+  """tour.tripDropBodyTouch""":
+      """Sveip oppføringa mot venstre for å ta henne ut av denne handleturen. Ho blir verande på lista di.""",
+  """tour.tripDropBodyPointer""":
+      """Dra oppføringa mot venstre for å ta henne ut av denne handleturen. Ho blir verande på lista di.""",
+  """tour.gotIt""": """Skjønar""",
 };

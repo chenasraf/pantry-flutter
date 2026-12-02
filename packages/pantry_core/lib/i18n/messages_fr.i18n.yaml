@@ -233,6 +233,8 @@ about:
   developer: "Développeur"
   documentation: Documentation
   tour: "Revoir la visite"
+  tourConfirmBody: "Tu reviens à tes listes et la visite commence là. Les astuces des inventaires et des courses réapparaissent la prochaine fois que tu les ouvres."
+  tourConfirmStart: "Commencer la visite"
   whatsNew: "Nouveautés"
   repository: Code source
   nextcloudApp: App Nextcloud
@@ -2029,3 +2031,14 @@ tour:
   hoverBody: "Survole l'élément et ses actions rapides apparaissent dans son coin."
   listMenuTitle: "Le menu de ta liste"
   listMenuBody: "Touche ⋮ pour le tri et l'affichage, la sélection, les réglages de la liste, et ses catégories, magasins et étiquettes."
+  stockStepperTitle: "Compte ce que tu as"
+  stockStepperBody: "Touche − ou + pour compter un par un. Maintiens − quand il n'y en a plus, ou maintiens + pour remplir jusqu'au maximum."
+  stockAmountTitle: "Saisir une quantité"
+  stockAmountBody: "Maintiens la quantité pour la saisir à la main."
+  tripCheckTitle: "Dans le chariot ?"
+  tripCheckBodyTouch: "Balaie l'élément vers la droite pour le cocher."
+  tripCheckBodyPointer: "Fais glisser l'élément vers la droite pour le cocher."
+  tripDropTitle: "Pas cette fois ?"
+  tripDropBodyTouch: "Balaie l'élément vers la gauche pour le retirer de ces courses. Il reste sur ta liste."
+  tripDropBodyPointer: "Fais glisser l'élément vers la gauche pour le retirer de ces courses. Il reste sur ta liste."
+  gotIt: "Compris"

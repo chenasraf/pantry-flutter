@@ -233,6 +233,8 @@ about:
   developer: Developer
   documentation: Documentation
   tour: "Take the tour"
+  tourConfirmBody: "This takes you back to your lists and starts the tour there. The tips for inventories and shopping trips show again the next time you open them."
+  tourConfirmStart: "Start the tour"
   whatsNew: "What's new"
   repository: Source code
   nextcloudApp: Nextcloud app
@@ -2039,3 +2041,14 @@ tour:
   hoverBody: "Point at the item and its quick actions appear on its corner."
   listMenuTitle: "Your list's own menu"
   listMenuBody: "Tap ⋮ for sorting and views, selecting items, the list's settings, and its categories, stores and labels."
+  stockStepperTitle: "Count what you have"
+  stockStepperBody: "Tap − or + to count one at a time. Hold − when it's all gone, or hold + to fill it back up to max."
+  stockAmountTitle: "Type an amount"
+  stockAmountBody: "Hold the amount to manually type the amount."
+  tripCheckTitle: "In the cart?"
+  tripCheckBodyTouch: "Swipe the item right to check it off."
+  tripCheckBodyPointer: "Drag the item right to check it off."
+  tripDropTitle: "Not this time?"
+  tripDropBodyTouch: "Swipe the item left to drop it from this trip. It stays on your list."
+  tripDropBodyPointer: "Drag the item left to drop it from this trip. It stays on your list."
+  gotIt: "Got it"

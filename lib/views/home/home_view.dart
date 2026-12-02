@@ -87,9 +87,11 @@ class _HomeViewState extends State<HomeView> {
     );
   }
 
-  /// The tour counts as seen however it ended, so a skip isn't asked again.
-  /// A replay leaves an earlier record alone, which may still owe What's new.
-  void _onTourEnded() {
+  /// The list tour counts as seen however it ended, so a skip isn't asked
+  /// again. A replay leaves an earlier record alone, which may still owe
+  /// What's new.
+  void _onTourEnded(Tour tour) {
+    if (tour != Tour.list) return;
     final prefs = PrefsService.instance;
     if (prefs.lastSeenOnboardingVersion != null) return;
     unawaited(
@@ -179,7 +181,7 @@ class _HomeViewBodyState extends State<_HomeViewBody>
       WidgetLinkService.instance.checkOnResume();
       if (!mounted) return;
       if (PrefsService.instance.lastSeenOnboardingVersion == null) {
-        AppTour.instance.request();
+        AppTour.instance.requestAll();
       } else {
         unawaited(showWhatsNewIfPending(context, appVersion: appVersion));
       }

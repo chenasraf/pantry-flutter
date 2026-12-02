@@ -4,6 +4,7 @@ import 'package:package_info_plus/package_info_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import 'package:pantry_core/i18n.dart';
+import 'package:pantry_core/services/deep_link_service.dart';
 import 'package:pantry_core/services/server_version_service.dart';
 import 'package:pantry_core/utils/platform_info.dart';
 import 'package:pantry/views/onboarding/app_tour.dart';
@@ -103,10 +104,29 @@ class _AboutViewState extends State<AboutView> {
             _AboutTile(
               icon: Icons.tips_and_updates_outlined,
               label: a.tour,
-              onTap: () {
-                // The tour runs on the list screen, under this page.
+              onTap: () async {
+                final confirmed = await showDialog<bool>(
+                  context: context,
+                  builder: (ctx) => AlertDialog(
+                    title: Text(a.tour),
+                    content: Text(a.tourConfirmBody),
+                    actions: [
+                      TextButton(
+                        onPressed: () => Navigator.pop(ctx, false),
+                        child: Text(m.common.cancel),
+                      ),
+                      FilledButton(
+                        onPressed: () => Navigator.pop(ctx, true),
+                        child: Text(a.tourConfirmStart),
+                      ),
+                    ],
+                  ),
+                );
+                if (confirmed != true || !context.mounted) return;
+                // The list tour runs on the Lists page, under this one.
                 Navigator.of(context).popUntil((route) => route.isFirst);
-                AppTour.instance.request();
+                DeepLinkService.instance.push(const DeepLink(tabIndex: 0));
+                AppTour.instance.requestAll();
               },
             ),
             _AboutTile(

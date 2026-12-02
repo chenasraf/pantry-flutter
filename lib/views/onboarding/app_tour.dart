@@ -4,9 +4,10 @@ import 'package:flutter/material.dart';
 import 'package:showcase_tutorial/showcase_tutorial.dart';
 
 import 'package:pantry_core/i18n.dart';
+import 'package:pantry_core/services/prefs_service.dart';
 import 'package:pantry/utils/form_factor.dart';
 
-/// A stop on the first-run tour, in the order the tour visits them.
+/// A stop on one of the tours; [Tour.steps] puts them in order.
 enum TourStep {
   /// The list's name, which opens the list switcher.
   switcher,
@@ -22,13 +23,49 @@ enum TourStep {
 
   /// The list's ⋮, with everything about the list itself.
   listMenu,
+
+  /// An inventory row's − and +.
+  stockStepper,
+
+  /// An inventory row's amount, held to type it.
+  stockAmount,
+
+  /// A shopping trip's row, swiped toward the end to check it off.
+  tripCheck,
+
+  /// A shopping trip's row, swiped toward the start to drop it from the trip.
+  tripDrop,
 }
 
-/// The first-run tour: it spotlights the real list screen one control at a
-/// time, and each step moves on once the person does what it describes, or
-/// presses Next.
+/// A run of steps shown together.
+enum Tour {
+  /// The first-run tour of the list screen.
+  list([
+    TourStep.switcher,
+    TourStep.compose,
+    TourStep.rowMenu,
+    TourStep.rowActions,
+    TourStep.listMenu,
+  ]),
+
+  /// An inventory's stock controls, the first time an inventory shows a row.
+  inventory([TourStep.stockStepper, TourStep.stockAmount]),
+
+  /// A shopping trip's swipes, the first time a trip shows a row.
+  trip([TourStep.tripCheck, TourStep.tripDrop]);
+
+  const Tour(this.steps);
+
+  final List<TourStep> steps;
+
+  /// The tours that wait for their page, rather than being asked for.
+  static const pageTours = [inventory, trip];
+}
+
+/// The tours: each spotlights a real screen one control at a time, and each
+/// step moves on once the person does what it describes, or presses Next.
 ///
-/// The screen's own widgets take part through [TourTarget], and report what
+/// The screens' own widgets take part through [TourTarget], and report what
 /// was done with [reached].
 class AppTour {
   AppTour._();
@@ -40,40 +77,96 @@ class AppTour {
       step: GlobalKey(debugLabel: 'tour.${step.name}'),
   };
 
-  ShowCaseWidgetState? _showcase;
-  bool _pending = false;
+  bool _listPending = false;
+  ({Tour tour, List<TourStep> steps, ShowCaseWidgetState showcase})? _running;
 
-  /// Whether the tour is on screen.
-  bool get isRunning => _showcase?.isShowcaseRunning ?? false;
+  /// Whether a tour is on screen.
+  bool get isRunning {
+    final showcase = _running?.showcase;
+    return showcase != null && showcase.mounted && showcase.isShowcaseRunning;
+  }
 
-  /// Asks for the tour. It starts as soon as a list is on screen, which on a
-  /// cold start can be a moment after home first appears.
+  /// The tour on screen, if any.
+  Tour? get runningTour => isRunning ? _running!.tour : null;
+
+  bool get _hasPending =>
+      _listPending || PrefsService.instance.pendingTours.isNotEmpty;
+
+  /// Asks for the list tour. It starts as soon as a list is on screen, which
+  /// on a cold start can be a moment after home first appears.
   void request() {
-    _pending = true;
+    _listPending = true;
     _tryStart();
   }
 
+  /// The list tour now, and each page tour the next time its page shows.
+  void requestAll() {
+    unawaited(
+      PrefsService.instance.setPendingTours({
+        for (final tour in Tour.pageTours) tour.name,
+      }),
+    );
+    request();
+  }
+
   void _tryStart() {
-    final showcase = _showcase;
-    if (!_pending || showcase == null || !showcase.mounted) return;
-    if (showcase.isShowcaseRunning) return;
-    if (_keys[TourStep.switcher]!.currentContext == null) return;
-    _pending = false;
+    if (isRunning) return;
+    final pending = PrefsService.instance.pendingTours;
+    for (final tour in Tour.values) {
+      final wanted = tour == Tour.list
+          ? _listPending
+          : pending.contains(tour.name);
+      if (wanted && _start(tour)) return;
+    }
+  }
+
+  /// Starts [tour] in the scope its targets are in, once they're on screen.
+  bool _start(Tour tour) {
+    final mounted = [
+      for (final step in tour.steps)
+        if (_keys[step]!.currentContext != null) step,
+    ];
+    // The list tour opens on the switcher and its row steps can mount
+    // partway, after an item is added; a page tour shows what its row has.
+    final steps = tour == Tour.list ? tour.steps : mounted;
+    if (mounted.isEmpty || !mounted.contains(steps.first)) return false;
+    final showcase = _keys[steps.first]!.currentContext!
+        .findAncestorStateOfType<ShowCaseWidgetState>();
+    if (showcase == null || !showcase.mounted) return false;
+    if (tour == Tour.list) _listPending = false;
+    _running = (tour: tour, steps: steps, showcase: showcase);
     showcase.startShowCase(
-      [for (final step in TourStep.values) _keys[step]!],
+      [for (final step in steps) _keys[step]!],
       force: true,
-      // Lets the list finish its entrance before the screen dims.
+      // Lets the screen finish its entrance before it dims.
       delay: const Duration(milliseconds: 400),
     );
+    return true;
+  }
+
+  void _ended() {
+    final tour = _running?.tour;
+    if (tour != null && tour != Tour.list) {
+      unawaited(
+        PrefsService.instance.setPendingTours(
+          PrefsService.instance.pendingTours.difference({tour.name}),
+        ),
+      );
+    }
   }
 
   /// Tells the tour [step]'s action was done, so it moves on if that step is
   /// showing. Returns whether it was.
   bool reached(TourStep step, {Duration settle = Duration.zero}) {
-    final showcase = _showcase;
-    if (showcase == null || !showcase.isShowcaseRunning) return false;
+    final running = _running;
+    if (running == null || !isRunning) return false;
+    final showcase = running.showcase;
     final index = showcase.currentIndex;
-    if (index == null || TourStep.values[index] != step) return false;
+    if (index == null ||
+        index >= running.steps.length ||
+        running.steps[index] != step) {
+      return false;
+    }
     // What the action put on screen, such as the row of an item just added,
     // has to be there before the tour looks for the next step's target.
     unawaited(
@@ -87,15 +180,16 @@ class AppTour {
   }
 }
 
-/// Holds the tour over [child], in an overlay of its own so that a sheet or
-/// menu opened during a step lands above the dimmed screen, not under it.
+/// Holds the tours whose targets are in [child], in an overlay of its own so
+/// that a sheet or menu opened during a step lands above the dimmed screen,
+/// not under it.
 class AppTourScope extends StatefulWidget {
   final Widget child;
 
-  /// Called once the tour has ended, finished or skipped.
-  final VoidCallback onEnded;
+  /// Called once a tour here has ended, finished or skipped.
+  final ValueChanged<Tour>? onEnded;
 
-  const AppTourScope({super.key, required this.child, required this.onEnded});
+  const AppTourScope({super.key, required this.child, this.onEnded});
 
   @override
   State<AppTourScope> createState() => _AppTourScopeState();
@@ -114,6 +208,12 @@ class _AppTourScopeState extends State<AppTourScope> {
     if (box == null || !box.attached) return;
     final origin = box.localToGlobal(Offset.zero);
     if (origin != _origin) setState(() => _origin = origin);
+  }
+
+  void _ended() {
+    final tour = AppTour.instance._running?.tour;
+    AppTour.instance._ended();
+    if (tour != null) widget.onEnded?.call(tour);
   }
 
   @override
@@ -161,9 +261,9 @@ class _AppTourScopeState extends State<AppTourScope> {
       backButtonInteraction: BackButtonInteraction.dismiss,
       // An empty list has no row to show the row steps on.
       autoSkipUnmountedSteps: true,
-      onFinish: widget.onEnded,
-      onDismiss: (_) => widget.onEnded(),
-      builder: _Attach(child: widget.child),
+      onFinish: _ended,
+      onDismiss: (_) => _ended(),
+      builder: widget.child,
     );
     return LayoutBuilder(
       builder: (context, constraints) => Stack(
@@ -190,53 +290,18 @@ class _AppTourScopeState extends State<AppTourScope> {
   }
 }
 
-class _Attach extends StatefulWidget {
-  final Widget child;
-
-  const _Attach({required this.child});
-
-  @override
-  State<_Attach> createState() => _AttachState();
-}
-
-class _AttachState extends State<_Attach> {
-  ShowCaseWidgetState? _showcase;
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    _showcase = ShowCaseWidget.of(context);
-    AppTour.instance._showcase = _showcase;
-    WidgetsBinding.instance.addPostFrameCallback(
-      (_) => AppTour.instance._tryStart(),
-    );
-  }
-
-  @override
-  void dispose() {
-    if (AppTour.instance._showcase == _showcase) {
-      AppTour.instance._showcase = null;
-    }
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) => widget.child;
-}
-
 /// A step's footer: how far along the tour is, then Back, Skip and Next, with
 /// Next the one that stands out. The last step trades Skip and Next for Done.
 class _TourActions extends StatelessWidget {
-  final bool last;
-
-  const _TourActions({this.last = false});
+  const _TourActions();
 
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
-    final showcase = AppTour.instance._showcase;
-    final index = showcase?.currentIndex ?? 0;
-    final total = showcase?.totalSteps ?? TourStep.values.length;
+    final running = AppTour.instance._running;
+    final index = running?.showcase.currentIndex ?? 0;
+    final total = running?.steps.length ?? 1;
+    final last = index == total - 1;
     final quiet = ActionButtonConfig(textColor: cs.onSurfaceVariant);
     return Column(
       mainAxisSize: MainAxisSize.min,
@@ -273,7 +338,11 @@ class _TourActions extends StatelessWidget {
               : quiet,
           stop: last ? const ActionButtonConfig(buttonVisible: false) : quiet,
           next: ActionButtonConfig(
-            text: last ? m.onboarding.done : null,
+            text: !last
+                ? null
+                : running?.tour == Tour.list
+                ? m.onboarding.done
+                : m.tour.gotIt,
             textColor: cs.onPrimary,
             textButtonBgColor: cs.primary,
           ),
@@ -305,6 +374,19 @@ class TourActiveScope extends InheritedWidget {
       active != oldWidget.active;
 }
 
+/// Marks the row the tours spotlight, so controls inside it can mark
+/// themselves as steps too.
+class TourRow extends InheritedWidget {
+  const TourRow({super.key, required super.child});
+
+  /// Whether [context] is inside the spotlit row.
+  static bool of(BuildContext context) =>
+      context.getInheritedWidgetOfExactType<TourRow>() != null;
+
+  @override
+  bool updateShouldNotify(TourRow oldWidget) => false;
+}
+
 /// Marks [child] as [step]'s spotlight. Outside an [AppTourScope] it's just
 /// [child].
 ///
@@ -316,20 +398,25 @@ class TourTarget extends StatelessWidget {
   final Widget child;
   final bool completesOnTap;
 
+  /// When false, [child] alone, as outside a tour.
+  final bool enabled;
+
   const TourTarget({
     super.key,
     required this.step,
     required this.child,
     this.completesOnTap = false,
+    this.enabled = true,
   });
 
   @override
   Widget build(BuildContext context) {
-    if (!TourActiveScope.of(context) ||
+    if (!enabled ||
+        !TourActiveScope.of(context) ||
         context.findAncestorStateOfType<ShowCaseWidgetState>() == null) {
       return child;
     }
-    if (step == TourStep.switcher) {
+    if (AppTour.instance._hasPending) {
       WidgetsBinding.instance.addPostFrameCallback(
         (_) => AppTour.instance._tryStart(),
       );
@@ -346,6 +433,16 @@ class TourTarget extends StatelessWidget {
       TourStep.rowActions =>
         pointer ? (t.hoverTitle, t.hoverBody) : (t.swipeTitle, t.swipeBody),
       TourStep.listMenu => (t.listMenuTitle, t.listMenuBody),
+      TourStep.stockStepper => (t.stockStepperTitle, t.stockStepperBody),
+      TourStep.stockAmount => (t.stockAmountTitle, t.stockAmountBody),
+      TourStep.tripCheck => (
+        t.tripCheckTitle,
+        pointer ? t.tripCheckBodyPointer : t.tripCheckBodyTouch,
+      ),
+      TourStep.tripDrop => (
+        t.tripDropTitle,
+        pointer ? t.tripDropBodyPointer : t.tripDropBodyTouch,
+      ),
     };
     return Showcase(
       key: AppTour.instance._keys[step]!,
@@ -354,9 +451,6 @@ class TourTarget extends StatelessWidget {
       disableDefaultTargetGestures: true,
       targetPadding: const EdgeInsets.all(4),
       targetBorderRadius: BorderRadius.circular(12),
-      actions: step == TourStep.listMenu
-          ? const _TourActions(last: true)
-          : null,
       child: completesOnTap
           ? Listener(
               onPointerUp: (_) => AppTour.instance.reached(step),

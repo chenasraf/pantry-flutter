@@ -136,7 +136,7 @@ class SwipeRevealRowState extends State<SwipeRevealRow>
     final actions = _shownActions;
     final travelled = _offset.value.abs();
     if (_armed) {
-      AppTour.instance.reached(TourStep.rowActions);
+      _reportSwipe();
       final first = actions.first;
       if (!first.carriesRow) {
         close();
@@ -165,8 +165,15 @@ class SwipeRevealRowState extends State<SwipeRevealRow>
     _settle(open ? _sideWidth(actions) * _offset.value.sign : 0);
     if (open) {
       widget.onOpened?.call();
-      AppTour.instance.reached(TourStep.rowActions);
+      _reportSwipe();
     }
+  }
+
+  void _reportSwipe() {
+    AppTour.instance.reached(TourStep.rowActions);
+    AppTour.instance.reached(
+      _offset.value < 0 ? TourStep.tripDrop : TourStep.tripCheck,
+    );
   }
 
   @override

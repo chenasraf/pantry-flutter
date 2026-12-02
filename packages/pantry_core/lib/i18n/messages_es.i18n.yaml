@@ -233,6 +233,8 @@ about:
   developer: Desarrollador
   documentation: "Documentación"
   tour: "Ver el recorrido"
+  tourConfirmBody: "Esto te lleva de vuelta a tus listas y empieza allí el recorrido. Los consejos de inventarios y compras vuelven a aparecer la próxima vez que los abras."
+  tourConfirmStart: "Empezar el recorrido"
   whatsNew: "Novedades"
   repository: "Código fuente"
   nextcloudApp: App de Nextcloud
@@ -2029,3 +2031,14 @@ tour:
   hoverBody: "Pasa el puntero sobre el artículo y sus acciones rápidas aparecen en su esquina."
   listMenuTitle: "El menú de tu lista"
   listMenuBody: "Toca ⋮ para el orden y la vista, seleccionar artículos, los ajustes de la lista y sus categorías, tiendas y etiquetas."
+  stockStepperTitle: "Cuenta lo que tienes"
+  stockStepperBody: "Toca − o + para contar de uno en uno. Mantén − cuando se acabe, o mantén + para reponer hasta el máximo."
+  stockAmountTitle: "Escribe una cantidad"
+  stockAmountBody: "Mantén pulsada la cantidad para escribirla a mano."
+  tripCheckTitle: "¿Ya en el carrito?"
+  tripCheckBodyTouch: "Desliza el artículo a la derecha para marcarlo."
+  tripCheckBodyPointer: "Arrastra el artículo a la derecha para marcarlo."
+  tripDropTitle: "¿Esta vez no?"
+  tripDropBodyTouch: "Desliza el artículo a la izquierda para quitarlo de esta compra. Sigue en tu lista."
+  tripDropBodyPointer: "Arrastra el artículo a la izquierda para quitarlo de esta compra. Sigue en tu lista."
+  gotIt: "Entendido"

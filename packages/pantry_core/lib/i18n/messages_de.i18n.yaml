@@ -233,6 +233,8 @@ about:
   developer: Entwickler
   documentation: Dokumentation
   tour: "Tour starten"
+  tourConfirmBody: "Das bringt dich zurück zu deinen Listen und startet dort die Tour. Die Tipps für Vorräte und Einkäufe erscheinen beim nächsten Öffnen wieder."
+  tourConfirmStart: "Tour starten"
   whatsNew: "Was ist neu"
   repository: Quellcode
   nextcloudApp: Nextcloud-App
@@ -2029,3 +2031,14 @@ tour:
   hoverBody: "Zeige mit der Maus auf den Eintrag, und seine schnellen Aktionen erscheinen an seiner Ecke."
   listMenuTitle: "Das Menü deiner Liste"
   listMenuBody: "Tippe auf ⋮ für Sortierung und Ansicht, Auswahl, die Einstellungen der Liste sowie ihre Kategorien, Geschäfte und Labels."
+  stockStepperTitle: "Zähle, was du hast"
+  stockStepperBody: "Tippe auf − oder +, um einzeln zu zählen. Halte − gedrückt, wenn alles weg ist, oder halte + gedrückt, um bis zum Maximum aufzufüllen."
+  stockAmountTitle: "Menge eintippen"
+  stockAmountBody: "Halte die Menge gedrückt, um sie von Hand einzutippen."
+  tripCheckTitle: "Im Wagen?"
+  tripCheckBodyTouch: "Wische den Eintrag nach rechts, um ihn abzuhaken."
+  tripCheckBodyPointer: "Ziehe den Eintrag nach rechts, um ihn abzuhaken."
+  tripDropTitle: "Diesmal nicht?"
+  tripDropBodyTouch: "Wische den Eintrag nach links, um ihn aus diesem Einkauf zu nehmen. Er bleibt auf deiner Liste."
+  tripDropBodyPointer: "Ziehe den Eintrag nach links, um ihn aus diesem Einkauf zu nehmen. Er bleibt auf deiner Liste."
+  gotIt: "Verstanden"
