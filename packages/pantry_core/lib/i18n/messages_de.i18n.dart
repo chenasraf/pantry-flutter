@@ -2057,6 +2057,11 @@ class ItemLongPressActionNamesSettingsMessagesDe
     : super(_parent);
 
   /// ```dart
+  /// "Aktionen anzeigen/Neu anordnen"
+  /// ```
+  String get menu => """Aktionen anzeigen/Neu anordnen""";
+
+  /// ```dart
   /// "Mehrfachauswahl/Neu anordnen"
   /// ```
   String get multiselect => """Mehrfachauswahl/Neu anordnen""";
@@ -10323,6 +10328,8 @@ Passwort: pantry-rocks""",
       """Standardaktion beim langen Drücken""",
   """settings.defaultItemLongPressActionBody""":
       """Was passiert, wenn du eine Eintragszeile lange gedrückt hältst.""",
+  """settings.itemLongPressActionNames.menu""":
+      """Aktionen anzeigen/Neu anordnen""",
   """settings.itemLongPressActionNames.multiselect""":
       """Mehrfachauswahl/Neu anordnen""",
   """settings.itemLongPressActionNames.done""": """Als erledigt markieren""",

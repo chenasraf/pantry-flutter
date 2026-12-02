@@ -7,10 +7,10 @@ import 'package:pantry_core/utils/checklist_icons.dart';
 import 'package:pantry_core/utils/color.dart';
 import 'package:pantry_core/utils/date_format.dart';
 import 'package:pantry_core/utils/list_kind_strings.dart';
-import 'package:pantry/utils/form_factor.dart';
 import 'package:pantry/theme/app_theme.dart';
 import 'package:pantry/utils/app_toast.dart';
 import 'package:pantry/views/checklists/checklists_controller.dart';
+import 'package:pantry/widgets/context_menu.dart';
 
 import 'apply_template_view.dart';
 import 'switcher_widgets.dart';
@@ -545,78 +545,9 @@ class _ListTile extends StatelessWidget {
             SizedBox(
               width: 36,
               height: 36,
-              child: PopupMenuButton<String>(
-                tooltip: '',
-                padding: EdgeInsets.zero,
-                icon: Icon(
-                  Icons.more_vert,
-                  size: 20,
-                  color: cs.onSurfaceVariant,
-                ),
-                onSelected: (v) {
-                  if (v == 'edit') onEdit?.call();
-                  if (v == 'duplicate') onDuplicate?.call();
-                  if (v == 'apply') onApply?.call();
-                  if (v == 'archive') onArchive?.call();
-                  if (v == 'remove') onRemove?.call();
-                },
-                itemBuilder: (_) => [
-                  if (onEdit != null)
-                    PopupMenuItem<String>(
-                      value: 'edit',
-                      child: Row(
-                        children: [
-                          const Icon(Icons.edit_outlined, size: 18),
-                          const SizedBox(width: 10),
-                          Text(_editLabel),
-                        ],
-                      ),
-                    ),
-                  if (onDuplicate != null)
-                    PopupMenuItem<String>(
-                      value: 'duplicate',
-                      child: Row(
-                        children: [
-                          const Icon(Icons.copy_outlined, size: 18),
-                          const SizedBox(width: 10),
-                          Text(m.checklists.duplicateList),
-                        ],
-                      ),
-                    ),
-                  if (onApply != null)
-                    PopupMenuItem<String>(
-                      value: 'apply',
-                      child: Row(
-                        children: [
-                          const Icon(Icons.playlist_add, size: 18),
-                          const SizedBox(width: 10),
-                          Text(_applyLabel),
-                        ],
-                      ),
-                    ),
-                  if (onArchive != null)
-                    PopupMenuItem<String>(
-                      value: 'archive',
-                      child: Row(
-                        children: [
-                          const Icon(Icons.archive_outlined, size: 18),
-                          const SizedBox(width: 10),
-                          Text(m.checklists.archiveList),
-                        ],
-                      ),
-                    ),
-                  if (onRemove != null)
-                    PopupMenuItem<String>(
-                      value: 'remove',
-                      child: Row(
-                        children: [
-                          const Icon(Icons.delete_outline, size: 18),
-                          const SizedBox(width: 10),
-                          Text(_removeLabel),
-                        ],
-                      ),
-                    ),
-                ],
+              child: ContextMenuButton(
+                actions: _menuActions,
+                color: cs.onSurfaceVariant,
               ),
             ),
           if (dragIndex != null)
@@ -641,24 +572,43 @@ class _ListTile extends StatelessWidget {
       child: tile,
     );
 
-    if (!usesPointer(context) || !_hasActions) {
-      return interactive;
-    }
-
-    return ContextMenuRegion(
-      onEdit: onEdit,
-      onDuplicate: onDuplicate,
-      onRemove: onRemove,
-      onArchive: onArchive,
-      onApply: onApply,
-      editLabel: _editLabel,
-      duplicateLabel: m.checklists.duplicateList,
-      removeLabel: _removeLabel,
-      archiveLabel: m.checklists.archiveList,
-      applyLabel: _applyLabel,
-      child: interactive,
-    );
+    if (!_hasActions) return interactive;
+    return ContextMenuArea(actions: _menuActions, child: interactive);
   }
+
+  List<ContextMenuAction> _menuActions() => [
+    if (onEdit case final edit?)
+      ContextMenuAction(
+        icon: Icons.edit_outlined,
+        label: _editLabel,
+        onSelected: edit,
+      ),
+    if (onDuplicate case final duplicate?)
+      ContextMenuAction(
+        icon: Icons.copy_outlined,
+        label: m.checklists.duplicateList,
+        onSelected: duplicate,
+      ),
+    if (onApply case final apply?)
+      ContextMenuAction(
+        icon: Icons.playlist_add,
+        label: _applyLabel,
+        onSelected: apply,
+      ),
+    if (onArchive case final archive?)
+      ContextMenuAction(
+        icon: Icons.archive_outlined,
+        label: m.checklists.archiveList,
+        onSelected: archive,
+      ),
+    if (onRemove case final remove?)
+      ContextMenuAction(
+        icon: Icons.delete_outline,
+        label: _removeLabel,
+        destructive: true,
+        onSelected: remove,
+      ),
+  ];
 }
 
 class _SortMenuButton extends StatelessWidget {

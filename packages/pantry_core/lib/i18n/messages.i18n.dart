@@ -2041,6 +2041,11 @@ class ItemLongPressActionNamesSettingsMessages {
   const ItemLongPressActionNamesSettingsMessages(this._parent);
 
   /// ```dart
+  /// "Show actions/Reorder"
+  /// ```
+  String get menu => """Show actions/Reorder""";
+
+  /// ```dart
   /// "Multi-select/Reorder"
   /// ```
   String get multiselect => """Multi-select/Reorder""";
@@ -10197,6 +10202,7 @@ Password: pantry-rocks""",
       """Default item long-press action""",
   """settings.defaultItemLongPressActionBody""":
       """What happens when you long-press an item row.""",
+  """settings.itemLongPressActionNames.menu""": """Show actions/Reorder""",
   """settings.itemLongPressActionNames.multiselect""":
       """Multi-select/Reorder""",
   """settings.itemLongPressActionNames.done""": """Mark as done""",

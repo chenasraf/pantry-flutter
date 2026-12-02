@@ -399,11 +399,14 @@ class _BodyState extends State<_Body> {
           // the active partition is the full set: reordering writes sort_order
           // across the partition, so a category/search filter (or the
           // cross-list meta view) would persist a partial, wrong order. Gate it
-          // to the unfiltered case. It also requires the long-press action to
-          // be the built-in multi-select/reorder behavior; any other choice
-          // frees long-press for it.
+          // to the unfiltered case. It also requires a long-press action that
+          // shares long-press with the drag (the menu or multi-select); any
+          // other choice frees long-press for it.
           final baseReorderable =
-              prefs.defaultItemLongPressAction == 'multiselect' &&
+              const {
+                'menu',
+                'multiselect',
+              }.contains(prefs.defaultItemLongPressAction) &&
               !isMeta &&
               !controller.isSoftView &&
               !controller.selectionMode &&

@@ -270,6 +270,7 @@ settings:
   defaultItemLongPressAction: Default item long-press action
   defaultItemLongPressActionBody: "What happens when you long-press an item row."
   itemLongPressActionNames:
+    menu: Show actions/Reorder
     multiselect: Multi-select/Reorder
     done: Mark as done
     view: View

@@ -9,6 +9,9 @@ import 'package:pantry_core/services/server_version_service.dart';
 import 'package:pantry/theme/app_theme.dart';
 import 'package:pantry/utils/item_modal_route.dart';
 import 'package:pantry/utils/app_toast.dart';
+import 'package:pantry/widgets/context_menu.dart';
+import 'package:pantry_core/services/prefs_service.dart';
+import 'package:provider/provider.dart';
 import 'checklist_item_tile.dart';
 import 'checklists_controller.dart';
 import 'checklists_sliver_headers.dart';
@@ -103,32 +106,47 @@ class _ChecklistItemListState extends State<ChecklistItemList> {
 
   // A long-press on a reorderable row lifts the item (a drag session starts at
   // the long-press timeout). If it's released without moving far enough to
-  // change its slot, the drop lands at the start index — we read that as
-  // "select this item" and enter multi-select instead of reordering. The id is
-  // captured at drag start so a mid-drag rebuild can't shift the index lookup.
+  // change its slot, the drop lands at the start index — we read that as a
+  // long-press: the row's menu, or a selection where the long-press setting
+  // asks for one. The item is captured at drag start so a mid-drag rebuild
+  // can't shift the index lookup.
   int? _dragStartIndex;
-  int? _dragStartItemId;
+  ListItem? _dragStartItem;
+
+  /// Where the last finger or pointer came down, to open a put-back row's menu
+  /// under it.
+  Offset _lastPointerDown = Offset.zero;
 
   void _onReorderStart(List<ListItem> scope, int index) {
     _dragStartIndex = index;
-    _dragStartItemId = (index >= 0 && index < scope.length)
-        ? scope[index].id
-        : null;
+    _dragStartItem = (index >= 0 && index < scope.length) ? scope[index] : null;
   }
 
   void _onReorderEnd(int endIndex) {
     final start = _dragStartIndex;
-    final id = _dragStartItemId;
+    final item = _dragStartItem;
     _dragStartIndex = null;
-    _dragStartItemId = null;
-    // Moved to a new slot → a real reorder (handled by onReorder), not a select.
-    if (start == null || id == null || endIndex != start) return;
-    if (!widget.controller.canSelectItems) return;
-    // The drop is still settling inside the list's setState; defer the
-    // selection (which rebuilds this subtree, tearing down the reorderable) to
-    // after the frame so we don't mutate the tree mid-build.
+    _dragStartItem = null;
+    // Moved to a new slot → a real reorder (handled by onReorder).
+    if (start == null || item == null || endIndex != start) return;
+    final opensMenu =
+        context.read<PrefsService>().defaultItemLongPressAction == 'menu';
+    if (!opensMenu && !widget.controller.canSelectItems) return;
+    // The drop is still settling inside the list's setState; defer what it
+    // opens (a selection rebuilds this subtree, tearing down the reorderable)
+    // to after the frame so we don't mutate the tree mid-build.
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) widget.controller.enterSelection(id);
+      if (!mounted) return;
+      if (opensMenu) {
+        final tile = _buildTile(context, item) as ChecklistItemTile;
+        showContextMenu(
+          context,
+          position: _lastPointerDown,
+          actions: tile.menuActions(context),
+        );
+      } else {
+        widget.controller.enterSelection(item.id);
+      }
     });
   }
 
@@ -191,7 +209,7 @@ class _ChecklistItemListState extends State<ChecklistItemList> {
             return ReorderableDelayedDragStartListener(
               key: ValueKey(item.id),
               index: i,
-              child: _buildTile(context, item),
+              child: _buildTile(context, item, reorderable: true),
             );
           },
         ),
@@ -250,12 +268,15 @@ class _ChecklistItemListState extends State<ChecklistItemList> {
       ),
     );
 
-    return RefreshIndicator(
-      onRefresh: widget.controller.refresh,
-      child: CustomScrollView(
-        controller: _scrollController,
-        physics: const AlwaysScrollableScrollPhysics(),
-        slivers: slivers,
+    return Listener(
+      onPointerDown: (e) => _lastPointerDown = e.position,
+      child: RefreshIndicator(
+        onRefresh: widget.controller.refresh,
+        child: CustomScrollView(
+          controller: _scrollController,
+          physics: const AlwaysScrollableScrollPhysics(),
+          slivers: slivers,
+        ),
       ),
     );
   }
@@ -520,7 +541,7 @@ class _ChecklistItemListState extends State<ChecklistItemList> {
                 return ReorderableDelayedDragStartListener(
                   key: ValueKey('cat-${group.categoryId}-${item.id}'),
                   index: i,
-                  child: _buildTile(context, item),
+                  child: _buildTile(context, item, reorderable: true),
                 );
               },
             )
@@ -577,6 +598,7 @@ class _ChecklistItemListState extends State<ChecklistItemList> {
                       'store-tile-${group.storeId}-${item.id}',
                     ),
                     priceStoreContext: group.storeId,
+                    reorderable: true,
                   ),
                 );
               },
@@ -609,6 +631,7 @@ class _ChecklistItemListState extends State<ChecklistItemList> {
     ListItem item, {
     Key? keyOverride,
     int? priceStoreContext,
+    bool reorderable = false,
   }) {
     final controller = widget.controller;
     // A view-only shared list disables every item write; the granular house
@@ -740,15 +763,10 @@ class _ChecklistItemListState extends State<ChecklistItemList> {
       selectionMode: controller.selectionMode,
       selected: controller.isSelected(item.id),
       onSelectToggle: (i) => controller.toggleSelected(i.id),
-      // Long-press enters selection only where it won't fight the reorder
-      // drag (custom sort uses ReorderableDelayedDragStartListener). The
-      // overflow "Select items" action covers the reorderable case.
-      onLongPressSelect:
-          controller.canSelectItems &&
-              !widget.canReorder &&
-              !widget.canReorderGroups
+      onSelect: controller.canSelectItems
           ? (i) => controller.enterSelection(i.id)
           : null,
+      reorderable: reorderable,
     );
   }
 

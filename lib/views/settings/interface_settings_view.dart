@@ -29,6 +29,7 @@ class InterfaceSettingsView extends StatelessWidget {
   static const _listMenuStyleOptions = ['grid', 'list'];
   static const _itemTapActionOptions = ['done', 'view', 'edit', 'none'];
   static const _itemLongPressActionOptions = [
+    'menu',
     'multiselect',
     'done',
     'view',
@@ -66,6 +67,7 @@ class InterfaceSettingsView extends StatelessWidget {
   }
 
   static String _itemLongPressActionLabel(String value) => switch (value) {
+    'menu' => m.settings.itemLongPressActionNames.menu,
     'multiselect' => m.settings.itemLongPressActionNames.multiselect,
     'done' => m.settings.itemLongPressActionNames.done,
     'edit' => m.settings.itemLongPressActionNames.edit,

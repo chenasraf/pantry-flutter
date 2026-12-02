@@ -14,7 +14,7 @@ import 'package:pantry/views/notes/note_detail_view.dart';
 import 'package:pantry/views/notes/note_file_sync_actions.dart';
 import 'package:pantry/views/notes/note_form_view.dart';
 import 'package:pantry/views/notes/notes_controller.dart';
-import 'package:pantry/widgets/context_menu_region.dart';
+import 'package:pantry/widgets/context_menu.dart';
 import 'package:pantry/widgets/note_sync.dart';
 import 'package:pantry/widgets/search_highlight.dart';
 
@@ -38,8 +38,6 @@ class NoteTile extends StatelessWidget {
     final theme = Theme.of(context);
     final (ground: bgColor, ink: textColor) = noteColours(note, theme);
 
-    final hasMenu = _menuItems().isNotEmpty;
-
     if (controller.selectMode) {
       final isSelected = controller.selected.contains(note.id);
       return GestureDetector(
@@ -61,22 +59,18 @@ class NoteTile extends StatelessWidget {
       );
     }
 
-    Widget tappableCard = GestureDetector(
+    final tappableCard = GestureDetector(
       onTap: () => _viewNote(context, bgColor, textColor),
-      child: _buildCard(context, bgColor, textColor, showMenu: hasMenu),
+      child: _buildCard(context, bgColor, textColor, showMenu: true),
     );
-    if (hasMenu) {
-      tappableCard = ContextMenuRegion<String>(
-        itemBuilder: _menuItems,
-        onSelected: (value) => _onMenuSelected(context, value),
-        child: tappableCard,
-      );
-    }
 
     // Reordering notes is governed by canUpdateNotes; without it the card is
     // not draggable.
     if (!controller.permissions.canUpdateNotes || !controller.canReorder) {
-      return tappableCard;
+      return ContextMenuArea(
+        actions: () => _menuActions(context),
+        child: tappableCard,
+      );
     }
 
     return DragTarget<int>(
@@ -85,11 +79,12 @@ class NoteTile extends StatelessWidget {
       onAcceptWithDetails: (_) {},
       onMove: (_) => controller.hoverReorder(note.id),
       builder: (context, _, _) {
-        return LongPressDraggable<int>(
+        return DraggableWithMenu<int>(
           data: note.id,
+          actions: () => _menuActions(context),
           onDragStarted: () => controller.startDrag(note.id),
-          onDragEnd: (_) => controller.endDrag(),
-          onDraggableCanceled: (_, _) => controller.cancelDrag(),
+          onDragEnd: controller.endDrag,
+          onDragCanceled: controller.cancelDrag,
           feedback: Material(
             elevation: 4,
             borderRadius: BorderRadius.circular(SurfaceRadius.tile),
@@ -147,12 +142,9 @@ class NoteTile extends StatelessWidget {
                   ),
                 ),
                 if (showMenu)
-                  PopupMenuButton<String>(
-                    icon: Icon(Icons.more_vert, size: 20, color: textColor),
-                    padding: EdgeInsets.zero,
-                    constraints: const BoxConstraints(),
-                    itemBuilder: (_) => _menuItems(),
-                    onSelected: (value) => _onMenuSelected(context, value),
+                  ContextMenuButton(
+                    actions: () => _menuActions(context),
+                    color: textColor,
                   ),
               ],
             ),
@@ -252,74 +244,57 @@ class NoteTile extends StatelessWidget {
     );
   }
 
-  List<PopupMenuEntry<String>> _menuItems() => [
-    if (note.canEditWith(controller.permissions.canUpdateNotes))
-      PopupMenuItem(
-        value: 'edit',
-        child: Row(
-          children: [
-            const Icon(Icons.edit, size: 18),
-            const SizedBox(width: 8),
-            Text(m.notesWall.editNote),
-          ],
-        ),
+  List<ContextMenuAction> _menuActions(BuildContext context) {
+    final canEdit = note.canEditWith(controller.permissions.canUpdateNotes);
+    return [
+      ContextMenuAction(
+        icon: Icons.check_circle_outline,
+        label: m.common.select,
+        onSelected: () => controller.selectAll([note.id]),
       ),
-    if (ServerFeature.notePinning &&
-        note.canEditWith(controller.permissions.canUpdateNotes))
-      PopupMenuItem(
-        value: 'pin',
-        child: Row(
-          children: [
-            Icon(
-              note.isPinned ? Icons.push_pin_outlined : Icons.push_pin,
-              size: 18,
-            ),
-            const SizedBox(width: 8),
-            Text(note.isPinned ? m.notesWall.unpinNote : m.notesWall.pinNote),
-          ],
+      if (canEdit)
+        ContextMenuAction(
+          icon: Icons.edit_outlined,
+          label: m.notesWall.editNote,
+          onSelected: () => _editNote(context),
         ),
-      ),
-    if (canChangeNoteFileSync(controller, note))
-      PopupMenuItem(
-        value: note.syncFileId == null ? 'start_sync' : 'stop_sync',
-        child: Row(
-          children: [
-            Icon(
-              note.syncFileId == null ? Icons.sync : Icons.sync_disabled,
-              size: 18,
-            ),
-            const SizedBox(width: 8),
-            Text(
-              note.syncFileId == null
-                  ? m.notesWall.startFileSync
-                  : m.notesWall.stopFileSync,
-            ),
-          ],
+      if (ServerFeature.notePinning && canEdit)
+        ContextMenuAction(
+          icon: note.isPinned ? Icons.push_pin_outlined : Icons.push_pin,
+          label: note.isPinned ? m.notesWall.unpinNote : m.notesWall.pinNote,
+          onSelected: () => controller.togglePin(note),
         ),
-      ),
-    if (_canImportToList)
-      PopupMenuItem(
-        value: 'import_to_list',
-        child: Row(
-          children: [
-            const Icon(Icons.playlist_add, size: 18),
-            const SizedBox(width: 8),
-            Text(m.notesWall.importToList),
-          ],
+      if (canChangeNoteFileSync(controller, note))
+        note.syncFileId == null
+            ? ContextMenuAction(
+                icon: Icons.sync,
+                label: m.notesWall.startFileSync,
+                onSelected: () => startNoteFileSync(context, controller, note),
+              )
+            : ContextMenuAction(
+                icon: Icons.sync_disabled,
+                label: m.notesWall.stopFileSync,
+                onSelected: () => stopNoteFileSync(context, controller, note),
+              ),
+      if (_canImportToList)
+        ContextMenuAction(
+          icon: Icons.playlist_add,
+          label: m.notesWall.importToList,
+          onSelected: () => showImportToListDialog(
+            context,
+            houseId: note.houseId,
+            markdown: note.content!,
+          ),
         ),
-      ),
-    if (controller.permissions.canDeleteNotes)
-      PopupMenuItem(
-        value: 'delete',
-        child: Row(
-          children: [
-            const Icon(Icons.delete, size: 18),
-            const SizedBox(width: 8),
-            Text(_softDeleteLabel),
-          ],
+      if (controller.permissions.canDeleteNotes)
+        ContextMenuAction(
+          icon: Icons.delete_outline,
+          label: _softDeleteLabel,
+          destructive: true,
+          onSelected: () => _confirmDelete(context),
         ),
-      ),
-  ];
+    ];
+  }
 
   /// Importing a note into a list needs viewable lists to file into, the cap to
   /// add items, and something to import.
@@ -330,30 +305,6 @@ class NoteTile extends StatelessWidget {
 
   String get _softDeleteLabel =>
       ServerFeature.noteTrash ? m.common.remove : m.common.delete;
-
-  void _onMenuSelected(BuildContext context, String value) {
-    switch (value) {
-      case 'edit':
-        _editNote(context);
-      case 'pin':
-        controller.togglePin(note);
-      case 'start_sync':
-        startNoteFileSync(context, controller, note);
-      case 'stop_sync':
-        stopNoteFileSync(context, controller, note);
-      case 'import_to_list':
-        final content = note.content;
-        if (content != null && content.trim().isNotEmpty) {
-          showImportToListDialog(
-            context,
-            houseId: note.houseId,
-            markdown: content,
-          );
-        }
-      case 'delete':
-        _confirmDelete(context);
-    }
-  }
 
   void _editNote(BuildContext context) {
     Navigator.of(context).push<bool>(

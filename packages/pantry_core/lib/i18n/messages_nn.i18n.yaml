@@ -341,6 +341,7 @@ settings:
     "Kva som skjer når du trykkar og hald nede på ei
     rad"
   itemLongPressActionNames:
+    menu: Vis handlingar/Endre rekkefylgje
     multiselect: Fleirval/Endre rekkefylgje
     done: Marker som ferdig
     view: Vis

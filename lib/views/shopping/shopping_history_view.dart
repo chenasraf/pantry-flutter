@@ -23,7 +23,7 @@ import 'package:pantry_core/utils/search_match.dart';
 import 'package:pantry/views/shopping/delete_trip_dialog.dart';
 import 'package:pantry/views/shopping/shopping_review_view.dart';
 import 'package:pantry/views/shopping/undo_trip_dialog.dart';
-import 'package:pantry/widgets/context_menu_region.dart';
+import 'package:pantry/widgets/context_menu.dart';
 import 'package:pantry/widgets/member_avatar.dart';
 import 'package:pantry/widgets/search_field.dart';
 import 'package:pantry/widgets/search_highlight.dart';
@@ -535,93 +535,27 @@ class _HistoryCard extends StatelessWidget {
   bool get _hasActions =>
       onSelect != null || onDelete != null || onUndo != null;
 
-  List<PopupMenuEntry<String>> _menuItems(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
-    return [
-      if (onSelect != null)
-        PopupMenuItem(
-          value: 'select',
-          child: Row(
-            children: [
-              const Icon(Icons.check_circle_outline, size: 20),
-              const SizedBox(width: 12),
-              Text(m.common.select),
-            ],
-          ),
-        ),
-      if (onUndo != null)
-        PopupMenuItem(
-          value: 'undo',
-          child: Row(
-            children: [
-              const Icon(Icons.undo, size: 20),
-              const SizedBox(width: 12),
-              Text(m.shopping.undoTrip),
-            ],
-          ),
-        ),
-      if (onDelete != null)
-        PopupMenuItem(
-          value: 'delete',
-          child: Row(
-            children: [
-              Icon(Icons.delete_outline, size: 20, color: cs.error),
-              const SizedBox(width: 12),
-              Text(m.shopping.deleteTrip, style: TextStyle(color: cs.error)),
-            ],
-          ),
-        ),
-    ];
-  }
-
-  void _onMenuSelected(String value) {
-    switch (value) {
-      case 'select':
-        onSelect?.call();
-      case 'undo':
-        onUndo?.call();
-      case 'delete':
-        onDelete?.call();
-    }
-  }
-
-  /// Swiping is the quick path on a phone, but a hidden gesture alone is easy
-  /// to miss, so a long press offers the same action.
-  Future<void> _showActionSheet(BuildContext context) async {
-    final cs = Theme.of(context).colorScheme;
-    final selected = await showModalBottomSheet<String>(
-      context: context,
-      builder: (ctx) => SafeArea(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            if (onSelect != null)
-              ListTile(
-                leading: const Icon(Icons.check_circle_outline),
-                title: Text(m.common.select),
-                onTap: () => Navigator.pop(ctx, 'select'),
-              ),
-            if (onUndo != null)
-              ListTile(
-                leading: const Icon(Icons.undo),
-                title: Text(m.shopping.undoTrip),
-                onTap: () => Navigator.pop(ctx, 'undo'),
-              ),
-            if (onDelete != null)
-              ListTile(
-                leading: Icon(Icons.delete_outline, color: cs.error),
-                title: Text(
-                  m.shopping.deleteTrip,
-                  style: TextStyle(color: cs.error),
-                ),
-                onTap: () => Navigator.pop(ctx, 'delete'),
-              ),
-          ],
-        ),
+  List<ContextMenuAction> _menuActions() => [
+    if (onSelect case final select?)
+      ContextMenuAction(
+        icon: Icons.check_circle_outline,
+        label: m.common.select,
+        onSelected: select,
       ),
-    );
-    if (selected != null) _onMenuSelected(selected);
-  }
+    if (onUndo case final undo?)
+      ContextMenuAction(
+        icon: Icons.undo,
+        label: m.shopping.undoTrip,
+        onSelected: undo,
+      ),
+    if (onDelete case final delete?)
+      ContextMenuAction(
+        icon: Icons.delete_outline,
+        label: m.shopping.deleteTrip,
+        destructive: true,
+        onSelected: delete,
+      ),
+  ];
 
   /// Human trip duration (createdAt → closedAt), or null when still open.
   String? get _duration {
@@ -646,7 +580,7 @@ class _HistoryCard extends StatelessWidget {
         ? formatDate(when)
         : '${formatDate(when)} · $duration';
     final selecting = selected != null;
-    final pointerMenu = _hasActions && usesPointer(context) && !selecting;
+    final hasMenu = _hasActions && !selecting;
     final showTotal = !row.isCancelled && !row.isUndone;
 
     final card = Card(
@@ -654,11 +588,7 @@ class _HistoryCard extends StatelessWidget {
       color: selected == true ? theme.colorScheme.primaryContainer : null,
       child: InkWell(
         onTap: onTap,
-        onLongPress: selecting
-            ? onTap
-            : _hasActions && !pointerMenu
-            ? () => _showActionSheet(context)
-            : null,
+        onLongPress: selecting ? onTap : null,
         borderRadius: BorderRadius.circular(SurfaceRadius.card),
         child: Padding(
           padding: const EdgeInsets.all(12),
@@ -732,18 +662,11 @@ class _HistoryCard extends StatelessWidget {
                   ),
                 ),
               ],
-              if (pointerMenu) ...[
+              if (hasMenu && usesPointer(context)) ...[
                 const SizedBox(width: 4),
-                PopupMenuButton<String>(
-                  icon: Icon(
-                    Icons.more_vert,
-                    size: 20,
-                    color: theme.colorScheme.onSurfaceVariant,
-                  ),
-                  padding: EdgeInsets.zero,
-                  constraints: const BoxConstraints(),
-                  onSelected: _onMenuSelected,
-                  itemBuilder: _menuItems,
+                ContextMenuButton(
+                  actions: _menuActions,
+                  color: theme.colorScheme.onSurfaceVariant,
                 ),
               ],
             ],
@@ -752,12 +675,8 @@ class _HistoryCard extends StatelessWidget {
       ),
     );
 
-    if (!pointerMenu) return card;
-    return ContextMenuRegion<String>(
-      itemBuilder: () => _menuItems(context),
-      onSelected: _onMenuSelected,
-      child: card,
-    );
+    if (!hasMenu) return card;
+    return ContextMenuArea(actions: _menuActions, child: card);
   }
 }
 

@@ -2060,6 +2060,11 @@ class ItemLongPressActionNamesSettingsMessagesEs
     : super(_parent);
 
   /// ```dart
+  /// "Mostrar acciones/Reordenar"
+  /// ```
+  String get menu => """Mostrar acciones/Reordenar""";
+
+  /// ```dart
   /// "Selección múltiple/Reordenar"
   /// ```
   String get multiselect => """Selección múltiple/Reordenar""";
@@ -10301,6 +10306,8 @@ Contraseña: pantry-rocks""",
       """Acción al mantener pulsado un elemento""",
   """settings.defaultItemLongPressActionBody""":
       """Qué ocurre al mantener pulsada la fila de un elemento.""",
+  """settings.itemLongPressActionNames.menu""":
+      """Mostrar acciones/Reordenar""",
   """settings.itemLongPressActionNames.multiselect""":
       """Selección múltiple/Reordenar""",
   """settings.itemLongPressActionNames.done""": """Marcar como completado""",

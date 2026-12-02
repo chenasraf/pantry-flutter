@@ -10,9 +10,8 @@ import 'package:pantry/utils/app_toast.dart';
 import 'package:pantry/views/photos/photo_board_controller.dart';
 import 'package:pantry/views/photos/photo_detail_view.dart';
 import 'package:pantry_core/widgets/avif_image.dart';
-import 'package:pantry/widgets/context_menu_region.dart';
+import 'package:pantry/widgets/context_menu.dart';
 import 'package:pantry/widgets/search_highlight.dart';
-import 'package:pantry/widgets/tile_menu_button.dart';
 
 class PhotoTile extends StatelessWidget {
   final Photo photo;
@@ -103,7 +102,10 @@ class PhotoTile extends StatelessWidget {
     // Reordering moves the photo within/between folders — gated by
     // canMovePhotos, and by a sort the stored order is actually read by.
     if (!controller.permissions.canMovePhotos || !controller.canReorder) {
-      return _buildTileContent(context, theme, uri, headers);
+      return ContextMenuArea(
+        actions: () => _menuActions(context),
+        child: _buildTileContent(context, theme, uri, headers),
+      );
     }
 
     return DragTarget<int>(
@@ -113,11 +115,12 @@ class PhotoTile extends StatelessWidget {
         controller.hoverReorder(photo.id);
       },
       builder: (context, candidateData, _) {
-        return LongPressDraggable<int>(
+        return DraggableWithMenu<int>(
           data: photo.id,
+          actions: () => _menuActions(context),
           onDragStarted: () => controller.startDrag(photo.id),
-          onDragEnd: (_) => controller.endDrag(),
-          onDraggableCanceled: (_, _) => controller.cancelDrag(),
+          onDragEnd: controller.endDrag,
+          onDragCanceled: controller.cancelDrag,
           feedback: Material(
             elevation: 4,
             borderRadius: BorderRadius.circular(SurfaceRadius.tile),
@@ -146,9 +149,7 @@ class PhotoTile extends StatelessWidget {
     Uri uri,
     Map<String, String> headers,
   ) {
-    final menuItems = _menuItems();
-    final hasMenu = menuItems.isNotEmpty;
-    final tile = GestureDetector(
+    return GestureDetector(
       onTap: () => _showPhotoDetail(context, uri, headers),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(SurfaceRadius.tile),
@@ -168,21 +169,21 @@ class PhotoTile extends StatelessWidget {
               PositionedDirectional(
                 top: 4,
                 start: 4,
-                end: hasMenu ? 32 : 4,
+                end: 32,
                 child: Align(
                   alignment: AlignmentDirectional.centerStart,
                   child: _FolderBadge(name: name),
                 ),
               ),
-            if (hasMenu)
-              Positioned(
-                top: 2,
-                right: 2,
-                child: TileMenuButton(
-                  items: menuItems,
-                  onSelected: (value) => _onMenuSelected(context, value),
-                ),
+            PositionedDirectional(
+              top: 2,
+              end: 2,
+              child: ContextMenuButton(
+                actions: () => _menuActions(context),
+                color: Colors.white,
+                shadows: const [Shadow(blurRadius: 4)],
               ),
+            ),
             if (photo.caption != null && photo.caption!.isNotEmpty)
               Positioned(
                 left: 0,
@@ -214,50 +215,31 @@ class PhotoTile extends StatelessWidget {
         ),
       ),
     );
-    if (!hasMenu) return tile;
-    return ContextMenuRegion<String>(
-      itemBuilder: _menuItems,
-      onSelected: (value) => _onMenuSelected(context, value),
-      child: tile,
-    );
   }
 
-  List<PopupMenuEntry<String>> _menuItems() => [
+  List<ContextMenuAction> _menuActions(BuildContext context) => [
+    ContextMenuAction(
+      icon: Icons.check_circle_outline,
+      label: m.common.select,
+      onSelected: () => controller.selectAll([photo.id]),
+    ),
     if (photo.canEditWith(controller.permissions.canUpdatePhotos))
-      PopupMenuItem(
-        value: 'caption',
-        child: Row(
-          children: [
-            const Icon(Icons.edit, size: 18),
-            const SizedBox(width: 8),
-            Text(m.photoBoard.caption),
-          ],
-        ),
+      ContextMenuAction(
+        icon: Icons.edit_outlined,
+        label: m.photoBoard.caption,
+        onSelected: () => _editCaption(context),
       ),
     if (controller.permissions.canDeletePhotos)
-      PopupMenuItem(
-        value: 'delete',
-        child: Row(
-          children: [
-            const Icon(Icons.delete, size: 18),
-            const SizedBox(width: 8),
-            Text(_softDeleteLabel),
-          ],
-        ),
+      ContextMenuAction(
+        icon: Icons.delete_outline,
+        label: _softDeleteLabel,
+        destructive: true,
+        onSelected: () => _confirmDelete(context),
       ),
   ];
 
   String get _softDeleteLabel =>
       ServerFeature.photoTrash ? m.common.remove : m.common.delete;
-
-  void _onMenuSelected(BuildContext context, String value) {
-    switch (value) {
-      case 'caption':
-        _editCaption(context);
-      case 'delete':
-        _confirmDelete(context);
-    }
-  }
 
   void _showPhotoDetail(
     BuildContext context,

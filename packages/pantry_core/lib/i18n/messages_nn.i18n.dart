@@ -2027,6 +2027,11 @@ class ItemLongPressActionNamesSettingsMessagesNn
     : super(_parent);
 
   /// ```dart
+  /// "Vis handlingar/Endre rekkefylgje"
+  /// ```
+  String get menu => """Vis handlingar/Endre rekkefylgje""";
+
+  /// ```dart
   /// "Fleirval/Endre rekkefylgje"
   /// ```
   String get multiselect => """Fleirval/Endre rekkefylgje""";
@@ -10235,6 +10240,8 @@ Passord: pantry""",
       """Standardhandling for trykk-og-hald""",
   """settings.defaultItemLongPressActionBody""":
       """Kva som skjer når du trykkar og hald nede på ei rad""",
+  """settings.itemLongPressActionNames.menu""":
+      """Vis handlingar/Endre rekkefylgje""",
   """settings.itemLongPressActionNames.multiselect""":
       """Fleirval/Endre rekkefylgje""",
   """settings.itemLongPressActionNames.done""": """Marker som ferdig""",

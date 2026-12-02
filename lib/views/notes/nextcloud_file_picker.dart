@@ -108,8 +108,9 @@ class _FileThumb extends StatelessWidget {
   Widget build(BuildContext context) {
     final fileId = entry.fileId;
     final fallback = Icon(Icons.image_outlined, size: size * 0.6);
-    if (fileId == null)
+    if (fileId == null) {
       return SizedBox.square(dimension: size, child: fallback);
+    }
     final dpr = MediaQuery.devicePixelRatioOf(context);
     return ClipRRect(
       borderRadius: BorderRadius.circular(6),

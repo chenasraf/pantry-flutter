@@ -2039,6 +2039,11 @@ class ItemLongPressActionNamesSettingsMessagesHe
     : super(_parent);
 
   /// ```dart
+  /// "הצגת פעולות/סידור מחדש"
+  /// ```
+  String get menu => """הצגת פעולות/סידור מחדש""";
+
+  /// ```dart
   /// "בחירה מרובה/סידור מחדש"
   /// ```
   String get multiselect => """בחירה מרובה/סידור מחדש""";
@@ -10183,6 +10188,7 @@ Map<String, String> get messagesHeMap => {
       """פעולת ברירת מחדל בלחיצה ארוכה""",
   """settings.defaultItemLongPressActionBody""":
       """מה קורה כאשר לוחצים לחיצה ארוכה על שורת פריט.""",
+  """settings.itemLongPressActionNames.menu""": """הצגת פעולות/סידור מחדש""",
   """settings.itemLongPressActionNames.multiselect""":
       """בחירה מרובה/סידור מחדש""",
   """settings.itemLongPressActionNames.done""": """סמן כהושלם""",

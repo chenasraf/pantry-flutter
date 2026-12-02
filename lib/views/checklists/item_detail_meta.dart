@@ -11,18 +11,6 @@ import 'package:pantry/widgets/markdown_description.dart';
 import 'package:pantry/widgets/member_avatar.dart';
 import 'checklists_controller.dart';
 
-class OverflowAction {
-  final String value;
-  final IconData icon;
-  final String label;
-
-  const OverflowAction({
-    required this.value,
-    required this.icon,
-    required this.label,
-  });
-}
-
 class DescriptionCard extends StatefulWidget {
   final ListItem item;
   final ChecklistsController controller;

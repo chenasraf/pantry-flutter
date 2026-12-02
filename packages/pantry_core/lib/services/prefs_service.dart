@@ -141,10 +141,11 @@ class PrefsService extends ChangeNotifier {
   String get defaultItemTapAction => _defaultItemTapAction;
 
   /// Action performed when the user long-presses an item row. One of:
-  /// `multiselect`, `done`, `view`, `edit`, `none`. Default is `multiselect`,
-  /// which keeps the built-in behavior: enter multi-select under any
-  /// non-custom sort, or drag-to-reorder under custom sort.
-  String _defaultItemLongPressAction = 'multiselect';
+  /// `menu`, `multiselect`, `done`, `view`, `edit`, `none`. Default is `menu`,
+  /// the row's menu, as on every other row and tile. `menu` and `multiselect`
+  /// keep drag-to-reorder under custom sort, running their action when a
+  /// lifted row is put back down in place.
+  String _defaultItemLongPressAction = 'menu';
   String get defaultItemLongPressAction => _defaultItemLongPressAction;
 
   /// Account-scoped pref synced from the Pantry user-prefs endpoint, cached
@@ -754,6 +755,7 @@ class PrefsService extends ChangeNotifier {
       value == 'done' || value == 'view' || value == 'edit' || value == 'none';
 
   static bool _isValidLongPressAction(String value) =>
+      value == 'menu' ||
       value == 'multiselect' ||
       value == 'done' ||
       value == 'view' ||
@@ -790,7 +792,7 @@ class PrefsService extends ChangeNotifier {
     _locale = null;
     _themeMode = null;
     _defaultItemTapAction = 'view';
-    _defaultItemLongPressAction = 'multiselect';
+    _defaultItemLongPressAction = 'menu';
     _reuseExistingItems = 'ask';
     _suggestArchivedItems = false;
     _shopAllStores = false;

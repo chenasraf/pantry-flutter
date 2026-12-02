@@ -7,8 +7,7 @@ import 'package:pantry_core/services/auth_service.dart';
 import 'package:pantry_core/services/photo_service.dart';
 import 'package:pantry/views/photos/photo_board_controller.dart';
 import 'package:pantry_core/widgets/avif_image.dart';
-import 'package:pantry/widgets/context_menu_region.dart';
-import 'package:pantry/widgets/tile_menu_button.dart';
+import 'package:pantry/widgets/context_menu.dart';
 import 'package:pantry/widgets/search_highlight.dart';
 
 class FolderTile extends StatelessWidget {
@@ -41,7 +40,7 @@ class FolderTile extends StatelessWidget {
       },
       builder: (context, candidateData, rejectedData) {
         final isHovering = candidateData.isNotEmpty;
-        final menuItems = _menuItems();
+        final actions = _menuActions(context);
         final tile = GestureDetector(
           onTap: () => controller.enterFolder(folder.id),
           child: AnimatedContainer(
@@ -125,23 +124,23 @@ class FolderTile extends StatelessWidget {
                     ),
                   ),
                 ),
-                if (menuItems.isNotEmpty)
-                  Positioned(
+                if (actions.isNotEmpty)
+                  PositionedDirectional(
                     top: 2,
-                    right: 2,
-                    child: TileMenuButton(
-                      items: menuItems,
-                      onSelected: (value) => _onMenuSelected(context, value),
+                    end: 2,
+                    child: ContextMenuButton(
+                      actions: () => _menuActions(context),
+                      color: Colors.white,
+                      shadows: const [Shadow(blurRadius: 4)],
                     ),
                   ),
               ],
             ),
           ),
         );
-        if (menuItems.isEmpty) return tile;
-        return ContextMenuRegion<String>(
-          itemBuilder: _menuItems,
-          onSelected: (value) => _onMenuSelected(context, value),
+        if (actions.isEmpty) return tile;
+        return ContextMenuArea(
+          actions: () => _menuActions(context),
           child: tile,
         );
       },
@@ -152,44 +151,26 @@ class FolderTile extends StatelessWidget {
   // share on a roles-aware server, else the house-level canMovePhotos).
   // Deleting a folder is never granted by a share, so it stays on the
   // house-level canMovePhotos.
-  List<PopupMenuEntry<String>> _menuItems() {
+  List<ContextMenuAction> _menuActions(BuildContext context) {
     final canEditFolder = folder.canEditWith(
       controller.permissions.canMovePhotos,
     );
     final canDeleteFolder = controller.permissions.canMovePhotos;
     return [
       if (canEditFolder)
-        PopupMenuItem(
-          value: 'rename',
-          child: Row(
-            children: [
-              const Icon(Icons.edit, size: 18),
-              const SizedBox(width: 8),
-              Text(m.photoBoard.renameFolder),
-            ],
-          ),
+        ContextMenuAction(
+          icon: Icons.edit_outlined,
+          label: m.photoBoard.renameFolder,
+          onSelected: () => _renameFolder(context),
         ),
       if (canDeleteFolder)
-        PopupMenuItem(
-          value: 'delete',
-          child: Row(
-            children: [
-              const Icon(Icons.delete, size: 18),
-              const SizedBox(width: 8),
-              Text(m.photoBoard.deleteFolder),
-            ],
-          ),
+        ContextMenuAction(
+          icon: Icons.delete_outline,
+          label: m.photoBoard.deleteFolder,
+          destructive: true,
+          onSelected: () => _deleteFolder(context),
         ),
     ];
-  }
-
-  void _onMenuSelected(BuildContext context, String value) {
-    switch (value) {
-      case 'rename':
-        _renameFolder(context);
-      case 'delete':
-        _deleteFolder(context);
-    }
   }
 
   Widget _buildPhotoStack(ThemeData theme, Map<String, String> headers) {

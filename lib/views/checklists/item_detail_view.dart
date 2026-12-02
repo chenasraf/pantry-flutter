@@ -10,13 +10,13 @@ import 'package:pantry_core/services/server_version_service.dart';
 import 'package:pantry/utils/app_toast.dart';
 import 'package:pantry/views/custom_fields/item_custom_fields_display.dart';
 import 'package:pantry/utils/item_modal_route.dart';
-import 'package:pantry/utils/form_factor.dart';
 import 'package:pantry_core/utils/price.dart';
 import 'package:pantry_core/models/item_lifecycle.dart';
 import 'checklists_controller.dart';
 import 'item_detail_facts.dart';
 import 'item_detail_headers.dart';
 import 'item_detail_meta.dart';
+import 'package:pantry/widgets/context_menu.dart';
 import 'item_form_view.dart';
 import 'item_picker_dialogs.dart';
 
@@ -174,105 +174,39 @@ class ItemDetailView extends StatelessWidget {
         !controller.isSoftView &&
         perms.canEditLists &&
         ServerFeature.itemArchive;
-    final actions = <OverflowAction>[
+    await showContextMenuBelow(anchorContext ?? context, [
       if (canMove)
-        OverflowAction(
-          value: 'move',
+        ContextMenuAction(
           icon: Icons.drive_file_move_outlined,
           label: m.checklists.moveItem,
+          onSelected: () => _onMove(context),
         ),
       if (canCopy)
-        OverflowAction(
-          value: 'copy',
+        ContextMenuAction(
           icon: Icons.copy_outlined,
           label: m.checklists.copyItem,
+          onSelected: () => _onCopy(context),
         ),
       if (controller.canSyncToTasks(item))
-        OverflowAction(
-          value: 'sync_to_tasks',
+        ContextMenuAction(
           icon: Icons.event_repeat,
           label: m.checklists.tasksSync.syncToTasks,
+          onSelected: () => controller.syncItemToTasks(item),
         ),
       if (canArchive)
-        OverflowAction(
-          value: 'archive',
+        ContextMenuAction(
           icon: Icons.archive_outlined,
           label: m.checklists.archiveItem,
+          onSelected: () => _onArchive(context),
         ),
       if (perms.canDeleteItems)
-        OverflowAction(
-          value: 'delete',
+        ContextMenuAction(
           icon: Icons.delete_outline,
           label: m.checklists.removeItem,
+          destructive: true,
+          onSelected: () => _confirmDelete(context),
         ),
-    ];
-    if (actions.isEmpty) return;
-    String? selected;
-    if (isWideWindow(context) && anchorContext != null) {
-      // A wide window has room to anchor a regular PopupMenu under the more
-      // button, which reads as a native menu instead of a stretched sheet.
-      final box = anchorContext.findRenderObject() as RenderBox?;
-      final overlay =
-          Navigator.of(context).overlay?.context.findRenderObject()
-              as RenderBox?;
-      if (box == null || overlay == null || !box.attached) return;
-      final btnTopLeft = box.localToGlobal(Offset.zero, ancestor: overlay);
-      final btnSize = box.size;
-      final position = RelativeRect.fromLTRB(
-        btnTopLeft.dx,
-        btnTopLeft.dy + btnSize.height,
-        overlay.size.width - (btnTopLeft.dx + btnSize.width),
-        0,
-      );
-      selected = await showMenu<String>(
-        context: context,
-        position: position,
-        items: [
-          for (final a in actions)
-            PopupMenuItem<String>(
-              value: a.value,
-              child: Row(
-                children: [
-                  Icon(a.icon, size: 18),
-                  const SizedBox(width: 12),
-                  Text(a.label),
-                ],
-              ),
-            ),
-        ],
-      );
-    } else {
-      selected = await showModalBottomSheet<String>(
-        context: context,
-        backgroundColor: Theme.of(context).colorScheme.surfaceContainer,
-        builder: (ctx) => SafeArea(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              for (final a in actions)
-                ListTile(
-                  leading: Icon(a.icon),
-                  title: Text(a.label),
-                  onTap: () => Navigator.pop(ctx, a.value),
-                ),
-            ],
-          ),
-        ),
-      );
-    }
-    if (!context.mounted) return;
-    switch (selected) {
-      case 'move':
-        await _onMove(context);
-      case 'copy':
-        await _onCopy(context);
-      case 'sync_to_tasks':
-        await controller.syncItemToTasks(item);
-      case 'archive':
-        await _onArchive(context);
-      case 'delete':
-        await _confirmDelete(context);
-    }
+    ]);
   }
 
   Future<void> _onArchive(BuildContext context) async {

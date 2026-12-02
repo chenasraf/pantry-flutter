@@ -2062,6 +2062,11 @@ class ItemLongPressActionNamesSettingsMessagesFr
     : super(_parent);
 
   /// ```dart
+  /// "Afficher les actions/Réorganiser"
+  /// ```
+  String get menu => """Afficher les actions/Réorganiser""";
+
+  /// ```dart
   /// "Sélection multiple/Réorganiser"
   /// ```
   String get multiselect => """Sélection multiple/Réorganiser""";
@@ -10316,6 +10321,8 @@ Mot de passe : pantry-rocks""",
       """Action par défaut à l'appui long""",
   """settings.defaultItemLongPressActionBody""":
       """Ce qui se passe quand vous appuyez longuement sur la ligne d'un élément.""",
+  """settings.itemLongPressActionNames.menu""":
+      """Afficher les actions/Réorganiser""",
   """settings.itemLongPressActionNames.multiselect""":
       """Sélection multiple/Réorganiser""",
   """settings.itemLongPressActionNames.done""": """Marquer comme fait""",

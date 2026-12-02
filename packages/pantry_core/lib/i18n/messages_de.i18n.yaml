@@ -270,6 +270,7 @@ settings:
   defaultItemLongPressAction: Standardaktion beim langen Drücken
   defaultItemLongPressActionBody: "Was passiert, wenn du eine Eintragszeile lange gedrückt hältst."
   itemLongPressActionNames:
+    menu: Aktionen anzeigen/Neu anordnen
     multiselect: Mehrfachauswahl/Neu anordnen
     done: Als erledigt markieren
     view: Anzeigen
