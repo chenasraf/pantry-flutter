@@ -1877,6 +1877,7 @@ wear:
   needsWifi: Server needs Wi-Fi
   pickAList: Pick a list first
   nSelected(int count): "$count selected"
+  chipsTitle: "Chips on this watch"
   noStoresHere: No stores here yet
   hereNow: Here now
   nextIs(String store): "Next: ${store}"
@@ -1949,6 +1950,8 @@ watch:
   unpairSubtitle: Sign this watch out and stop syncing to it
   unpairTitle: Unpair this watch?
   unpairBody: The watch signs out and forgets your household. You can set it up again any time.
+  chipsTitle: "Item details on the watch"
+  chipsBody: "The watch picks its own item details, under Chips on this watch in its settings. Changing them on this phone leaves the watch as it is."
 
 watchTips:
   section: Tips

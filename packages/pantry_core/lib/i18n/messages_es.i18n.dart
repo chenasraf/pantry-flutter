@@ -9848,6 +9848,11 @@ class WearMessagesEs extends WearMessages {
   String nSelected(int count) => """$count seleccionadas""";
 
   /// ```dart
+  /// "Chips en este reloj"
+  /// ```
+  String get chipsTitle => """Chips en este reloj""";
+
+  /// ```dart
   /// "Aún no hay tiendas"
   /// ```
   String get noStoresHere => """Aún no hay tiendas""";
@@ -10205,6 +10210,17 @@ class WatchMessagesEs extends WatchMessages {
   /// ```
   String get unpairBody =>
       """El reloj cerrará la sesión y olvidará tu hogar. Puedes configurarlo de nuevo cuando quieras.""";
+
+  /// ```dart
+  /// "Detalles del artículo en el reloj"
+  /// ```
+  String get chipsTitle => """Detalles del artículo en el reloj""";
+
+  /// ```dart
+  /// "El reloj elige sus propios detalles del artículo, en Chips en este reloj dentro de sus ajustes. Cambiarlos en este teléfono no afecta al reloj."
+  /// ```
+  String get chipsBody =>
+      """El reloj elige sus propios detalles del artículo, en Chips en este reloj dentro de sus ajustes. Cambiarlos en este teléfono no afecta al reloj.""";
 }
 
 class WatchTipsMessagesEs extends WatchTipsMessages {
@@ -12417,6 +12433,7 @@ Contraseña: pantry-rocks""",
   """wear.needsConnection""": """Necesita conexión""",
   """wear.needsWifi""": """El servidor necesita Wi-Fi""",
   """wear.pickAList""": """Elige una lista primero""",
+  """wear.chipsTitle""": """Chips en este reloj""",
   """wear.noStoresHere""": """Aún no hay tiendas""",
   """wear.hereNow""": """Aquí""",
   """wear.advanceFailed""": """No se pudo avanzar""",
@@ -12483,6 +12500,9 @@ Contraseña: pantry-rocks""",
   """watch.unpairTitle""": """¿Desvincular este reloj?""",
   """watch.unpairBody""":
       """El reloj cerrará la sesión y olvidará tu hogar. Puedes configurarlo de nuevo cuando quieras.""",
+  """watch.chipsTitle""": """Detalles del artículo en el reloj""",
+  """watch.chipsBody""":
+      """El reloj elige sus propios detalles del artículo, en Chips en este reloj dentro de sus ajustes. Cambiarlos en este teléfono no afecta al reloj.""",
   """watchTips.section""": """Consejos""",
   """watchTips.sectionBody""":
       """Recorridos breves de cómo funciona la app del reloj en tu muñeca.""",

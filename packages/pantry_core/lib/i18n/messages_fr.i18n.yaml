@@ -1867,6 +1867,7 @@ wear:
   needsWifi: Wi-Fi requis pour le serveur
   pickAList: Choisis d’abord une liste
   nSelected(int count): "$count sélectionnées"
+  chipsTitle: "Puces sur cette montre"
   noStoresHere: Pas encore de magasins
   hereNow: Ici
   nextIs(String store): "Ensuite : ${store}"
@@ -1939,6 +1940,8 @@ watch:
   unpairSubtitle: Déconnecter cette montre et cesser de synchroniser avec elle
   unpairTitle: Dissocier cette montre ?
   unpairBody: La montre se déconnecte et oublie votre foyer. Vous pourrez la reconfigurer à tout moment.
+  chipsTitle: "Détails de l'article sur la montre"
+  chipsBody: "La montre choisit ses propres détails d'article, sous Puces sur cette montre dans ses réglages. Les modifier sur ce téléphone ne change rien sur la montre."
 
 watchTips:
   section: Astuces

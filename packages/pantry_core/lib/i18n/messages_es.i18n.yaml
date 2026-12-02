@@ -1867,6 +1867,7 @@ wear:
   needsWifi: El servidor necesita Wi-Fi
   pickAList: Elige una lista primero
   nSelected(int count): "$count seleccionadas"
+  chipsTitle: "Chips en este reloj"
   noStoresHere: Aún no hay tiendas
   hereNow: Aquí
   nextIs(String store): "Siguiente: ${store}"
@@ -1939,6 +1940,8 @@ watch:
   unpairSubtitle: Cerrar la sesión de este reloj y dejar de sincronizar con él
   unpairTitle: "¿Desvincular este reloj?"
   unpairBody: El reloj cerrará la sesión y olvidará tu hogar. Puedes configurarlo de nuevo cuando quieras.
+  chipsTitle: "Detalles del artículo en el reloj"
+  chipsBody: "El reloj elige sus propios detalles del artículo, en Chips en este reloj dentro de sus ajustes. Cambiarlos en este teléfono no afecta al reloj."
 
 watchTips:
   section: Consejos

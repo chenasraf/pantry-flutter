@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:pantry/services/wear_pairing_host.dart';
 import 'package:pantry/views/watch/watch_pairing_view.dart';
+import 'package:pantry_core/i18n.dart';
 
 /// How many pairing pages one request for a pairing page is worth.
 ///
@@ -64,5 +66,22 @@ void main() {
 
     navigator.currentState!.pop();
     await tester.pumpAndSettle();
+  });
+
+  testWidgets('a paired watch is said to keep its own item details', (
+    tester,
+  ) async {
+    WearPairingHost.instance.paired.value = const WearPairingRequest(
+      nodeId: 'watch',
+      nodeName: 'Pixel Watch',
+    );
+    addTearDown(() => WearPairingHost.instance.paired.value = null);
+    await pump(tester);
+
+    WatchPairingView.open(home);
+    await tester.pumpAndSettle();
+
+    expect(find.text(m.watch.chipsTitle), findsOneWidget);
+    expect(find.text(m.watch.chipsBody), findsOneWidget);
   });
 }

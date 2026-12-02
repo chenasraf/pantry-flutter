@@ -9876,6 +9876,11 @@ class WearMessagesDe extends WearMessages {
   String nSelected(int count) => """$count ausgewählt""";
 
   /// ```dart
+  /// "Chips auf dieser Uhr"
+  /// ```
+  String get chipsTitle => """Chips auf dieser Uhr""";
+
+  /// ```dart
   /// "Noch keine Geschäfte"
   /// ```
   String get noStoresHere => """Noch keine Geschäfte""";
@@ -10232,6 +10237,17 @@ class WatchMessagesDe extends WatchMessages {
   /// ```
   String get unpairBody =>
       """Die Uhr meldet sich ab und vergisst deinen Haushalt. Du kannst sie jederzeit neu einrichten.""";
+
+  /// ```dart
+  /// "Artikeldetails auf der Uhr"
+  /// ```
+  String get chipsTitle => """Artikeldetails auf der Uhr""";
+
+  /// ```dart
+  /// "Die Uhr wählt ihre Artikeldetails selbst, unter Chips auf dieser Uhr in ihren Einstellungen. Änderungen auf diesem Handy lassen die Uhr unverändert."
+  /// ```
+  String get chipsBody =>
+      """Die Uhr wählt ihre Artikeldetails selbst, unter Chips auf dieser Uhr in ihren Einstellungen. Änderungen auf diesem Handy lassen die Uhr unverändert.""";
 }
 
 class WatchTipsMessagesDe extends WatchTipsMessages {
@@ -12467,6 +12483,7 @@ Passwort: pantry-rocks""",
   """wear.needsConnection""": """Braucht eine Verbindung""",
   """wear.needsWifi""": """Server braucht WLAN""",
   """wear.pickAList""": """Erst eine Liste wählen""",
+  """wear.chipsTitle""": """Chips auf dieser Uhr""",
   """wear.noStoresHere""": """Noch keine Geschäfte""",
   """wear.hereNow""": """Hier""",
   """wear.advanceFailed""": """Weitergehen ging nicht""",
@@ -12533,6 +12550,9 @@ Passwort: pantry-rocks""",
   """watch.unpairTitle""": """Diese Uhr entkoppeln?""",
   """watch.unpairBody""":
       """Die Uhr meldet sich ab und vergisst deinen Haushalt. Du kannst sie jederzeit neu einrichten.""",
+  """watch.chipsTitle""": """Artikeldetails auf der Uhr""",
+  """watch.chipsBody""":
+      """Die Uhr wählt ihre Artikeldetails selbst, unter Chips auf dieser Uhr in ihren Einstellungen. Änderungen auf diesem Handy lassen die Uhr unverändert.""",
   """watchTips.section""": """Tipps""",
   """watchTips.sectionBody""":
       """Kurze Anleitungen dazu, wie die Uhren-App am Handgelenk funktioniert.""",

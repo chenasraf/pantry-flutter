@@ -9864,6 +9864,11 @@ class WearMessagesFr extends WearMessages {
   String nSelected(int count) => """$count sélectionnées""";
 
   /// ```dart
+  /// "Puces sur cette montre"
+  /// ```
+  String get chipsTitle => """Puces sur cette montre""";
+
+  /// ```dart
   /// "Pas encore de magasins"
   /// ```
   String get noStoresHere => """Pas encore de magasins""";
@@ -10220,6 +10225,17 @@ class WatchMessagesFr extends WatchMessages {
   /// ```
   String get unpairBody =>
       """La montre se déconnecte et oublie votre foyer. Vous pourrez la reconfigurer à tout moment.""";
+
+  /// ```dart
+  /// "Détails de l'article sur la montre"
+  /// ```
+  String get chipsTitle => """Détails de l'article sur la montre""";
+
+  /// ```dart
+  /// "La montre choisit ses propres détails d'article, sous Puces sur cette montre dans ses réglages. Les modifier sur ce téléphone ne change rien sur la montre."
+  /// ```
+  String get chipsBody =>
+      """La montre choisit ses propres détails d'article, sous Puces sur cette montre dans ses réglages. Les modifier sur ce téléphone ne change rien sur la montre.""";
 }
 
 class WatchTipsMessagesFr extends WatchTipsMessages {
@@ -12458,6 +12474,7 @@ Mot de passe : pantry-rocks""",
   """wear.needsConnection""": """Connexion nécessaire""",
   """wear.needsWifi""": """Wi-Fi requis pour le serveur""",
   """wear.pickAList""": """Choisis d’abord une liste""",
+  """wear.chipsTitle""": """Puces sur cette montre""",
   """wear.noStoresHere""": """Pas encore de magasins""",
   """wear.hereNow""": """Ici""",
   """wear.advanceFailed""": """Impossible de passer au suivant""",
@@ -12523,6 +12540,9 @@ Mot de passe : pantry-rocks""",
   """watch.unpairTitle""": """Dissocier cette montre ?""",
   """watch.unpairBody""":
       """La montre se déconnecte et oublie votre foyer. Vous pourrez la reconfigurer à tout moment.""",
+  """watch.chipsTitle""": """Détails de l'article sur la montre""",
+  """watch.chipsBody""":
+      """La montre choisit ses propres détails d'article, sous Puces sur cette montre dans ses réglages. Les modifier sur ce téléphone ne change rien sur la montre.""",
   """watchTips.section""": """Astuces""",
   """watchTips.sectionBody""":
       """De courtes explications sur le fonctionnement de l'app de la montre au poignet.""",

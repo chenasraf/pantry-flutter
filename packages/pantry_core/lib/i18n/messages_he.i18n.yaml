@@ -1867,6 +1867,7 @@ wear:
   needsWifi: השרת צריך Wi-Fi
   pickAList: בחר קודם רשימה
   nSelected(int count): "$count נבחרו"
+  chipsTitle: "צ׳יפים בשעון הזה"
   noStoresHere: אין עדיין חנויות
   hereNow: כאן עכשיו
   nextIs(String store): "הבא: ${store}"
@@ -1939,6 +1940,8 @@ watch:
   unpairSubtitle: ניתוק השעון הזה והפסקת הסנכרון אליו
   unpairTitle: לנתק את השעון הזה?
   unpairBody: השעון יתנתק וישכח את הבית שלך. אפשר להגדיר אותו מחדש בכל עת.
+  chipsTitle: "פרטי פריט בשעון"
+  chipsBody: "השעון בוחר בעצמו אילו פרטי פריט להציג, תחת צ׳יפים בשעון הזה בהגדרות שלו. שינוי שלהם בטלפון הזה לא משנה את השעון."
 
 watchTips:
   section: טיפים

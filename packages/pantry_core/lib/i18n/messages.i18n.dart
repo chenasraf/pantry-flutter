@@ -9745,6 +9745,11 @@ class WearMessages {
   String nSelected(int count) => """$count selected""";
 
   /// ```dart
+  /// "Chips on this watch"
+  /// ```
+  String get chipsTitle => """Chips on this watch""";
+
+  /// ```dart
   /// "No stores here yet"
   /// ```
   String get noStoresHere => """No stores here yet""";
@@ -10098,6 +10103,17 @@ class WatchMessages {
   /// ```
   String get unpairBody =>
       """The watch signs out and forgets your household. You can set it up again any time.""";
+
+  /// ```dart
+  /// "Item details on the watch"
+  /// ```
+  String get chipsTitle => """Item details on the watch""";
+
+  /// ```dart
+  /// "The watch picks its own item details, under Chips on this watch in its settings. Changing them on this phone leaves the watch as it is."
+  /// ```
+  String get chipsBody =>
+      """The watch picks its own item details, under Chips on this watch in its settings. Changing them on this phone leaves the watch as it is.""";
 }
 
 class WatchTipsMessages {
@@ -12222,6 +12238,7 @@ Password: pantry-rocks""",
   """wear.needsConnection""": """Needs a connection""",
   """wear.needsWifi""": """Server needs Wi-Fi""",
   """wear.pickAList""": """Pick a list first""",
+  """wear.chipsTitle""": """Chips on this watch""",
   """wear.noStoresHere""": """No stores here yet""",
   """wear.hereNow""": """Here now""",
   """wear.advanceFailed""": """Couldn't move on""",
@@ -12285,6 +12302,9 @@ Password: pantry-rocks""",
   """watch.unpairTitle""": """Unpair this watch?""",
   """watch.unpairBody""":
       """The watch signs out and forgets your household. You can set it up again any time.""",
+  """watch.chipsTitle""": """Item details on the watch""",
+  """watch.chipsBody""":
+      """The watch picks its own item details, under Chips on this watch in its settings. Changing them on this phone leaves the watch as it is.""",
   """watchTips.section""": """Tips""",
   """watchTips.sectionBody""":
       """Short walkthroughs of how the watch app works on your wrist.""",

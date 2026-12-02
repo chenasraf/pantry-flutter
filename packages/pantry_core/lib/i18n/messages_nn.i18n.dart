@@ -9791,6 +9791,11 @@ class WearMessagesNn extends WearMessages {
   String nSelected(int count) => """$count valde""";
 
   /// ```dart
+  /// "Brikker på denne klokka"
+  /// ```
+  String get chipsTitle => """Brikker på denne klokka""";
+
+  /// ```dart
   /// "Ingen butikkar enno"
   /// ```
   String get noStoresHere => """Ingen butikkar enno""";
@@ -10147,6 +10152,17 @@ class WatchMessagesNn extends WatchMessages {
   /// ```
   String get unpairBody =>
       """Klokka loggar ut og gløymer husstanden din. Du kan setje henne opp att når som helst.""";
+
+  /// ```dart
+  /// "Varedetaljar på klokka"
+  /// ```
+  String get chipsTitle => """Varedetaljar på klokka""";
+
+  /// ```dart
+  /// "Klokka vel sine eigne varedetaljar, under Brikker på denne klokka i innstillingane hennar. Endrar du dei på denne telefonen, blir klokka ståande som ho er."
+  /// ```
+  String get chipsBody =>
+      """Klokka vel sine eigne varedetaljar, under Brikker på denne klokka i innstillingane hennar. Endrar du dei på denne telefonen, blir klokka ståande som ho er.""";
 }
 
 class WatchTipsMessagesNn extends WatchTipsMessages {
@@ -12306,6 +12322,7 @@ Passord: pantry""",
   """wear.needsConnection""": """Treng ei tilkopling""",
   """wear.needsWifi""": """Tenaren treng Wi-Fi""",
   """wear.pickAList""": """Vel ei liste først""",
+  """wear.chipsTitle""": """Brikker på denne klokka""",
   """wear.noStoresHere""": """Ingen butikkar enno""",
   """wear.hereNow""": """Her no""",
   """wear.advanceFailed""": """Fekk ikkje gå vidare""",
@@ -12371,6 +12388,9 @@ Passord: pantry""",
   """watch.unpairTitle""": """Kople frå denne klokka?""",
   """watch.unpairBody""":
       """Klokka loggar ut og gløymer husstanden din. Du kan setje henne opp att når som helst.""",
+  """watch.chipsTitle""": """Varedetaljar på klokka""",
+  """watch.chipsBody""":
+      """Klokka vel sine eigne varedetaljar, under Brikker på denne klokka i innstillingane hennar. Endrar du dei på denne telefonen, blir klokka ståande som ho er.""",
   """watchTips.section""": """Tips""",
   """watchTips.sectionBody""":
       """Korte gjennomgangar av korleis klokkeappen fungerer på handleddet.""",

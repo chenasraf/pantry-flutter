@@ -1867,6 +1867,7 @@ wear:
   needsWifi: Server braucht WLAN
   pickAList: Erst eine Liste wählen
   nSelected(int count): "$count ausgewählt"
+  chipsTitle: "Chips auf dieser Uhr"
   noStoresHere: Noch keine Geschäfte
   hereNow: Hier
   nextIs(String store): "Weiter: ${store}"
@@ -1939,6 +1940,8 @@ watch:
   unpairSubtitle: Diese Uhr abmelden und nicht mehr mit ihr synchronisieren
   unpairTitle: Diese Uhr entkoppeln?
   unpairBody: Die Uhr meldet sich ab und vergisst deinen Haushalt. Du kannst sie jederzeit neu einrichten.
+  chipsTitle: "Artikeldetails auf der Uhr"
+  chipsBody: "Die Uhr wählt ihre Artikeldetails selbst, unter Chips auf dieser Uhr in ihren Einstellungen. Änderungen auf diesem Handy lassen die Uhr unverändert."
 
 watchTips:
   section: Tipps

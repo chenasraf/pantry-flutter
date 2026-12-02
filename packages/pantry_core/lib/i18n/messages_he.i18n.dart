@@ -9746,6 +9746,11 @@ class WearMessagesHe extends WearMessages {
   String nSelected(int count) => """$count נבחרו""";
 
   /// ```dart
+  /// "צ׳יפים בשעון הזה"
+  /// ```
+  String get chipsTitle => """צ׳יפים בשעון הזה""";
+
+  /// ```dart
   /// "אין עדיין חנויות"
   /// ```
   String get noStoresHere => """אין עדיין חנויות""";
@@ -10098,6 +10103,17 @@ class WatchMessagesHe extends WatchMessages {
   /// ```
   String get unpairBody =>
       """השעון יתנתק וישכח את הבית שלך. אפשר להגדיר אותו מחדש בכל עת.""";
+
+  /// ```dart
+  /// "פרטי פריט בשעון"
+  /// ```
+  String get chipsTitle => """פרטי פריט בשעון""";
+
+  /// ```dart
+  /// "השעון בוחר בעצמו אילו פרטי פריט להציג, תחת צ׳יפים בשעון הזה בהגדרות שלו. שינוי שלהם בטלפון הזה לא משנה את השעון."
+  /// ```
+  String get chipsBody =>
+      """השעון בוחר בעצמו אילו פרטי פריט להציג, תחת צ׳יפים בשעון הזה בהגדרות שלו. שינוי שלהם בטלפון הזה לא משנה את השעון.""";
 }
 
 class WatchTipsMessagesHe extends WatchTipsMessages {
@@ -12181,6 +12197,7 @@ Map<String, String> get messagesHeMap => {
   """wear.needsConnection""": """צריך חיבור""",
   """wear.needsWifi""": """השרת צריך Wi-Fi""",
   """wear.pickAList""": """בחר קודם רשימה""",
+  """wear.chipsTitle""": """צ׳יפים בשעון הזה""",
   """wear.noStoresHere""": """אין עדיין חנויות""",
   """wear.hereNow""": """כאן עכשיו""",
   """wear.advanceFailed""": """לא הצלחנו להתקדם""",
@@ -12243,6 +12260,9 @@ Map<String, String> get messagesHeMap => {
   """watch.unpairTitle""": """לנתק את השעון הזה?""",
   """watch.unpairBody""":
       """השעון יתנתק וישכח את הבית שלך. אפשר להגדיר אותו מחדש בכל עת.""",
+  """watch.chipsTitle""": """פרטי פריט בשעון""",
+  """watch.chipsBody""":
+      """השעון בוחר בעצמו אילו פרטי פריט להציג, תחת צ׳יפים בשעון הזה בהגדרות שלו. שינוי שלהם בטלפון הזה לא משנה את השעון.""",
   """watchTips.section""": """טיפים""",
   """watchTips.sectionBody""":
       """הסברים קצרים על אופן העבודה עם אפליקציית השעון.""",

@@ -2007,6 +2007,7 @@ wear:
   needsWifi: Tenaren treng Wi-Fi
   pickAList: Vel ei liste først
   nSelected(int count): "$count valde"
+  chipsTitle: "Brikker på denne klokka"
   noStoresHere: Ingen butikkar enno
   hereNow: Her no
   nextIs(String store): "Neste: ${store}"
@@ -2079,6 +2080,8 @@ watch:
   unpairSubtitle: Logg ut denne klokka og slutt å synkronisere til henne
   unpairTitle: Kople frå denne klokka?
   unpairBody: Klokka loggar ut og gløymer husstanden din. Du kan setje henne opp att når som helst.
+  chipsTitle: "Varedetaljar på klokka"
+  chipsBody: "Klokka vel sine eigne varedetaljar, under Brikker på denne klokka i innstillingane hennar. Endrar du dei på denne telefonen, blir klokka ståande som ho er."
 
 watchTips:
   section: Tips
