@@ -10576,10 +10576,9 @@ class TourMessages {
   String get stockAmountTitle => """Type an amount""";
 
   /// ```dart
-  /// "Hold the amount to manually type the amount."
+  /// "Hold the amount to type it manually."
   /// ```
-  String get stockAmountBody =>
-      """Hold the amount to manually type the amount.""";
+  String get stockAmountBody => """Hold the amount to type it manually.""";
 
   /// ```dart
   /// "In the cart?"
@@ -12596,8 +12595,7 @@ Password: pantry-rocks""",
   """tour.stockStepperBody""":
       """Tap − or + to count one at a time. Hold − when it's all gone, or hold + to fill it back up to max.""",
   """tour.stockAmountTitle""": """Type an amount""",
-  """tour.stockAmountBody""":
-      """Hold the amount to manually type the amount.""",
+  """tour.stockAmountBody""": """Hold the amount to type it manually.""",
   """tour.tripCheckTitle""": """In the cart?""",
   """tour.tripCheckBodyTouch""": """Swipe the item right to check it off.""",
   """tour.tripCheckBodyPointer""": """Drag the item right to check it off.""",

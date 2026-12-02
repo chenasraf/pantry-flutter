@@ -2044,7 +2044,7 @@ tour:
   stockStepperTitle: "Count what you have"
   stockStepperBody: "Tap − or + to count one at a time. Hold − when it's all gone, or hold + to fill it back up to max."
   stockAmountTitle: "Type an amount"
-  stockAmountBody: "Hold the amount to manually type the amount."
+  stockAmountBody: "Hold the amount to type it manually."
   tripCheckTitle: "In the cart?"
   tripCheckBodyTouch: "Swipe the item right to check it off."
   tripCheckBodyPointer: "Drag the item right to check it off."
