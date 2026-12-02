@@ -1409,10 +1409,10 @@ class SettingsMessagesEs extends SettingsMessages {
   String get houseSection => """Hogar""";
 
   /// ```dart
-  /// "Categorías, etiquetas, tiendas y recordatorios"
+  /// "Nombre, horarios, papelera, categorías, tiendas y más"
   /// ```
   String get houseSectionBody =>
-      """Categorías, etiquetas, tiendas y recordatorios""";
+      """Nombre, horarios, papelera, categorías, tiendas y más""";
 
   /// ```dart
   /// "Compartido por todos en ${house}."
@@ -1470,6 +1470,132 @@ class SettingsMessagesEs extends SettingsMessages {
   /// "Qué recordar al empezar una compra"
   /// ```
   String get houseRemindersBody => """Qué recordar al empezar una compra""";
+
+  /// ```dart
+  /// "General"
+  /// ```
+  String get houseGeneral => """General""";
+
+  /// ```dart
+  /// "Solo los administradores de la casa pueden cambiar esto."
+  /// ```
+  String get houseAdminOnly =>
+      """Solo los administradores de la casa pueden cambiar esto.""";
+
+  /// ```dart
+  /// "Descripción"
+  /// ```
+  String get houseDescriptionTitle => """Descripción""";
+
+  /// ```dart
+  /// "Sin descripción"
+  /// ```
+  String get houseNoDescription => """Sin descripción""";
+
+  /// ```dart
+  /// "Horarios"
+  /// ```
+  String get houseTimes => """Horarios""";
+
+  /// ```dart
+  /// "Zona horaria"
+  /// ```
+  String get houseTimezone => """Zona horaria""";
+
+  /// ```dart
+  /// "Las horas de reapertura y de recordatorio, y el inicio de cada día, siguen esta zona horaria."
+  /// ```
+  String get houseTimezoneBody =>
+      """Las horas de reapertura y de recordatorio, y el inicio de cada día, siguen esta zona horaria.""";
+
+  /// ```dart
+  /// "Buscar zonas horarias"
+  /// ```
+  String get houseTimezoneSearch => """Buscar zonas horarias""";
+
+  /// ```dart
+  /// "Los artículos recurrentes reabren"
+  /// ```
+  String get houseRecurrenceTime => """Los artículos recurrentes reabren""";
+
+  /// ```dart
+  /// "Los artículos recurrentes vuelven a tocar hacia esta hora, en la zona horaria de la casa."
+  /// ```
+  String get houseRecurrenceTimeBody =>
+      """Los artículos recurrentes vuelven a tocar hacia esta hora, en la zona horaria de la casa.""";
+
+  /// ```dart
+  /// "Los artículos recurrentes vuelven a tocar hacia esta hora, en la zona horaria del servidor."
+  /// ```
+  String get houseRecurrenceTimeBodyServer =>
+      """Los artículos recurrentes vuelven a tocar hacia esta hora, en la zona horaria del servidor.""";
+
+  /// ```dart
+  /// "Recordatorios de fecha"
+  /// ```
+  String get houseFieldReminderTime => """Recordatorios de fecha""";
+
+  /// ```dart
+  /// "Los recordatorios de los campos de fecha se envían hacia esta hora, en la zona horaria de la casa."
+  /// ```
+  String get houseFieldReminderTimeBody =>
+      """Los recordatorios de los campos de fecha se envían hacia esta hora, en la zona horaria de la casa.""";
+
+  /// ```dart
+  /// "Los recordatorios de los campos de fecha se envían hacia esta hora, en la zona horaria del servidor."
+  /// ```
+  String get houseFieldReminderTimeBodyServer =>
+      """Los recordatorios de los campos de fecha se envían hacia esta hora, en la zona horaria del servidor.""";
+
+  /// ```dart
+  /// "Papelera"
+  /// ```
+  String get houseTrash => """Papelera""";
+
+  /// ```dart
+  /// "Conservar en la papelera"
+  /// ```
+  String get houseTrashRetention => """Conservar en la papelera""";
+
+  /// ```dart
+  /// "Cuánto tiempo se quedan en la papelera las listas, artículos, notas y fotos eliminados antes de borrarse para siempre."
+  /// ```
+  String get houseTrashRetentionBody =>
+      """Cuánto tiempo se quedan en la papelera las listas, artículos, notas y fotos eliminados antes de borrarse para siempre.""";
+
+  /// ```dart
+  /// "${_plural(count, one: '1 día', many: '$count días')}"
+  /// ```
+  String houseTrashRetentionDays(int count) =>
+      """${_plural(count, one: '1 día', many: '$count días')}""";
+
+  /// ```dart
+  /// "Hasta quitarlos"
+  /// ```
+  String get houseTrashRetentionForever => """Hasta quitarlos""";
+
+  /// ```dart
+  /// "Días"
+  /// ```
+  String get houseTrashRetentionLabel => """Días""";
+
+  /// ```dart
+  /// "Con 0 se quedan hasta que los quites."
+  /// ```
+  String get houseTrashRetentionHint =>
+      """Con 0 se quedan hasta que los quites.""";
+
+  /// ```dart
+  /// "Escribe un número entero de 0 a 3650."
+  /// ```
+  String get houseTrashRetentionInvalid =>
+      """Escribe un número entero de 0 a 3650.""";
+
+  /// ```dart
+  /// "No se pudieron guardar los ajustes de la casa."
+  /// ```
+  String get houseSaveFailed =>
+      """No se pudieron guardar los ajustes de la casa.""";
 
   /// ```dart
   /// "Navegación"
@@ -11051,7 +11177,7 @@ Contraseña: pantry-rocks""",
   """settings.interfaceSectionBody""": """Navegación, listas, notas y fotos""",
   """settings.houseSection""": """Hogar""",
   """settings.houseSectionBody""":
-      """Categorías, etiquetas, tiendas y recordatorios""",
+      """Nombre, horarios, papelera, categorías, tiendas y más""",
   """settings.houseCategories""": """Categorías""",
   """settings.houseCategoriesBody""":
       """Agrupa elementos y fija el orden en que compras""",
@@ -11064,6 +11190,38 @@ Contraseña: pantry-rocks""",
   """settings.houseStoresBody""": """Dónde compras y qué compras allí""",
   """settings.houseReminders""": """Recordatorios de compra""",
   """settings.houseRemindersBody""": """Qué recordar al empezar una compra""",
+  """settings.houseGeneral""": """General""",
+  """settings.houseAdminOnly""":
+      """Solo los administradores de la casa pueden cambiar esto.""",
+  """settings.houseDescriptionTitle""": """Descripción""",
+  """settings.houseNoDescription""": """Sin descripción""",
+  """settings.houseTimes""": """Horarios""",
+  """settings.houseTimezone""": """Zona horaria""",
+  """settings.houseTimezoneBody""":
+      """Las horas de reapertura y de recordatorio, y el inicio de cada día, siguen esta zona horaria.""",
+  """settings.houseTimezoneSearch""": """Buscar zonas horarias""",
+  """settings.houseRecurrenceTime""": """Los artículos recurrentes reabren""",
+  """settings.houseRecurrenceTimeBody""":
+      """Los artículos recurrentes vuelven a tocar hacia esta hora, en la zona horaria de la casa.""",
+  """settings.houseRecurrenceTimeBodyServer""":
+      """Los artículos recurrentes vuelven a tocar hacia esta hora, en la zona horaria del servidor.""",
+  """settings.houseFieldReminderTime""": """Recordatorios de fecha""",
+  """settings.houseFieldReminderTimeBody""":
+      """Los recordatorios de los campos de fecha se envían hacia esta hora, en la zona horaria de la casa.""",
+  """settings.houseFieldReminderTimeBodyServer""":
+      """Los recordatorios de los campos de fecha se envían hacia esta hora, en la zona horaria del servidor.""",
+  """settings.houseTrash""": """Papelera""",
+  """settings.houseTrashRetention""": """Conservar en la papelera""",
+  """settings.houseTrashRetentionBody""":
+      """Cuánto tiempo se quedan en la papelera las listas, artículos, notas y fotos eliminados antes de borrarse para siempre.""",
+  """settings.houseTrashRetentionForever""": """Hasta quitarlos""",
+  """settings.houseTrashRetentionLabel""": """Días""",
+  """settings.houseTrashRetentionHint""":
+      """Con 0 se quedan hasta que los quites.""",
+  """settings.houseTrashRetentionInvalid""":
+      """Escribe un número entero de 0 a 3650.""",
+  """settings.houseSaveFailed""":
+      """No se pudieron guardar los ajustes de la casa.""",
   """settings.interfaceNavigationSection""": """Navegación""",
   """settings.interfaceListsSection""": """Listas""",
   """settings.interfaceItemActionsSection""": """Acciones de elementos""",

@@ -1403,9 +1403,10 @@ class SettingsMessages {
   String get houseSection => """House""";
 
   /// ```dart
-  /// "Categories, labels, stores and reminders"
+  /// "Name, times, trash, categories, stores and more"
   /// ```
-  String get houseSectionBody => """Categories, labels, stores and reminders""";
+  String get houseSectionBody =>
+      """Name, times, trash, categories, stores and more""";
 
   /// ```dart
   /// "Shared by everyone in ${house}."
@@ -1462,6 +1463,130 @@ class SettingsMessages {
   /// "What to remember when a trip starts"
   /// ```
   String get houseRemindersBody => """What to remember when a trip starts""";
+
+  /// ```dart
+  /// "General"
+  /// ```
+  String get houseGeneral => """General""";
+
+  /// ```dart
+  /// "Only the house's admins can change these."
+  /// ```
+  String get houseAdminOnly => """Only the house's admins can change these.""";
+
+  /// ```dart
+  /// "Description"
+  /// ```
+  String get houseDescriptionTitle => """Description""";
+
+  /// ```dart
+  /// "No description"
+  /// ```
+  String get houseNoDescription => """No description""";
+
+  /// ```dart
+  /// "Times"
+  /// ```
+  String get houseTimes => """Times""";
+
+  /// ```dart
+  /// "Timezone"
+  /// ```
+  String get houseTimezone => """Timezone""";
+
+  /// ```dart
+  /// "The reopen and reminder times, and when each day starts, follow this timezone."
+  /// ```
+  String get houseTimezoneBody =>
+      """The reopen and reminder times, and when each day starts, follow this timezone.""";
+
+  /// ```dart
+  /// "Search timezones"
+  /// ```
+  String get houseTimezoneSearch => """Search timezones""";
+
+  /// ```dart
+  /// "Repeating items reopen"
+  /// ```
+  String get houseRecurrenceTime => """Repeating items reopen""";
+
+  /// ```dart
+  /// "Repeating items become due again around this time, in the house timezone."
+  /// ```
+  String get houseRecurrenceTimeBody =>
+      """Repeating items become due again around this time, in the house timezone.""";
+
+  /// ```dart
+  /// "Repeating items become due again around this time, in the server's timezone."
+  /// ```
+  String get houseRecurrenceTimeBodyServer =>
+      """Repeating items become due again around this time, in the server's timezone.""";
+
+  /// ```dart
+  /// "Date reminders"
+  /// ```
+  String get houseFieldReminderTime => """Date reminders""";
+
+  /// ```dart
+  /// "Reminders for date fields are sent around this time, in the house timezone."
+  /// ```
+  String get houseFieldReminderTimeBody =>
+      """Reminders for date fields are sent around this time, in the house timezone.""";
+
+  /// ```dart
+  /// "Reminders for date fields are sent around this time, in the server's timezone."
+  /// ```
+  String get houseFieldReminderTimeBodyServer =>
+      """Reminders for date fields are sent around this time, in the server's timezone.""";
+
+  /// ```dart
+  /// "Trash"
+  /// ```
+  String get houseTrash => """Trash""";
+
+  /// ```dart
+  /// "Keep in the trash"
+  /// ```
+  String get houseTrashRetention => """Keep in the trash""";
+
+  /// ```dart
+  /// "How long deleted lists, items, notes and photos stay in the trash before they're gone for good."
+  /// ```
+  String get houseTrashRetentionBody =>
+      """How long deleted lists, items, notes and photos stay in the trash before they're gone for good.""";
+
+  /// ```dart
+  /// "${_plural(count, one: '1 day', many: '$count days')}"
+  /// ```
+  String houseTrashRetentionDays(int count) =>
+      """${_plural(count, one: '1 day', many: '$count days')}""";
+
+  /// ```dart
+  /// "Until removed"
+  /// ```
+  String get houseTrashRetentionForever => """Until removed""";
+
+  /// ```dart
+  /// "Days"
+  /// ```
+  String get houseTrashRetentionLabel => """Days""";
+
+  /// ```dart
+  /// "0 keeps them until you remove them."
+  /// ```
+  String get houseTrashRetentionHint =>
+      """0 keeps them until you remove them.""";
+
+  /// ```dart
+  /// "Enter a whole number from 0 to 3650."
+  /// ```
+  String get houseTrashRetentionInvalid =>
+      """Enter a whole number from 0 to 3650.""";
+
+  /// ```dart
+  /// "Couldn't save the house settings."
+  /// ```
+  String get houseSaveFailed => """Couldn't save the house settings.""";
 
   /// ```dart
   /// "Navigation"
@@ -10931,7 +11056,7 @@ Password: pantry-rocks""",
       """Navigation, lists, notes and photos""",
   """settings.houseSection""": """House""",
   """settings.houseSectionBody""":
-      """Categories, labels, stores and reminders""",
+      """Name, times, trash, categories, stores and more""",
   """settings.houseCategories""": """Categories""",
   """settings.houseCategoriesBody""":
       """Group items and set the order you shop them in""",
@@ -10943,6 +11068,37 @@ Password: pantry-rocks""",
   """settings.houseStoresBody""": """Where you shop and what you buy there""",
   """settings.houseReminders""": """Shopping reminders""",
   """settings.houseRemindersBody""": """What to remember when a trip starts""",
+  """settings.houseGeneral""": """General""",
+  """settings.houseAdminOnly""":
+      """Only the house's admins can change these.""",
+  """settings.houseDescriptionTitle""": """Description""",
+  """settings.houseNoDescription""": """No description""",
+  """settings.houseTimes""": """Times""",
+  """settings.houseTimezone""": """Timezone""",
+  """settings.houseTimezoneBody""":
+      """The reopen and reminder times, and when each day starts, follow this timezone.""",
+  """settings.houseTimezoneSearch""": """Search timezones""",
+  """settings.houseRecurrenceTime""": """Repeating items reopen""",
+  """settings.houseRecurrenceTimeBody""":
+      """Repeating items become due again around this time, in the house timezone.""",
+  """settings.houseRecurrenceTimeBodyServer""":
+      """Repeating items become due again around this time, in the server's timezone.""",
+  """settings.houseFieldReminderTime""": """Date reminders""",
+  """settings.houseFieldReminderTimeBody""":
+      """Reminders for date fields are sent around this time, in the house timezone.""",
+  """settings.houseFieldReminderTimeBodyServer""":
+      """Reminders for date fields are sent around this time, in the server's timezone.""",
+  """settings.houseTrash""": """Trash""",
+  """settings.houseTrashRetention""": """Keep in the trash""",
+  """settings.houseTrashRetentionBody""":
+      """How long deleted lists, items, notes and photos stay in the trash before they're gone for good.""",
+  """settings.houseTrashRetentionForever""": """Until removed""",
+  """settings.houseTrashRetentionLabel""": """Days""",
+  """settings.houseTrashRetentionHint""":
+      """0 keeps them until you remove them.""",
+  """settings.houseTrashRetentionInvalid""":
+      """Enter a whole number from 0 to 3650.""",
+  """settings.houseSaveFailed""": """Couldn't save the house settings.""",
   """settings.interfaceNavigationSection""": """Navigation""",
   """settings.interfaceListsSection""": """Lists""",
   """settings.interfaceItemActionsSection""": """Item actions""",

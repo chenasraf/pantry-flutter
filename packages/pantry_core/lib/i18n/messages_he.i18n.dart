@@ -1403,9 +1403,10 @@ class SettingsMessagesHe extends SettingsMessages {
   String get houseSection => """בית""";
 
   /// ```dart
-  /// "קטגוריות, תוויות, חנויות ותזכורות"
+  /// "שם, שעות, סל מחזור, קטגוריות, חנויות ועוד"
   /// ```
-  String get houseSectionBody => """קטגוריות, תוויות, חנויות ותזכורות""";
+  String get houseSectionBody =>
+      """שם, שעות, סל מחזור, קטגוריות, חנויות ועוד""";
 
   /// ```dart
   /// "משותף לכל מי שב־${house}."
@@ -1461,6 +1462,129 @@ class SettingsMessagesHe extends SettingsMessages {
   /// "מה לזכור כשמתחילים קנייה"
   /// ```
   String get houseRemindersBody => """מה לזכור כשמתחילים קנייה""";
+
+  /// ```dart
+  /// "כללי"
+  /// ```
+  String get houseGeneral => """כללי""";
+
+  /// ```dart
+  /// "רק מנהלי הבית יכולים לשנות את אלה."
+  /// ```
+  String get houseAdminOnly => """רק מנהלי הבית יכולים לשנות את אלה.""";
+
+  /// ```dart
+  /// "תיאור"
+  /// ```
+  String get houseDescriptionTitle => """תיאור""";
+
+  /// ```dart
+  /// "אין תיאור"
+  /// ```
+  String get houseNoDescription => """אין תיאור""";
+
+  /// ```dart
+  /// "שעות"
+  /// ```
+  String get houseTimes => """שעות""";
+
+  /// ```dart
+  /// "אזור זמן"
+  /// ```
+  String get houseTimezone => """אזור זמן""";
+
+  /// ```dart
+  /// "שעות הפתיחה מחדש והתזכורות, ותחילת כל יום, נקבעות לפי אזור הזמן הזה."
+  /// ```
+  String get houseTimezoneBody =>
+      """שעות הפתיחה מחדש והתזכורות, ותחילת כל יום, נקבעות לפי אזור הזמן הזה.""";
+
+  /// ```dart
+  /// "חיפוש אזורי זמן"
+  /// ```
+  String get houseTimezoneSearch => """חיפוש אזורי זמן""";
+
+  /// ```dart
+  /// "פריטים חוזרים נפתחים מחדש"
+  /// ```
+  String get houseRecurrenceTime => """פריטים חוזרים נפתחים מחדש""";
+
+  /// ```dart
+  /// "פריטים חוזרים חוזרים להיות פתוחים בסביבות השעה הזו, לפי אזור הזמן של הבית."
+  /// ```
+  String get houseRecurrenceTimeBody =>
+      """פריטים חוזרים חוזרים להיות פתוחים בסביבות השעה הזו, לפי אזור הזמן של הבית.""";
+
+  /// ```dart
+  /// "פריטים חוזרים חוזרים להיות פתוחים בסביבות השעה הזו, לפי אזור הזמן של השרת."
+  /// ```
+  String get houseRecurrenceTimeBodyServer =>
+      """פריטים חוזרים חוזרים להיות פתוחים בסביבות השעה הזו, לפי אזור הזמן של השרת.""";
+
+  /// ```dart
+  /// "תזכורות תאריך"
+  /// ```
+  String get houseFieldReminderTime => """תזכורות תאריך""";
+
+  /// ```dart
+  /// "תזכורות לשדות תאריך נשלחות בסביבות השעה הזו, לפי אזור הזמן של הבית."
+  /// ```
+  String get houseFieldReminderTimeBody =>
+      """תזכורות לשדות תאריך נשלחות בסביבות השעה הזו, לפי אזור הזמן של הבית.""";
+
+  /// ```dart
+  /// "תזכורות לשדות תאריך נשלחות בסביבות השעה הזו, לפי אזור הזמן של השרת."
+  /// ```
+  String get houseFieldReminderTimeBodyServer =>
+      """תזכורות לשדות תאריך נשלחות בסביבות השעה הזו, לפי אזור הזמן של השרת.""";
+
+  /// ```dart
+  /// "סל המחזור"
+  /// ```
+  String get houseTrash => """סל המחזור""";
+
+  /// ```dart
+  /// "שמירה בסל המחזור"
+  /// ```
+  String get houseTrashRetention => """שמירה בסל המחזור""";
+
+  /// ```dart
+  /// "כמה זמן רשימות, פריטים, הערות ותמונות שנמחקו נשארים בסל המחזור לפני שהם נמחקים לצמיתות."
+  /// ```
+  String get houseTrashRetentionBody =>
+      """כמה זמן רשימות, פריטים, הערות ותמונות שנמחקו נשארים בסל המחזור לפני שהם נמחקים לצמיתות.""";
+
+  /// ```dart
+  /// "${_plural(count, one: 'יום אחד', many: '$count ימים')}"
+  /// ```
+  String houseTrashRetentionDays(int count) =>
+      """${_plural(count, one: 'יום אחד', many: '$count ימים')}""";
+
+  /// ```dart
+  /// "עד שיוסרו"
+  /// ```
+  String get houseTrashRetentionForever => """עד שיוסרו""";
+
+  /// ```dart
+  /// "ימים"
+  /// ```
+  String get houseTrashRetentionLabel => """ימים""";
+
+  /// ```dart
+  /// "עם 0 הם נשארים עד שתסיר אותם."
+  /// ```
+  String get houseTrashRetentionHint => """עם 0 הם נשארים עד שתסיר אותם.""";
+
+  /// ```dart
+  /// "יש להזין מספר שלם בין 0 ל-3650."
+  /// ```
+  String get houseTrashRetentionInvalid =>
+      """יש להזין מספר שלם בין 0 ל-3650.""";
+
+  /// ```dart
+  /// "לא ניתן היה לשמור את הגדרות הבית."
+  /// ```
+  String get houseSaveFailed => """לא ניתן היה לשמור את הגדרות הבית.""";
 
   /// ```dart
   /// "ניווט"
@@ -10922,7 +11046,8 @@ Map<String, String> get messagesHeMap => {
   """settings.interfaceSection""": """ממשק""",
   """settings.interfaceSectionBody""": """ניווט, רשימות, פתקים ותמונות""",
   """settings.houseSection""": """בית""",
-  """settings.houseSectionBody""": """קטגוריות, תוויות, חנויות ותזכורות""",
+  """settings.houseSectionBody""":
+      """שם, שעות, סל מחזור, קטגוריות, חנויות ועוד""",
   """settings.houseCategories""": """קטגוריות""",
   """settings.houseCategoriesBody""": """קיבוץ פריטים וקביעת סדר הקנייה""",
   """settings.houseLabels""": """תוויות""",
@@ -10933,6 +11058,35 @@ Map<String, String> get messagesHeMap => {
   """settings.houseStoresBody""": """איפה קונים ומה קונים שם""",
   """settings.houseReminders""": """תזכורות קנייה""",
   """settings.houseRemindersBody""": """מה לזכור כשמתחילים קנייה""",
+  """settings.houseGeneral""": """כללי""",
+  """settings.houseAdminOnly""": """רק מנהלי הבית יכולים לשנות את אלה.""",
+  """settings.houseDescriptionTitle""": """תיאור""",
+  """settings.houseNoDescription""": """אין תיאור""",
+  """settings.houseTimes""": """שעות""",
+  """settings.houseTimezone""": """אזור זמן""",
+  """settings.houseTimezoneBody""":
+      """שעות הפתיחה מחדש והתזכורות, ותחילת כל יום, נקבעות לפי אזור הזמן הזה.""",
+  """settings.houseTimezoneSearch""": """חיפוש אזורי זמן""",
+  """settings.houseRecurrenceTime""": """פריטים חוזרים נפתחים מחדש""",
+  """settings.houseRecurrenceTimeBody""":
+      """פריטים חוזרים חוזרים להיות פתוחים בסביבות השעה הזו, לפי אזור הזמן של הבית.""",
+  """settings.houseRecurrenceTimeBodyServer""":
+      """פריטים חוזרים חוזרים להיות פתוחים בסביבות השעה הזו, לפי אזור הזמן של השרת.""",
+  """settings.houseFieldReminderTime""": """תזכורות תאריך""",
+  """settings.houseFieldReminderTimeBody""":
+      """תזכורות לשדות תאריך נשלחות בסביבות השעה הזו, לפי אזור הזמן של הבית.""",
+  """settings.houseFieldReminderTimeBodyServer""":
+      """תזכורות לשדות תאריך נשלחות בסביבות השעה הזו, לפי אזור הזמן של השרת.""",
+  """settings.houseTrash""": """סל המחזור""",
+  """settings.houseTrashRetention""": """שמירה בסל המחזור""",
+  """settings.houseTrashRetentionBody""":
+      """כמה זמן רשימות, פריטים, הערות ותמונות שנמחקו נשארים בסל המחזור לפני שהם נמחקים לצמיתות.""",
+  """settings.houseTrashRetentionForever""": """עד שיוסרו""",
+  """settings.houseTrashRetentionLabel""": """ימים""",
+  """settings.houseTrashRetentionHint""": """עם 0 הם נשארים עד שתסיר אותם.""",
+  """settings.houseTrashRetentionInvalid""":
+      """יש להזין מספר שלם בין 0 ל-3650.""",
+  """settings.houseSaveFailed""": """לא ניתן היה לשמור את הגדרות הבית.""",
   """settings.interfaceNavigationSection""": """ניווט""",
   """settings.interfaceListsSection""": """רשימות""",
   """settings.interfaceItemActionsSection""": """פעולות על פריטים""",

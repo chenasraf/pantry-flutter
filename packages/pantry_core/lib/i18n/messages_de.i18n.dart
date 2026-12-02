@@ -1410,10 +1410,10 @@ class SettingsMessagesDe extends SettingsMessages {
   String get houseSection => """Haushalt""";
 
   /// ```dart
-  /// "Kategorien, Etiketten, Geschäfte und Erinnerungen"
+  /// "Name, Zeiten, Papierkorb, Kategorien, Geschäfte und mehr"
   /// ```
   String get houseSectionBody =>
-      """Kategorien, Etiketten, Geschäfte und Erinnerungen""";
+      """Name, Zeiten, Papierkorb, Kategorien, Geschäfte und mehr""";
 
   /// ```dart
   /// "Gilt für alle in ${house}."
@@ -1471,6 +1471,132 @@ class SettingsMessagesDe extends SettingsMessages {
   /// ```
   String get houseRemindersBody =>
       """Woran du beim Start eines Einkaufs denken willst""";
+
+  /// ```dart
+  /// "Allgemein"
+  /// ```
+  String get houseGeneral => """Allgemein""";
+
+  /// ```dart
+  /// "Nur die Admins des Hauses können das ändern."
+  /// ```
+  String get houseAdminOnly =>
+      """Nur die Admins des Hauses können das ändern.""";
+
+  /// ```dart
+  /// "Beschreibung"
+  /// ```
+  String get houseDescriptionTitle => """Beschreibung""";
+
+  /// ```dart
+  /// "Keine Beschreibung"
+  /// ```
+  String get houseNoDescription => """Keine Beschreibung""";
+
+  /// ```dart
+  /// "Zeiten"
+  /// ```
+  String get houseTimes => """Zeiten""";
+
+  /// ```dart
+  /// "Zeitzone"
+  /// ```
+  String get houseTimezone => """Zeitzone""";
+
+  /// ```dart
+  /// "Die Zeiten zum Wiedereröffnen und Erinnern sowie der Tagesbeginn richten sich nach dieser Zeitzone."
+  /// ```
+  String get houseTimezoneBody =>
+      """Die Zeiten zum Wiedereröffnen und Erinnern sowie der Tagesbeginn richten sich nach dieser Zeitzone.""";
+
+  /// ```dart
+  /// "Zeitzonen durchsuchen"
+  /// ```
+  String get houseTimezoneSearch => """Zeitzonen durchsuchen""";
+
+  /// ```dart
+  /// "Wiederkehrende Einträge öffnen"
+  /// ```
+  String get houseRecurrenceTime => """Wiederkehrende Einträge öffnen""";
+
+  /// ```dart
+  /// "Wiederkehrende Einträge werden um diese Zeit wieder fällig, in der Zeitzone des Hauses."
+  /// ```
+  String get houseRecurrenceTimeBody =>
+      """Wiederkehrende Einträge werden um diese Zeit wieder fällig, in der Zeitzone des Hauses.""";
+
+  /// ```dart
+  /// "Wiederkehrende Einträge werden um diese Zeit wieder fällig, in der Zeitzone des Servers."
+  /// ```
+  String get houseRecurrenceTimeBodyServer =>
+      """Wiederkehrende Einträge werden um diese Zeit wieder fällig, in der Zeitzone des Servers.""";
+
+  /// ```dart
+  /// "Datumserinnerungen"
+  /// ```
+  String get houseFieldReminderTime => """Datumserinnerungen""";
+
+  /// ```dart
+  /// "Erinnerungen für Datumsfelder werden um diese Zeit verschickt, in der Zeitzone des Hauses."
+  /// ```
+  String get houseFieldReminderTimeBody =>
+      """Erinnerungen für Datumsfelder werden um diese Zeit verschickt, in der Zeitzone des Hauses.""";
+
+  /// ```dart
+  /// "Erinnerungen für Datumsfelder werden um diese Zeit verschickt, in der Zeitzone des Servers."
+  /// ```
+  String get houseFieldReminderTimeBodyServer =>
+      """Erinnerungen für Datumsfelder werden um diese Zeit verschickt, in der Zeitzone des Servers.""";
+
+  /// ```dart
+  /// "Papierkorb"
+  /// ```
+  String get houseTrash => """Papierkorb""";
+
+  /// ```dart
+  /// "Im Papierkorb behalten"
+  /// ```
+  String get houseTrashRetention => """Im Papierkorb behalten""";
+
+  /// ```dart
+  /// "Wie lange gelöschte Listen, Einträge, Notizen und Fotos im Papierkorb bleiben, bevor sie endgültig weg sind."
+  /// ```
+  String get houseTrashRetentionBody =>
+      """Wie lange gelöschte Listen, Einträge, Notizen und Fotos im Papierkorb bleiben, bevor sie endgültig weg sind.""";
+
+  /// ```dart
+  /// "${_plural(count, one: '1 Tag', many: '$count Tage')}"
+  /// ```
+  String houseTrashRetentionDays(int count) =>
+      """${_plural(count, one: '1 Tag', many: '$count Tage')}""";
+
+  /// ```dart
+  /// "Bis zum Entfernen"
+  /// ```
+  String get houseTrashRetentionForever => """Bis zum Entfernen""";
+
+  /// ```dart
+  /// "Tage"
+  /// ```
+  String get houseTrashRetentionLabel => """Tage""";
+
+  /// ```dart
+  /// "Bei 0 bleiben sie, bis du sie entfernst."
+  /// ```
+  String get houseTrashRetentionHint =>
+      """Bei 0 bleiben sie, bis du sie entfernst.""";
+
+  /// ```dart
+  /// "Gib eine ganze Zahl von 0 bis 3650 ein."
+  /// ```
+  String get houseTrashRetentionInvalid =>
+      """Gib eine ganze Zahl von 0 bis 3650 ein.""";
+
+  /// ```dart
+  /// "Die Hauseinstellungen konnten nicht gespeichert werden."
+  /// ```
+  String get houseSaveFailed =>
+      """Die Hauseinstellungen konnten nicht gespeichert werden.""";
 
   /// ```dart
   /// "Navigation"
@@ -11079,7 +11205,7 @@ Passwort: pantry-rocks""",
       """Navigation, Listen, Notizen und Fotos""",
   """settings.houseSection""": """Haushalt""",
   """settings.houseSectionBody""":
-      """Kategorien, Etiketten, Geschäfte und Erinnerungen""",
+      """Name, Zeiten, Papierkorb, Kategorien, Geschäfte und mehr""",
   """settings.houseCategories""": """Kategorien""",
   """settings.houseCategoriesBody""":
       """Einträge gruppieren und die Einkaufsreihenfolge festlegen""",
@@ -11092,6 +11218,38 @@ Passwort: pantry-rocks""",
   """settings.houseReminders""": """Einkaufserinnerungen""",
   """settings.houseRemindersBody""":
       """Woran du beim Start eines Einkaufs denken willst""",
+  """settings.houseGeneral""": """Allgemein""",
+  """settings.houseAdminOnly""":
+      """Nur die Admins des Hauses können das ändern.""",
+  """settings.houseDescriptionTitle""": """Beschreibung""",
+  """settings.houseNoDescription""": """Keine Beschreibung""",
+  """settings.houseTimes""": """Zeiten""",
+  """settings.houseTimezone""": """Zeitzone""",
+  """settings.houseTimezoneBody""":
+      """Die Zeiten zum Wiedereröffnen und Erinnern sowie der Tagesbeginn richten sich nach dieser Zeitzone.""",
+  """settings.houseTimezoneSearch""": """Zeitzonen durchsuchen""",
+  """settings.houseRecurrenceTime""": """Wiederkehrende Einträge öffnen""",
+  """settings.houseRecurrenceTimeBody""":
+      """Wiederkehrende Einträge werden um diese Zeit wieder fällig, in der Zeitzone des Hauses.""",
+  """settings.houseRecurrenceTimeBodyServer""":
+      """Wiederkehrende Einträge werden um diese Zeit wieder fällig, in der Zeitzone des Servers.""",
+  """settings.houseFieldReminderTime""": """Datumserinnerungen""",
+  """settings.houseFieldReminderTimeBody""":
+      """Erinnerungen für Datumsfelder werden um diese Zeit verschickt, in der Zeitzone des Hauses.""",
+  """settings.houseFieldReminderTimeBodyServer""":
+      """Erinnerungen für Datumsfelder werden um diese Zeit verschickt, in der Zeitzone des Servers.""",
+  """settings.houseTrash""": """Papierkorb""",
+  """settings.houseTrashRetention""": """Im Papierkorb behalten""",
+  """settings.houseTrashRetentionBody""":
+      """Wie lange gelöschte Listen, Einträge, Notizen und Fotos im Papierkorb bleiben, bevor sie endgültig weg sind.""",
+  """settings.houseTrashRetentionForever""": """Bis zum Entfernen""",
+  """settings.houseTrashRetentionLabel""": """Tage""",
+  """settings.houseTrashRetentionHint""":
+      """Bei 0 bleiben sie, bis du sie entfernst.""",
+  """settings.houseTrashRetentionInvalid""":
+      """Gib eine ganze Zahl von 0 bis 3650 ein.""",
+  """settings.houseSaveFailed""":
+      """Die Hauseinstellungen konnten nicht gespeichert werden.""",
   """settings.interfaceNavigationSection""": """Navigation""",
   """settings.interfaceListsSection""": """Listen""",
   """settings.interfaceItemActionsSection""": """Eintragsaktionen""",

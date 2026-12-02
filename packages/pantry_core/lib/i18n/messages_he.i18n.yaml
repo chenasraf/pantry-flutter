@@ -254,7 +254,7 @@ settings:
   interfaceSection: ממשק
   interfaceSectionBody: ניווט, רשימות, פתקים ותמונות
   houseSection: "בית"
-  houseSectionBody: "קטגוריות, תוויות, חנויות ותזכורות"
+  houseSectionBody: "שם, שעות, סל מחזור, קטגוריות, חנויות ועוד"
   houseBody(String house): "משותף לכל מי שב־${house}."
   houseCategories: "קטגוריות"
   houseCategoriesBody: "קיבוץ פריטים וקביעת סדר הקנייה"
@@ -266,6 +266,29 @@ settings:
   houseStoresBody: "איפה קונים ומה קונים שם"
   houseReminders: "תזכורות קנייה"
   houseRemindersBody: "מה לזכור כשמתחילים קנייה"
+  houseGeneral: "כללי"
+  houseAdminOnly: "רק מנהלי הבית יכולים לשנות את אלה."
+  houseDescriptionTitle: "תיאור"
+  houseNoDescription: "אין תיאור"
+  houseTimes: "שעות"
+  houseTimezone: "אזור זמן"
+  houseTimezoneBody: "שעות הפתיחה מחדש והתזכורות, ותחילת כל יום, נקבעות לפי אזור הזמן הזה."
+  houseTimezoneSearch: "חיפוש אזורי זמן"
+  houseRecurrenceTime: "פריטים חוזרים נפתחים מחדש"
+  houseRecurrenceTimeBody: "פריטים חוזרים חוזרים להיות פתוחים בסביבות השעה הזו, לפי אזור הזמן של הבית."
+  houseRecurrenceTimeBodyServer: "פריטים חוזרים חוזרים להיות פתוחים בסביבות השעה הזו, לפי אזור הזמן של השרת."
+  houseFieldReminderTime: "תזכורות תאריך"
+  houseFieldReminderTimeBody: "תזכורות לשדות תאריך נשלחות בסביבות השעה הזו, לפי אזור הזמן של הבית."
+  houseFieldReminderTimeBodyServer: "תזכורות לשדות תאריך נשלחות בסביבות השעה הזו, לפי אזור הזמן של השרת."
+  houseTrash: "סל המחזור"
+  houseTrashRetention: "שמירה בסל המחזור"
+  houseTrashRetentionBody: "כמה זמן רשימות, פריטים, הערות ותמונות שנמחקו נשארים בסל המחזור לפני שהם נמחקים לצמיתות."
+  houseTrashRetentionDays(int count): "${_plural(count, one: 'יום אחד', many: '$count ימים')}"
+  houseTrashRetentionForever: "עד שיוסרו"
+  houseTrashRetentionLabel: "ימים"
+  houseTrashRetentionHint: "עם 0 הם נשארים עד שתסיר אותם."
+  houseTrashRetentionInvalid: "יש להזין מספר שלם בין 0 ל-3650."
+  houseSaveFailed: "לא ניתן היה לשמור את הגדרות הבית."
   interfaceNavigationSection: ניווט
   interfaceListsSection: רשימות
   interfaceItemActionsSection: פעולות על פריטים

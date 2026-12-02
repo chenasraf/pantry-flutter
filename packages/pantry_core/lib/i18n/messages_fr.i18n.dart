@@ -1414,10 +1414,10 @@ class SettingsMessagesFr extends SettingsMessages {
   String get houseSection => """Foyer""";
 
   /// ```dart
-  /// "Catégories, étiquettes, magasins et rappels"
+  /// "Nom, horaires, corbeille, catégories, magasins et plus"
   /// ```
   String get houseSectionBody =>
-      """Catégories, étiquettes, magasins et rappels""";
+      """Nom, horaires, corbeille, catégories, magasins et plus""";
 
   /// ```dart
   /// "Partagé par tout le monde dans ${house}."
@@ -1479,6 +1479,132 @@ class SettingsMessagesFr extends SettingsMessages {
   /// ```
   String get houseRemindersBody =>
       """Ce qu'il faut se rappeler au début des courses""";
+
+  /// ```dart
+  /// "Général"
+  /// ```
+  String get houseGeneral => """Général""";
+
+  /// ```dart
+  /// "Seuls les administrateurs de la maison peuvent modifier ceci."
+  /// ```
+  String get houseAdminOnly =>
+      """Seuls les administrateurs de la maison peuvent modifier ceci.""";
+
+  /// ```dart
+  /// "Description"
+  /// ```
+  String get houseDescriptionTitle => """Description""";
+
+  /// ```dart
+  /// "Aucune description"
+  /// ```
+  String get houseNoDescription => """Aucune description""";
+
+  /// ```dart
+  /// "Horaires"
+  /// ```
+  String get houseTimes => """Horaires""";
+
+  /// ```dart
+  /// "Fuseau horaire"
+  /// ```
+  String get houseTimezone => """Fuseau horaire""";
+
+  /// ```dart
+  /// "Les heures de réouverture et de rappel, et le début de chaque journée, suivent ce fuseau horaire."
+  /// ```
+  String get houseTimezoneBody =>
+      """Les heures de réouverture et de rappel, et le début de chaque journée, suivent ce fuseau horaire.""";
+
+  /// ```dart
+  /// "Rechercher un fuseau horaire"
+  /// ```
+  String get houseTimezoneSearch => """Rechercher un fuseau horaire""";
+
+  /// ```dart
+  /// "Réouverture des éléments récurrents"
+  /// ```
+  String get houseRecurrenceTime => """Réouverture des éléments récurrents""";
+
+  /// ```dart
+  /// "Les éléments récurrents redeviennent à faire vers cette heure, dans le fuseau de la maison."
+  /// ```
+  String get houseRecurrenceTimeBody =>
+      """Les éléments récurrents redeviennent à faire vers cette heure, dans le fuseau de la maison.""";
+
+  /// ```dart
+  /// "Les éléments récurrents redeviennent à faire vers cette heure, dans le fuseau du serveur."
+  /// ```
+  String get houseRecurrenceTimeBodyServer =>
+      """Les éléments récurrents redeviennent à faire vers cette heure, dans le fuseau du serveur.""";
+
+  /// ```dart
+  /// "Rappels de date"
+  /// ```
+  String get houseFieldReminderTime => """Rappels de date""";
+
+  /// ```dart
+  /// "Les rappels des champs de date sont envoyés vers cette heure, dans le fuseau de la maison."
+  /// ```
+  String get houseFieldReminderTimeBody =>
+      """Les rappels des champs de date sont envoyés vers cette heure, dans le fuseau de la maison.""";
+
+  /// ```dart
+  /// "Les rappels des champs de date sont envoyés vers cette heure, dans le fuseau du serveur."
+  /// ```
+  String get houseFieldReminderTimeBodyServer =>
+      """Les rappels des champs de date sont envoyés vers cette heure, dans le fuseau du serveur.""";
+
+  /// ```dart
+  /// "Corbeille"
+  /// ```
+  String get houseTrash => """Corbeille""";
+
+  /// ```dart
+  /// "Garder dans la corbeille"
+  /// ```
+  String get houseTrashRetention => """Garder dans la corbeille""";
+
+  /// ```dart
+  /// "Combien de temps les listes, éléments, notes et photos supprimés restent dans la corbeille avant de disparaître pour de bon."
+  /// ```
+  String get houseTrashRetentionBody =>
+      """Combien de temps les listes, éléments, notes et photos supprimés restent dans la corbeille avant de disparaître pour de bon.""";
+
+  /// ```dart
+  /// "${_plural(count, one: '1 jour', many: '$count jours')}"
+  /// ```
+  String houseTrashRetentionDays(int count) =>
+      """${_plural(count, one: '1 jour', many: '$count jours')}""";
+
+  /// ```dart
+  /// "Jusqu'à suppression"
+  /// ```
+  String get houseTrashRetentionForever => """Jusqu'à suppression""";
+
+  /// ```dart
+  /// "Jours"
+  /// ```
+  String get houseTrashRetentionLabel => """Jours""";
+
+  /// ```dart
+  /// "Avec 0, ils restent jusqu'à ce que tu les supprimes."
+  /// ```
+  String get houseTrashRetentionHint =>
+      """Avec 0, ils restent jusqu'à ce que tu les supprimes.""";
+
+  /// ```dart
+  /// "Saisis un nombre entier de 0 à 3650."
+  /// ```
+  String get houseTrashRetentionInvalid =>
+      """Saisis un nombre entier de 0 à 3650.""";
+
+  /// ```dart
+  /// "Impossible d'enregistrer les réglages de la maison."
+  /// ```
+  String get houseSaveFailed =>
+      """Impossible d'enregistrer les réglages de la maison.""";
 
   /// ```dart
   /// "Navigation"
@@ -11077,7 +11203,7 @@ Mot de passe : pantry-rocks""",
       """Navigation, listes, notes et photos""",
   """settings.houseSection""": """Foyer""",
   """settings.houseSectionBody""":
-      """Catégories, étiquettes, magasins et rappels""",
+      """Nom, horaires, corbeille, catégories, magasins et plus""",
   """settings.houseCategories""": """Catégories""",
   """settings.houseCategoriesBody""":
       """Regroupez les éléments et fixez l'ordre de vos courses""",
@@ -11093,6 +11219,38 @@ Mot de passe : pantry-rocks""",
   """settings.houseReminders""": """Rappels de courses""",
   """settings.houseRemindersBody""":
       """Ce qu'il faut se rappeler au début des courses""",
+  """settings.houseGeneral""": """Général""",
+  """settings.houseAdminOnly""":
+      """Seuls les administrateurs de la maison peuvent modifier ceci.""",
+  """settings.houseDescriptionTitle""": """Description""",
+  """settings.houseNoDescription""": """Aucune description""",
+  """settings.houseTimes""": """Horaires""",
+  """settings.houseTimezone""": """Fuseau horaire""",
+  """settings.houseTimezoneBody""":
+      """Les heures de réouverture et de rappel, et le début de chaque journée, suivent ce fuseau horaire.""",
+  """settings.houseTimezoneSearch""": """Rechercher un fuseau horaire""",
+  """settings.houseRecurrenceTime""": """Réouverture des éléments récurrents""",
+  """settings.houseRecurrenceTimeBody""":
+      """Les éléments récurrents redeviennent à faire vers cette heure, dans le fuseau de la maison.""",
+  """settings.houseRecurrenceTimeBodyServer""":
+      """Les éléments récurrents redeviennent à faire vers cette heure, dans le fuseau du serveur.""",
+  """settings.houseFieldReminderTime""": """Rappels de date""",
+  """settings.houseFieldReminderTimeBody""":
+      """Les rappels des champs de date sont envoyés vers cette heure, dans le fuseau de la maison.""",
+  """settings.houseFieldReminderTimeBodyServer""":
+      """Les rappels des champs de date sont envoyés vers cette heure, dans le fuseau du serveur.""",
+  """settings.houseTrash""": """Corbeille""",
+  """settings.houseTrashRetention""": """Garder dans la corbeille""",
+  """settings.houseTrashRetentionBody""":
+      """Combien de temps les listes, éléments, notes et photos supprimés restent dans la corbeille avant de disparaître pour de bon.""",
+  """settings.houseTrashRetentionForever""": """Jusqu'à suppression""",
+  """settings.houseTrashRetentionLabel""": """Jours""",
+  """settings.houseTrashRetentionHint""":
+      """Avec 0, ils restent jusqu'à ce que tu les supprimes.""",
+  """settings.houseTrashRetentionInvalid""":
+      """Saisis un nombre entier de 0 à 3650.""",
+  """settings.houseSaveFailed""":
+      """Impossible d'enregistrer les réglages de la maison.""",
   """settings.interfaceNavigationSection""": """Navigation""",
   """settings.interfaceListsSection""": """Listes""",
   """settings.interfaceItemActionsSection""": """Actions sur les éléments""",

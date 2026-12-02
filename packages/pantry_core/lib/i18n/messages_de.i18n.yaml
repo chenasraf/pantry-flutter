@@ -254,7 +254,7 @@ settings:
   interfaceSection: Oberfläche
   interfaceSectionBody: Navigation, Listen, Notizen und Fotos
   houseSection: "Haushalt"
-  houseSectionBody: "Kategorien, Etiketten, Geschäfte und Erinnerungen"
+  houseSectionBody: "Name, Zeiten, Papierkorb, Kategorien, Geschäfte und mehr"
   houseBody(String house): "Gilt für alle in ${house}."
   houseCategories: "Kategorien"
   houseCategoriesBody: "Einträge gruppieren und die Einkaufsreihenfolge festlegen"
@@ -266,6 +266,29 @@ settings:
   houseStoresBody: "Wo du einkaufst und was du dort kaufst"
   houseReminders: "Einkaufserinnerungen"
   houseRemindersBody: "Woran du beim Start eines Einkaufs denken willst"
+  houseGeneral: "Allgemein"
+  houseAdminOnly: "Nur die Admins des Hauses können das ändern."
+  houseDescriptionTitle: "Beschreibung"
+  houseNoDescription: "Keine Beschreibung"
+  houseTimes: "Zeiten"
+  houseTimezone: "Zeitzone"
+  houseTimezoneBody: "Die Zeiten zum Wiedereröffnen und Erinnern sowie der Tagesbeginn richten sich nach dieser Zeitzone."
+  houseTimezoneSearch: "Zeitzonen durchsuchen"
+  houseRecurrenceTime: "Wiederkehrende Einträge öffnen"
+  houseRecurrenceTimeBody: "Wiederkehrende Einträge werden um diese Zeit wieder fällig, in der Zeitzone des Hauses."
+  houseRecurrenceTimeBodyServer: "Wiederkehrende Einträge werden um diese Zeit wieder fällig, in der Zeitzone des Servers."
+  houseFieldReminderTime: "Datumserinnerungen"
+  houseFieldReminderTimeBody: "Erinnerungen für Datumsfelder werden um diese Zeit verschickt, in der Zeitzone des Hauses."
+  houseFieldReminderTimeBodyServer: "Erinnerungen für Datumsfelder werden um diese Zeit verschickt, in der Zeitzone des Servers."
+  houseTrash: "Papierkorb"
+  houseTrashRetention: "Im Papierkorb behalten"
+  houseTrashRetentionBody: "Wie lange gelöschte Listen, Einträge, Notizen und Fotos im Papierkorb bleiben, bevor sie endgültig weg sind."
+  houseTrashRetentionDays(int count): "${_plural(count, one: '1 Tag', many: '$count Tage')}"
+  houseTrashRetentionForever: "Bis zum Entfernen"
+  houseTrashRetentionLabel: "Tage"
+  houseTrashRetentionHint: "Bei 0 bleiben sie, bis du sie entfernst."
+  houseTrashRetentionInvalid: "Gib eine ganze Zahl von 0 bis 3650 ein."
+  houseSaveFailed: "Die Hauseinstellungen konnten nicht gespeichert werden."
   interfaceNavigationSection: Navigation
   interfaceListsSection: Listen
   interfaceItemActionsSection: Eintragsaktionen

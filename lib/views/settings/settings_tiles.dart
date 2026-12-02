@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import 'package:pantry_core/utils/search_match.dart';
+import 'package:pantry_core/utils/text_direction.dart';
 import 'package:pantry/theme/app_theme.dart';
 import 'package:pantry/utils/form_factor.dart';
 import 'package:pantry/widgets/search_highlight.dart';
@@ -470,6 +471,50 @@ class ChoiceSettingTile<T> extends StatelessWidget
   }
 }
 
+/// A settings row showing a value, such as a name or a time, that [onTap]
+/// edits. Without [onTap] the value shows, greyed, and can't be changed.
+class ValueSettingTile extends StatelessWidget implements SettingsSearchable {
+  final IconData icon;
+  final String title;
+  final String? subtitle;
+  final String value;
+  final VoidCallback? onTap;
+
+  const ValueSettingTile({
+    required this.icon,
+    required this.title,
+    required this.value,
+    required this.onTap,
+    this.subtitle,
+    super.key,
+  });
+
+  @override
+  Iterable<String?> get searchText => [title, subtitle];
+
+  @override
+  Widget build(BuildContext context) {
+    final active = onTap != null;
+    return ListTile(
+      leading: Icon(icon),
+      title: HighlightedText(title),
+      subtitle: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (subtitle case final subtitle?) HighlightedText(subtitle),
+          Padding(
+            padding: EdgeInsetsDirectional.only(top: subtitle == null ? 4 : 8),
+            child: _ValuePill(label: value, active: active),
+          ),
+        ],
+      ),
+      trailing: active ? const Icon(Icons.chevron_right) : null,
+      onTap: onTap,
+    );
+  }
+}
+
 /// A [ChoiceSettingTile]'s current pick, filled in the theme's container
 /// colours, which keep their text readable whatever the accent.
 class _ValuePill extends StatelessWidget {
@@ -492,6 +537,7 @@ class _ValuePill extends StatelessWidget {
       ),
       child: Text(
         label,
+        textDirection: detectTextDirection(label),
         style: theme.textTheme.labelLarge?.copyWith(
           color: active ? cs.onSecondaryContainer : theme.disabledColor,
         ),

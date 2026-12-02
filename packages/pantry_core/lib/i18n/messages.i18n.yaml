@@ -254,7 +254,7 @@ settings:
   interfaceSection: Interface
   interfaceSectionBody: Navigation, lists, notes and photos
   houseSection: "House"
-  houseSectionBody: "Categories, labels, stores and reminders"
+  houseSectionBody: "Name, times, trash, categories, stores and more"
   houseBody(String house): "Shared by everyone in ${house}."
   houseCategories: "Categories"
   houseCategoriesBody: "Group items and set the order you shop them in"
@@ -266,6 +266,29 @@ settings:
   houseStoresBody: "Where you shop and what you buy there"
   houseReminders: "Shopping reminders"
   houseRemindersBody: "What to remember when a trip starts"
+  houseGeneral: "General"
+  houseAdminOnly: "Only the house's admins can change these."
+  houseDescriptionTitle: "Description"
+  houseNoDescription: "No description"
+  houseTimes: "Times"
+  houseTimezone: "Timezone"
+  houseTimezoneBody: "The reopen and reminder times, and when each day starts, follow this timezone."
+  houseTimezoneSearch: "Search timezones"
+  houseRecurrenceTime: "Repeating items reopen"
+  houseRecurrenceTimeBody: "Repeating items become due again around this time, in the house timezone."
+  houseRecurrenceTimeBodyServer: "Repeating items become due again around this time, in the server's timezone."
+  houseFieldReminderTime: "Date reminders"
+  houseFieldReminderTimeBody: "Reminders for date fields are sent around this time, in the house timezone."
+  houseFieldReminderTimeBodyServer: "Reminders for date fields are sent around this time, in the server's timezone."
+  houseTrash: "Trash"
+  houseTrashRetention: "Keep in the trash"
+  houseTrashRetentionBody: "How long deleted lists, items, notes and photos stay in the trash before they're gone for good."
+  houseTrashRetentionDays(int count): "${_plural(count, one: '1 day', many: '$count days')}"
+  houseTrashRetentionForever: "Until removed"
+  houseTrashRetentionLabel: "Days"
+  houseTrashRetentionHint: "0 keeps them until you remove them."
+  houseTrashRetentionInvalid: "Enter a whole number from 0 to 3650."
+  houseSaveFailed: "Couldn't save the house settings."
   interfaceNavigationSection: Navigation
   interfaceListsSection: Lists
   interfaceItemActionsSection: Item actions

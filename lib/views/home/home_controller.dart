@@ -9,6 +9,24 @@ import 'package:pantry_core/services/house_service.dart';
 import 'package:pantry_core/services/prefs_service.dart';
 
 class HomeController extends ChangeNotifier {
+  HomeController() {
+    HouseService.instance.updated.addListener(_onHouseUpdated);
+  }
+
+  @override
+  void dispose() {
+    HouseService.instance.updated.removeListener(_onHouseUpdated);
+    super.dispose();
+  }
+
+  void _onHouseUpdated() {
+    final house = HouseService.instance.updated.value;
+    if (house == null || !_houses.any((h) => h.id == house.id)) return;
+    _houses = [for (final h in _houses) h.id == house.id ? house : h];
+    if (_currentHouse?.id == house.id) _currentHouse = house;
+    notifyListeners();
+  }
+
   List<House> _houses = [];
   List<House> get houses => _houses;
 

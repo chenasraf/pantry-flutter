@@ -1406,10 +1406,10 @@ class SettingsMessagesNn extends SettingsMessages {
   String get houseSection => """Hushald""";
 
   /// ```dart
-  /// "Kategoriar, etikettar, butikkar og påminningar"
+  /// "Namn, tider, papirkorg, kategoriar, butikkar og meir"
   /// ```
   String get houseSectionBody =>
-      """Kategoriar, etikettar, butikkar og påminningar""";
+      """Namn, tider, papirkorg, kategoriar, butikkar og meir""";
 
   /// ```dart
   /// "Delt av alle i ${house}."
@@ -1468,6 +1468,132 @@ class SettingsMessagesNn extends SettingsMessages {
   /// ```
   String get houseRemindersBody =>
       """Kva du skal hugse når ein handletur byrjar""";
+
+  /// ```dart
+  /// "Generelt"
+  /// ```
+  String get houseGeneral => """Generelt""";
+
+  /// ```dart
+  /// "Berre administratorane i huset kan endre dette."
+  /// ```
+  String get houseAdminOnly =>
+      """Berre administratorane i huset kan endre dette.""";
+
+  /// ```dart
+  /// "Skildring"
+  /// ```
+  String get houseDescriptionTitle => """Skildring""";
+
+  /// ```dart
+  /// "Inga skildring"
+  /// ```
+  String get houseNoDescription => """Inga skildring""";
+
+  /// ```dart
+  /// "Tider"
+  /// ```
+  String get houseTimes => """Tider""";
+
+  /// ```dart
+  /// "Tidssone"
+  /// ```
+  String get houseTimezone => """Tidssone""";
+
+  /// ```dart
+  /// "Tidene for gjenopning og påminningar, og når kvar dag byrjar, følgjer denne tidssona."
+  /// ```
+  String get houseTimezoneBody =>
+      """Tidene for gjenopning og påminningar, og når kvar dag byrjar, følgjer denne tidssona.""";
+
+  /// ```dart
+  /// "Søk i tidssoner"
+  /// ```
+  String get houseTimezoneSearch => """Søk i tidssoner""";
+
+  /// ```dart
+  /// "Gjentakande oppføringar opnar att"
+  /// ```
+  String get houseRecurrenceTime => """Gjentakande oppføringar opnar att""";
+
+  /// ```dart
+  /// "Gjentakande oppføringar blir aktuelle att rundt dette klokkeslettet, i tidssona til huset."
+  /// ```
+  String get houseRecurrenceTimeBody =>
+      """Gjentakande oppføringar blir aktuelle att rundt dette klokkeslettet, i tidssona til huset.""";
+
+  /// ```dart
+  /// "Gjentakande oppføringar blir aktuelle att rundt dette klokkeslettet, i tidssona til tenaren."
+  /// ```
+  String get houseRecurrenceTimeBodyServer =>
+      """Gjentakande oppføringar blir aktuelle att rundt dette klokkeslettet, i tidssona til tenaren.""";
+
+  /// ```dart
+  /// "Datopåminningar"
+  /// ```
+  String get houseFieldReminderTime => """Datopåminningar""";
+
+  /// ```dart
+  /// "Påminningar for datofelt blir sende rundt dette klokkeslettet, i tidssona til huset."
+  /// ```
+  String get houseFieldReminderTimeBody =>
+      """Påminningar for datofelt blir sende rundt dette klokkeslettet, i tidssona til huset.""";
+
+  /// ```dart
+  /// "Påminningar for datofelt blir sende rundt dette klokkeslettet, i tidssona til tenaren."
+  /// ```
+  String get houseFieldReminderTimeBodyServer =>
+      """Påminningar for datofelt blir sende rundt dette klokkeslettet, i tidssona til tenaren.""";
+
+  /// ```dart
+  /// "Papirkorg"
+  /// ```
+  String get houseTrash => """Papirkorg""";
+
+  /// ```dart
+  /// "Ta vare på i papirkorga"
+  /// ```
+  String get houseTrashRetention => """Ta vare på i papirkorga""";
+
+  /// ```dart
+  /// "Kor lenge sletta lister, oppføringar, notat og bilete blir verande i papirkorga før dei er borte for godt."
+  /// ```
+  String get houseTrashRetentionBody =>
+      """Kor lenge sletta lister, oppføringar, notat og bilete blir verande i papirkorga før dei er borte for godt.""";
+
+  /// ```dart
+  /// "${_plural(count, one: '1 dag', many: '$count dagar')}"
+  /// ```
+  String houseTrashRetentionDays(int count) =>
+      """${_plural(count, one: '1 dag', many: '$count dagar')}""";
+
+  /// ```dart
+  /// "Til dei blir fjerna"
+  /// ```
+  String get houseTrashRetentionForever => """Til dei blir fjerna""";
+
+  /// ```dart
+  /// "Dagar"
+  /// ```
+  String get houseTrashRetentionLabel => """Dagar""";
+
+  /// ```dart
+  /// "Med 0 blir dei verande til du fjernar dei."
+  /// ```
+  String get houseTrashRetentionHint =>
+      """Med 0 blir dei verande til du fjernar dei.""";
+
+  /// ```dart
+  /// "Skriv eit heiltal frå 0 til 3650."
+  /// ```
+  String get houseTrashRetentionInvalid =>
+      """Skriv eit heiltal frå 0 til 3650.""";
+
+  /// ```dart
+  /// "Kunne ikkje lagre innstillingane for huset."
+  /// ```
+  String get houseSaveFailed =>
+      """Kunne ikkje lagre innstillingane for huset.""";
 
   /// ```dart
   /// "Navigasjon"
@@ -10987,7 +11113,7 @@ Passord: pantry""",
       """Navigasjon, lister, notat og bilete""",
   """settings.houseSection""": """Hushald""",
   """settings.houseSectionBody""":
-      """Kategoriar, etikettar, butikkar og påminningar""",
+      """Namn, tider, papirkorg, kategoriar, butikkar og meir""",
   """settings.houseCategories""": """Kategoriar""",
   """settings.houseCategoriesBody""":
       """Grupper oppføringar og vel rekkjefølgja du handlar i""",
@@ -11001,6 +11127,38 @@ Passord: pantry""",
   """settings.houseReminders""": """Handlepåminningar""",
   """settings.houseRemindersBody""":
       """Kva du skal hugse når ein handletur byrjar""",
+  """settings.houseGeneral""": """Generelt""",
+  """settings.houseAdminOnly""":
+      """Berre administratorane i huset kan endre dette.""",
+  """settings.houseDescriptionTitle""": """Skildring""",
+  """settings.houseNoDescription""": """Inga skildring""",
+  """settings.houseTimes""": """Tider""",
+  """settings.houseTimezone""": """Tidssone""",
+  """settings.houseTimezoneBody""":
+      """Tidene for gjenopning og påminningar, og når kvar dag byrjar, følgjer denne tidssona.""",
+  """settings.houseTimezoneSearch""": """Søk i tidssoner""",
+  """settings.houseRecurrenceTime""": """Gjentakande oppføringar opnar att""",
+  """settings.houseRecurrenceTimeBody""":
+      """Gjentakande oppføringar blir aktuelle att rundt dette klokkeslettet, i tidssona til huset.""",
+  """settings.houseRecurrenceTimeBodyServer""":
+      """Gjentakande oppføringar blir aktuelle att rundt dette klokkeslettet, i tidssona til tenaren.""",
+  """settings.houseFieldReminderTime""": """Datopåminningar""",
+  """settings.houseFieldReminderTimeBody""":
+      """Påminningar for datofelt blir sende rundt dette klokkeslettet, i tidssona til huset.""",
+  """settings.houseFieldReminderTimeBodyServer""":
+      """Påminningar for datofelt blir sende rundt dette klokkeslettet, i tidssona til tenaren.""",
+  """settings.houseTrash""": """Papirkorg""",
+  """settings.houseTrashRetention""": """Ta vare på i papirkorga""",
+  """settings.houseTrashRetentionBody""":
+      """Kor lenge sletta lister, oppføringar, notat og bilete blir verande i papirkorga før dei er borte for godt.""",
+  """settings.houseTrashRetentionForever""": """Til dei blir fjerna""",
+  """settings.houseTrashRetentionLabel""": """Dagar""",
+  """settings.houseTrashRetentionHint""":
+      """Med 0 blir dei verande til du fjernar dei.""",
+  """settings.houseTrashRetentionInvalid""":
+      """Skriv eit heiltal frå 0 til 3650.""",
+  """settings.houseSaveFailed""":
+      """Kunne ikkje lagre innstillingane for huset.""",
   """settings.interfaceNavigationSection""": """Navigasjon""",
   """settings.interfaceListsSection""": """Lister""",
   """settings.interfaceItemActionsSection""": """Handlingar på oppføringar""",

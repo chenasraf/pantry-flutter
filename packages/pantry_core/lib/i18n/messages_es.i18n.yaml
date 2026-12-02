@@ -254,7 +254,7 @@ settings:
   interfaceSection: Interfaz
   interfaceSectionBody: Navegación, listas, notas y fotos
   houseSection: "Hogar"
-  houseSectionBody: "Categorías, etiquetas, tiendas y recordatorios"
+  houseSectionBody: "Nombre, horarios, papelera, categorías, tiendas y más"
   houseBody(String house): "Compartido por todos en ${house}."
   houseCategories: "Categorías"
   houseCategoriesBody: "Agrupa elementos y fija el orden en que compras"
@@ -266,6 +266,29 @@ settings:
   houseStoresBody: "Dónde compras y qué compras allí"
   houseReminders: "Recordatorios de compra"
   houseRemindersBody: "Qué recordar al empezar una compra"
+  houseGeneral: "General"
+  houseAdminOnly: "Solo los administradores de la casa pueden cambiar esto."
+  houseDescriptionTitle: "Descripción"
+  houseNoDescription: "Sin descripción"
+  houseTimes: "Horarios"
+  houseTimezone: "Zona horaria"
+  houseTimezoneBody: "Las horas de reapertura y de recordatorio, y el inicio de cada día, siguen esta zona horaria."
+  houseTimezoneSearch: "Buscar zonas horarias"
+  houseRecurrenceTime: "Los artículos recurrentes reabren"
+  houseRecurrenceTimeBody: "Los artículos recurrentes vuelven a tocar hacia esta hora, en la zona horaria de la casa."
+  houseRecurrenceTimeBodyServer: "Los artículos recurrentes vuelven a tocar hacia esta hora, en la zona horaria del servidor."
+  houseFieldReminderTime: "Recordatorios de fecha"
+  houseFieldReminderTimeBody: "Los recordatorios de los campos de fecha se envían hacia esta hora, en la zona horaria de la casa."
+  houseFieldReminderTimeBodyServer: "Los recordatorios de los campos de fecha se envían hacia esta hora, en la zona horaria del servidor."
+  houseTrash: "Papelera"
+  houseTrashRetention: "Conservar en la papelera"
+  houseTrashRetentionBody: "Cuánto tiempo se quedan en la papelera las listas, artículos, notas y fotos eliminados antes de borrarse para siempre."
+  houseTrashRetentionDays(int count): "${_plural(count, one: '1 día', many: '$count días')}"
+  houseTrashRetentionForever: "Hasta quitarlos"
+  houseTrashRetentionLabel: "Días"
+  houseTrashRetentionHint: "Con 0 se quedan hasta que los quites."
+  houseTrashRetentionInvalid: "Escribe un número entero de 0 a 3650."
+  houseSaveFailed: "No se pudieron guardar los ajustes de la casa."
   interfaceNavigationSection: Navegación
   interfaceListsSection: Listas
   interfaceItemActionsSection: Acciones de elementos

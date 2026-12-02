@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:pantry_core/models/house.dart';
 import 'package:pantry_core/models/member.dart';
 import 'package:pantry_core/services/api_client.dart';
@@ -8,6 +9,9 @@ class HouseService {
   static final HouseService instance = HouseService._();
 
   final cache = CacheStore('house_cache.json');
+
+  /// The house as an update left it, for whoever holds a copy.
+  final updated = ValueNotifier<House?>(null);
 
   static const _housesKey = 'houses';
   static const _membersPrefix = 'members';
@@ -51,5 +55,39 @@ class HouseService {
       },
       fromJson: (data) => House.fromJson(data),
     );
+  }
+
+  /// Changes the given settings of house [id], which takes an admin. Unset
+  /// ones are left as they are, so a server that doesn't know one is never
+  /// sent it.
+  Future<House> updateHouse(
+    int id, {
+    String? name,
+    String? description,
+    int? trashRetentionDays,
+    int? recurrenceTime,
+    int? fieldReminderTime,
+    String? timezone,
+  }) async {
+    final house = await ApiClient.instance.patch<Map<String, dynamic>, House>(
+      '/houses/$id',
+      body: {
+        'name': ?name,
+        'description': ?description,
+        'trashRetentionDays': ?trashRetentionDays,
+        'recurrenceTime': ?recurrenceTime,
+        'fieldReminderTime': ?fieldReminderTime,
+        'timezone': ?timezone,
+      },
+      fromJson: (data) => House.fromJson(data),
+    );
+    final cached = getCached();
+    if (cached != null) {
+      cache.setList(_housesKey, [
+        for (final h in cached) h.id == id ? house : h,
+      ], (h) => h.toJson());
+    }
+    updated.value = house;
+    return house;
   }
 }

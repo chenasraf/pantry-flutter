@@ -310,7 +310,7 @@ settings:
   interfaceSection: Brukargrensesnitt
   interfaceSectionBody: Navigasjon, lister, notat og bilete
   houseSection: "Hushald"
-  houseSectionBody: "Kategoriar, etikettar, butikkar og påminningar"
+  houseSectionBody: "Namn, tider, papirkorg, kategoriar, butikkar og meir"
   houseBody(String house): "Delt av alle i ${house}."
   houseCategories: "Kategoriar"
   houseCategoriesBody: "Grupper oppføringar og vel rekkjefølgja du handlar i"
@@ -322,6 +322,29 @@ settings:
   houseStoresBody: "Kvar du handlar og kva du kjøper der"
   houseReminders: "Handlepåminningar"
   houseRemindersBody: "Kva du skal hugse når ein handletur byrjar"
+  houseGeneral: "Generelt"
+  houseAdminOnly: "Berre administratorane i huset kan endre dette."
+  houseDescriptionTitle: "Skildring"
+  houseNoDescription: "Inga skildring"
+  houseTimes: "Tider"
+  houseTimezone: "Tidssone"
+  houseTimezoneBody: "Tidene for gjenopning og påminningar, og når kvar dag byrjar, følgjer denne tidssona."
+  houseTimezoneSearch: "Søk i tidssoner"
+  houseRecurrenceTime: "Gjentakande oppføringar opnar att"
+  houseRecurrenceTimeBody: "Gjentakande oppføringar blir aktuelle att rundt dette klokkeslettet, i tidssona til huset."
+  houseRecurrenceTimeBodyServer: "Gjentakande oppføringar blir aktuelle att rundt dette klokkeslettet, i tidssona til tenaren."
+  houseFieldReminderTime: "Datopåminningar"
+  houseFieldReminderTimeBody: "Påminningar for datofelt blir sende rundt dette klokkeslettet, i tidssona til huset."
+  houseFieldReminderTimeBodyServer: "Påminningar for datofelt blir sende rundt dette klokkeslettet, i tidssona til tenaren."
+  houseTrash: "Papirkorg"
+  houseTrashRetention: "Ta vare på i papirkorga"
+  houseTrashRetentionBody: "Kor lenge sletta lister, oppføringar, notat og bilete blir verande i papirkorga før dei er borte for godt."
+  houseTrashRetentionDays(int count): "${_plural(count, one: '1 dag', many: '$count dagar')}"
+  houseTrashRetentionForever: "Til dei blir fjerna"
+  houseTrashRetentionLabel: "Dagar"
+  houseTrashRetentionHint: "Med 0 blir dei verande til du fjernar dei."
+  houseTrashRetentionInvalid: "Skriv eit heiltal frå 0 til 3650."
+  houseSaveFailed: "Kunne ikkje lagre innstillingane for huset."
   interfaceNavigationSection: Navigasjon
   interfaceListsSection: Lister
   interfaceItemActionsSection: Handlingar på oppføringar
