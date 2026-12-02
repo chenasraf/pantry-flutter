@@ -1543,10 +1543,10 @@ class SettingsMessagesEs extends SettingsMessages {
   String get itemActions => """Acciones de elementos""";
 
   /// ```dart
-  /// "Muestra acciones rápidas en cada elemento. Si se desactiva, las acciones pasan a un botón de menú en cada elemento."
+  /// "Muestra acciones rápidas al pasar el puntero sobre un elemento. Si se desactiva, las acciones pasan a un botón de menú en cada elemento."
   /// ```
   String get itemActionsBody =>
-      """Muestra acciones rápidas en cada elemento. Si se desactiva, las acciones pasan a un botón de menú en cada elemento.""";
+      """Muestra acciones rápidas al pasar el puntero sobre un elemento. Si se desactiva, las acciones pasan a un botón de menú en cada elemento.""";
 
   /// ```dart
   /// "Estilo del menú de lista"
@@ -10469,7 +10469,7 @@ Contraseña: pantry-rocks""",
   """settings.swipeActionNames.none""": """Nada""",
   """settings.itemActions""": """Acciones de elementos""",
   """settings.itemActionsBody""":
-      """Muestra acciones rápidas en cada elemento. Si se desactiva, las acciones pasan a un botón de menú en cada elemento.""",
+      """Muestra acciones rápidas al pasar el puntero sobre un elemento. Si se desactiva, las acciones pasan a un botón de menú en cada elemento.""",
   """settings.listMenuStyle""": """Estilo del menú de lista""",
   """settings.listMenuStyleBody""":
       """Cómo muestra el menú de lista sus acciones: una cuadrícula de categorías o una lista con todas las acciones.""",

@@ -382,8 +382,8 @@ class InterfaceSettingsView extends StatelessWidget {
       ),
       SwitchListTile(
         secondary: const Icon(Icons.swipe_outlined),
-        // With a pointer the actions are pinned in view rather than revealed by a
-        // swipe, so the swipe-specific wording doesn't apply.
+        // With a pointer the actions appear on hover rather than by a swipe, so
+        // the swipe-specific wording doesn't apply.
         title: Text(
           usesPointer(context)
               ? m.settings.itemActions

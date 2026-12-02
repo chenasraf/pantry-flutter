@@ -316,7 +316,7 @@ settings:
     delete: "Quitar"
     none: "Nada"
   itemActions: Acciones de elementos
-  itemActionsBody: Muestra acciones rápidas en cada elemento. Si se desactiva, las acciones pasan a un botón de menú en cada elemento.
+  itemActionsBody: "Muestra acciones rápidas al pasar el puntero sobre un elemento. Si se desactiva, las acciones pasan a un botón de menú en cada elemento."
   listMenuStyle: Estilo del menú de lista
   listMenuStyleBody: "Cómo muestra el menú de lista sus acciones: una cuadrícula de categorías o una lista con todas las acciones."
   listMenuStyleNames:

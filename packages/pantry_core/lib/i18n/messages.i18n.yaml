@@ -316,7 +316,7 @@ settings:
     delete: "Remove"
     none: "Nothing"
   itemActions: Item actions
-  itemActionsBody: Show quick actions on each item. When off, actions move to a menu button on each item.
+  itemActionsBody: "Show quick actions when you point at an item. When off, actions move to a menu button on each item."
   listMenuStyle: List menu style
   listMenuStyleBody: "How the list menu presents its actions: a grid of categories, or one list with every action."
   listMenuStyleNames:

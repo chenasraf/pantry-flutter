@@ -384,6 +384,7 @@ class _ChecklistItemTileState extends State<ChecklistItemTile> {
         background: tintedSurface(surfaces.success, 0.16),
         onPressed: () => widget.onToggle(item),
         carriesRow: true,
+        swipeOnly: true,
       ),
       _ => actions[right],
     };

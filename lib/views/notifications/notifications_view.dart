@@ -155,7 +155,7 @@ class _NotificationTile extends StatelessWidget {
     final cs = theme.colorScheme;
     return SwipeRevealRow(
       key: ValueKey(notification.notificationId),
-      pinWithPointer: false,
+      hoverWithPointer: false,
       endActions: [
         SwipeAction(
           icon: Icons.delete_outline,

@@ -1540,10 +1540,10 @@ class SettingsMessagesDe extends SettingsMessages {
   String get itemActions => """Eintragsaktionen""";
 
   /// ```dart
-  /// "Schnellaktionen an jedem Eintrag anzeigen. Wenn aus, erscheinen die Aktionen über eine Menütaste an jedem Eintrag."
+  /// "Schnellaktionen anzeigen, wenn du auf einen Eintrag zeigst. Wenn aus, erscheinen die Aktionen über eine Menütaste an jedem Eintrag."
   /// ```
   String get itemActionsBody =>
-      """Schnellaktionen an jedem Eintrag anzeigen. Wenn aus, erscheinen die Aktionen über eine Menütaste an jedem Eintrag.""";
+      """Schnellaktionen anzeigen, wenn du auf einen Eintrag zeigst. Wenn aus, erscheinen die Aktionen über eine Menütaste an jedem Eintrag.""";
 
   /// ```dart
   /// "Stil des Listenmenüs"
@@ -10487,7 +10487,7 @@ Passwort: pantry-rocks""",
   """settings.swipeActionNames.none""": """Nichts""",
   """settings.itemActions""": """Eintragsaktionen""",
   """settings.itemActionsBody""":
-      """Schnellaktionen an jedem Eintrag anzeigen. Wenn aus, erscheinen die Aktionen über eine Menütaste an jedem Eintrag.""",
+      """Schnellaktionen anzeigen, wenn du auf einen Eintrag zeigst. Wenn aus, erscheinen die Aktionen über eine Menütaste an jedem Eintrag.""",
   """settings.listMenuStyle""": """Stil des Listenmenüs""",
   """settings.listMenuStyleBody""":
       """Wie das Listenmenü seine Aktionen zeigt: als Raster aus Kategorien oder als eine Liste mit allen Aktionen.""",

@@ -26,12 +26,12 @@ void main() {
         .setMockMethodCallHandler(storageChannel, (_) async => null);
     SyncManager.instance.setOnline(false);
     controller = ChecklistsController(houseId: 1);
-    SwipeRevealRow.debugPinActions = false;
+    SwipeRevealRow.debugUsesPointer = false;
     ran = [];
   });
 
   tearDown(() async {
-    SwipeRevealRow.debugPinActions = null;
+    SwipeRevealRow.debugUsesPointer = null;
     controller.dispose();
     await PrefsService.instance.clear();
     SyncManager.instance.setOnline(true);

@@ -316,7 +316,7 @@ settings:
     delete: "Entfernen"
     none: "Nichts"
   itemActions: Eintragsaktionen
-  itemActionsBody: Schnellaktionen an jedem Eintrag anzeigen. Wenn aus, erscheinen die Aktionen über eine Menütaste an jedem Eintrag.
+  itemActionsBody: "Schnellaktionen anzeigen, wenn du auf einen Eintrag zeigst. Wenn aus, erscheinen die Aktionen über eine Menütaste an jedem Eintrag."
   listMenuStyle: Stil des Listenmenüs
   listMenuStyleBody: "Wie das Listenmenü seine Aktionen zeigt: als Raster aus Kategorien oder als eine Liste mit allen Aktionen."
   listMenuStyleNames:

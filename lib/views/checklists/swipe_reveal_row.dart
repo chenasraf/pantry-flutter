@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import 'package:pantry/utils/form_factor.dart';
-import 'package:pantry_core/utils/layout_breakpoints.dart';
 import 'package:pantry/views/checklists/checklist_density.dart';
 import 'package:pantry/widgets/context_menu.dart';
 
@@ -16,9 +15,10 @@ import 'package:pantry/widgets/context_menu.dart';
 /// on release.
 ///
 /// With a pointer the swipe gesture isn't reliably available (mice without
-/// touchpads), so on a row wide enough to spare the room the actions render
-/// permanently pinned at the trailing edge instead, with the content shrinking
-/// to make room. Gated on [usesPointer] and [isNarrowListPane].
+/// touchpads), so the same actions appear instead as a small toolbar at the
+/// row's top-end corner while the pointer is over the row. It straddles the
+/// row's top edge, clear of the checkbox, steppers and avatar along the row's
+/// middle, and draws in the overlay so a clipped card can't cut it off.
 class SwipeRevealRow extends StatefulWidget {
   final Widget child;
   final List<SwipeAction> startActions;
@@ -30,10 +30,10 @@ class SwipeRevealRow extends StatefulWidget {
   final ChecklistDensity density;
   final VoidCallback? onOpened;
 
-  /// Whether a pointer pins the actions at the row's end. Off where the row
-  /// offers its actions some other way with a pointer, such as a ⋮, so a
-  /// mouse drags it open like a finger does.
-  final bool pinWithPointer;
+  /// Whether a pointer gets the hover toolbar. Off where the row offers its
+  /// actions some other way with a pointer, such as a ⋮, so a mouse drags it
+  /// open like a finger does.
+  final bool hoverWithPointer;
 
   const SwipeRevealRow({
     super.key,
@@ -43,13 +43,13 @@ class SwipeRevealRow extends StatefulWidget {
     this.enabled = true,
     this.density = ChecklistDensity.normal,
     this.onOpened,
-    this.pinWithPointer = true,
+    this.hoverWithPointer = true,
   });
 
-  /// Overrides [usesPointer] for deciding whether the actions are pinned, so
-  /// tests on a desktop host can reach the swipe layout.
+  /// Overrides [usesPointer] for deciding between the hover toolbar and the
+  /// swipe, so tests on a desktop host can reach either.
   @visibleForTesting
-  static bool? debugPinActions;
+  static bool? debugUsesPointer;
 
   @override
   State<SwipeRevealRow> createState() => SwipeRevealRowState();
@@ -88,6 +88,8 @@ class SwipeRevealRowState extends State<SwipeRevealRow>
 
   @override
   void dispose() {
+    if (_hovered == this) _hovered = null;
+    _hideToolbar?.cancel();
     _comeBack?.cancel();
     _offset.dispose();
     super.dispose();
@@ -165,53 +167,89 @@ class SwipeRevealRowState extends State<SwipeRevealRow>
   @override
   Widget build(BuildContext context) {
     final pointer =
-        widget.pinWithPointer &&
-        (SwipeRevealRow.debugPinActions ?? usesPointer(context));
+        widget.hoverWithPointer &&
+        (SwipeRevealRow.debugUsesPointer ?? usesPointer(context));
+    if (pointer) return _buildHover();
     return LayoutBuilder(
       builder: (context, constraints) {
         _width = constraints.maxWidth;
-        // A narrow row can't spare the room the pinned actions take, so it
-        // keeps the swipe, which a mouse can still drag open.
-        return pointer && !isNarrowListPane(constraints.maxWidth)
-            ? _buildPinned()
-            : _buildSwipeable();
+        return _buildSwipeable();
       },
     );
   }
 
-  Widget _buildPinned() {
-    final actions = [...widget.startActions, ...widget.endActions];
-    // Always-visible actions (no clip, slide, or gesture). The content alone
-    // sizes the row, leaving room for the actions, which are pinned over
-    // that room at the row's full height. An IntrinsicHeight would do the
-    // same, but rows that lay themselves out from their width through a
-    // LayoutBuilder can't report an intrinsic height.
-    return Stack(
-      children: [
-        Padding(
-          padding: EdgeInsetsDirectional.only(end: _sideWidth(actions)),
-          child: widget.child,
-        ),
-        PositionedDirectional(
-          top: 0,
-          bottom: 0,
-          end: 0,
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              for (final a in actions)
-                SizedBox(
-                  width: _actionWidth,
-                  child: _ActionButton(
-                    action: a,
-                    density: widget.density,
-                    onTap: a.run,
-                  ),
-                ),
-            ],
+  final _toolbar = OverlayPortalController();
+  bool _overRow = false;
+  bool _overToolbar = false;
+  Timer? _hideToolbar;
+  bool _menuOpen = false;
+
+  /// The one row showing its toolbar. A row taking the pointer puts the last
+  /// one's away at once, so a quick sweep down the list never leaves a trail.
+  static SwipeRevealRowState? _hovered;
+
+  void _hideToolbarNow() {
+    _hideToolbar?.cancel();
+    _overRow = false;
+    _overToolbar = false;
+    _menuOpen = false;
+    _toolbar.hide();
+    if (_hovered == this) _hovered = null;
+  }
+
+  /// The toolbar sits half outside the row, so moving onto it leaves the row
+  /// first: the brief delay keeps it up for that trip.
+  void _hover({bool? row, bool? toolbar, bool? menu}) {
+    _overRow = row ?? _overRow;
+    _overToolbar = toolbar ?? _overToolbar;
+    _menuOpen = menu ?? _menuOpen;
+    _hideToolbar?.cancel();
+    if (_overRow || _overToolbar || _menuOpen) {
+      if (_hovered != this) _hovered?._hideToolbarNow();
+      _hovered = this;
+      _toolbar.show();
+      return;
+    }
+    _hideToolbar = Timer(const Duration(milliseconds: 120), () {
+      if (mounted && !_overRow && !_overToolbar && !_menuOpen) {
+        _hideToolbarNow();
+      }
+    });
+  }
+
+  Widget _buildHover() {
+    final actions = [
+      for (final action in [...widget.startActions, ...widget.endActions])
+        if (!action.swipeOnly) action,
+    ];
+    if (actions.isEmpty) return widget.child;
+    final rtl = Directionality.of(context) == TextDirection.rtl;
+    return MouseRegion(
+      onEnter: (_) => _hover(row: true),
+      onExit: (_) => _hover(row: false),
+      child: OverlayPortal.overlayChildLayoutBuilder(
+        controller: _toolbar,
+        overlayChildBuilder: (context, info) => CustomSingleChildLayout(
+          delegate: _ToolbarPlacement(
+            corner: MatrixUtils.transformPoint(
+              info.childPaintTransform,
+              Offset(rtl ? 0 : info.childSize.width, 0),
+            ),
+            rtl: rtl,
+          ),
+          child: MouseRegion(
+            onEnter: (_) => _hover(toolbar: true),
+            onExit: (_) => _hover(toolbar: false),
+            child: _HoverToolbar(
+              actions: actions,
+              onMenuOpen: (open) {
+                if (mounted) _hover(menu: open);
+              },
+            ),
           ),
         ),
-      ],
+        child: widget.child,
+      ),
     );
   }
 
@@ -325,6 +363,10 @@ class SwipeAction {
   /// the row slide along with the swipe instead of the actions covering it.
   final bool carriesRow;
 
+  /// Left out of the hover toolbar, where the row already offers it in plain
+  /// sight with a pointer, such as a checkbox.
+  final bool swipeOnly;
+
   const SwipeAction({
     required this.icon,
     required this.label,
@@ -332,6 +374,7 @@ class SwipeAction {
     required this.background,
     required VoidCallback this.onPressed,
     this.carriesRow = false,
+    this.swipeOnly = false,
   }) : menu = null;
 
   const SwipeAction.more({
@@ -341,9 +384,94 @@ class SwipeAction {
     required List<ContextMenuAction> Function() this.menu,
   }) : icon = Icons.more_horiz,
        onPressed = null,
-       carriesRow = false;
+       carriesRow = false,
+       swipeOnly = false;
 
   void run() => onPressed?.call();
+}
+
+/// Centres the hover toolbar on the row's top edge, its end just inside the
+/// row's end.
+class _ToolbarPlacement extends SingleChildLayoutDelegate {
+  final Offset corner;
+  final bool rtl;
+
+  const _ToolbarPlacement({required this.corner, required this.rtl});
+
+  static const _inset = 8.0;
+
+  @override
+  BoxConstraints getConstraintsForChild(BoxConstraints constraints) =>
+      constraints.loosen();
+
+  @override
+  Offset getPositionForChild(Size size, Size childSize) {
+    final x = rtl ? corner.dx + _inset : corner.dx - _inset - childSize.width;
+    return Offset(
+      x.clamp(0, size.width - childSize.width),
+      (corner.dy - childSize.height / 2).clamp(
+        0,
+        size.height - childSize.height,
+      ),
+    );
+  }
+
+  @override
+  bool shouldRelayout(_ToolbarPlacement old) =>
+      old.corner != corner || old.rtl != rtl;
+}
+
+class _HoverToolbar extends StatelessWidget {
+  final List<SwipeAction> actions;
+
+  /// Told when the ⋮ menu opens and closes, so the toolbar it hangs from
+  /// stays put while it's open.
+  final ValueChanged<bool> onMenuOpen;
+
+  const _HoverToolbar({required this.actions, required this.onMenuOpen});
+
+  @override
+  Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
+    return Material(
+      color: cs.surfaceContainerHigh,
+      elevation: 3,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(8),
+        side: BorderSide(color: cs.outlineVariant),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 2),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            for (final a in actions)
+              Builder(
+                builder: (context) => IconButton(
+                  tooltip: a.label,
+                  visualDensity: VisualDensity.compact,
+                  iconSize: 18,
+                  icon: Icon(
+                    a.menu == null ? a.icon : Icons.more_vert,
+                    color: a.menu == null ? a.tint : cs.onSurfaceVariant,
+                  ),
+                  onPressed: () async {
+                    final menu = a.menu;
+                    if (menu == null) {
+                      a.run();
+                      return;
+                    }
+                    onMenuOpen(true);
+                    await showContextMenuBelow(context, menu());
+                    onMenuOpen(false);
+                  },
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
 }
 
 class _ActionButton extends StatelessWidget {

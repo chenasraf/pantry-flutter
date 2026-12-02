@@ -1532,10 +1532,10 @@ class SettingsMessagesNn extends SettingsMessages {
   String get itemActions => """Handlingar""";
 
   /// ```dart
-  /// "Vis hurtighandlingar på kvar oppføring. Når slått av vil handlingane bli flytta til ein menyknapp på kvar oppføring."
+  /// "Vis hurtighandlingar når du peikar på ei oppføring. Når slått av vil handlingane bli flytta til ein menyknapp på kvar oppføring."
   /// ```
   String get itemActionsBody =>
-      """Vis hurtighandlingar på kvar oppføring. Når slått av vil handlingane bli flytta til ein menyknapp på kvar oppføring.""";
+      """Vis hurtighandlingar når du peikar på ei oppføring. Når slått av vil handlingane bli flytta til ein menyknapp på kvar oppføring.""";
 
   /// ```dart
   /// "Stil på listemenyen"
@@ -10397,7 +10397,7 @@ Passord: pantry""",
   """settings.swipeActionNames.none""": """Ingenting""",
   """settings.itemActions""": """Handlingar""",
   """settings.itemActionsBody""":
-      """Vis hurtighandlingar på kvar oppføring. Når slått av vil handlingane bli flytta til ein menyknapp på kvar oppføring.""",
+      """Vis hurtighandlingar når du peikar på ei oppføring. Når slått av vil handlingane bli flytta til ein menyknapp på kvar oppføring.""",
   """settings.listMenuStyle""": """Stil på listemenyen""",
   """settings.listMenuStyleBody""":
       """Korleis listemenyen viser handlingane sine: eit rutenett av kategoriar, eller éi liste med alle handlingane.""",

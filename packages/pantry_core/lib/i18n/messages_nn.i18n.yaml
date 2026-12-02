@@ -387,9 +387,7 @@ settings:
     delete: "Fjern"
     none: "Ingenting"
   itemActions: Handlingar
-  itemActionsBody:
-    Vis hurtighandlingar på kvar oppføring. Når slått av vil handlingane
-    bli flytta til ein menyknapp på kvar oppføring.
+  itemActionsBody: "Vis hurtighandlingar når du peikar på ei oppføring. Når slått av vil handlingane bli flytta til ein menyknapp på kvar oppføring."
   listMenuStyle: Stil på listemenyen
   listMenuStyleBody: "Korleis listemenyen viser handlingane sine: eit rutenett av kategoriar, eller éi liste med alle handlingane."
   listMenuStyleNames:

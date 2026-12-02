@@ -94,7 +94,7 @@ class ShoppingItemRow extends StatelessWidget {
         Color.alphaBlend(tint.withValues(alpha: alpha), cs.surface);
     return SwipeRevealRow(
       key: ValueKey('skip-${item.id}'),
-      pinWithPointer: false,
+      hoverWithPointer: false,
       startActions: [
         if (prefs.swipeAction('shopping_right') == 'done')
           SwipeAction(

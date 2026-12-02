@@ -1318,7 +1318,7 @@ Widget _progressHeroSwipe(
   );
   return SwipeRevealRow(
     key: const ValueKey('progress-hero'),
-    pinWithPointer: false,
+    hoverWithPointer: false,
     startActions: [action],
     endActions: [action],
     child: hero,

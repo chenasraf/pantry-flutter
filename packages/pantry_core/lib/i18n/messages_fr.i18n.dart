@@ -1544,10 +1544,10 @@ class SettingsMessagesFr extends SettingsMessages {
   String get itemActions => """Actions des éléments""";
 
   /// ```dart
-  /// "Affiche des actions rapides sur chaque élément. Désactivé, les actions passent dans un menu sur chaque élément."
+  /// "Affiche des actions rapides quand vous survolez un élément. Désactivé, les actions passent dans un menu sur chaque élément."
   /// ```
   String get itemActionsBody =>
-      """Affiche des actions rapides sur chaque élément. Désactivé, les actions passent dans un menu sur chaque élément.""";
+      """Affiche des actions rapides quand vous survolez un élément. Désactivé, les actions passent dans un menu sur chaque élément.""";
 
   /// ```dart
   /// "Style du menu de liste"
@@ -10480,7 +10480,7 @@ Mot de passe : pantry-rocks""",
   """settings.swipeActionNames.none""": """Rien""",
   """settings.itemActions""": """Actions des éléments""",
   """settings.itemActionsBody""":
-      """Affiche des actions rapides sur chaque élément. Désactivé, les actions passent dans un menu sur chaque élément.""",
+      """Affiche des actions rapides quand vous survolez un élément. Désactivé, les actions passent dans un menu sur chaque élément.""",
   """settings.listMenuStyle""": """Style du menu de liste""",
   """settings.listMenuStyleBody""":
       """Comment le menu de liste présente ses actions : une grille de catégories, ou une seule liste avec toutes les actions.""",

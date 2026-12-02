@@ -525,7 +525,7 @@ class _ShoppingHistoryViewState extends State<ShoppingHistoryView> {
           final cs = Theme.of(context).colorScheme;
           return SwipeRevealRow(
             key: ValueKey('trip-${row.id}'),
-            pinWithPointer: false,
+            hoverWithPointer: false,
             endActions: [
               SwipeAction(
                 icon: Icons.delete_outline,

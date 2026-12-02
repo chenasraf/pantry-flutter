@@ -1,12 +1,58 @@
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pantry/views/checklists/swipe_reveal_row.dart';
+import 'package:pantry/widgets/context_menu.dart';
 
 import '../helpers/test_app.dart';
 
 void main() {
-  setUp(() => SwipeRevealRow.debugPinActions = false);
-  tearDown(() => SwipeRevealRow.debugPinActions = null);
+  setUp(() => SwipeRevealRow.debugUsesPointer = false);
+  tearDown(() => SwipeRevealRow.debugUsesPointer = null);
+
+  Widget rowBody({
+    VoidCallback? onEdit,
+    VoidCallback? onCheck,
+    bool withStart = false,
+    bool checkSwipeOnly = false,
+    TextDirection dir = TextDirection.ltr,
+  }) => Directionality(
+    textDirection: dir,
+    child: SwipeRevealRow(
+      startActions: [
+        if (withStart)
+          SwipeAction(
+            icon: Icons.check,
+            label: 'Check',
+            tint: Colors.white,
+            background: Colors.green,
+            onPressed: onCheck ?? () {},
+            swipeOnly: checkSwipeOnly,
+          ),
+      ],
+      endActions: [
+        SwipeAction(
+          icon: Icons.edit,
+          label: 'Edit',
+          tint: Colors.white,
+          background: Colors.blue,
+          onPressed: onEdit ?? () {},
+        ),
+        SwipeAction(
+          icon: Icons.delete,
+          label: 'Remove',
+          tint: Colors.white,
+          background: Colors.red,
+          onPressed: () {},
+        ),
+      ],
+      child: const SizedBox(
+        width: double.infinity,
+        height: 56,
+        child: Text('Milk'),
+      ),
+    ),
+  );
 
   Widget row({
     VoidCallback? onEdit,
@@ -14,42 +60,7 @@ void main() {
     bool withStart = false,
     TextDirection dir = TextDirection.ltr,
   }) => wrapForTest(
-    Directionality(
-      textDirection: dir,
-      child: SwipeRevealRow(
-        startActions: [
-          if (withStart)
-            SwipeAction(
-              icon: Icons.check,
-              label: 'Check',
-              tint: Colors.white,
-              background: Colors.green,
-              onPressed: onCheck ?? () {},
-            ),
-        ],
-        endActions: [
-          SwipeAction(
-            icon: Icons.edit,
-            label: 'Edit',
-            tint: Colors.white,
-            background: Colors.blue,
-            onPressed: onEdit ?? () {},
-          ),
-          SwipeAction(
-            icon: Icons.delete,
-            label: 'Remove',
-            tint: Colors.white,
-            background: Colors.red,
-            onPressed: () {},
-          ),
-        ],
-        child: const SizedBox(
-          width: double.infinity,
-          height: 56,
-          child: Text('Milk'),
-        ),
-      ),
-    ),
+    rowBody(onEdit: onEdit, onCheck: onCheck, withStart: withStart, dir: dir),
   );
 
   double offsetOf(WidgetTester tester) =>
@@ -218,12 +229,146 @@ void main() {
     expect(offsetOf(tester), 0);
   });
 
-  group('with the actions pinned', () {
-    setUp(() => SwipeRevealRow.debugPinActions = true);
+  group('with a pointer', () {
+    setUp(() => SwipeRevealRow.debugUsesPointer = true);
 
-    testWidgets('a row sized by a LayoutBuilder keeps its height', (
+    Future<TestGesture> hover(WidgetTester tester, Offset at) async {
+      final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
+      await mouse.addPointer(location: Offset.zero);
+      addTearDown(mouse.removePointer);
+      await mouse.moveTo(at);
+      await tester.pump();
+      return mouse;
+    }
+
+    testWidgets('shows the actions only while the pointer is over the row', (
       tester,
     ) async {
+      var edited = false;
+      await tester.pumpWidget(
+        wrapForTest(
+          Padding(
+            padding: const EdgeInsets.only(top: 100),
+            child: Align(
+              alignment: Alignment.topCenter,
+              child: rowBody(onEdit: () => edited = true),
+            ),
+          ),
+        ),
+      );
+      expect(find.byIcon(Icons.edit), findsNothing);
+
+      final mouse = await hover(tester, tester.getCenter(find.text('Milk')));
+      expect(find.byIcon(Icons.edit), findsOneWidget);
+      expect(find.byIcon(Icons.delete), findsOneWidget);
+
+      // On its way to the toolbar, the pointer leaves the row.
+      await mouse.moveTo(tester.getCenter(find.byIcon(Icons.edit)));
+      await tester.pump(const Duration(milliseconds: 200));
+      await tester.tap(find.byIcon(Icons.edit), kind: PointerDeviceKind.mouse);
+      await tester.pump();
+      expect(edited, isTrue);
+
+      await mouse.moveTo(const Offset(5, 500));
+      await tester.pump(const Duration(milliseconds: 200));
+      expect(find.byIcon(Icons.edit), findsNothing);
+    });
+
+    testWidgets('leaves swipe-only actions out of the toolbar', (tester) async {
+      await tester.pumpWidget(
+        wrapForTest(
+          Padding(
+            padding: const EdgeInsets.only(top: 100),
+            child: Align(
+              alignment: Alignment.topCenter,
+              child: rowBody(withStart: true, checkSwipeOnly: true),
+            ),
+          ),
+        ),
+      );
+
+      await hover(tester, tester.getCenter(find.text('Milk')));
+      expect(find.byIcon(Icons.edit), findsOneWidget);
+      expect(find.byIcon(Icons.check), findsNothing);
+    });
+
+    testWidgets('moving to the next row takes the last toolbar away at once', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        wrapForTest(
+          Padding(
+            padding: const EdgeInsets.only(top: 100),
+            child: Column(
+              children: [rowBody(), const SizedBox(height: 40), rowBody()],
+            ),
+          ),
+        ),
+      );
+      final rows = find.text('Milk');
+
+      final mouse = await hover(tester, tester.getCenter(rows.first));
+      expect(find.byIcon(Icons.edit), findsOneWidget);
+
+      await mouse.moveTo(tester.getCenter(rows.last));
+      await tester.pump();
+      expect(find.byIcon(Icons.edit), findsOneWidget);
+    });
+
+    testWidgets('keeps the toolbar while its menu is open', (tester) async {
+      await tester.pumpWidget(
+        wrapForTest(
+          Padding(
+            padding: const EdgeInsets.only(top: 100),
+            child: Align(
+              alignment: Alignment.topCenter,
+              child: SwipeRevealRow(
+                endActions: [
+                  SwipeAction.more(
+                    label: 'More',
+                    tint: Colors.white,
+                    background: Colors.grey,
+                    menu: () => [
+                      ContextMenuAction(
+                        icon: Icons.edit,
+                        label: 'Edit',
+                        onSelected: () {},
+                      ),
+                    ],
+                  ),
+                ],
+                child: const SizedBox(
+                  width: double.infinity,
+                  height: 56,
+                  child: Text('Milk'),
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+
+      final mouse = await hover(tester, tester.getCenter(find.text('Milk')));
+      await mouse.moveTo(tester.getCenter(find.byIcon(Icons.more_vert)));
+      await tester.pump();
+      await tester.tap(
+        find.byIcon(Icons.more_vert),
+        kind: PointerDeviceKind.mouse,
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('Edit'), findsOneWidget);
+
+      await mouse.moveTo(const Offset(5, 500));
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(find.byIcon(Icons.more_vert), findsOneWidget);
+
+      await tester.tapAt(const Offset(5, 500), kind: PointerDeviceKind.mouse);
+      await tester.pumpAndSettle();
+      expect(find.text('Edit'), findsNothing);
+      expect(find.byIcon(Icons.more_vert), findsNothing);
+    });
+
+    testWidgets('leaves the row its full width and height', (tester) async {
       await tester.pumpWidget(
         wrapForTest(
           Align(
@@ -249,7 +394,6 @@ void main() {
 
       expect(tester.takeException(), isNull);
       expect(tester.getSize(find.byType(SwipeRevealRow)).height, 120);
-      expect(tester.getSize(find.byType(InkWell)).height, 120);
     });
   });
 }

@@ -1532,10 +1532,10 @@ class SettingsMessages {
   String get itemActions => """Item actions""";
 
   /// ```dart
-  /// "Show quick actions on each item. When off, actions move to a menu button on each item."
+  /// "Show quick actions when you point at an item. When off, actions move to a menu button on each item."
   /// ```
   String get itemActionsBody =>
-      """Show quick actions on each item. When off, actions move to a menu button on each item.""";
+      """Show quick actions when you point at an item. When off, actions move to a menu button on each item.""";
 
   /// ```dart
   /// "List menu style"
@@ -10357,7 +10357,7 @@ Password: pantry-rocks""",
   """settings.swipeActionNames.none""": """Nothing""",
   """settings.itemActions""": """Item actions""",
   """settings.itemActionsBody""":
-      """Show quick actions on each item. When off, actions move to a menu button on each item.""",
+      """Show quick actions when you point at an item. When off, actions move to a menu button on each item.""",
   """settings.listMenuStyle""": """List menu style""",
   """settings.listMenuStyleBody""":
       """How the list menu presents its actions: a grid of categories, or one list with every action.""",
