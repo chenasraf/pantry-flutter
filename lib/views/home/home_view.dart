@@ -700,9 +700,11 @@ class _HomeViewBodyState extends State<_HomeViewBody>
             onHouseSelected: controller.selectHouse,
             onCreateHouse: () => showCreateHouseDialog(context, controller),
             onOpenSettings: () {
-              Navigator.of(
-                context,
-              ).push(MaterialPageRoute(builder: (_) => const SettingsView()));
+              Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (_) => SettingsView(house: controller.currentHouse),
+                ),
+              );
             },
             onLogout: widget.onLogout,
           );

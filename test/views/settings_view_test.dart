@@ -5,13 +5,19 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 
 import 'package:pantry_core/i18n.dart';
+import 'package:pantry_core/models/house.dart';
 import 'package:pantry_core/services/prefs_service.dart';
 import 'package:pantry/views/settings/settings_view.dart';
 
 import '../helpers/test_app.dart';
+import '../helpers/test_models.dart';
 
 void main() {
-  Future<void> pumpSettings(WidgetTester tester, Size size) async {
+  Future<void> pumpSettings(
+    WidgetTester tester,
+    Size size, {
+    House? house,
+  }) async {
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1.0;
     addTearDown(tester.view.reset);
@@ -20,7 +26,7 @@ void main() {
       wrapForTest(
         ChangeNotifierProvider<PrefsService>.value(
           value: PrefsService.instance,
-          child: const SettingsView(),
+          child: SettingsView(house: house),
         ),
       ),
     );
@@ -56,6 +62,33 @@ void main() {
     expect(find.text(m.settings.generalSection), findsOneWidget);
     // Nothing is open beside the list; a section is a screen you go to.
     expect(find.text(m.settings.language), findsNothing);
+  });
+
+  group('house', () {
+    testWidgets('appears only with a house on screen', (tester) async {
+      await pumpSettings(tester, const Size(400, 800));
+      expect(find.text(m.settings.houseSection), findsNothing);
+
+      await pumpSettings(tester, const Size(400, 800), house: makeHouse());
+      expect(find.text(m.settings.houseSection), findsOneWidget);
+    });
+
+    testWidgets('lists the house-wide setup for that house', (tester) async {
+      await pumpSettings(
+        tester,
+        const Size(400, 800),
+        house: makeHouse(name: 'Beach house'),
+      );
+
+      await tester.tap(find.text(m.settings.houseSection));
+      await tester.pumpAndSettle();
+
+      expect(find.text(m.settings.houseBody('Beach house')), findsOneWidget);
+      expect(
+        find.text(m.settings.houseCategories, findRichText: true),
+        findsOneWidget,
+      );
+    });
   });
 
   group('search', () {

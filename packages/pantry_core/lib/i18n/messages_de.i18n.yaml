@@ -248,6 +248,19 @@ settings:
   generalSectionBody: Sprache, Design und Farben
   interfaceSection: Oberfläche
   interfaceSectionBody: Navigation, Listen, Notizen und Fotos
+  houseSection: "Haushalt"
+  houseSectionBody: "Kategorien, Etiketten, Geschäfte und Erinnerungen"
+  houseBody(String house): "Gilt für alle in ${house}."
+  houseCategories: "Kategorien"
+  houseCategoriesBody: "Einträge gruppieren und die Einkaufsreihenfolge festlegen"
+  houseLabels: "Etiketten"
+  houseLabelsBody: "Einträge listenübergreifend markieren"
+  houseCustomFields: "Benutzerdefinierte Felder"
+  houseCustomFieldsBody: "Zusätzliche Angaben zu Einträgen"
+  houseStores: "Geschäfte"
+  houseStoresBody: "Wo du einkaufst und was du dort kaufst"
+  houseReminders: "Einkaufserinnerungen"
+  houseRemindersBody: "Woran du beim Start eines Einkaufs denken willst"
   interfaceNavigationSection: Navigation
   interfaceListsSection: Listen
   interfaceItemActionsSection: Eintragsaktionen

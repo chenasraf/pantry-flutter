@@ -1379,6 +1379,74 @@ class SettingsMessagesDe extends SettingsMessages {
       """Navigation, Listen, Notizen und Fotos""";
 
   /// ```dart
+  /// "Haushalt"
+  /// ```
+  String get houseSection => """Haushalt""";
+
+  /// ```dart
+  /// "Kategorien, Etiketten, Geschäfte und Erinnerungen"
+  /// ```
+  String get houseSectionBody =>
+      """Kategorien, Etiketten, Geschäfte und Erinnerungen""";
+
+  /// ```dart
+  /// "Gilt für alle in ${house}."
+  /// ```
+  String houseBody(String house) => """Gilt für alle in ${house}.""";
+
+  /// ```dart
+  /// "Kategorien"
+  /// ```
+  String get houseCategories => """Kategorien""";
+
+  /// ```dart
+  /// "Einträge gruppieren und die Einkaufsreihenfolge festlegen"
+  /// ```
+  String get houseCategoriesBody =>
+      """Einträge gruppieren und die Einkaufsreihenfolge festlegen""";
+
+  /// ```dart
+  /// "Etiketten"
+  /// ```
+  String get houseLabels => """Etiketten""";
+
+  /// ```dart
+  /// "Einträge listenübergreifend markieren"
+  /// ```
+  String get houseLabelsBody => """Einträge listenübergreifend markieren""";
+
+  /// ```dart
+  /// "Benutzerdefinierte Felder"
+  /// ```
+  String get houseCustomFields => """Benutzerdefinierte Felder""";
+
+  /// ```dart
+  /// "Zusätzliche Angaben zu Einträgen"
+  /// ```
+  String get houseCustomFieldsBody => """Zusätzliche Angaben zu Einträgen""";
+
+  /// ```dart
+  /// "Geschäfte"
+  /// ```
+  String get houseStores => """Geschäfte""";
+
+  /// ```dart
+  /// "Wo du einkaufst und was du dort kaufst"
+  /// ```
+  String get houseStoresBody => """Wo du einkaufst und was du dort kaufst""";
+
+  /// ```dart
+  /// "Einkaufserinnerungen"
+  /// ```
+  String get houseReminders => """Einkaufserinnerungen""";
+
+  /// ```dart
+  /// "Woran du beim Start eines Einkaufs denken willst"
+  /// ```
+  String get houseRemindersBody =>
+      """Woran du beim Start eines Einkaufs denken willst""";
+
+  /// ```dart
   /// "Navigation"
   /// ```
   String get interfaceNavigationSection => """Navigation""";
@@ -10693,6 +10761,21 @@ Passwort: pantry-rocks""",
   """settings.interfaceSection""": """Oberfläche""",
   """settings.interfaceSectionBody""":
       """Navigation, Listen, Notizen und Fotos""",
+  """settings.houseSection""": """Haushalt""",
+  """settings.houseSectionBody""":
+      """Kategorien, Etiketten, Geschäfte und Erinnerungen""",
+  """settings.houseCategories""": """Kategorien""",
+  """settings.houseCategoriesBody""":
+      """Einträge gruppieren und die Einkaufsreihenfolge festlegen""",
+  """settings.houseLabels""": """Etiketten""",
+  """settings.houseLabelsBody""": """Einträge listenübergreifend markieren""",
+  """settings.houseCustomFields""": """Benutzerdefinierte Felder""",
+  """settings.houseCustomFieldsBody""": """Zusätzliche Angaben zu Einträgen""",
+  """settings.houseStores""": """Geschäfte""",
+  """settings.houseStoresBody""": """Wo du einkaufst und was du dort kaufst""",
+  """settings.houseReminders""": """Einkaufserinnerungen""",
+  """settings.houseRemindersBody""":
+      """Woran du beim Start eines Einkaufs denken willst""",
   """settings.interfaceNavigationSection""": """Navigation""",
   """settings.interfaceListsSection""": """Listen""",
   """settings.interfaceItemActionsSection""": """Eintragsaktionen""",

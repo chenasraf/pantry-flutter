@@ -1383,6 +1383,78 @@ class SettingsMessagesFr extends SettingsMessages {
   String get interfaceSectionBody => """Navigation, listes, notes et photos""";
 
   /// ```dart
+  /// "Foyer"
+  /// ```
+  String get houseSection => """Foyer""";
+
+  /// ```dart
+  /// "Catégories, étiquettes, magasins et rappels"
+  /// ```
+  String get houseSectionBody =>
+      """Catégories, étiquettes, magasins et rappels""";
+
+  /// ```dart
+  /// "Partagé par tout le monde dans ${house}."
+  /// ```
+  String houseBody(String house) =>
+      """Partagé par tout le monde dans ${house}.""";
+
+  /// ```dart
+  /// "Catégories"
+  /// ```
+  String get houseCategories => """Catégories""";
+
+  /// ```dart
+  /// "Regroupez les éléments et fixez l'ordre de vos courses"
+  /// ```
+  String get houseCategoriesBody =>
+      """Regroupez les éléments et fixez l'ordre de vos courses""";
+
+  /// ```dart
+  /// "Étiquettes"
+  /// ```
+  String get houseLabels => """Étiquettes""";
+
+  /// ```dart
+  /// "Marquez des éléments dans toutes vos listes"
+  /// ```
+  String get houseLabelsBody =>
+      """Marquez des éléments dans toutes vos listes""";
+
+  /// ```dart
+  /// "Champs personnalisés"
+  /// ```
+  String get houseCustomFields => """Champs personnalisés""";
+
+  /// ```dart
+  /// "Des détails en plus à garder sur les éléments"
+  /// ```
+  String get houseCustomFieldsBody =>
+      """Des détails en plus à garder sur les éléments""";
+
+  /// ```dart
+  /// "Magasins"
+  /// ```
+  String get houseStores => """Magasins""";
+
+  /// ```dart
+  /// "Où vous faites vos courses et ce que vous y achetez"
+  /// ```
+  String get houseStoresBody =>
+      """Où vous faites vos courses et ce que vous y achetez""";
+
+  /// ```dart
+  /// "Rappels de courses"
+  /// ```
+  String get houseReminders => """Rappels de courses""";
+
+  /// ```dart
+  /// "Ce qu'il faut se rappeler au début des courses"
+  /// ```
+  String get houseRemindersBody =>
+      """Ce qu'il faut se rappeler au début des courses""";
+
+  /// ```dart
   /// "Navigation"
   /// ```
   String get interfaceNavigationSection => """Navigation""";
@@ -10687,6 +10759,24 @@ Mot de passe : pantry-rocks""",
   """settings.interfaceSection""": """Interface""",
   """settings.interfaceSectionBody""":
       """Navigation, listes, notes et photos""",
+  """settings.houseSection""": """Foyer""",
+  """settings.houseSectionBody""":
+      """Catégories, étiquettes, magasins et rappels""",
+  """settings.houseCategories""": """Catégories""",
+  """settings.houseCategoriesBody""":
+      """Regroupez les éléments et fixez l'ordre de vos courses""",
+  """settings.houseLabels""": """Étiquettes""",
+  """settings.houseLabelsBody""":
+      """Marquez des éléments dans toutes vos listes""",
+  """settings.houseCustomFields""": """Champs personnalisés""",
+  """settings.houseCustomFieldsBody""":
+      """Des détails en plus à garder sur les éléments""",
+  """settings.houseStores""": """Magasins""",
+  """settings.houseStoresBody""":
+      """Où vous faites vos courses et ce que vous y achetez""",
+  """settings.houseReminders""": """Rappels de courses""",
+  """settings.houseRemindersBody""":
+      """Ce qu'il faut se rappeler au début des courses""",
   """settings.interfaceNavigationSection""": """Navigation""",
   """settings.interfaceListsSection""": """Listes""",
   """settings.interfaceItemActionsSection""": """Actions sur les éléments""",

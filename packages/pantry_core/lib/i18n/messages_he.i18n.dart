@@ -1372,6 +1372,71 @@ class SettingsMessagesHe extends SettingsMessages {
   String get interfaceSectionBody => """ניווט, רשימות, פתקים ותמונות""";
 
   /// ```dart
+  /// "בית"
+  /// ```
+  String get houseSection => """בית""";
+
+  /// ```dart
+  /// "קטגוריות, תוויות, חנויות ותזכורות"
+  /// ```
+  String get houseSectionBody => """קטגוריות, תוויות, חנויות ותזכורות""";
+
+  /// ```dart
+  /// "משותף לכל מי שב־${house}."
+  /// ```
+  String houseBody(String house) => """משותף לכל מי שב־${house}.""";
+
+  /// ```dart
+  /// "קטגוריות"
+  /// ```
+  String get houseCategories => """קטגוריות""";
+
+  /// ```dart
+  /// "קיבוץ פריטים וקביעת סדר הקנייה"
+  /// ```
+  String get houseCategoriesBody => """קיבוץ פריטים וקביעת סדר הקנייה""";
+
+  /// ```dart
+  /// "תוויות"
+  /// ```
+  String get houseLabels => """תוויות""";
+
+  /// ```dart
+  /// "סימון פריטים בכל הרשימות"
+  /// ```
+  String get houseLabelsBody => """סימון פריטים בכל הרשימות""";
+
+  /// ```dart
+  /// "שדות מותאמים אישית"
+  /// ```
+  String get houseCustomFields => """שדות מותאמים אישית""";
+
+  /// ```dart
+  /// "פרטים נוספים לשמור על פריטים"
+  /// ```
+  String get houseCustomFieldsBody => """פרטים נוספים לשמור על פריטים""";
+
+  /// ```dart
+  /// "חנויות"
+  /// ```
+  String get houseStores => """חנויות""";
+
+  /// ```dart
+  /// "איפה קונים ומה קונים שם"
+  /// ```
+  String get houseStoresBody => """איפה קונים ומה קונים שם""";
+
+  /// ```dart
+  /// "תזכורות קנייה"
+  /// ```
+  String get houseReminders => """תזכורות קנייה""";
+
+  /// ```dart
+  /// "מה לזכור כשמתחילים קנייה"
+  /// ```
+  String get houseRemindersBody => """מה לזכור כשמתחילים קנייה""";
+
+  /// ```dart
   /// "ניווט"
   /// ```
   String get interfaceNavigationSection => """ניווט""";
@@ -10547,6 +10612,18 @@ Map<String, String> get messagesHeMap => {
   """settings.generalSectionBody""": """שפה, ערכת נושא וצבעים""",
   """settings.interfaceSection""": """ממשק""",
   """settings.interfaceSectionBody""": """ניווט, רשימות, פתקים ותמונות""",
+  """settings.houseSection""": """בית""",
+  """settings.houseSectionBody""": """קטגוריות, תוויות, חנויות ותזכורות""",
+  """settings.houseCategories""": """קטגוריות""",
+  """settings.houseCategoriesBody""": """קיבוץ פריטים וקביעת סדר הקנייה""",
+  """settings.houseLabels""": """תוויות""",
+  """settings.houseLabelsBody""": """סימון פריטים בכל הרשימות""",
+  """settings.houseCustomFields""": """שדות מותאמים אישית""",
+  """settings.houseCustomFieldsBody""": """פרטים נוספים לשמור על פריטים""",
+  """settings.houseStores""": """חנויות""",
+  """settings.houseStoresBody""": """איפה קונים ומה קונים שם""",
+  """settings.houseReminders""": """תזכורות קנייה""",
+  """settings.houseRemindersBody""": """מה לזכור כשמתחילים קנייה""",
   """settings.interfaceNavigationSection""": """ניווט""",
   """settings.interfaceListsSection""": """רשימות""",
   """settings.interfaceItemActionsSection""": """פעולות על פריטים""",

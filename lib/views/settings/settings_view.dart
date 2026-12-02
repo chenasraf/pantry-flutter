@@ -1,12 +1,15 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:pantry/theme/app_theme.dart';
 import 'package:pantry/utils/form_factor.dart';
 
 import 'package:pantry_core/i18n.dart';
+import 'package:pantry_core/models/house.dart';
 import 'package:pantry_core/services/wear_link_service.dart';
 import 'package:pantry/views/settings/diagnostic_logs_view.dart';
 import 'package:pantry/views/settings/general_settings_view.dart';
+import 'package:pantry/views/settings/house_settings_view.dart';
 import 'package:pantry/views/settings/interface_settings_view.dart';
 import 'package:pantry/views/settings/notification_settings_view.dart';
 import 'package:pantry/views/settings/refresh_settings_view.dart';
@@ -18,7 +21,7 @@ import 'package:pantry/views/watch/watch_pairing_view.dart';
 
 const double _sidebarWidth = 300;
 
-enum _Section { general, interface, refresh, notifications, diagnostics }
+enum _Section { general, interface, house, refresh, notifications, diagnostics }
 
 typedef _SectionEntry = ({
   _Section section,
@@ -28,7 +31,10 @@ typedef _SectionEntry = ({
 });
 
 class SettingsView extends StatefulWidget {
-  const SettingsView({super.key});
+  /// The house on screen, whose house-wide setup Settings → House holds.
+  final House? house;
+
+  const SettingsView({super.key, this.house});
 
   @override
   State<SettingsView> createState() => _SettingsViewState();
@@ -67,6 +73,13 @@ class _SettingsViewState extends State<SettingsView> {
       title: m.settings.interfaceSection,
       subtitle: m.settings.interfaceSectionBody,
     ),
+    if (widget.house case final house? when HouseSettingsView.hasRows(house))
+      (
+        section: _Section.house,
+        icon: Icons.home_outlined,
+        title: m.settings.houseSection,
+        subtitle: m.settings.houseSectionBody,
+      ),
     (
       section: _Section.refresh,
       icon: Icons.sync,
@@ -90,6 +103,10 @@ class _SettingsViewState extends State<SettingsView> {
   Widget _page(_Section section, {required bool embedded}) => switch (section) {
     _Section.general => GeneralSettingsView(embedded: embedded),
     _Section.interface => InterfaceSettingsView(embedded: embedded),
+    _Section.house => HouseSettingsView(
+      house: widget.house!,
+      embedded: embedded,
+    ),
     _Section.refresh => RefreshSettingsView(embedded: embedded),
     _Section.notifications => NotificationSettingsView(embedded: embedded),
     _Section.diagnostics => DiagnosticLogsView(embedded: embedded),
@@ -268,23 +285,18 @@ class _SettingsViewState extends State<SettingsView> {
                   children: [
                     _searchField(),
                     Expanded(
-                      child: SettingsList(
+                      child: _Sidebar(
                         children: [
-                          SettingsGroup(
-                            children: [
-                              for (final entry in sections)
-                                SettingsPageTile(
-                                  icon: entry.icon,
-                                  title: entry.title,
-                                  subtitle: entry.subtitle,
-                                  selected:
-                                      !searching && entry.section == selected,
-                                  onTap: () =>
-                                      _openSection(entry.section, wide: true),
-                                ),
-                              ?watchTile,
-                            ],
-                          ),
+                          for (final entry in sections)
+                            SettingsPageTile(
+                              icon: entry.icon,
+                              title: entry.title,
+                              subtitle: entry.subtitle,
+                              selected: !searching && entry.section == selected,
+                              onTap: () =>
+                                  _openSection(entry.section, wide: true),
+                            ),
+                          ?watchTile,
                         ],
                       ),
                     ),
@@ -300,6 +312,43 @@ class _SettingsViewState extends State<SettingsView> {
             ],
           );
         },
+      ),
+    );
+  }
+}
+
+/// The sections beside the open one on a wide window, drawn as a sidebar:
+/// plain rows, the open one marked by a rounded highlight.
+class _Sidebar extends StatelessWidget {
+  final List<Widget> children;
+
+  const _Sidebar({required this.children});
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final cs = theme.colorScheme;
+    return ListTileTheme(
+      data: theme.listTileTheme.copyWith(
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(SurfaceRadius.card),
+        ),
+        selectedColor: cs.onSecondaryContainer,
+        selectedTileColor: cs.secondaryContainer,
+        contentPadding: const EdgeInsetsDirectional.only(start: 12, end: 12),
+        subtitleTextStyle: theme.textTheme.bodySmall?.copyWith(
+          color: cs.onSurfaceVariant,
+        ),
+      ),
+      child: ListView(
+        padding: const EdgeInsets.fromLTRB(8, 4, 8, 16),
+        children: [
+          for (final child in children)
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 2),
+              child: child,
+            ),
+        ],
       ),
     );
   }

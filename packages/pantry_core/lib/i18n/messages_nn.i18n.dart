@@ -1375,6 +1375,75 @@ class SettingsMessagesNn extends SettingsMessages {
   String get interfaceSectionBody => """Navigasjon, lister, notat og bilete""";
 
   /// ```dart
+  /// "Hushald"
+  /// ```
+  String get houseSection => """Hushald""";
+
+  /// ```dart
+  /// "Kategoriar, etikettar, butikkar og påminningar"
+  /// ```
+  String get houseSectionBody =>
+      """Kategoriar, etikettar, butikkar og påminningar""";
+
+  /// ```dart
+  /// "Delt av alle i ${house}."
+  /// ```
+  String houseBody(String house) => """Delt av alle i ${house}.""";
+
+  /// ```dart
+  /// "Kategoriar"
+  /// ```
+  String get houseCategories => """Kategoriar""";
+
+  /// ```dart
+  /// "Grupper oppføringar og vel rekkjefølgja du handlar i"
+  /// ```
+  String get houseCategoriesBody =>
+      """Grupper oppføringar og vel rekkjefølgja du handlar i""";
+
+  /// ```dart
+  /// "Etikettar"
+  /// ```
+  String get houseLabels => """Etikettar""";
+
+  /// ```dart
+  /// "Merk oppføringar på tvers av listene"
+  /// ```
+  String get houseLabelsBody => """Merk oppføringar på tvers av listene""";
+
+  /// ```dart
+  /// "Eigendefinerte felt"
+  /// ```
+  String get houseCustomFields => """Eigendefinerte felt""";
+
+  /// ```dart
+  /// "Ekstra detaljar å halde på oppføringar"
+  /// ```
+  String get houseCustomFieldsBody =>
+      """Ekstra detaljar å halde på oppføringar""";
+
+  /// ```dart
+  /// "Butikkar"
+  /// ```
+  String get houseStores => """Butikkar""";
+
+  /// ```dart
+  /// "Kvar du handlar og kva du kjøper der"
+  /// ```
+  String get houseStoresBody => """Kvar du handlar og kva du kjøper der""";
+
+  /// ```dart
+  /// "Handlepåminningar"
+  /// ```
+  String get houseReminders => """Handlepåminningar""";
+
+  /// ```dart
+  /// "Kva du skal hugse når ein handletur byrjar"
+  /// ```
+  String get houseRemindersBody =>
+      """Kva du skal hugse når ein handletur byrjar""";
+
+  /// ```dart
   /// "Navigasjon"
   /// ```
   String get interfaceNavigationSection => """Navigasjon""";
@@ -10603,6 +10672,22 @@ Passord: pantry""",
   """settings.interfaceSection""": """Brukargrensesnitt""",
   """settings.interfaceSectionBody""":
       """Navigasjon, lister, notat og bilete""",
+  """settings.houseSection""": """Hushald""",
+  """settings.houseSectionBody""":
+      """Kategoriar, etikettar, butikkar og påminningar""",
+  """settings.houseCategories""": """Kategoriar""",
+  """settings.houseCategoriesBody""":
+      """Grupper oppføringar og vel rekkjefølgja du handlar i""",
+  """settings.houseLabels""": """Etikettar""",
+  """settings.houseLabelsBody""": """Merk oppføringar på tvers av listene""",
+  """settings.houseCustomFields""": """Eigendefinerte felt""",
+  """settings.houseCustomFieldsBody""":
+      """Ekstra detaljar å halde på oppføringar""",
+  """settings.houseStores""": """Butikkar""",
+  """settings.houseStoresBody""": """Kvar du handlar og kva du kjøper der""",
+  """settings.houseReminders""": """Handlepåminningar""",
+  """settings.houseRemindersBody""":
+      """Kva du skal hugse når ein handletur byrjar""",
   """settings.interfaceNavigationSection""": """Navigasjon""",
   """settings.interfaceListsSection""": """Lister""",
   """settings.interfaceItemActionsSection""": """Handlingar på oppføringar""",

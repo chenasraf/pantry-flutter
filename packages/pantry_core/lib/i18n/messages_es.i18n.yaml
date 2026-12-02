@@ -248,6 +248,19 @@ settings:
   generalSectionBody: Idioma, tema y colores
   interfaceSection: Interfaz
   interfaceSectionBody: Navegación, listas, notas y fotos
+  houseSection: "Hogar"
+  houseSectionBody: "Categorías, etiquetas, tiendas y recordatorios"
+  houseBody(String house): "Compartido por todos en ${house}."
+  houseCategories: "Categorías"
+  houseCategoriesBody: "Agrupa elementos y fija el orden en que compras"
+  houseLabels: "Etiquetas"
+  houseLabelsBody: "Marca elementos en todas tus listas"
+  houseCustomFields: "Campos personalizados"
+  houseCustomFieldsBody: "Detalles extra que guardar en los elementos"
+  houseStores: "Tiendas"
+  houseStoresBody: "Dónde compras y qué compras allí"
+  houseReminders: "Recordatorios de compra"
+  houseRemindersBody: "Qué recordar al empezar una compra"
   interfaceNavigationSection: Navegación
   interfaceListsSection: Listas
   interfaceItemActionsSection: Acciones de elementos

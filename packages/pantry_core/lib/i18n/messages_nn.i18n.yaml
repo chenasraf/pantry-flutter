@@ -317,6 +317,19 @@ settings:
   generalSectionBody: Språk, tema og fargar
   interfaceSection: Brukargrensesnitt
   interfaceSectionBody: Navigasjon, lister, notat og bilete
+  houseSection: "Hushald"
+  houseSectionBody: "Kategoriar, etikettar, butikkar og påminningar"
+  houseBody(String house): "Delt av alle i ${house}."
+  houseCategories: "Kategoriar"
+  houseCategoriesBody: "Grupper oppføringar og vel rekkjefølgja du handlar i"
+  houseLabels: "Etikettar"
+  houseLabelsBody: "Merk oppføringar på tvers av listene"
+  houseCustomFields: "Eigendefinerte felt"
+  houseCustomFieldsBody: "Ekstra detaljar å halde på oppføringar"
+  houseStores: "Butikkar"
+  houseStoresBody: "Kvar du handlar og kva du kjøper der"
+  houseReminders: "Handlepåminningar"
+  houseRemindersBody: "Kva du skal hugse når ein handletur byrjar"
   interfaceNavigationSection: Navigasjon
   interfaceListsSection: Lister
   interfaceItemActionsSection: Handlingar på oppføringar

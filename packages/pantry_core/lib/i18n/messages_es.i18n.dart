@@ -1378,6 +1378,74 @@ class SettingsMessagesEs extends SettingsMessages {
   String get interfaceSectionBody => """Navegación, listas, notas y fotos""";
 
   /// ```dart
+  /// "Hogar"
+  /// ```
+  String get houseSection => """Hogar""";
+
+  /// ```dart
+  /// "Categorías, etiquetas, tiendas y recordatorios"
+  /// ```
+  String get houseSectionBody =>
+      """Categorías, etiquetas, tiendas y recordatorios""";
+
+  /// ```dart
+  /// "Compartido por todos en ${house}."
+  /// ```
+  String houseBody(String house) => """Compartido por todos en ${house}.""";
+
+  /// ```dart
+  /// "Categorías"
+  /// ```
+  String get houseCategories => """Categorías""";
+
+  /// ```dart
+  /// "Agrupa elementos y fija el orden en que compras"
+  /// ```
+  String get houseCategoriesBody =>
+      """Agrupa elementos y fija el orden en que compras""";
+
+  /// ```dart
+  /// "Etiquetas"
+  /// ```
+  String get houseLabels => """Etiquetas""";
+
+  /// ```dart
+  /// "Marca elementos en todas tus listas"
+  /// ```
+  String get houseLabelsBody => """Marca elementos en todas tus listas""";
+
+  /// ```dart
+  /// "Campos personalizados"
+  /// ```
+  String get houseCustomFields => """Campos personalizados""";
+
+  /// ```dart
+  /// "Detalles extra que guardar en los elementos"
+  /// ```
+  String get houseCustomFieldsBody =>
+      """Detalles extra que guardar en los elementos""";
+
+  /// ```dart
+  /// "Tiendas"
+  /// ```
+  String get houseStores => """Tiendas""";
+
+  /// ```dart
+  /// "Dónde compras y qué compras allí"
+  /// ```
+  String get houseStoresBody => """Dónde compras y qué compras allí""";
+
+  /// ```dart
+  /// "Recordatorios de compra"
+  /// ```
+  String get houseReminders => """Recordatorios de compra""";
+
+  /// ```dart
+  /// "Qué recordar al empezar una compra"
+  /// ```
+  String get houseRemindersBody => """Qué recordar al empezar una compra""";
+
+  /// ```dart
   /// "Navegación"
   /// ```
   String get interfaceNavigationSection => """Navegación""";
@@ -10668,6 +10736,21 @@ Contraseña: pantry-rocks""",
   """settings.generalSectionBody""": """Idioma, tema y colores""",
   """settings.interfaceSection""": """Interfaz""",
   """settings.interfaceSectionBody""": """Navegación, listas, notas y fotos""",
+  """settings.houseSection""": """Hogar""",
+  """settings.houseSectionBody""":
+      """Categorías, etiquetas, tiendas y recordatorios""",
+  """settings.houseCategories""": """Categorías""",
+  """settings.houseCategoriesBody""":
+      """Agrupa elementos y fija el orden en que compras""",
+  """settings.houseLabels""": """Etiquetas""",
+  """settings.houseLabelsBody""": """Marca elementos en todas tus listas""",
+  """settings.houseCustomFields""": """Campos personalizados""",
+  """settings.houseCustomFieldsBody""":
+      """Detalles extra que guardar en los elementos""",
+  """settings.houseStores""": """Tiendas""",
+  """settings.houseStoresBody""": """Dónde compras y qué compras allí""",
+  """settings.houseReminders""": """Recordatorios de compra""",
+  """settings.houseRemindersBody""": """Qué recordar al empezar una compra""",
   """settings.interfaceNavigationSection""": """Navegación""",
   """settings.interfaceListsSection""": """Listas""",
   """settings.interfaceItemActionsSection""": """Acciones de elementos""",

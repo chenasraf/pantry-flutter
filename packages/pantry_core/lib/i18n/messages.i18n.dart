@@ -1372,6 +1372,72 @@ class SettingsMessages {
   String get interfaceSectionBody => """Navigation, lists, notes and photos""";
 
   /// ```dart
+  /// "House"
+  /// ```
+  String get houseSection => """House""";
+
+  /// ```dart
+  /// "Categories, labels, stores and reminders"
+  /// ```
+  String get houseSectionBody => """Categories, labels, stores and reminders""";
+
+  /// ```dart
+  /// "Shared by everyone in ${house}."
+  /// ```
+  String houseBody(String house) => """Shared by everyone in ${house}.""";
+
+  /// ```dart
+  /// "Categories"
+  /// ```
+  String get houseCategories => """Categories""";
+
+  /// ```dart
+  /// "Group items and set the order you shop them in"
+  /// ```
+  String get houseCategoriesBody =>
+      """Group items and set the order you shop them in""";
+
+  /// ```dart
+  /// "Labels"
+  /// ```
+  String get houseLabels => """Labels""";
+
+  /// ```dart
+  /// "Tag items across your lists"
+  /// ```
+  String get houseLabelsBody => """Tag items across your lists""";
+
+  /// ```dart
+  /// "Custom fields"
+  /// ```
+  String get houseCustomFields => """Custom fields""";
+
+  /// ```dart
+  /// "Extra details to keep on items"
+  /// ```
+  String get houseCustomFieldsBody => """Extra details to keep on items""";
+
+  /// ```dart
+  /// "Stores"
+  /// ```
+  String get houseStores => """Stores""";
+
+  /// ```dart
+  /// "Where you shop and what you buy there"
+  /// ```
+  String get houseStoresBody => """Where you shop and what you buy there""";
+
+  /// ```dart
+  /// "Shopping reminders"
+  /// ```
+  String get houseReminders => """Shopping reminders""";
+
+  /// ```dart
+  /// "What to remember when a trip starts"
+  /// ```
+  String get houseRemindersBody => """What to remember when a trip starts""";
+
+  /// ```dart
   /// "Navigation"
   /// ```
   String get interfaceNavigationSection => """Navigation""";
@@ -10552,6 +10618,20 @@ Password: pantry-rocks""",
   """settings.interfaceSection""": """Interface""",
   """settings.interfaceSectionBody""":
       """Navigation, lists, notes and photos""",
+  """settings.houseSection""": """House""",
+  """settings.houseSectionBody""":
+      """Categories, labels, stores and reminders""",
+  """settings.houseCategories""": """Categories""",
+  """settings.houseCategoriesBody""":
+      """Group items and set the order you shop them in""",
+  """settings.houseLabels""": """Labels""",
+  """settings.houseLabelsBody""": """Tag items across your lists""",
+  """settings.houseCustomFields""": """Custom fields""",
+  """settings.houseCustomFieldsBody""": """Extra details to keep on items""",
+  """settings.houseStores""": """Stores""",
+  """settings.houseStoresBody""": """Where you shop and what you buy there""",
+  """settings.houseReminders""": """Shopping reminders""",
+  """settings.houseRemindersBody""": """What to remember when a trip starts""",
   """settings.interfaceNavigationSection""": """Navigation""",
   """settings.interfaceListsSection""": """Lists""",
   """settings.interfaceItemActionsSection""": """Item actions""",

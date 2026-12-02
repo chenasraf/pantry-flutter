@@ -248,6 +248,19 @@ settings:
   generalSectionBody: שפה, ערכת נושא וצבעים
   interfaceSection: ממשק
   interfaceSectionBody: ניווט, רשימות, פתקים ותמונות
+  houseSection: "בית"
+  houseSectionBody: "קטגוריות, תוויות, חנויות ותזכורות"
+  houseBody(String house): "משותף לכל מי שב־${house}."
+  houseCategories: "קטגוריות"
+  houseCategoriesBody: "קיבוץ פריטים וקביעת סדר הקנייה"
+  houseLabels: "תוויות"
+  houseLabelsBody: "סימון פריטים בכל הרשימות"
+  houseCustomFields: "שדות מותאמים אישית"
+  houseCustomFieldsBody: "פרטים נוספים לשמור על פריטים"
+  houseStores: "חנויות"
+  houseStoresBody: "איפה קונים ומה קונים שם"
+  houseReminders: "תזכורות קנייה"
+  houseRemindersBody: "מה לזכור כשמתחילים קנייה"
   interfaceNavigationSection: ניווט
   interfaceListsSection: רשימות
   interfaceItemActionsSection: פעולות על פריטים

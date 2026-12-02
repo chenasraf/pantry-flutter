@@ -248,6 +248,19 @@ settings:
   generalSectionBody: "Langue, thème et couleurs"
   interfaceSection: Interface
   interfaceSectionBody: "Navigation, listes, notes et photos"
+  houseSection: "Foyer"
+  houseSectionBody: "Catégories, étiquettes, magasins et rappels"
+  houseBody(String house): "Partagé par tout le monde dans ${house}."
+  houseCategories: "Catégories"
+  houseCategoriesBody: "Regroupez les éléments et fixez l'ordre de vos courses"
+  houseLabels: "Étiquettes"
+  houseLabelsBody: "Marquez des éléments dans toutes vos listes"
+  houseCustomFields: "Champs personnalisés"
+  houseCustomFieldsBody: "Des détails en plus à garder sur les éléments"
+  houseStores: "Magasins"
+  houseStoresBody: "Où vous faites vos courses et ce que vous y achetez"
+  houseReminders: "Rappels de courses"
+  houseRemindersBody: "Ce qu'il faut se rappeler au début des courses"
   interfaceNavigationSection: Navigation
   interfaceListsSection: Listes
   interfaceItemActionsSection: "Actions sur les éléments"

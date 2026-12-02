@@ -248,6 +248,19 @@ settings:
   generalSectionBody: Language, theme and colors
   interfaceSection: Interface
   interfaceSectionBody: Navigation, lists, notes and photos
+  houseSection: "House"
+  houseSectionBody: "Categories, labels, stores and reminders"
+  houseBody(String house): "Shared by everyone in ${house}."
+  houseCategories: "Categories"
+  houseCategoriesBody: "Group items and set the order you shop them in"
+  houseLabels: "Labels"
+  houseLabelsBody: "Tag items across your lists"
+  houseCustomFields: "Custom fields"
+  houseCustomFieldsBody: "Extra details to keep on items"
+  houseStores: "Stores"
+  houseStoresBody: "Where you shop and what you buy there"
+  houseReminders: "Shopping reminders"
+  houseRemindersBody: "What to remember when a trip starts"
   interfaceNavigationSection: Navigation
   interfaceListsSection: Lists
   interfaceItemActionsSection: Item actions
