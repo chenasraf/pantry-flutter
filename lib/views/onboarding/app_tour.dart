@@ -124,6 +124,7 @@ class _AppTourScopeState extends State<AppTourScope> {
     final ob = m.onboarding;
     final tour = ShowCaseWidget(
       showProgress: true,
+      disableMovingAnimation: true,
       progressStyle: ShowcaseProgressStyle.numeric,
       showSkip: true,
       labels: ShowcaseLabels(
