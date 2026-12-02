@@ -552,6 +552,8 @@ customFields:
   manageTitle: "Champs personnalisés"
   empty: "Aucun champ personnalisé pour le moment. Ajoutez-en un pour attacher des informations supplémentaires aux articles."
   addField: "Ajouter un champ"
+  addTitle: "Nouveau champ"
+  editTitle: "Modifier le champ"
   allLists: Toutes les listes
   deleteTitle: Supprimer le champ
   deleteConfirm: "Supprimer ce champ ? Les valeurs déjà définies sur les articles sont conservées mais masquées."

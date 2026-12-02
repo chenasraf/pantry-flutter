@@ -2993,6 +2993,16 @@ class CustomFieldsMessagesHe extends CustomFieldsMessages {
   String get addField => """הוספת שדה""";
 
   /// ```dart
+  /// "שדה חדש"
+  /// ```
+  String get addTitle => """שדה חדש""";
+
+  /// ```dart
+  /// "עריכת שדה"
+  /// ```
+  String get editTitle => """עריכת שדה""";
+
+  /// ```dart
   /// "כל הרשימות"
   /// ```
   String get allLists => """כל הרשימות""";
@@ -10980,6 +10990,8 @@ Map<String, String> get messagesHeMap => {
   """customFields.empty""":
       """אין עדיין שדות מותאמים אישית. הוסיפו אחד כדי לצרף מידע נוסף לפריטים.""",
   """customFields.addField""": """הוספת שדה""",
+  """customFields.addTitle""": """שדה חדש""",
+  """customFields.editTitle""": """עריכת שדה""",
   """customFields.allLists""": """כל הרשימות""",
   """customFields.deleteTitle""": """מחיקת שדה""",
   """customFields.deleteConfirm""":

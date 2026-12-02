@@ -18,7 +18,7 @@ import 'package:pantry_core/sync/sync_op.dart';
 import 'package:pantry_core/utils/version.dart';
 import 'package:pantry/views/custom_fields/custom_fields_view.dart';
 import 'package:pantry/views/labels/labels_view.dart';
-import 'package:pantry/widgets/create_label_dialog.dart';
+import 'package:pantry/views/labels/label_form_view.dart';
 
 /// Labels and custom fields can be scoped to an inventory, so their managers
 /// load lists of every kind to name each section and offer each scope.
@@ -208,9 +208,7 @@ void main() {
 
     Future<void> pumpDialog(WidgetTester tester, Label label) async {
       await tester.pumpWidget(
-        MaterialApp(
-          home: Scaffold(body: CreateLabelDialog(houseId: 1, existing: label)),
-        ),
+        MaterialApp(home: LabelFormView(houseId: 1, existing: label)),
       );
       await tester.pumpAndSettle();
     }

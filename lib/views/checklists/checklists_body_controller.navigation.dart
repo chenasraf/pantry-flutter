@@ -182,9 +182,9 @@ extension ChecklistsBodyNavigation on ChecklistsBodyController {
   /// success, refreshes the controller's store list (so the new option shows up
   /// in the tray) and returns the new Store so compose bar can auto-select it.
   Future<models.Store?> createStore(BuildContext context) async {
-    final created = await showDialog<models.Store>(
-      context: context,
-      builder: (_) => CreateStoreDialog(houseId: domain.houseId),
+    final created = await openCatalogForm<models.Store>(
+      context,
+      StoreFormView(houseId: domain.houseId),
     );
     if (created != null) {
       await domain.onStoresChanged();
@@ -199,12 +199,9 @@ extension ChecklistsBodyNavigation on ChecklistsBodyController {
     BuildContext context, {
     int? defaultListId,
   }) async {
-    final created = await showDialog<models.Label>(
-      context: context,
-      builder: (_) => CreateLabelDialog(
-        houseId: domain.houseId,
-        defaultListId: defaultListId,
-      ),
+    final created = await openCatalogForm<models.Label>(
+      context,
+      LabelFormView(houseId: domain.houseId, defaultListId: defaultListId),
     );
     if (created != null) {
       await domain.onLabelsChanged();

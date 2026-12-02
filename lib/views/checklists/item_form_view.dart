@@ -26,8 +26,9 @@ import 'package:pantry/views/categories/category_form_view.dart';
 import 'package:pantry/views/custom_fields/item_custom_fields_editor.dart';
 import 'package:pantry/views/notes/nextcloud_file_picker.dart';
 import 'package:pantry_core/widgets/avif_image.dart';
-import 'package:pantry/widgets/create_label_dialog.dart';
-import 'package:pantry/widgets/create_store_dialog.dart';
+import 'package:pantry/views/labels/label_form_view.dart';
+import 'package:pantry/widgets/catalog_form.dart';
+import 'package:pantry/views/stores/store_form_view.dart';
 import 'package:pantry/widgets/markdown_editor.dart';
 import 'package:pantry_core/models/item_defaults.dart';
 import 'package:pantry_core/models/item_lifecycle.dart';
@@ -752,9 +753,9 @@ class _ItemFormViewState extends State<ItemFormView> {
   }
 
   Future<void> _openCreateStore() async {
-    final created = await showDialog<models.Store>(
-      context: context,
-      builder: (_) => CreateStoreDialog(houseId: widget.controller.houseId),
+    final created = await openCatalogForm<models.Store>(
+      context,
+      StoreFormView(houseId: widget.controller.houseId),
     );
     if (created == null || !mounted) return;
     widget.controller.stores[created.id] = created;
@@ -762,9 +763,9 @@ class _ItemFormViewState extends State<ItemFormView> {
   }
 
   Future<void> _openCreateLabel() async {
-    final created = await showDialog<models.Label>(
-      context: context,
-      builder: (_) => CreateLabelDialog(
+    final created = await openCatalogForm<models.Label>(
+      context,
+      LabelFormView(
         houseId: widget.controller.houseId,
         defaultListId: _effectiveListId,
       ),

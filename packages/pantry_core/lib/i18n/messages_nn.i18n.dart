@@ -2992,6 +2992,16 @@ class CustomFieldsMessagesNn extends CustomFieldsMessages {
   String get addField => """Legg til felt""";
 
   /// ```dart
+  /// "Nytt felt"
+  /// ```
+  String get addTitle => """Nytt felt""";
+
+  /// ```dart
+  /// "Rediger felt"
+  /// ```
+  String get editTitle => """Rediger felt""";
+
+  /// ```dart
   /// "Alle lister"
   /// ```
   String get allLists => """Alle lister""";
@@ -11052,6 +11062,8 @@ Passord: pantry""",
   """customFields.empty""":
       """Ingen eigendefinerte felt enno. Legg til eitt for å knyte ekstra informasjon til oppføringar.""",
   """customFields.addField""": """Legg til felt""",
+  """customFields.addTitle""": """Nytt felt""",
+  """customFields.editTitle""": """Rediger felt""",
   """customFields.allLists""": """Alle lister""",
   """customFields.deleteTitle""": """Slett felt""",
   """customFields.deleteConfirm""":

@@ -12,7 +12,8 @@ import 'package:pantry_core/utils/label_icons.dart';
 import 'package:pantry_core/utils/list_kind_strings.dart';
 import 'package:pantry_core/utils/search_match.dart';
 import 'package:pantry/utils/form_factor.dart';
-import 'package:pantry/widgets/create_label_dialog.dart';
+import 'package:pantry/views/labels/label_form_view.dart';
+import 'package:pantry/widgets/catalog_form.dart';
 import 'package:pantry/widgets/search_field.dart';
 import 'package:pantry/widgets/search_highlight.dart';
 import 'package:pantry/widgets/sort_picker.dart';
@@ -231,12 +232,9 @@ class _LabelsViewState extends State<LabelsView> {
   }
 
   Future<void> _create() async {
-    final created = await showDialog<Label>(
-      context: context,
-      builder: (_) => CreateLabelDialog(
-        houseId: widget.houseId,
-        defaultListId: _scope.listId,
-      ),
+    final created = await openCatalogForm<Label>(
+      context,
+      LabelFormView(houseId: widget.houseId, defaultListId: _scope.listId),
     );
     if (created != null) {
       setState(() {
@@ -246,10 +244,9 @@ class _LabelsViewState extends State<LabelsView> {
   }
 
   Future<void> _edit(Label label) async {
-    final updated = await showDialog<Label>(
-      context: context,
-      builder: (_) =>
-          CreateLabelDialog(houseId: widget.houseId, existing: label),
+    final updated = await openCatalogForm<Label>(
+      context,
+      LabelFormView(houseId: widget.houseId, existing: label),
     );
     if (updated != null) {
       setState(() {

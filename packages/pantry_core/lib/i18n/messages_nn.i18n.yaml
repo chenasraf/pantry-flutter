@@ -639,6 +639,8 @@ customFields:
   manageTitle: Eigendefinerte felt
   empty: "Ingen eigendefinerte felt enno. Legg til eitt for å knyte ekstra informasjon til oppføringar."
   addField: Legg til felt
+  addTitle: "Nytt felt"
+  editTitle: "Rediger felt"
   allLists: Alle lister
   deleteTitle: Slett felt
   deleteConfirm: "Slette dette feltet? Verdiar som alt er sette på oppføringar vert tekne vare på, men gøymde."

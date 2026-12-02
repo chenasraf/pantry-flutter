@@ -552,6 +552,8 @@ customFields:
   manageTitle: Custom fields
   empty: No custom fields yet. Add one to attach extra info to items.
   addField: Add field
+  addTitle: "New field"
+  editTitle: "Edit field"
   allLists: All lists
   deleteTitle: Delete field
   deleteConfirm: "Delete this field? Values already set on items are kept but hidden."

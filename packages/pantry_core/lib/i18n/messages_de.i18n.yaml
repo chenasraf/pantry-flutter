@@ -552,6 +552,8 @@ customFields:
   manageTitle: Benutzerdefinierte Felder
   empty: "Noch keine benutzerdefinierten Felder. Füge eines hinzu, um Einträgen zusätzliche Informationen anzuhängen."
   addField: Feld hinzufügen
+  addTitle: "Neues Feld"
+  editTitle: "Feld bearbeiten"
   allLists: Alle Listen
   deleteTitle: Feld löschen
   deleteConfirm: "Dieses Feld löschen? Bereits gesetzte Werte bleiben erhalten, werden aber ausgeblendet."

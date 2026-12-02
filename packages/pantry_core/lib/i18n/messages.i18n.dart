@@ -2983,6 +2983,16 @@ class CustomFieldsMessages {
   String get addField => """Add field""";
 
   /// ```dart
+  /// "New field"
+  /// ```
+  String get addTitle => """New field""";
+
+  /// ```dart
+  /// "Edit field"
+  /// ```
+  String get editTitle => """Edit field""";
+
+  /// ```dart
   /// "All lists"
   /// ```
   String get allLists => """All lists""";
@@ -10999,6 +11009,8 @@ Password: pantry-rocks""",
   """customFields.empty""":
       """No custom fields yet. Add one to attach extra info to items.""",
   """customFields.addField""": """Add field""",
+  """customFields.addTitle""": """New field""",
+  """customFields.editTitle""": """Edit field""",
   """customFields.allLists""": """All lists""",
   """customFields.deleteTitle""": """Delete field""",
   """customFields.deleteConfirm""":

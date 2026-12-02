@@ -3033,6 +3033,16 @@ class CustomFieldsMessagesFr extends CustomFieldsMessages {
   String get addField => """Ajouter un champ""";
 
   /// ```dart
+  /// "Nouveau champ"
+  /// ```
+  String get addTitle => """Nouveau champ""";
+
+  /// ```dart
+  /// "Modifier le champ"
+  /// ```
+  String get editTitle => """Modifier le champ""";
+
+  /// ```dart
   /// "Toutes les listes"
   /// ```
   String get allLists => """Toutes les listes""";
@@ -11159,6 +11169,8 @@ Mot de passe : pantry-rocks""",
   """customFields.empty""":
       """Aucun champ personnalisé pour le moment. Ajoutez-en un pour attacher des informations supplémentaires aux articles.""",
   """customFields.addField""": """Ajouter un champ""",
+  """customFields.addTitle""": """Nouveau champ""",
+  """customFields.editTitle""": """Modifier le champ""",
   """customFields.allLists""": """Toutes les listes""",
   """customFields.deleteTitle""": """Supprimer le champ""",
   """customFields.deleteConfirm""":

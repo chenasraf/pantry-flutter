@@ -3025,6 +3025,16 @@ class CustomFieldsMessagesEs extends CustomFieldsMessages {
   String get addField => """Añadir campo""";
 
   /// ```dart
+  /// "Nuevo campo"
+  /// ```
+  String get addTitle => """Nuevo campo""";
+
+  /// ```dart
+  /// "Editar campo"
+  /// ```
+  String get editTitle => """Editar campo""";
+
+  /// ```dart
   /// "Todas las listas"
   /// ```
   String get allLists => """Todas las listas""";
@@ -11130,6 +11140,8 @@ Contraseña: pantry-rocks""",
   """customFields.empty""":
       """Aún no hay campos personalizados. Añade uno para adjuntar información adicional a los artículos.""",
   """customFields.addField""": """Añadir campo""",
+  """customFields.addTitle""": """Nuevo campo""",
+  """customFields.editTitle""": """Editar campo""",
   """customFields.allLists""": """Todas las listas""",
   """customFields.deleteTitle""": """Eliminar campo""",
   """customFields.deleteConfirm""":

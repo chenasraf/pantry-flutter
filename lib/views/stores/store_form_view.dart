@@ -8,7 +8,8 @@ import 'package:pantry_core/sync/sync_ids.dart';
 import 'package:pantry_core/sync/sync_manager.dart';
 import 'package:pantry_core/sync/sync_op.dart';
 
-import '../theme/app_theme.dart';
+import 'package:pantry/theme/app_theme.dart';
+import 'package:pantry/widgets/catalog_form.dart';
 
 const storeColors = [
   '#e11d48',
@@ -23,19 +24,19 @@ const storeColors = [
   '#57534e',
 ];
 
-class CreateStoreDialog extends StatefulWidget {
+class StoreFormView extends StatefulWidget {
   final int houseId;
 
   /// If non-null, we're editing this store instead of creating a new one.
   final Store? existing;
 
-  const CreateStoreDialog({super.key, required this.houseId, this.existing});
+  const StoreFormView({super.key, required this.houseId, this.existing});
 
   @override
-  State<CreateStoreDialog> createState() => _CreateStoreDialogState();
+  State<StoreFormView> createState() => _StoreFormViewState();
 }
 
-class _CreateStoreDialogState extends State<CreateStoreDialog> {
+class _StoreFormViewState extends State<StoreFormView> {
   late final TextEditingController _nameController;
   late final TextEditingController _brandController;
   late final TextEditingController _locationController;
@@ -235,140 +236,74 @@ class _CreateStoreDialogState extends State<CreateStoreDialog> {
     if (mounted) Navigator.of(context).pop(result);
   }
 
-  Color _parseHex(String hex) {
-    hex = hex.replaceFirst('#', '');
-    if (hex.length == 6) hex = 'FF$hex';
-    return Color(int.parse(hex, radix: 16));
-  }
-
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-
-    return AlertDialog(
-      title: Text(_isEditing ? m.stores.editTitle : m.stores.addTitle),
-      content: SingleChildScrollView(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            TextField(
-              controller: _nameController,
-              autofocus: true,
-              textCapitalization: TextCapitalization.sentences,
-              decoration: InputDecoration(labelText: m.stores.name),
-            ),
-            const SizedBox(height: 16),
-            Text(m.stores.icon, style: theme.textTheme.bodyMedium),
-            const SizedBox(height: 8),
-            Wrap(
-              spacing: 4,
-              runSpacing: 4,
-              children: storeIconMap.entries.map((entry) {
-                final isSelected = _selectedIcon == entry.key;
-                return GestureDetector(
-                  onTap: () => setState(() => _selectedIcon = entry.key),
-                  child: Container(
-                    width: 40,
-                    height: 40,
-                    decoration: isSelected
-                        ? AppSurfaces.of(context).chip(selected: true)
-                        : null,
-                    child: Icon(
-                      entry.value,
-                      size: 20,
-                      color: isSelected
-                          ? theme.colorScheme.primary
-                          : theme.colorScheme.onSurfaceVariant,
-                    ),
-                  ),
-                );
-              }).toList(),
-            ),
-            const SizedBox(height: 16),
-            Text(m.stores.color, style: theme.textTheme.bodyMedium),
-            const SizedBox(height: 8),
-            Wrap(
-              spacing: 8,
-              runSpacing: 8,
-              children: storeColors.map((hex) {
-                final color = _parseHex(hex);
-                final isSelected = _selectedColor == hex;
-                return GestureDetector(
-                  onTap: () => setState(() => _selectedColor = hex),
-                  child: Container(
-                    width: 36,
-                    height: 36,
-                    decoration: BoxDecoration(
-                      color: color,
-                      shape: BoxShape.circle,
-                      border: isSelected
-                          ? Border.all(
-                              color: theme.colorScheme.primary,
-                              width: 3,
-                            )
-                          : Border.all(color: theme.colorScheme.outlineVariant),
-                    ),
-                    child: isSelected
-                        ? const Icon(Icons.check, size: 18, color: Colors.white)
-                        : null,
-                  ),
-                );
-              }).toList(),
-            ),
-            const SizedBox(height: 16),
-            _infoField(
-              controller: _brandController,
-              label: m.stores.brand,
-              hint: m.stores.brandHint,
-            ),
-            const SizedBox(height: 16),
-            _infoField(
-              controller: _locationController,
-              label: m.stores.location,
-              hint: m.stores.locationHint,
-            ),
-            const SizedBox(height: 16),
-            Text(m.stores.openingHours, style: theme.textTheme.bodyMedium),
-            const SizedBox(height: 8),
-            _buildHoursEditor(theme),
-            const SizedBox(height: 16),
-            _infoField(
-              controller: _contactController,
-              label: m.stores.contact,
-              hint: m.stores.contactHint,
-              maxLines: 2,
-            ),
-            const SizedBox(height: 16),
-            _infoField(
-              controller: _responsibleController,
-              label: m.stores.responsible,
-              hint: m.stores.responsibleHint,
-            ),
-            const SizedBox(height: 16),
-            _infoField(
-              controller: _notesController,
-              label: m.stores.notes,
-              hint: m.stores.notesHint,
-              maxLines: 3,
-            ),
-          ],
+    final title = _isEditing ? m.stores.editTitle : m.stores.addTitle;
+    final name = _nameController.text.trim();
+    return CatalogFormPage(
+      title: title,
+      saving: _saving,
+      onSave: name.isEmpty ? null : _save,
+      children: [
+        CatalogFormPreview(
+          name: name.isEmpty ? title : name,
+          icon: storeIcon(_selectedIcon),
+          color: catalogColor(_selectedColor),
         ),
-      ),
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.pop(context),
-          child: Text(m.common.cancel),
+        TextField(
+          controller: _nameController,
+          autofocus: !_isEditing,
+          textCapitalization: TextCapitalization.sentences,
+          textDirection: detectTextDirection(_nameController.text),
+          onChanged: (_) => setState(() {}),
+          decoration: InputDecoration(labelText: m.stores.name),
         ),
-        FilledButton(
-          onPressed: _saving ? null : _save,
-          child: _saving
-              ? const SizedBox(
-                  width: 16,
-                  height: 16,
-                  child: CircularProgressIndicator(strokeWidth: 2),
-                )
-              : Text(m.common.save),
+        CatalogFormSection(m.stores.icon),
+        CatalogIconPicker(
+          icons: storeIconMap,
+          selected: _selectedIcon,
+          onSelected: (icon) => setState(() => _selectedIcon = icon),
+        ),
+        CatalogFormSection(m.stores.color),
+        CatalogColorPicker(
+          colors: storeColors,
+          selected: _selectedColor,
+          onSelected: (color) => setState(() => _selectedColor = color),
+        ),
+        const SizedBox(height: 20),
+        _infoField(
+          controller: _brandController,
+          label: m.stores.brand,
+          hint: m.stores.brandHint,
+        ),
+        const SizedBox(height: 16),
+        _infoField(
+          controller: _locationController,
+          label: m.stores.location,
+          hint: m.stores.locationHint,
+        ),
+        CatalogFormSection(m.stores.openingHours),
+        _buildHoursEditor(theme),
+        const SizedBox(height: 16),
+        _infoField(
+          controller: _contactController,
+          label: m.stores.contact,
+          hint: m.stores.contactHint,
+          maxLines: 2,
+        ),
+        const SizedBox(height: 16),
+        _infoField(
+          controller: _responsibleController,
+          label: m.stores.responsible,
+          hint: m.stores.responsibleHint,
+        ),
+        const SizedBox(height: 16),
+        _infoField(
+          controller: _notesController,
+          label: m.stores.notes,
+          hint: m.stores.notesHint,
+          maxLines: 3,
         ),
       ],
     );

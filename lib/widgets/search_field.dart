@@ -99,8 +99,22 @@ class SearchableBody extends StatelessWidget {
     this.trailing,
   });
 
+  /// How wide the field and the list under it grow: a wide window centres
+  /// them rather than stretching rows the length of the screen.
+  static const double maxWidth = 720;
+
   @override
   Widget build(BuildContext context) {
+    return Align(
+      alignment: Alignment.topCenter,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: maxWidth),
+        child: _body(),
+      ),
+    );
+  }
+
+  Widget _body() {
     return Column(
       children: [
         Padding(

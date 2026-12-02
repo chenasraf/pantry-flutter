@@ -3026,6 +3026,16 @@ class CustomFieldsMessagesDe extends CustomFieldsMessages {
   String get addField => """Feld hinzufügen""";
 
   /// ```dart
+  /// "Neues Feld"
+  /// ```
+  String get addTitle => """Neues Feld""";
+
+  /// ```dart
+  /// "Feld bearbeiten"
+  /// ```
+  String get editTitle => """Feld bearbeiten""";
+
+  /// ```dart
   /// "Alle Listen"
   /// ```
   String get allLists => """Alle Listen""";
@@ -11159,6 +11169,8 @@ Passwort: pantry-rocks""",
   """customFields.empty""":
       """Noch keine benutzerdefinierten Felder. Füge eines hinzu, um Einträgen zusätzliche Informationen anzuhängen.""",
   """customFields.addField""": """Feld hinzufügen""",
+  """customFields.addTitle""": """Neues Feld""",
+  """customFields.editTitle""": """Feld bearbeiten""",
   """customFields.allLists""": """Alle Listen""",
   """customFields.deleteTitle""": """Feld löschen""",
   """customFields.deleteConfirm""":

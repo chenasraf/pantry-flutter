@@ -10,7 +10,8 @@ import 'package:pantry_core/sync/sync_op.dart';
 import 'package:pantry_core/utils/search_match.dart';
 import 'package:pantry/utils/form_factor.dart';
 import 'package:pantry_core/utils/store_icons.dart';
-import 'package:pantry/widgets/create_store_dialog.dart';
+import 'package:pantry/views/stores/store_form_view.dart';
+import 'package:pantry/widgets/catalog_form.dart';
 import 'package:pantry/widgets/search_field.dart';
 import 'package:pantry/widgets/search_highlight.dart';
 import 'package:pantry/widgets/store_detail_dialog.dart';
@@ -121,9 +122,9 @@ class _StoresViewState extends State<StoresView> {
   }
 
   Future<void> _create() async {
-    final created = await showDialog<Store>(
-      context: context,
-      builder: (_) => CreateStoreDialog(houseId: widget.houseId),
+    final created = await openCatalogForm<Store>(
+      context,
+      StoreFormView(houseId: widget.houseId),
     );
     if (created != null) {
       setState(() {
@@ -133,10 +134,9 @@ class _StoresViewState extends State<StoresView> {
   }
 
   Future<void> _edit(Store store) async {
-    final updated = await showDialog<Store>(
-      context: context,
-      builder: (_) =>
-          CreateStoreDialog(houseId: widget.houseId, existing: store),
+    final updated = await openCatalogForm<Store>(
+      context,
+      StoreFormView(houseId: widget.houseId, existing: store),
     );
     _applyUpdated(updated);
   }

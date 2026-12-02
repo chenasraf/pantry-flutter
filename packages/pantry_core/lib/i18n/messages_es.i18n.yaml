@@ -552,6 +552,8 @@ customFields:
   manageTitle: "Campos personalizados"
   empty: "Aún no hay campos personalizados. Añade uno para adjuntar información adicional a los artículos."
   addField: "Añadir campo"
+  addTitle: "Nuevo campo"
+  editTitle: "Editar campo"
   allLists: "Todas las listas"
   deleteTitle: "Eliminar campo"
   deleteConfirm: "¿Eliminar este campo? Los valores ya asignados a los artículos se conservan pero se ocultan."
