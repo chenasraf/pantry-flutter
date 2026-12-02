@@ -103,10 +103,7 @@ onboarding:
   skip: Ignorer
   done: C'est parti
   stepLabel(int current, int total): "Étape ${current} sur ${total}"
-  welcomeNewTitle: "Bienvenue dans Pantry"
-  welcomeNewBody: "Faisons un tour rapide du fonctionnement de Pantry pour que tu en profites au maximum."
   welcomeUpdateTitle: "Nouveautés"
-  welcomeUpdateBody: "Pantry a appris quelques nouveaux tours depuis ta dernière visite. Voici un aperçu rapide."
   checklistsRedesignTitle: "Les listes ont une nouvelle allure"
   checklistsRedesignBody: "La page des listes a été reconstruite de zéro : mise en page plus claire, ajout d'éléments plus rapide et actions rapides sur chaque ligne. Les prochaines pages te présentent les nouveautés."
   checklistSelectorTitle: "Changer de liste depuis le haut"
@@ -127,8 +124,6 @@ onboarding:
   contextMenuBody: "Appuie longuement sur un élément, une liste, une note ou une photo pour voir tout ce que tu peux en faire. Avec une souris, fais un clic droit."
   contextMenuHintTouch: "Appui long"
   contextMenuHintPointer: "Clic droit"
-  gridMenuTitle: "Le menu de ta liste"
-  gridMenuBody: "Touche ⋮ en haut pour tout ce qui concerne la liste elle-même : son tri et son affichage, la sélection d'éléments, ses réglages, et ses catégories, magasins et étiquettes."
   addItemsTitle: "Une façon plus rapide d'ajouter"
   addItemsBody: "Touche le champ en bas pour saisir un nouvel élément, puis associe-lui une catégorie, une quantité, une récurrence ou une photo via les chips au-dessus."
   mockComposeListName: "Courses"
@@ -2019,3 +2014,18 @@ watchTips:
   tileStep1: Depuis le cadran, balayez latéralement jusqu'aux tuiles.
   tileStep2: Maintenez appuyé, touchez le plus, et choisissez Pantry dans la liste.
   tileStep3: Touchez une liste sur la tuile pour ouvrir l'app directement dessus.
+
+tour:
+  switcherTitle: "Change de liste ici"
+  switcherBody: "Touche le nom de la liste pour passer à une autre, ou en créer une nouvelle."
+  composeTitle: "Ajoute un élément"
+  composeBody: "Tape ici ce dont tu as besoin et ajoute-le. Les puces au-dessus fixent la catégorie, la quantité et plus encore."
+  menuTitle: "Tout dans un seul menu"
+  menuBodyTouch: "Appuie longuement sur l'élément pour voir tout ce que tu peux en faire."
+  menuBodyPointer: "Fais un clic droit sur l'élément pour voir tout ce que tu peux en faire."
+  swipeTitle: "Balaie pour des actions rapides"
+  swipeBody: "Balaie l'élément vers la droite pour le cocher, ou vers la gauche pour le retirer ou l'archiver. Balaie jusqu'au bout pour le faire d'un coup."
+  hoverTitle: "Actions rapides au survol"
+  hoverBody: "Survole l'élément et ses actions rapides apparaissent dans son coin."
+  listMenuTitle: "Le menu de ta liste"
+  listMenuBody: "Touche ⋮ pour le tri et l'affichage, la sélection, les réglages de la liste, et ses catégories, magasins et étiquettes."

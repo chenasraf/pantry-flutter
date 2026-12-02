@@ -176,11 +176,10 @@ void main() {
           inventory: ListKind.inventory,
         },
       );
-      expect(
-        ChecklistService.instance.getCachedLists(1)!.map((l) => l.id),
-        [checklistA, checklistB],
-        reason: 'widgets, shopping and the watch read only checklists',
-      );
+      expect(ChecklistService.instance.getCachedLists(1)!.map((l) => l.id), [
+        checklistA,
+        checklistB,
+      ], reason: 'widgets, shopping and the watch read only checklists');
       expect(
         ChecklistService.instance
             .getCachedListsOfEveryKind(1)!

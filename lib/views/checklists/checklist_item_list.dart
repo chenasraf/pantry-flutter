@@ -20,6 +20,7 @@ import 'stock_link_parts.dart';
 import 'item_detail_view.dart';
 import 'item_form_view.dart';
 import 'item_picker_dialogs.dart';
+import 'package:pantry/views/onboarding/app_tour.dart';
 
 /// Overflow-menu actions in the Done section header.
 enum _DoneAction { uncheckAll, archiveAll, removeAll }
@@ -138,7 +139,7 @@ class _ChecklistItemListState extends State<ChecklistItemList> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       if (opensMenu) {
-        final tile = _buildTile(context, item) as ChecklistItemTile;
+        final tile = _tileFor(context, item);
         showContextMenu(
           context,
           position: _lastPointerDown,
@@ -627,6 +628,34 @@ class _ChecklistItemListState extends State<ChecklistItemList> {
   /// (store, item) [ValueKey] instead. Toggles/edits still target `item.id`, so
   /// checking one copy updates every copy on the next rebuild.
   Widget _buildTile(
+    BuildContext context,
+    ListItem item, {
+    Key? keyOverride,
+    int? priceStoreContext,
+    bool reorderable = false,
+  }) {
+    final tile = _tileFor(
+      context,
+      item,
+      keyOverride: keyOverride,
+      priceStoreContext: priceStoreContext,
+      reorderable: reorderable,
+    );
+    // The tour spotlights one row; a row repeated under several store headers
+    // carries a key override and is left out, as its spotlight couldn't be
+    // mounted twice.
+    final isTourRow =
+        keyOverride == null &&
+        !item.done &&
+        widget.activeItems.firstOrNull?.id == item.id;
+    if (!isTourRow) return tile;
+    return TourTarget(
+      step: TourStep.rowMenu,
+      child: TourTarget(step: TourStep.rowActions, child: tile),
+    );
+  }
+
+  ChecklistItemTile _tileFor(
     BuildContext context,
     ListItem item, {
     Key? keyOverride,

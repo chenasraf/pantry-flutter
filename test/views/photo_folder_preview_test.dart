@@ -29,11 +29,11 @@ void main() {
     );
     addTearDown(controller.dispose);
 
-    expect(
-      controller.folderPreviewPhotos(7).map((p) => p.id),
-      [1, 2, 3],
-      reason: 'the first three of the folder, not the three newest',
-    );
+    expect(controller.folderPreviewPhotos(7).map((p) => p.id), [
+      1,
+      2,
+      3,
+    ], reason: 'the first three of the folder, not the three newest');
   });
 
   test('the preview leads with what the folder leads with', () {

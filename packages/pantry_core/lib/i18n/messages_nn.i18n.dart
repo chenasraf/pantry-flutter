@@ -92,6 +92,7 @@ class MessagesNn extends Messages {
   WearMessagesNn get wear => WearMessagesNn(this);
   WatchMessagesNn get watch => WatchMessagesNn(this);
   WatchTipsMessagesNn get watchTips => WatchTipsMessagesNn(this);
+  TourMessagesNn get tour => TourMessagesNn(this);
 }
 
 class CommonMessagesNn extends CommonMessages {
@@ -614,26 +615,9 @@ class OnboardingMessagesNn extends OnboardingMessages {
   String stepLabel(int current, int total) => """Steg ${current} av ${total}""";
 
   /// ```dart
-  /// "Velkomen til Pantry"
-  /// ```
-  String get welcomeNewTitle => """Velkomen til Pantry""";
-
-  /// ```dart
-  /// "Få ein kort introduksjon til korleis Pantry fungerer og korleis du kan få mest mogleg ut av den."
-  /// ```
-  String get welcomeNewBody =>
-      """Få ein kort introduksjon til korleis Pantry fungerer og korleis du kan få mest mogleg ut av den.""";
-
-  /// ```dart
   /// "Kva er nytt"
   /// ```
   String get welcomeUpdateTitle => """Kva er nytt""";
-
-  /// ```dart
-  /// "Pantry har fått nokre nye funksjonar sidan du opna den sist. Her er ein kort gjennomgang av kva som er endra."
-  /// ```
-  String get welcomeUpdateBody =>
-      """Pantry har fått nokre nye funksjonar sidan du opna den sist. Her er ein kort gjennomgang av kva som er endra.""";
 
   /// ```dart
   /// "Sjekklister har fått ein ny utsjånad"
@@ -740,17 +724,6 @@ class OnboardingMessagesNn extends OnboardingMessages {
   /// "Høgreklikk"
   /// ```
   String get contextMenuHintPointer => """Høgreklikk""";
-
-  /// ```dart
-  /// "Menyen til lista"
-  /// ```
-  String get gridMenuTitle => """Menyen til lista""";
-
-  /// ```dart
-  /// "Trykk på ⋮ øvst for alt som gjeld sjølve lista: korleis ho er sortert og vist, å velje oppføringar, innstillingane hennar, og kategoriane, butikkane og etikettane hennar."
-  /// ```
-  String get gridMenuBody =>
-      """Trykk på ⋮ øvst for alt som gjeld sjølve lista: korleis ho er sortert og vist, å velje oppføringar, innstillingane hennar, og kategoriane, butikkane og etikettane hennar.""";
 
   /// ```dart
   /// "Ein raskare måte å leggje til oppføringar"
@@ -10548,6 +10521,83 @@ class WatchTipsMessagesNn extends WatchTipsMessages {
       """Trykk på ei liste på ruta for å opne appen rett på henne.""";
 }
 
+class TourMessagesNn extends TourMessages {
+  final MessagesNn _parent;
+  const TourMessagesNn(this._parent) : super(_parent);
+
+  /// ```dart
+  /// "Byt liste her"
+  /// ```
+  String get switcherTitle => """Byt liste her""";
+
+  /// ```dart
+  /// "Trykk på namnet til lista for å gå til ei anna liste, eller for å lage ei ny."
+  /// ```
+  String get switcherBody =>
+      """Trykk på namnet til lista for å gå til ei anna liste, eller for å lage ei ny.""";
+
+  /// ```dart
+  /// "Legg til ei oppføring"
+  /// ```
+  String get composeTitle => """Legg til ei oppføring""";
+
+  /// ```dart
+  /// "Skriv noko du treng her og legg det til. Brikkene over set kategori, mengd og meir."
+  /// ```
+  String get composeBody =>
+      """Skriv noko du treng her og legg det til. Brikkene over set kategori, mengd og meir.""";
+
+  /// ```dart
+  /// "Alt i éin meny"
+  /// ```
+  String get menuTitle => """Alt i éin meny""";
+
+  /// ```dart
+  /// "Hald inne på oppføringa for å sjå alt du kan gjere med henne."
+  /// ```
+  String get menuBodyTouch =>
+      """Hald inne på oppføringa for å sjå alt du kan gjere med henne.""";
+
+  /// ```dart
+  /// "Høgreklikk på oppføringa for å sjå alt du kan gjere med henne."
+  /// ```
+  String get menuBodyPointer =>
+      """Høgreklikk på oppføringa for å sjå alt du kan gjere med henne.""";
+
+  /// ```dart
+  /// "Sveip for snarhandlingar"
+  /// ```
+  String get swipeTitle => """Sveip for snarhandlingar""";
+
+  /// ```dart
+  /// "Sveip oppføringa mot høgre for å hake henne av, eller mot venstre for å fjerne eller arkivere henne. Sveip heilt over for å gjere det med ein gong."
+  /// ```
+  String get swipeBody =>
+      """Sveip oppføringa mot høgre for å hake henne av, eller mot venstre for å fjerne eller arkivere henne. Sveip heilt over for å gjere det med ein gong.""";
+
+  /// ```dart
+  /// "Snarhandlingar når du peikar"
+  /// ```
+  String get hoverTitle => """Snarhandlingar når du peikar""";
+
+  /// ```dart
+  /// "Peik på oppføringa, så dukkar snarhandlingane opp i hjørnet hennar."
+  /// ```
+  String get hoverBody =>
+      """Peik på oppføringa, så dukkar snarhandlingane opp i hjørnet hennar.""";
+
+  /// ```dart
+  /// "Menyen til lista"
+  /// ```
+  String get listMenuTitle => """Menyen til lista""";
+
+  /// ```dart
+  /// "Trykk på ⋮ for sortering og vising, å velje oppføringar, innstillingane til lista, og kategoriane, butikkane og etikettane hennar."
+  /// ```
+  String get listMenuBody =>
+      """Trykk på ⋮ for sortering og vising, å velje oppføringar, innstillingane til lista, og kategoriane, butikkane og etikettane hennar.""";
+}
+
 Map<String, String> get messagesNnMap => {
   """common.scopeFilter""": """Vis""",
   """common.scopeEverything""": """Alt""",
@@ -10653,12 +10703,7 @@ Fullfør innlogginga i nettlesaren din.""",
   """onboarding.back""": """Tilbake""",
   """onboarding.skip""": """Hopp over""",
   """onboarding.done""": """Kom i gang""",
-  """onboarding.welcomeNewTitle""": """Velkomen til Pantry""",
-  """onboarding.welcomeNewBody""":
-      """Få ein kort introduksjon til korleis Pantry fungerer og korleis du kan få mest mogleg ut av den.""",
   """onboarding.welcomeUpdateTitle""": """Kva er nytt""",
-  """onboarding.welcomeUpdateBody""":
-      """Pantry har fått nokre nye funksjonar sidan du opna den sist. Her er ein kort gjennomgang av kva som er endra.""",
   """onboarding.checklistsRedesignTitle""":
       """Sjekklister har fått ein ny utsjånad""",
   """onboarding.checklistsRedesignBody""":
@@ -10684,9 +10729,6 @@ Fullfør innlogginga i nettlesaren din.""",
       """Hald inne på ei oppføring, ei liste, eit notat eller eit bilete for å sjå alt du kan gjere med det. Med mus høgreklikkar du i staden.""",
   """onboarding.contextMenuHintTouch""": """Hald inne""",
   """onboarding.contextMenuHintPointer""": """Høgreklikk""",
-  """onboarding.gridMenuTitle""": """Menyen til lista""",
-  """onboarding.gridMenuBody""":
-      """Trykk på ⋮ øvst for alt som gjeld sjølve lista: korleis ho er sortert og vist, å velje oppføringar, innstillingane hennar, og kategoriane, butikkane og etikettane hennar.""",
   """onboarding.addItemsTitle""":
       """Ein raskare måte å leggje til oppføringar""",
   """onboarding.addItemsBody""":
@@ -12543,4 +12585,24 @@ Passord: pantry""",
       """Hald inne, trykk på plussen, og vel Pantry frå lista.""",
   """watchTips.tileStep3""":
       """Trykk på ei liste på ruta for å opne appen rett på henne.""",
+  """tour.switcherTitle""": """Byt liste her""",
+  """tour.switcherBody""":
+      """Trykk på namnet til lista for å gå til ei anna liste, eller for å lage ei ny.""",
+  """tour.composeTitle""": """Legg til ei oppføring""",
+  """tour.composeBody""":
+      """Skriv noko du treng her og legg det til. Brikkene over set kategori, mengd og meir.""",
+  """tour.menuTitle""": """Alt i éin meny""",
+  """tour.menuBodyTouch""":
+      """Hald inne på oppføringa for å sjå alt du kan gjere med henne.""",
+  """tour.menuBodyPointer""":
+      """Høgreklikk på oppføringa for å sjå alt du kan gjere med henne.""",
+  """tour.swipeTitle""": """Sveip for snarhandlingar""",
+  """tour.swipeBody""":
+      """Sveip oppføringa mot høgre for å hake henne av, eller mot venstre for å fjerne eller arkivere henne. Sveip heilt over for å gjere det med ein gong.""",
+  """tour.hoverTitle""": """Snarhandlingar når du peikar""",
+  """tour.hoverBody""":
+      """Peik på oppføringa, så dukkar snarhandlingane opp i hjørnet hennar.""",
+  """tour.listMenuTitle""": """Menyen til lista""",
+  """tour.listMenuBody""":
+      """Trykk på ⋮ for sortering og vising, å velje oppføringar, innstillingane til lista, og kategoriane, butikkane og etikettane hennar.""",
 };

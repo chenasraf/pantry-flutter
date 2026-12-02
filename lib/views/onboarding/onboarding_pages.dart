@@ -12,7 +12,6 @@ import 'pages/checklist_selector_page.dart';
 import 'pages/checklists_redesign_intro_page.dart';
 import 'pages/context_menu_page.dart';
 import 'pages/custom_fields_page.dart';
-import 'pages/grid_menu_page.dart';
 import 'pages/inventory_page.dart';
 import 'pages/item_price_page.dart';
 import 'pages/join_trip_page.dart';
@@ -73,24 +72,6 @@ class OnboardingPageEntry {
 
   const OnboardingPageEntry({required this.builder, this.showWhen});
 }
-
-/// The first-run tour: the essentials the screen can't teach on its own —
-/// switching lists, adding items, the menu on every row, swiping or hovering,
-/// and the list menu. Everything else waits until someone needs it.
-final List<OnboardingPageEntry> kAppTourPages = [
-  OnboardingPageEntry(builder: (_) => const ChecklistSelectorOnboardingPage()),
-  OnboardingPageEntry(builder: (_) => const AddItemsOnboardingPage()),
-  OnboardingPageEntry(builder: (_) => const ContextMenuOnboardingPage()),
-  OnboardingPageEntry(
-    builder: (_) => const SwipeActionsOnboardingPage(),
-    showWhen: onboardingMobileOnly,
-  ),
-  OnboardingPageEntry(
-    builder: (_) => const QuickActionsOnboardingPage(),
-    showWhen: onboardingDesktopOnly,
-  ),
-  OnboardingPageEntry(builder: (_) => const GridMenuOnboardingPage()),
-];
 
 /// Map of app version → the "What's new" pages for that version, shown once to
 /// someone updating from an older one.
@@ -253,10 +234,6 @@ List<WidgetBuilder> _builders(
   for (final page in entries)
     if (page.showWhen == null || page.showWhen!(audience)) page.builder,
 ];
-
-/// The tour's pages for [audience] (the running device by default).
-List<WidgetBuilder> resolveTourPages({OnboardingAudience? audience}) =>
-    _builders(kAppTourPages, audience ?? onboardingAudience());
 
 /// What's new for someone who last saw version [lastSeen]: the pages of every
 /// newer version, oldest first. Nothing when [lastSeen] is null, since a new

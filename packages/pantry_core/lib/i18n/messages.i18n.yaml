@@ -103,10 +103,7 @@ onboarding:
   skip: Skip
   done: Get started
   stepLabel(int current, int total): "Step ${current} of ${total}"
-  welcomeNewTitle: "Welcome to Pantry"
-  welcomeNewBody: "Let's take a quick tour of how Pantry works so you can get the most out of it."
   welcomeUpdateTitle: "What's new"
-  welcomeUpdateBody: "Pantry has picked up a few new tricks since you last opened it. Here's a quick look at what changed."
   checklistsRedesignTitle: "Checklists got a fresh look"
   checklistsRedesignBody: "The checklist page has been rebuilt from the ground up — a cleaner layout, faster way to add items, and quick actions on every row. The next few pages walk through what's new."
   checklistSelectorTitle: "Switch lists from the top"
@@ -127,8 +124,6 @@ onboarding:
   contextMenuBody: "Long-press an item, list, note or photo to see everything you can do with it. With a mouse, right-click it instead."
   contextMenuHintTouch: "Long-press"
   contextMenuHintPointer: "Right-click"
-  gridMenuTitle: "Your list's own menu"
-  gridMenuBody: "Tap ⋮ at the top for everything about the list itself: how it's sorted and shown, selecting items, its settings, and its categories, stores and labels."
   addItemsTitle: "A faster way to add items"
   addItemsBody: "Tap the field at the bottom to type a new item, then tag it with a category, quantity, recurrence, or photo using the chips above."
   mockComposeListName: "Groceries"
@@ -2029,3 +2024,18 @@ watchTips:
   tileStep1: From the watch face, swipe sideways until you reach the tiles.
   tileStep2: Press and hold, tap the plus, and pick Pantry from the list.
   tileStep3: Tap a list on the tile to open the app straight on it.
+
+tour:
+  switcherTitle: "Switch lists here"
+  switcherBody: "Tap the list's name to move to another list, or to make a new one."
+  composeTitle: "Add an item"
+  composeBody: "Type something you need here and add it. The chips above it set a category, an amount and more."
+  menuTitle: "Everything in one menu"
+  menuBodyTouch: "Long-press the item to see everything you can do with it."
+  menuBodyPointer: "Right-click the item to see everything you can do with it."
+  swipeTitle: "Swipe for quick actions"
+  swipeBody: "Swipe the item right to check it off, or left to remove or archive it. Swipe all the way to do it at once."
+  hoverTitle: "Quick actions on hover"
+  hoverBody: "Point at the item and its quick actions appear on its corner."
+  listMenuTitle: "Your list's own menu"
+  listMenuBody: "Tap ⋮ for sorting and views, selecting items, the list's settings, and its categories, stores and labels."

@@ -127,14 +127,7 @@ onboarding:
   skip: Hopp over
   done: Kom i gang
   stepLabel(int current, int total): "Steg ${current} av ${total}"
-  welcomeNewTitle: "Velkomen til Pantry"
-  welcomeNewBody:
-    "Få ein kort introduksjon til korleis Pantry fungerer og korleis
-    du kan få mest mogleg ut av den."
   welcomeUpdateTitle: "Kva er nytt"
-  welcomeUpdateBody:
-    "Pantry har fått nokre nye funksjonar sidan du opna den sist.
-    Her er ein kort gjennomgang av kva som er endra."
   checklistsRedesignTitle: "Sjekklister har fått ein ny utsjånad"
   checklistsRedesignBody:
     Sjekklistesida har blit bygga opp på nytt med eit reinare
@@ -160,8 +153,6 @@ onboarding:
   contextMenuBody: "Hald inne på ei oppføring, ei liste, eit notat eller eit bilete for å sjå alt du kan gjere med det. Med mus høgreklikkar du i staden."
   contextMenuHintTouch: "Hald inne"
   contextMenuHintPointer: "Høgreklikk"
-  gridMenuTitle: "Menyen til lista"
-  gridMenuBody: "Trykk på ⋮ øvst for alt som gjeld sjølve lista: korleis ho er sortert og vist, å velje oppføringar, innstillingane hennar, og kategoriane, butikkane og etikettane hennar."
   addItemsTitle: Ein raskare måte å leggje til oppføringar
   addItemsBody:
     Trykk på feltet ved bunnen for å skrive inn ei ny oppføring, merk
@@ -2150,3 +2141,18 @@ watchTips:
   tileStep1: Frå urskiva, sveip til sides til du kjem til rutene.
   tileStep2: Hald inne, trykk på plussen, og vel Pantry frå lista.
   tileStep3: Trykk på ei liste på ruta for å opne appen rett på henne.
+
+tour:
+  switcherTitle: "Byt liste her"
+  switcherBody: "Trykk på namnet til lista for å gå til ei anna liste, eller for å lage ei ny."
+  composeTitle: "Legg til ei oppføring"
+  composeBody: "Skriv noko du treng her og legg det til. Brikkene over set kategori, mengd og meir."
+  menuTitle: "Alt i éin meny"
+  menuBodyTouch: "Hald inne på oppføringa for å sjå alt du kan gjere med henne."
+  menuBodyPointer: "Høgreklikk på oppføringa for å sjå alt du kan gjere med henne."
+  swipeTitle: "Sveip for snarhandlingar"
+  swipeBody: "Sveip oppføringa mot høgre for å hake henne av, eller mot venstre for å fjerne eller arkivere henne. Sveip heilt over for å gjere det med ein gong."
+  hoverTitle: "Snarhandlingar når du peikar"
+  hoverBody: "Peik på oppføringa, så dukkar snarhandlingane opp i hjørnet hennar."
+  listMenuTitle: "Menyen til lista"
+  listMenuBody: "Trykk på ⋮ for sortering og vising, å velje oppføringar, innstillingane til lista, og kategoriane, butikkane og etikettane hennar."

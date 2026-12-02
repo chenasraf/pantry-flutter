@@ -161,15 +161,11 @@ void main() {
   });
 
   test('a drag the link drops is not lost', () async {
-    final posted = await withBoard(
-      threePhotos,
-      (controller) async {
-        controller.startDrag(3);
-        controller.hoverReorder(1);
-        controller.endDrag();
-      },
-      reorderResponse: () => Future.error(const SocketException('nope')),
-    );
+    final posted = await withBoard(threePhotos, (controller) async {
+      controller.startDrag(3);
+      controller.hoverReorder(1);
+      controller.endDrag();
+    }, reorderResponse: () => Future.error(const SocketException('nope')));
 
     // The request failed; the order the user dragged has to be waiting to be
     // sent again rather than living only in this board's grid.

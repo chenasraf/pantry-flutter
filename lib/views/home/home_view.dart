@@ -7,6 +7,9 @@ import 'package:pantry_core/utils/entity_icons.dart';
 import 'package:provider/provider.dart';
 
 import 'package:pantry/main.dart' show appVersion;
+import 'package:pantry/views/onboarding/app_tour.dart';
+import 'package:pantry/views/onboarding/onboarding_pages.dart'
+    show onboardingMarkSeenVersion;
 import 'package:pantry/views/onboarding/onboarding_view.dart'
     show showWhatsNewIfPending;
 
@@ -77,7 +80,20 @@ class _HomeViewState extends State<HomeView> {
   Widget build(BuildContext context) {
     return ChangeNotifierProvider.value(
       value: _controller,
-      child: _HomeViewBody(onLogout: widget.onLogout),
+      child: AppTourScope(
+        onEnded: _onTourEnded,
+        child: _HomeViewBody(onLogout: widget.onLogout),
+      ),
+    );
+  }
+
+  /// The tour counts as seen however it ended, so a skip isn't asked again.
+  /// A replay leaves an earlier record alone, which may still owe What's new.
+  void _onTourEnded() {
+    final prefs = PrefsService.instance;
+    if (prefs.lastSeenOnboardingVersion != null) return;
+    unawaited(
+      prefs.setLastSeenOnboardingVersion(onboardingMarkSeenVersion(appVersion)),
     );
   }
 }
@@ -161,7 +177,10 @@ class _HomeViewBodyState extends State<_HomeViewBody>
       _consumePendingNoteLink();
       _consumePendingWatchSetup();
       WidgetLinkService.instance.checkOnResume();
-      if (mounted) {
+      if (!mounted) return;
+      if (PrefsService.instance.lastSeenOnboardingVersion == null) {
+        AppTour.instance.request();
+      } else {
         unawaited(showWhatsNewIfPending(context, appVersion: appVersion));
       }
     });
@@ -942,8 +961,11 @@ class _HomeViewBodyState extends State<_HomeViewBody>
         edgeClaimHolder: _tabEdgeClaim[NavSection.notesWall]!,
       ),
     };
-    final pages = [for (final s in order) pageFor(s)];
-    final tabIndex = _tabIndex.clamp(0, pages.length - 1);
+    final tabIndex = _tabIndex.clamp(0, order.length - 1);
+    final pages = [
+      for (final (i, s) in order.indexed)
+        TourActiveScope(active: i == tabIndex, child: pageFor(s)),
+    ];
     if (useRail) {
       return IndexedStack(index: tabIndex, children: pages);
     }

@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:pantry/utils/form_factor.dart';
 import 'package:pantry/views/checklists/checklist_density.dart';
 import 'package:pantry/widgets/context_menu.dart';
+import 'package:pantry/views/onboarding/app_tour.dart';
 
 /// A row whose actions slide in from either edge on swipe, over a foreground
 /// that stays put. Swiping toward the start reveals [endActions] at the
@@ -135,6 +136,7 @@ class SwipeRevealRowState extends State<SwipeRevealRow>
     final actions = _shownActions;
     final travelled = _offset.value.abs();
     if (_armed) {
+      AppTour.instance.reached(TourStep.rowActions);
       final first = actions.first;
       if (!first.carriesRow) {
         close();
@@ -161,7 +163,10 @@ class SwipeRevealRowState extends State<SwipeRevealRow>
     }
     final open = actions.isNotEmpty && travelled > _sideWidth(actions) / 3;
     _settle(open ? _sideWidth(actions) * _offset.value.sign : 0);
-    if (open) widget.onOpened?.call();
+    if (open) {
+      widget.onOpened?.call();
+      AppTour.instance.reached(TourStep.rowActions);
+    }
   }
 
   @override
@@ -208,6 +213,11 @@ class SwipeRevealRowState extends State<SwipeRevealRow>
       if (_hovered != this) _hovered?._hideToolbarNow();
       _hovered = this;
       _toolbar.show();
+      // Long enough to take in what came up before the tour moves on.
+      AppTour.instance.reached(
+        TourStep.rowActions,
+        settle: const Duration(milliseconds: 1500),
+      );
       return;
     }
     _hideToolbar = Timer(const Duration(milliseconds: 120), () {

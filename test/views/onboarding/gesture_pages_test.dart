@@ -3,7 +3,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:pantry_core/i18n.dart';
 import 'package:pantry/views/onboarding/onboarding_view.dart';
 import 'package:pantry/views/onboarding/pages/context_menu_page.dart';
-import 'package:pantry/views/onboarding/pages/grid_menu_page.dart';
 import 'package:pantry/views/onboarding/pages/quick_actions_page.dart';
 
 void main() {
@@ -24,14 +23,6 @@ void main() {
     expect(find.text(m.onboarding.contextMenuTitle), findsOneWidget);
     expect(find.text(m.checklists.swipeMove), findsOneWidget);
     expect(find.text(m.common.select), findsOneWidget);
-    expect(tester.takeException(), isNull);
-  });
-
-  testWidgets('the list menu page shows the list menu', (tester) async {
-    await pumpPage(tester, const GridMenuOnboardingPage());
-
-    expect(find.text(m.onboarding.gridMenuTitle), findsOneWidget);
-    expect(find.text(m.checklists.listSettingsTitle), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 

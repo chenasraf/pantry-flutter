@@ -6,6 +6,7 @@ import 'package:url_launcher/url_launcher.dart';
 import 'package:pantry_core/i18n.dart';
 import 'package:pantry_core/services/server_version_service.dart';
 import 'package:pantry_core/utils/platform_info.dart';
+import 'package:pantry/views/onboarding/app_tour.dart';
 import 'package:pantry/views/onboarding/onboarding_view.dart';
 import 'package:pantry/widgets/readable_width.dart';
 
@@ -102,7 +103,11 @@ class _AboutViewState extends State<AboutView> {
             _AboutTile(
               icon: Icons.tips_and_updates_outlined,
               label: a.tour,
-              onTap: () => OnboardingView.replayTour(context),
+              onTap: () {
+                // The tour runs on the list screen, under this page.
+                Navigator.of(context).popUntil((route) => route.isFirst);
+                AppTour.instance.request();
+              },
             ),
             _AboutTile(
               icon: Icons.new_releases_outlined,

@@ -92,6 +92,7 @@ class MessagesEs extends Messages {
   WearMessagesEs get wear => WearMessagesEs(this);
   WatchMessagesEs get watch => WatchMessagesEs(this);
   WatchTipsMessagesEs get watchTips => WatchTipsMessagesEs(this);
+  TourMessagesEs get tour => TourMessagesEs(this);
 }
 
 class CommonMessagesEs extends CommonMessages {
@@ -618,26 +619,9 @@ class OnboardingMessagesEs extends OnboardingMessages {
   String stepLabel(int current, int total) => """Paso ${current} de ${total}""";
 
   /// ```dart
-  /// "Bienvenido a Pantry"
-  /// ```
-  String get welcomeNewTitle => """Bienvenido a Pantry""";
-
-  /// ```dart
-  /// "Vamos a hacer un recorrido rápido por cómo funciona Pantry para que le saques el máximo provecho."
-  /// ```
-  String get welcomeNewBody =>
-      """Vamos a hacer un recorrido rápido por cómo funciona Pantry para que le saques el máximo provecho.""";
-
-  /// ```dart
   /// "Novedades"
   /// ```
   String get welcomeUpdateTitle => """Novedades""";
-
-  /// ```dart
-  /// "Pantry ha aprendido algunos trucos nuevos desde la última vez que lo abriste. Aquí tienes un repaso rápido."
-  /// ```
-  String get welcomeUpdateBody =>
-      """Pantry ha aprendido algunos trucos nuevos desde la última vez que lo abriste. Aquí tienes un repaso rápido.""";
 
   /// ```dart
   /// "Las listas tienen un nuevo aspecto"
@@ -744,17 +728,6 @@ class OnboardingMessagesEs extends OnboardingMessages {
   /// "Clic derecho"
   /// ```
   String get contextMenuHintPointer => """Clic derecho""";
-
-  /// ```dart
-  /// "El menú de tu lista"
-  /// ```
-  String get gridMenuTitle => """El menú de tu lista""";
-
-  /// ```dart
-  /// "Toca ⋮ arriba para todo lo relativo a la propia lista: cómo se ordena y se muestra, seleccionar artículos, sus ajustes y sus categorías, tiendas y etiquetas."
-  /// ```
-  String get gridMenuBody =>
-      """Toca ⋮ arriba para todo lo relativo a la propia lista: cómo se ordena y se muestra, seleccionar artículos, sus ajustes y sus categorías, tiendas y etiquetas.""";
 
   /// ```dart
   /// "Una forma más rápida de añadir"
@@ -10609,6 +10582,83 @@ class WatchTipsMessagesEs extends WatchTipsMessages {
       """Toca una lista en el mosaico para abrir la app directamente en ella.""";
 }
 
+class TourMessagesEs extends TourMessages {
+  final MessagesEs _parent;
+  const TourMessagesEs(this._parent) : super(_parent);
+
+  /// ```dart
+  /// "Cambia de lista aquí"
+  /// ```
+  String get switcherTitle => """Cambia de lista aquí""";
+
+  /// ```dart
+  /// "Toca el nombre de la lista para pasar a otra o crear una nueva."
+  /// ```
+  String get switcherBody =>
+      """Toca el nombre de la lista para pasar a otra o crear una nueva.""";
+
+  /// ```dart
+  /// "Añade un artículo"
+  /// ```
+  String get composeTitle => """Añade un artículo""";
+
+  /// ```dart
+  /// "Escribe aquí algo que necesites y añádelo. Los chips de arriba fijan la categoría, la cantidad y más."
+  /// ```
+  String get composeBody =>
+      """Escribe aquí algo que necesites y añádelo. Los chips de arriba fijan la categoría, la cantidad y más.""";
+
+  /// ```dart
+  /// "Todo en un solo menú"
+  /// ```
+  String get menuTitle => """Todo en un solo menú""";
+
+  /// ```dart
+  /// "Mantén pulsado el artículo para ver todo lo que puedes hacer con él."
+  /// ```
+  String get menuBodyTouch =>
+      """Mantén pulsado el artículo para ver todo lo que puedes hacer con él.""";
+
+  /// ```dart
+  /// "Haz clic derecho en el artículo para ver todo lo que puedes hacer con él."
+  /// ```
+  String get menuBodyPointer =>
+      """Haz clic derecho en el artículo para ver todo lo que puedes hacer con él.""";
+
+  /// ```dart
+  /// "Desliza para acciones rápidas"
+  /// ```
+  String get swipeTitle => """Desliza para acciones rápidas""";
+
+  /// ```dart
+  /// "Desliza el artículo a la derecha para marcarlo, o a la izquierda para quitarlo o archivarlo. Desliza hasta el final para hacerlo de una vez."
+  /// ```
+  String get swipeBody =>
+      """Desliza el artículo a la derecha para marcarlo, o a la izquierda para quitarlo o archivarlo. Desliza hasta el final para hacerlo de una vez.""";
+
+  /// ```dart
+  /// "Acciones rápidas al pasar el ratón"
+  /// ```
+  String get hoverTitle => """Acciones rápidas al pasar el ratón""";
+
+  /// ```dart
+  /// "Pasa el puntero sobre el artículo y sus acciones rápidas aparecen en su esquina."
+  /// ```
+  String get hoverBody =>
+      """Pasa el puntero sobre el artículo y sus acciones rápidas aparecen en su esquina.""";
+
+  /// ```dart
+  /// "El menú de tu lista"
+  /// ```
+  String get listMenuTitle => """El menú de tu lista""";
+
+  /// ```dart
+  /// "Toca ⋮ para el orden y la vista, seleccionar artículos, los ajustes de la lista y sus categorías, tiendas y etiquetas."
+  /// ```
+  String get listMenuBody =>
+      """Toca ⋮ para el orden y la vista, seleccionar artículos, los ajustes de la lista y sus categorías, tiendas y etiquetas.""";
+}
+
 Map<String, String> get messagesEsMap => {
   """common.scopeFilter""": """Mostrar""",
   """common.scopeEverything""": """Todo""",
@@ -10718,12 +10768,7 @@ Por favor, completa el inicio de sesión en tu navegador.""",
   """onboarding.back""": """Atrás""",
   """onboarding.skip""": """Omitir""",
   """onboarding.done""": """Empezar""",
-  """onboarding.welcomeNewTitle""": """Bienvenido a Pantry""",
-  """onboarding.welcomeNewBody""":
-      """Vamos a hacer un recorrido rápido por cómo funciona Pantry para que le saques el máximo provecho.""",
   """onboarding.welcomeUpdateTitle""": """Novedades""",
-  """onboarding.welcomeUpdateBody""":
-      """Pantry ha aprendido algunos trucos nuevos desde la última vez que lo abriste. Aquí tienes un repaso rápido.""",
   """onboarding.checklistsRedesignTitle""":
       """Las listas tienen un nuevo aspecto""",
   """onboarding.checklistsRedesignBody""":
@@ -10749,9 +10794,6 @@ Por favor, completa el inicio de sesión en tu navegador.""",
       """Mantén pulsado un artículo, una lista, una nota o una foto para ver todo lo que puedes hacer con ello. Con ratón, haz clic derecho.""",
   """onboarding.contextMenuHintTouch""": """Mantén pulsado""",
   """onboarding.contextMenuHintPointer""": """Clic derecho""",
-  """onboarding.gridMenuTitle""": """El menú de tu lista""",
-  """onboarding.gridMenuBody""":
-      """Toca ⋮ arriba para todo lo relativo a la propia lista: cómo se ordena y se muestra, seleccionar artículos, sus ajustes y sus categorías, tiendas y etiquetas.""",
   """onboarding.addItemsTitle""": """Una forma más rápida de añadir""",
   """onboarding.addItemsBody""":
       """Toca el campo de abajo para escribir un nuevo artículo, y luego etiquétalo con una categoría, cantidad, recurrencia o foto usando los chips de arriba.""",
@@ -12659,4 +12701,24 @@ Contraseña: pantry-rocks""",
       """Mantén pulsado, toca el más y elige Pantry en la lista.""",
   """watchTips.tileStep3""":
       """Toca una lista en el mosaico para abrir la app directamente en ella.""",
+  """tour.switcherTitle""": """Cambia de lista aquí""",
+  """tour.switcherBody""":
+      """Toca el nombre de la lista para pasar a otra o crear una nueva.""",
+  """tour.composeTitle""": """Añade un artículo""",
+  """tour.composeBody""":
+      """Escribe aquí algo que necesites y añádelo. Los chips de arriba fijan la categoría, la cantidad y más.""",
+  """tour.menuTitle""": """Todo en un solo menú""",
+  """tour.menuBodyTouch""":
+      """Mantén pulsado el artículo para ver todo lo que puedes hacer con él.""",
+  """tour.menuBodyPointer""":
+      """Haz clic derecho en el artículo para ver todo lo que puedes hacer con él.""",
+  """tour.swipeTitle""": """Desliza para acciones rápidas""",
+  """tour.swipeBody""":
+      """Desliza el artículo a la derecha para marcarlo, o a la izquierda para quitarlo o archivarlo. Desliza hasta el final para hacerlo de una vez.""",
+  """tour.hoverTitle""": """Acciones rápidas al pasar el ratón""",
+  """tour.hoverBody""":
+      """Pasa el puntero sobre el artículo y sus acciones rápidas aparecen en su esquina.""",
+  """tour.listMenuTitle""": """El menú de tu lista""",
+  """tour.listMenuBody""":
+      """Toca ⋮ para el orden y la vista, seleccionar artículos, los ajustes de la lista y sus categorías, tiendas y etiquetas.""",
 };

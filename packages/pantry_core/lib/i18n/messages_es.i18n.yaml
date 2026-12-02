@@ -103,10 +103,7 @@ onboarding:
   skip: Omitir
   done: Empezar
   stepLabel(int current, int total): "Paso ${current} de ${total}"
-  welcomeNewTitle: "Bienvenido a Pantry"
-  welcomeNewBody: "Vamos a hacer un recorrido rápido por cómo funciona Pantry para que le saques el máximo provecho."
   welcomeUpdateTitle: "Novedades"
-  welcomeUpdateBody: "Pantry ha aprendido algunos trucos nuevos desde la última vez que lo abriste. Aquí tienes un repaso rápido."
   checklistsRedesignTitle: "Las listas tienen un nuevo aspecto"
   checklistsRedesignBody: "La página de listas se ha rehecho desde cero: un diseño más limpio, una forma más rápida de añadir elementos y acciones rápidas en cada fila. Las próximas páginas te muestran las novedades."
   checklistSelectorTitle: "Cambia de lista desde arriba"
@@ -127,8 +124,6 @@ onboarding:
   contextMenuBody: "Mantén pulsado un artículo, una lista, una nota o una foto para ver todo lo que puedes hacer con ello. Con ratón, haz clic derecho."
   contextMenuHintTouch: "Mantén pulsado"
   contextMenuHintPointer: "Clic derecho"
-  gridMenuTitle: "El menú de tu lista"
-  gridMenuBody: "Toca ⋮ arriba para todo lo relativo a la propia lista: cómo se ordena y se muestra, seleccionar artículos, sus ajustes y sus categorías, tiendas y etiquetas."
   addItemsTitle: "Una forma más rápida de añadir"
   addItemsBody: "Toca el campo de abajo para escribir un nuevo artículo, y luego etiquétalo con una categoría, cantidad, recurrencia o foto usando los chips de arriba."
   mockComposeListName: "Compras"
@@ -2019,3 +2014,18 @@ watchTips:
   tileStep1: Desde la esfera del reloj, desliza de lado hasta llegar a los mosaicos.
   tileStep2: Mantén pulsado, toca el más y elige Pantry en la lista.
   tileStep3: Toca una lista en el mosaico para abrir la app directamente en ella.
+
+tour:
+  switcherTitle: "Cambia de lista aquí"
+  switcherBody: "Toca el nombre de la lista para pasar a otra o crear una nueva."
+  composeTitle: "Añade un artículo"
+  composeBody: "Escribe aquí algo que necesites y añádelo. Los chips de arriba fijan la categoría, la cantidad y más."
+  menuTitle: "Todo en un solo menú"
+  menuBodyTouch: "Mantén pulsado el artículo para ver todo lo que puedes hacer con él."
+  menuBodyPointer: "Haz clic derecho en el artículo para ver todo lo que puedes hacer con él."
+  swipeTitle: "Desliza para acciones rápidas"
+  swipeBody: "Desliza el artículo a la derecha para marcarlo, o a la izquierda para quitarlo o archivarlo. Desliza hasta el final para hacerlo de una vez."
+  hoverTitle: "Acciones rápidas al pasar el ratón"
+  hoverBody: "Pasa el puntero sobre el artículo y sus acciones rápidas aparecen en su esquina."
+  listMenuTitle: "El menú de tu lista"
+  listMenuBody: "Toca ⋮ para el orden y la vista, seleccionar artículos, los ajustes de la lista y sus categorías, tiendas y etiquetas."

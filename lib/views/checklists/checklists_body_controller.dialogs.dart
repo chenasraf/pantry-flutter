@@ -512,15 +512,7 @@ extension ChecklistsBodyDialogs on ChecklistsBodyController {
     final prefs = PrefsService.instance;
     if (version == null) {
       await prefs.setLastSeenOnboardingVersion(null);
-      if (!context.mounted) return;
-      await Navigator.of(context).push(
-        MaterialPageRoute(
-          builder: (_) => OnboardingView(
-            appVersion: appVersion,
-            onDone: () => Navigator.of(context).pop(),
-          ),
-        ),
-      );
+      AppTour.instance.request();
       return;
     }
     await prefs.setLastSeenOnboardingVersion(

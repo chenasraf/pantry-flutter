@@ -91,6 +91,7 @@ class Messages {
   WearMessages get wear => WearMessages(this);
   WatchMessages get watch => WatchMessages(this);
   WatchTipsMessages get watchTips => WatchTipsMessages(this);
+  TourMessages get tour => TourMessages(this);
 }
 
 class CommonMessages {
@@ -614,26 +615,9 @@ class OnboardingMessages {
   String stepLabel(int current, int total) => """Step ${current} of ${total}""";
 
   /// ```dart
-  /// "Welcome to Pantry"
-  /// ```
-  String get welcomeNewTitle => """Welcome to Pantry""";
-
-  /// ```dart
-  /// "Let's take a quick tour of how Pantry works so you can get the most out of it."
-  /// ```
-  String get welcomeNewBody =>
-      """Let's take a quick tour of how Pantry works so you can get the most out of it.""";
-
-  /// ```dart
   /// "What's new"
   /// ```
   String get welcomeUpdateTitle => """What's new""";
-
-  /// ```dart
-  /// "Pantry has picked up a few new tricks since you last opened it. Here's a quick look at what changed."
-  /// ```
-  String get welcomeUpdateBody =>
-      """Pantry has picked up a few new tricks since you last opened it. Here's a quick look at what changed.""";
 
   /// ```dart
   /// "Checklists got a fresh look"
@@ -739,17 +723,6 @@ class OnboardingMessages {
   /// "Right-click"
   /// ```
   String get contextMenuHintPointer => """Right-click""";
-
-  /// ```dart
-  /// "Your list's own menu"
-  /// ```
-  String get gridMenuTitle => """Your list's own menu""";
-
-  /// ```dart
-  /// "Tap ⋮ at the top for everything about the list itself: how it's sorted and shown, selecting items, its settings, and its categories, stores and labels."
-  /// ```
-  String get gridMenuBody =>
-      """Tap ⋮ at the top for everything about the list itself: how it's sorted and shown, selecting items, its settings, and its categories, stores and labels.""";
 
   /// ```dart
   /// "A faster way to add items"
@@ -10499,6 +10472,83 @@ class WatchTipsMessages {
       """Tap a list on the tile to open the app straight on it.""";
 }
 
+class TourMessages {
+  final Messages _parent;
+  const TourMessages(this._parent);
+
+  /// ```dart
+  /// "Switch lists here"
+  /// ```
+  String get switcherTitle => """Switch lists here""";
+
+  /// ```dart
+  /// "Tap the list's name to move to another list, or to make a new one."
+  /// ```
+  String get switcherBody =>
+      """Tap the list's name to move to another list, or to make a new one.""";
+
+  /// ```dart
+  /// "Add an item"
+  /// ```
+  String get composeTitle => """Add an item""";
+
+  /// ```dart
+  /// "Type something you need here and add it. The chips above it set a category, an amount and more."
+  /// ```
+  String get composeBody =>
+      """Type something you need here and add it. The chips above it set a category, an amount and more.""";
+
+  /// ```dart
+  /// "Everything in one menu"
+  /// ```
+  String get menuTitle => """Everything in one menu""";
+
+  /// ```dart
+  /// "Long-press the item to see everything you can do with it."
+  /// ```
+  String get menuBodyTouch =>
+      """Long-press the item to see everything you can do with it.""";
+
+  /// ```dart
+  /// "Right-click the item to see everything you can do with it."
+  /// ```
+  String get menuBodyPointer =>
+      """Right-click the item to see everything you can do with it.""";
+
+  /// ```dart
+  /// "Swipe for quick actions"
+  /// ```
+  String get swipeTitle => """Swipe for quick actions""";
+
+  /// ```dart
+  /// "Swipe the item right to check it off, or left to remove or archive it. Swipe all the way to do it at once."
+  /// ```
+  String get swipeBody =>
+      """Swipe the item right to check it off, or left to remove or archive it. Swipe all the way to do it at once.""";
+
+  /// ```dart
+  /// "Quick actions on hover"
+  /// ```
+  String get hoverTitle => """Quick actions on hover""";
+
+  /// ```dart
+  /// "Point at the item and its quick actions appear on its corner."
+  /// ```
+  String get hoverBody =>
+      """Point at the item and its quick actions appear on its corner.""";
+
+  /// ```dart
+  /// "Your list's own menu"
+  /// ```
+  String get listMenuTitle => """Your list's own menu""";
+
+  /// ```dart
+  /// "Tap ⋮ for sorting and views, selecting items, the list's settings, and its categories, stores and labels."
+  /// ```
+  String get listMenuBody =>
+      """Tap ⋮ for sorting and views, selecting items, the list's settings, and its categories, stores and labels.""";
+}
+
 Map<String, String> get messagesMap => {
   """common.scopeFilter""": """Show""",
   """common.scopeEverything""": """Everything""",
@@ -10605,12 +10655,7 @@ Please complete login in your browser.""",
   """onboarding.back""": """Back""",
   """onboarding.skip""": """Skip""",
   """onboarding.done""": """Get started""",
-  """onboarding.welcomeNewTitle""": """Welcome to Pantry""",
-  """onboarding.welcomeNewBody""":
-      """Let's take a quick tour of how Pantry works so you can get the most out of it.""",
   """onboarding.welcomeUpdateTitle""": """What's new""",
-  """onboarding.welcomeUpdateBody""":
-      """Pantry has picked up a few new tricks since you last opened it. Here's a quick look at what changed.""",
   """onboarding.checklistsRedesignTitle""": """Checklists got a fresh look""",
   """onboarding.checklistsRedesignBody""":
       """The checklist page has been rebuilt from the ground up — a cleaner layout, faster way to add items, and quick actions on every row. The next few pages walk through what's new.""",
@@ -10635,9 +10680,6 @@ Please complete login in your browser.""",
       """Long-press an item, list, note or photo to see everything you can do with it. With a mouse, right-click it instead.""",
   """onboarding.contextMenuHintTouch""": """Long-press""",
   """onboarding.contextMenuHintPointer""": """Right-click""",
-  """onboarding.gridMenuTitle""": """Your list's own menu""",
-  """onboarding.gridMenuBody""":
-      """Tap ⋮ at the top for everything about the list itself: how it's sorted and shown, selecting items, its settings, and its categories, stores and labels.""",
   """onboarding.addItemsTitle""": """A faster way to add items""",
   """onboarding.addItemsBody""":
       """Tap the field at the bottom to type a new item, then tag it with a category, quantity, recurrence, or photo using the chips above.""",
@@ -12457,4 +12499,24 @@ Password: pantry-rocks""",
       """Press and hold, tap the plus, and pick Pantry from the list.""",
   """watchTips.tileStep3""":
       """Tap a list on the tile to open the app straight on it.""",
+  """tour.switcherTitle""": """Switch lists here""",
+  """tour.switcherBody""":
+      """Tap the list's name to move to another list, or to make a new one.""",
+  """tour.composeTitle""": """Add an item""",
+  """tour.composeBody""":
+      """Type something you need here and add it. The chips above it set a category, an amount and more.""",
+  """tour.menuTitle""": """Everything in one menu""",
+  """tour.menuBodyTouch""":
+      """Long-press the item to see everything you can do with it.""",
+  """tour.menuBodyPointer""":
+      """Right-click the item to see everything you can do with it.""",
+  """tour.swipeTitle""": """Swipe for quick actions""",
+  """tour.swipeBody""":
+      """Swipe the item right to check it off, or left to remove or archive it. Swipe all the way to do it at once.""",
+  """tour.hoverTitle""": """Quick actions on hover""",
+  """tour.hoverBody""":
+      """Point at the item and its quick actions appear on its corner.""",
+  """tour.listMenuTitle""": """Your list's own menu""",
+  """tour.listMenuBody""":
+      """Tap ⋮ for sorting and views, selecting items, the list's settings, and its categories, stores and labels.""",
 };

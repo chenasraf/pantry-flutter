@@ -1,16 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pantry/views/onboarding/onboarding_pages.dart';
-import 'package:pantry/views/onboarding/pages/add_items_page.dart';
-import 'package:pantry/views/onboarding/pages/checklist_selector_page.dart';
 import 'package:pantry/views/onboarding/pages/context_menu_page.dart';
-import 'package:pantry/views/onboarding/pages/grid_menu_page.dart';
 import 'package:pantry/views/onboarding/pages/quick_actions_page.dart';
 import 'package:pantry/views/onboarding/pages/smart_input_page.dart';
 import 'package:pantry/views/onboarding/pages/swipe_actions_page.dart';
 
-// The tour is the very first run of the app. These tests pin it per platform,
-// so lengthening it is a deliberate edit to this file.
+// What's new per platform and per last-seen version. Each version is pinned,
+// so lengthening one is a deliberate edit to this file.
 
 const _phone = OnboardingAudience(isAndroid: true, isDesktop: false);
 const _desktop = OnboardingAudience(isAndroid: false, isDesktop: true);
@@ -21,33 +18,6 @@ List<Type> _types(BuildContext context, List<WidgetBuilder> pages) =>
     pages.map((build) => build(context).runtimeType).toList();
 
 void main() {
-  testWidgets(
-    'a phone tours lists, adding, the menu, swipe and the list menu',
-    (tester) async {
-      final context = await _aContext(tester);
-
-      expect(_types(context, resolveTourPages(audience: _phone)), [
-        ChecklistSelectorOnboardingPage,
-        AddItemsOnboardingPage,
-        ContextMenuOnboardingPage,
-        SwipeActionsOnboardingPage,
-        GridMenuOnboardingPage,
-      ]);
-    },
-  );
-
-  testWidgets('a desktop tours hover actions instead of swipe', (tester) async {
-    final context = await _aContext(tester);
-
-    expect(_types(context, resolveTourPages(audience: _desktop)), [
-      ChecklistSelectorOnboardingPage,
-      AddItemsOnboardingPage,
-      ContextMenuOnboardingPage,
-      QuickActionsOnboardingPage,
-      GridMenuOnboardingPage,
-    ]);
-  });
-
   test('a new user gets no What\'s new', () {
     expect(resolveWhatsNewPages(null, audience: _phone), isEmpty);
   });

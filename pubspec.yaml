@@ -78,6 +78,7 @@ dependencies:
   flutter_styled_toast: ^2.3.0
   unifiedpush_android: ^3.5.0
   unifiedpush_platform_interface: ^4.0.0
+  showcase_tutorial: ^2.1.0
 dev_dependencies:
   flutter_test:
     sdk: flutter

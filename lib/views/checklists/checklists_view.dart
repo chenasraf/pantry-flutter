@@ -44,6 +44,7 @@ import 'item_form_view.dart';
 import 'progress_hero.dart';
 import 'swipe_reveal_row.dart';
 import 'package:pantry/utils/app_toast.dart';
+import 'package:pantry/views/onboarding/app_tour.dart';
 
 class ChecklistsView extends StatefulWidget {
   final int houseId;
@@ -685,164 +686,177 @@ class _BodyState extends State<_Body> {
                           controller.drawsFromTemplates(reuseTargetId) &&
                           controller.permissions.canAddItems &&
                           SyncManager.instance.isOnline;
-                      return ItemComposeBar(
-                        key: body.composeKey,
-                        listName: list.name,
-                        houseId: controller.houseId,
-                        listId: meta ? null : list.id,
-                        recurrenceEnabled: list.kind.hasRecurrence,
-                        stockKind:
-                            !list.kind.isChecklist &&
-                                ServerFeature.inventoryStock
-                            ? list.kind
-                            : null,
-                        expiryLeadDays: controller.expiryLeadDaysFor(
-                          (meta ? body.composeTargetListId : null) ?? list.id,
-                        ),
-                        recurrenceDefault: meta
-                            ? ListRecurrenceDefault.neutral
-                            : list.recurrenceDefault,
-                        onRecurrenceUsed: meta
-                            ? null
-                            : ({
-                                required kind,
-                                rrule,
-                                required repeatFromCompletion,
-                              }) => controller.setListRecurrenceDefault(
-                                kind: kind,
-                                rrule: rrule,
-                                repeatFromCompletion: repeatFromCompletion,
-                              ),
-                        // In All-lists mode the picked target's defaults
-                        // apply, so the item starts the way that list's own
-                        // composer would start it.
-                        itemDefaults:
-                            (meta
-                                    ? realLists!
-                                          .where(
-                                            (l) =>
-                                                l.id ==
-                                                body.composeTargetListId,
-                                          )
-                                          .firstOrNull
-                                    : list)
-                                ?.activeItemDefaults,
-                        onItemDefaultsUsed: controller.updateItemDefaults,
-                        onEditItemDefaults: (listId) {
-                          final target = controller.lists
-                              .where((l) => l.id == listId)
-                              .firstOrNull;
-                          if (target == null) return;
-                          body.composeKey.currentState?.dismissKeepingDraft();
-                          showItemDefaults(context, controller, target);
-                        },
-                        categories: controller.categoriesForList(
-                          meta ? body.composeTargetListId : list.id,
-                        ),
-                        stores: ServerFeature.stores
-                            ? controller.sortedStores
-                            : const [],
-                        labels: ServerFeature.labels
-                            ? controller.labelsForList(
-                                meta ? body.composeTargetListId : list.id,
-                              )
-                            : const [],
-                        customFieldDefs: controller.customFieldDefs,
-                        priceEnabled: ServerFeature.itemPrice,
-                        perStorePriceEnabled: ServerFeature.itemPricePerStore,
-                        lastCurrency: controller.lastCurrency,
-                        initiallyFocused: false,
-                        targetLists: realLists,
-                        selectedTargetListId: meta
-                            ? body.composeTargetListId
-                            : null,
-                        onTargetListChanged: body.setComposeTargetListId,
-                        reuseCandidates: reuseCandidates,
-                        buildReuseSuggestion: (item, onTap, fromTemplates) =>
-                            ChecklistItemTile.suggestion(
-                              item: item,
-                              category: item.categoryId != null
-                                  ? controller.categories[item.categoryId]
-                                  : null,
-                              stores: controller.storesFor(item),
-                              labels: controller.labelsFor(item),
-                              pendingImage: controller.pendingItemImage(
-                                item.id,
-                              ),
-                              houseId: controller.houseId,
-                              onTap: onTap,
-                              archived:
-                                  fromTemplates == null &&
-                                  item.archivedAt != null,
-                              fromTemplates: fromTemplates,
-                            ),
-                        onReuseExisting: (item) =>
-                            body.reuseFromSuggestion(context, item),
-                        archivedReuseCandidates: archivedReuseCandidates,
-                        onArchivedSearchStarted: suggestArchived
-                            ? controller.ensureArchivedReuseLoaded
-                            : null,
-                        templateSuggestions: drawFromTemplates
-                            ? controller.templateSuggestions(reuseTargetId)
-                            : const [],
-                        onTemplateSearchStarted: drawFromTemplates
-                            ? controller.ensureTemplateSuggestionsLoaded
-                            : null,
-                        onPickTemplateItem: drawFromTemplates
-                            ? (item, targetListId) => body.drawFromTemplate(
-                                item,
-                                targetListId: targetListId,
-                              )
-                            : null,
-                        onTop: composeOnTop,
-                        onActiveChanged: body.setComposeActive,
-                        onRequestCreateCategory:
-                            controller.permissions.canEditLists
-                            ? () => body.createCategory(
-                                context,
-                                defaultListId: meta
-                                    ? body.composeTargetListId
-                                    : list.id,
-                              )
-                            : null,
-                        onRequestCreateStore:
-                            ServerFeature.stores &&
-                                controller.permissions.canEditLists
-                            ? () => body.createStore(context)
-                            : null,
-                        onRequestCreateLabel:
-                            ServerFeature.labels &&
-                                controller.permissions.canEditLists
-                            ? () => body.createLabel(
-                                context,
-                                defaultListId: meta
-                                    ? body.composeTargetListId
-                                    : list.id,
-                              )
-                            : null,
-                        onExpand: (draft) async =>
-                            await Navigator.of(context).push<bool>(
-                              itemModalRoute(
-                                context,
-                                ItemFormView(
-                                  controller: controller,
-                                  expanded: draft,
+                      return TourTarget(
+                        step: TourStep.compose,
+                        child: ItemComposeBar(
+                          key: body.composeKey,
+                          listName: list.name,
+                          houseId: controller.houseId,
+                          listId: meta ? null : list.id,
+                          recurrenceEnabled: list.kind.hasRecurrence,
+                          stockKind:
+                              !list.kind.isChecklist &&
+                                  ServerFeature.inventoryStock
+                              ? list.kind
+                              : null,
+                          expiryLeadDays: controller.expiryLeadDaysFor(
+                            (meta ? body.composeTargetListId : null) ?? list.id,
+                          ),
+                          recurrenceDefault: meta
+                              ? ListRecurrenceDefault.neutral
+                              : list.recurrenceDefault,
+                          onRecurrenceUsed: meta
+                              ? null
+                              : ({
+                                  required kind,
+                                  rrule,
+                                  required repeatFromCompletion,
+                                }) => controller.setListRecurrenceDefault(
+                                  kind: kind,
+                                  rrule: rrule,
+                                  repeatFromCompletion: repeatFromCompletion,
                                 ),
-                              ),
-                            ) ==
-                            true,
-                        onSubmit: (s) async {
-                          final targetListId = meta
+                          // In All-lists mode the picked target's defaults
+                          // apply, so the item starts the way that list's own
+                          // composer would start it.
+                          itemDefaults:
+                              (meta
+                                      ? realLists!
+                                            .where(
+                                              (l) =>
+                                                  l.id ==
+                                                  body.composeTargetListId,
+                                            )
+                                            .firstOrNull
+                                      : list)
+                                  ?.activeItemDefaults,
+                          onItemDefaultsUsed: controller.updateItemDefaults,
+                          onEditItemDefaults: (listId) {
+                            final target = controller.lists
+                                .where((l) => l.id == listId)
+                                .firstOrNull;
+                            if (target == null) return;
+                            body.composeKey.currentState?.dismissKeepingDraft();
+                            showItemDefaults(context, controller, target);
+                          },
+                          categories: controller.categoriesForList(
+                            meta ? body.composeTargetListId : list.id,
+                          ),
+                          stores: ServerFeature.stores
+                              ? controller.sortedStores
+                              : const [],
+                          labels: ServerFeature.labels
+                              ? controller.labelsForList(
+                                  meta ? body.composeTargetListId : list.id,
+                                )
+                              : const [],
+                          customFieldDefs: controller.customFieldDefs,
+                          priceEnabled: ServerFeature.itemPrice,
+                          perStorePriceEnabled: ServerFeature.itemPricePerStore,
+                          lastCurrency: controller.lastCurrency,
+                          initiallyFocused: false,
+                          targetLists: realLists,
+                          selectedTargetListId: meta
                               ? body.composeTargetListId
-                              : list.id;
-                          if (targetListId == null) return false;
-                          return body.addItemHonoringReuse(
-                            context,
-                            targetListId: targetListId,
-                            meta: meta,
-                            s: s,
-                          );
-                        },
+                              : null,
+                          onTargetListChanged: body.setComposeTargetListId,
+                          reuseCandidates: reuseCandidates,
+                          buildReuseSuggestion: (item, onTap, fromTemplates) =>
+                              ChecklistItemTile.suggestion(
+                                item: item,
+                                category: item.categoryId != null
+                                    ? controller.categories[item.categoryId]
+                                    : null,
+                                stores: controller.storesFor(item),
+                                labels: controller.labelsFor(item),
+                                pendingImage: controller.pendingItemImage(
+                                  item.id,
+                                ),
+                                houseId: controller.houseId,
+                                onTap: onTap,
+                                archived:
+                                    fromTemplates == null &&
+                                    item.archivedAt != null,
+                                fromTemplates: fromTemplates,
+                              ),
+                          onReuseExisting: (item) =>
+                              body.reuseFromSuggestion(context, item),
+                          archivedReuseCandidates: archivedReuseCandidates,
+                          onArchivedSearchStarted: suggestArchived
+                              ? controller.ensureArchivedReuseLoaded
+                              : null,
+                          templateSuggestions: drawFromTemplates
+                              ? controller.templateSuggestions(reuseTargetId)
+                              : const [],
+                          onTemplateSearchStarted: drawFromTemplates
+                              ? controller.ensureTemplateSuggestionsLoaded
+                              : null,
+                          onPickTemplateItem: drawFromTemplates
+                              ? (item, targetListId) => body.drawFromTemplate(
+                                  item,
+                                  targetListId: targetListId,
+                                )
+                              : null,
+                          onTop: composeOnTop,
+                          onActiveChanged: body.setComposeActive,
+                          onRequestCreateCategory:
+                              controller.permissions.canEditLists
+                              ? () => body.createCategory(
+                                  context,
+                                  defaultListId: meta
+                                      ? body.composeTargetListId
+                                      : list.id,
+                                )
+                              : null,
+                          onRequestCreateStore:
+                              ServerFeature.stores &&
+                                  controller.permissions.canEditLists
+                              ? () => body.createStore(context)
+                              : null,
+                          onRequestCreateLabel:
+                              ServerFeature.labels &&
+                                  controller.permissions.canEditLists
+                              ? () => body.createLabel(
+                                  context,
+                                  defaultListId: meta
+                                      ? body.composeTargetListId
+                                      : list.id,
+                                )
+                              : null,
+                          onExpand: (draft) async =>
+                              await Navigator.of(context).push<bool>(
+                                itemModalRoute(
+                                  context,
+                                  ItemFormView(
+                                    controller: controller,
+                                    expanded: draft,
+                                  ),
+                                ),
+                              ) ==
+                              true,
+                          onSubmit: (s) async {
+                            final targetListId = meta
+                                ? body.composeTargetListId
+                                : list.id;
+                            if (targetListId == null) return false;
+                            final added = await body.addItemHonoringReuse(
+                              context,
+                              targetListId: targetListId,
+                              meta: meta,
+                              s: s,
+                            );
+                            // The bar stays open for the next item, and its
+                            // scrim would cover the rows the tour shows next.
+                            if (added &&
+                                AppTour.instance.reached(TourStep.compose)) {
+                              WidgetsBinding.instance.addPostFrameCallback(
+                                (_) => body.composeKey.currentState
+                                    ?.dismissKeepingDraft(),
+                              );
+                            }
+                            return added;
+                          },
+                        ),
                       );
                     },
                   ),

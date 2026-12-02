@@ -92,6 +92,7 @@ class MessagesDe extends Messages {
   WearMessagesDe get wear => WearMessagesDe(this);
   WatchMessagesDe get watch => WatchMessagesDe(this);
   WatchTipsMessagesDe get watchTips => WatchTipsMessagesDe(this);
+  TourMessagesDe get tour => TourMessagesDe(this);
 }
 
 class CommonMessagesDe extends CommonMessages {
@@ -619,26 +620,9 @@ class OnboardingMessagesDe extends OnboardingMessages {
       """Schritt ${current} von ${total}""";
 
   /// ```dart
-  /// "Willkommen bei Pantry"
-  /// ```
-  String get welcomeNewTitle => """Willkommen bei Pantry""";
-
-  /// ```dart
-  /// "Lass uns kurz durchgehen, wie Pantry funktioniert, damit du das Beste herausholst."
-  /// ```
-  String get welcomeNewBody =>
-      """Lass uns kurz durchgehen, wie Pantry funktioniert, damit du das Beste herausholst.""";
-
-  /// ```dart
   /// "Was ist neu"
   /// ```
   String get welcomeUpdateTitle => """Was ist neu""";
-
-  /// ```dart
-  /// "Seit deinem letzten Besuch hat Pantry ein paar neue Tricks gelernt. Hier ein kurzer Überblick."
-  /// ```
-  String get welcomeUpdateBody =>
-      """Seit deinem letzten Besuch hat Pantry ein paar neue Tricks gelernt. Hier ein kurzer Überblick.""";
 
   /// ```dart
   /// "Checklisten im neuen Look"
@@ -744,17 +728,6 @@ class OnboardingMessagesDe extends OnboardingMessages {
   /// "Rechtsklick"
   /// ```
   String get contextMenuHintPointer => """Rechtsklick""";
-
-  /// ```dart
-  /// "Das Menü deiner Liste"
-  /// ```
-  String get gridMenuTitle => """Das Menü deiner Liste""";
-
-  /// ```dart
-  /// "Tippe oben auf ⋮ für alles rund um die Liste selbst: wie sie sortiert und angezeigt wird, Einträge auswählen, ihre Einstellungen sowie ihre Kategorien, Geschäfte und Labels."
-  /// ```
-  String get gridMenuBody =>
-      """Tippe oben auf ⋮ für alles rund um die Liste selbst: wie sie sortiert und angezeigt wird, Einträge auswählen, ihre Einstellungen sowie ihre Kategorien, Geschäfte und Labels.""";
 
   /// ```dart
   /// "Einträge schneller hinzufügen"
@@ -10635,6 +10608,83 @@ class WatchTipsMessagesDe extends WatchTipsMessages {
       """Tippe auf der Kachel auf eine Liste, um die App direkt darauf zu öffnen.""";
 }
 
+class TourMessagesDe extends TourMessages {
+  final MessagesDe _parent;
+  const TourMessagesDe(this._parent) : super(_parent);
+
+  /// ```dart
+  /// "Listen hier wechseln"
+  /// ```
+  String get switcherTitle => """Listen hier wechseln""";
+
+  /// ```dart
+  /// "Tippe auf den Namen der Liste, um zu einer anderen zu wechseln oder eine neue anzulegen."
+  /// ```
+  String get switcherBody =>
+      """Tippe auf den Namen der Liste, um zu einer anderen zu wechseln oder eine neue anzulegen.""";
+
+  /// ```dart
+  /// "Einen Eintrag hinzufügen"
+  /// ```
+  String get composeTitle => """Einen Eintrag hinzufügen""";
+
+  /// ```dart
+  /// "Tippe hier ein, was du brauchst, und füge es hinzu. Die Chips darüber legen Kategorie, Menge und mehr fest."
+  /// ```
+  String get composeBody =>
+      """Tippe hier ein, was du brauchst, und füge es hinzu. Die Chips darüber legen Kategorie, Menge und mehr fest.""";
+
+  /// ```dart
+  /// "Alles in einem Menü"
+  /// ```
+  String get menuTitle => """Alles in einem Menü""";
+
+  /// ```dart
+  /// "Halte den Eintrag gedrückt, um alles zu sehen, was du damit tun kannst."
+  /// ```
+  String get menuBodyTouch =>
+      """Halte den Eintrag gedrückt, um alles zu sehen, was du damit tun kannst.""";
+
+  /// ```dart
+  /// "Klicke den Eintrag mit rechts an, um alles zu sehen, was du damit tun kannst."
+  /// ```
+  String get menuBodyPointer =>
+      """Klicke den Eintrag mit rechts an, um alles zu sehen, was du damit tun kannst.""";
+
+  /// ```dart
+  /// "Wischen für schnelle Aktionen"
+  /// ```
+  String get swipeTitle => """Wischen für schnelle Aktionen""";
+
+  /// ```dart
+  /// "Wische den Eintrag nach rechts, um ihn abzuhaken, oder nach links, um ihn zu entfernen oder zu archivieren. Wische ganz durch, um es sofort zu tun."
+  /// ```
+  String get swipeBody =>
+      """Wische den Eintrag nach rechts, um ihn abzuhaken, oder nach links, um ihn zu entfernen oder zu archivieren. Wische ganz durch, um es sofort zu tun.""";
+
+  /// ```dart
+  /// "Schnelle Aktionen beim Darüberfahren"
+  /// ```
+  String get hoverTitle => """Schnelle Aktionen beim Darüberfahren""";
+
+  /// ```dart
+  /// "Zeige mit der Maus auf den Eintrag, und seine schnellen Aktionen erscheinen an seiner Ecke."
+  /// ```
+  String get hoverBody =>
+      """Zeige mit der Maus auf den Eintrag, und seine schnellen Aktionen erscheinen an seiner Ecke.""";
+
+  /// ```dart
+  /// "Das Menü deiner Liste"
+  /// ```
+  String get listMenuTitle => """Das Menü deiner Liste""";
+
+  /// ```dart
+  /// "Tippe auf ⋮ für Sortierung und Ansicht, Auswahl, die Einstellungen der Liste sowie ihre Kategorien, Geschäfte und Labels."
+  /// ```
+  String get listMenuBody =>
+      """Tippe auf ⋮ für Sortierung und Ansicht, Auswahl, die Einstellungen der Liste sowie ihre Kategorien, Geschäfte und Labels.""";
+}
+
 Map<String, String> get messagesDeMap => {
   """common.scopeFilter""": """Anzeigen""",
   """common.scopeEverything""": """Alles""",
@@ -10744,12 +10794,7 @@ Bitte melde dich in deinem Browser an.""",
   """onboarding.back""": """Zurück""",
   """onboarding.skip""": """Überspringen""",
   """onboarding.done""": """Loslegen""",
-  """onboarding.welcomeNewTitle""": """Willkommen bei Pantry""",
-  """onboarding.welcomeNewBody""":
-      """Lass uns kurz durchgehen, wie Pantry funktioniert, damit du das Beste herausholst.""",
   """onboarding.welcomeUpdateTitle""": """Was ist neu""",
-  """onboarding.welcomeUpdateBody""":
-      """Seit deinem letzten Besuch hat Pantry ein paar neue Tricks gelernt. Hier ein kurzer Überblick.""",
   """onboarding.checklistsRedesignTitle""": """Checklisten im neuen Look""",
   """onboarding.checklistsRedesignBody""":
       """Die Checklisten-Seite wurde von Grund auf neu gebaut — übersichtlicheres Layout, schnelleres Hinzufügen und Schnellaktionen für jede Zeile. Die nächsten Seiten zeigen dir, was neu ist.""",
@@ -10775,9 +10820,6 @@ Bitte melde dich in deinem Browser an.""",
       """Halte einen Eintrag, eine Liste, eine Notiz oder ein Foto gedrückt, um alles zu sehen, was du damit tun kannst. Mit der Maus geht das per Rechtsklick.""",
   """onboarding.contextMenuHintTouch""": """Gedrückt halten""",
   """onboarding.contextMenuHintPointer""": """Rechtsklick""",
-  """onboarding.gridMenuTitle""": """Das Menü deiner Liste""",
-  """onboarding.gridMenuBody""":
-      """Tippe oben auf ⋮ für alles rund um die Liste selbst: wie sie sortiert und angezeigt wird, Einträge auswählen, ihre Einstellungen sowie ihre Kategorien, Geschäfte und Labels.""",
   """onboarding.addItemsTitle""": """Einträge schneller hinzufügen""",
   """onboarding.addItemsBody""":
       """Tippe auf das Feld unten, um einen neuen Eintrag einzugeben, und versieh ihn dann über die Chips darüber mit Kategorie, Menge, Wiederholung oder Foto.""",
@@ -12710,4 +12752,24 @@ Passwort: pantry-rocks""",
       """Halte gedrückt, tippe auf das Plus und wähle Pantry aus der Liste.""",
   """watchTips.tileStep3""":
       """Tippe auf der Kachel auf eine Liste, um die App direkt darauf zu öffnen.""",
+  """tour.switcherTitle""": """Listen hier wechseln""",
+  """tour.switcherBody""":
+      """Tippe auf den Namen der Liste, um zu einer anderen zu wechseln oder eine neue anzulegen.""",
+  """tour.composeTitle""": """Einen Eintrag hinzufügen""",
+  """tour.composeBody""":
+      """Tippe hier ein, was du brauchst, und füge es hinzu. Die Chips darüber legen Kategorie, Menge und mehr fest.""",
+  """tour.menuTitle""": """Alles in einem Menü""",
+  """tour.menuBodyTouch""":
+      """Halte den Eintrag gedrückt, um alles zu sehen, was du damit tun kannst.""",
+  """tour.menuBodyPointer""":
+      """Klicke den Eintrag mit rechts an, um alles zu sehen, was du damit tun kannst.""",
+  """tour.swipeTitle""": """Wischen für schnelle Aktionen""",
+  """tour.swipeBody""":
+      """Wische den Eintrag nach rechts, um ihn abzuhaken, oder nach links, um ihn zu entfernen oder zu archivieren. Wische ganz durch, um es sofort zu tun.""",
+  """tour.hoverTitle""": """Schnelle Aktionen beim Darüberfahren""",
+  """tour.hoverBody""":
+      """Zeige mit der Maus auf den Eintrag, und seine schnellen Aktionen erscheinen an seiner Ecke.""",
+  """tour.listMenuTitle""": """Das Menü deiner Liste""",
+  """tour.listMenuBody""":
+      """Tippe auf ⋮ für Sortierung und Ansicht, Auswahl, die Einstellungen der Liste sowie ihre Kategorien, Geschäfte und Labels.""",
 };

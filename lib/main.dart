@@ -55,7 +55,6 @@ import 'views/home/home_view.dart';
 import 'views/login/login_view.dart';
 import 'views/notifications_intro/notifications_intro_view.dart';
 import 'views/onboarding/onboarding_pages.dart';
-import 'views/onboarding/onboarding_view.dart';
 import 'views/widget/checklist_widget_config_view.dart';
 import 'views/widget/widget_config_view.dart';
 import 'widgets/mac_title_bar.dart';
@@ -409,13 +408,9 @@ class PantryAppState extends State<PantryApp> with WidgetsBindingObserver {
     if (mounted) setState(() {});
   }
 
-  /// Pick the next route for a logged-in user, sequencing the tour →
-  /// notifications intro → home. Only someone who has never finished the tour
-  /// gets it; an update's What's new shows over home instead.
+  /// Pick the next route for a logged-in user: the notifications intro, then
+  /// home. The tour and What's new run over home itself.
   String _nextPostLoginRoute() {
-    if (PrefsService.instance.lastSeenOnboardingVersion == null) {
-      return '/onboarding';
-    }
     if (!PrefsService.instance.notificationsIntroSeen) {
       return '/notifications-intro';
     }
@@ -454,16 +449,6 @@ class PantryAppState extends State<PantryApp> with WidgetsBindingObserver {
     if (mounted) setState(() {});
   }
 
-  void _onOnboardingDone() {
-    if (!PrefsService.instance.notificationsIntroSeen) {
-      rootNavigatorKey.currentState?.pushReplacementNamed(
-        '/notifications-intro',
-      );
-    } else {
-      rootNavigatorKey.currentState?.pushReplacementNamed('/home');
-    }
-  }
-
   void _onIntroDone() {
     rootNavigatorKey.currentState?.pushReplacementNamed('/home');
   }
@@ -474,11 +459,6 @@ class PantryAppState extends State<PantryApp> with WidgetsBindingObserver {
   Widget _resolveLoggedInInitial() {
     final route = _nextPostLoginRoute();
     switch (route) {
-      case '/onboarding':
-        return OnboardingView(
-          appVersion: appVersion,
-          onDone: _onOnboardingDone,
-        );
       case '/notifications-intro':
         return NotificationsIntroView(onDone: _onIntroDone);
       default:
@@ -573,13 +553,6 @@ class PantryAppState extends State<PantryApp> with WidgetsBindingObserver {
               case '/home':
                 return MaterialPageRoute(
                   builder: (_) => HomeView(onLogout: _onLogout),
-                );
-              case '/onboarding':
-                return MaterialPageRoute(
-                  builder: (_) => OnboardingView(
-                    appVersion: appVersion,
-                    onDone: _onOnboardingDone,
-                  ),
                 );
               case '/notifications-intro':
                 return MaterialPageRoute(

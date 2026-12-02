@@ -2,6 +2,7 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 
 import 'package:pantry_core/i18n.dart';
+import 'package:pantry/views/onboarding/app_tour.dart';
 
 /// One entry of a row's or tile's menu.
 class ContextMenuAction {
@@ -53,6 +54,7 @@ Future<void> _show(
   List<ContextMenuAction> actions,
 ) async {
   if (actions.isEmpty) return;
+  AppTour.instance.reached(TourStep.rowMenu);
   final overlay =
       Navigator.of(context).overlay?.context.findRenderObject() as RenderBox?;
   if (overlay == null) return;

@@ -47,6 +47,7 @@ import 'package:pantry/widgets/catalog_form.dart';
 import 'package:pantry/views/stores/store_form_view.dart';
 import 'package:pantry/main.dart' show appVersion;
 import 'package:pantry/views/onboarding/onboarding_pages.dart';
+import 'package:pantry/views/onboarding/app_tour.dart';
 import 'package:pantry/views/onboarding/onboarding_view.dart';
 import 'apply_template_view.dart';
 import 'checklists_dev_dialogs.dart';

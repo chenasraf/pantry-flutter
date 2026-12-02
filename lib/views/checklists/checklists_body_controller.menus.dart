@@ -72,34 +72,41 @@ extension ChecklistsBodyMenus on ChecklistsBodyController {
           ? (ServerFeature.listKinds
                 ? _emptySectionTitle(context)
                 : const SizedBox.shrink())
-          : InkWell(
-              key: switcherAnchorKey,
-              onTap: () => openSwitcher(context),
-              borderRadius: BorderRadius.circular(8),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Flexible(
-                      child: Text(
-                        list.name,
-                        style: TextStyle(
-                          fontSize: 20,
-                          fontWeight: FontWeight.w800,
-                          letterSpacing: -0.3,
-                          color: cs.onSurface,
+          : TourTarget(
+              step: TourStep.switcher,
+              completesOnTap: true,
+              child: InkWell(
+                key: switcherAnchorKey,
+                onTap: () => openSwitcher(context),
+                borderRadius: BorderRadius.circular(8),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 4,
+                    vertical: 4,
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Flexible(
+                        child: Text(
+                          list.name,
+                          style: TextStyle(
+                            fontSize: 20,
+                            fontWeight: FontWeight.w800,
+                            letterSpacing: -0.3,
+                            color: cs.onSurface,
+                          ),
+                          overflow: TextOverflow.ellipsis,
                         ),
-                        overflow: TextOverflow.ellipsis,
                       ),
-                    ),
-                    const SizedBox(width: 4),
-                    Icon(
-                      Icons.keyboard_arrow_down,
-                      color: cs.onSurfaceVariant,
-                      size: 22,
-                    ),
-                  ],
+                      const SizedBox(width: 4),
+                      Icon(
+                        Icons.keyboard_arrow_down,
+                        color: cs.onSurfaceVariant,
+                        size: 22,
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -156,7 +163,11 @@ extension ChecklistsBodyMenus on ChecklistsBodyController {
         for (final id in _toolbarPriority)
           if (promoted.contains(id) && groups[id] != null)
             _toolbarButton(context, groups[id]!),
-        _overflowButton(context, promoted),
+        TourTarget(
+          step: TourStep.listMenu,
+          completesOnTap: true,
+          child: _overflowButton(context, promoted),
+        ),
       ],
     );
   }

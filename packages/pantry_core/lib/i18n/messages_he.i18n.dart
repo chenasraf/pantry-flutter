@@ -92,6 +92,7 @@ class MessagesHe extends Messages {
   WearMessagesHe get wear => WearMessagesHe(this);
   WatchMessagesHe get watch => WatchMessagesHe(this);
   WatchTipsMessagesHe get watchTips => WatchTipsMessagesHe(this);
+  TourMessagesHe get tour => TourMessagesHe(this);
 }
 
 class CommonMessagesHe extends CommonMessages {
@@ -614,26 +615,9 @@ class OnboardingMessagesHe extends OnboardingMessages {
       """שלב ${current} מתוך ${total}""";
 
   /// ```dart
-  /// "ברוכים הבאים ל-Pantry"
-  /// ```
-  String get welcomeNewTitle => """ברוכים הבאים ל-Pantry""";
-
-  /// ```dart
-  /// "בוא נעבור סיור קצר על איך Pantry עובד כדי שתפיק ממנו את המקסימום."
-  /// ```
-  String get welcomeNewBody =>
-      """בוא נעבור סיור קצר על איך Pantry עובד כדי שתפיק ממנו את המקסימום.""";
-
-  /// ```dart
   /// "מה חדש"
   /// ```
   String get welcomeUpdateTitle => """מה חדש""";
-
-  /// ```dart
-  /// "מאז הפעם האחרונה שפתחת את Pantry נוספו כמה דברים חדשים. הנה סקירה קצרה של מה שהשתנה."
-  /// ```
-  String get welcomeUpdateBody =>
-      """מאז הפעם האחרונה שפתחת את Pantry נוספו כמה דברים חדשים. הנה סקירה קצרה של מה שהשתנה.""";
 
   /// ```dart
   /// "הרשימות בעיצוב חדש"
@@ -739,17 +723,6 @@ class OnboardingMessagesHe extends OnboardingMessages {
   /// "לחיצה ימנית"
   /// ```
   String get contextMenuHintPointer => """לחיצה ימנית""";
-
-  /// ```dart
-  /// "התפריט של הרשימה"
-  /// ```
-  String get gridMenuTitle => """התפריט של הרשימה""";
-
-  /// ```dart
-  /// "הקש על ⋮ למעלה לכל מה שקשור לרשימה עצמה: המיון והתצוגה שלה, בחירת פריטים, ההגדרות שלה, והקטגוריות, החנויות והתוויות שלה."
-  /// ```
-  String get gridMenuBody =>
-      """הקש על ⋮ למעלה לכל מה שקשור לרשימה עצמה: המיון והתצוגה שלה, בחירת פריטים, ההגדרות שלה, והקטגוריות, החנויות והתוויות שלה.""";
 
   /// ```dart
   /// "דרך מהירה יותר להוסיף פריטים"
@@ -10494,6 +10467,83 @@ class WatchTipsMessagesHe extends WatchTipsMessages {
       """הקש על רשימה באריח כדי לפתוח את האפליקציה ישירות עליה.""";
 }
 
+class TourMessagesHe extends TourMessages {
+  final MessagesHe _parent;
+  const TourMessagesHe(this._parent) : super(_parent);
+
+  /// ```dart
+  /// "החלפת רשימות כאן"
+  /// ```
+  String get switcherTitle => """החלפת רשימות כאן""";
+
+  /// ```dart
+  /// "הקש על שם הרשימה כדי לעבור לרשימה אחרת או ליצור רשימה חדשה."
+  /// ```
+  String get switcherBody =>
+      """הקש על שם הרשימה כדי לעבור לרשימה אחרת או ליצור רשימה חדשה.""";
+
+  /// ```dart
+  /// "הוספת פריט"
+  /// ```
+  String get composeTitle => """הוספת פריט""";
+
+  /// ```dart
+  /// "הקלד כאן משהו שצריך והוסף אותו. הצ׳יפים שמעליו קובעים קטגוריה, כמות ועוד."
+  /// ```
+  String get composeBody =>
+      """הקלד כאן משהו שצריך והוסף אותו. הצ׳יפים שמעליו קובעים קטגוריה, כמות ועוד.""";
+
+  /// ```dart
+  /// "הכול בתפריט אחד"
+  /// ```
+  String get menuTitle => """הכול בתפריט אחד""";
+
+  /// ```dart
+  /// "לחיצה ארוכה על הפריט מציגה את כל מה שאפשר לעשות איתו."
+  /// ```
+  String get menuBodyTouch =>
+      """לחיצה ארוכה על הפריט מציגה את כל מה שאפשר לעשות איתו.""";
+
+  /// ```dart
+  /// "לחיצה ימנית על הפריט מציגה את כל מה שאפשר לעשות איתו."
+  /// ```
+  String get menuBodyPointer =>
+      """לחיצה ימנית על הפריט מציגה את כל מה שאפשר לעשות איתו.""";
+
+  /// ```dart
+  /// "החלקה לפעולות מהירות"
+  /// ```
+  String get swipeTitle => """החלקה לפעולות מהירות""";
+
+  /// ```dart
+  /// "החלק את הפריט שמאלה כדי לסמן אותו, או ימינה כדי להסיר אותו או להעביר אותו לארכיון. החלקה עד הסוף מבצעת את הפעולה מיד."
+  /// ```
+  String get swipeBody =>
+      """החלק את הפריט שמאלה כדי לסמן אותו, או ימינה כדי להסיר אותו או להעביר אותו לארכיון. החלקה עד הסוף מבצעת את הפעולה מיד.""";
+
+  /// ```dart
+  /// "פעולות מהירות במעבר עכבר"
+  /// ```
+  String get hoverTitle => """פעולות מהירות במעבר עכבר""";
+
+  /// ```dart
+  /// "הצבע על הפריט והפעולות המהירות שלו יופיעו בפינה שלו."
+  /// ```
+  String get hoverBody =>
+      """הצבע על הפריט והפעולות המהירות שלו יופיעו בפינה שלו.""";
+
+  /// ```dart
+  /// "התפריט של הרשימה"
+  /// ```
+  String get listMenuTitle => """התפריט של הרשימה""";
+
+  /// ```dart
+  /// "הקש על ⋮ למיון ולתצוגה, לבחירת פריטים, להגדרות הרשימה, ולקטגוריות, החנויות והתוויות שלה."
+  /// ```
+  String get listMenuBody =>
+      """הקש על ⋮ למיון ולתצוגה, לבחירת פריטים, להגדרות הרשימה, ולקטגוריות, החנויות והתוויות שלה.""";
+}
+
 Map<String, String> get messagesHeMap => {
   """common.scopeFilter""": """הצגה""",
   """common.scopeEverything""": """הכול""",
@@ -10598,12 +10648,7 @@ Map<String, String> get messagesHeMap => {
   """onboarding.back""": """חזור""",
   """onboarding.skip""": """דלג""",
   """onboarding.done""": """בואו נתחיל""",
-  """onboarding.welcomeNewTitle""": """ברוכים הבאים ל-Pantry""",
-  """onboarding.welcomeNewBody""":
-      """בוא נעבור סיור קצר על איך Pantry עובד כדי שתפיק ממנו את המקסימום.""",
   """onboarding.welcomeUpdateTitle""": """מה חדש""",
-  """onboarding.welcomeUpdateBody""":
-      """מאז הפעם האחרונה שפתחת את Pantry נוספו כמה דברים חדשים. הנה סקירה קצרה של מה שהשתנה.""",
   """onboarding.checklistsRedesignTitle""": """הרשימות בעיצוב חדש""",
   """onboarding.checklistsRedesignBody""":
       """עמוד הרשימות נבנה מחדש מהיסוד — מבנה נקי יותר, דרך מהירה להוסיף פריטים ופעולות מהירות על כל שורה. הדפים הבאים יסבירו מה חדש.""",
@@ -10628,9 +10673,6 @@ Map<String, String> get messagesHeMap => {
       """לחיצה ארוכה על פריט, רשימה, הערה או תמונה מציגה את כל מה שאפשר לעשות איתם. עם עכבר, לחץ לחיצה ימנית.""",
   """onboarding.contextMenuHintTouch""": """לחיצה ארוכה""",
   """onboarding.contextMenuHintPointer""": """לחיצה ימנית""",
-  """onboarding.gridMenuTitle""": """התפריט של הרשימה""",
-  """onboarding.gridMenuBody""":
-      """הקש על ⋮ למעלה לכל מה שקשור לרשימה עצמה: המיון והתצוגה שלה, בחירת פריטים, ההגדרות שלה, והקטגוריות, החנויות והתוויות שלה.""",
   """onboarding.addItemsTitle""": """דרך מהירה יותר להוסיף פריטים""",
   """onboarding.addItemsBody""":
       """הקש על השדה בתחתית כדי להקליד פריט חדש, ואז סמן אותו עם קטגוריה, כמות, חזרתיות או תמונה באמצעות הצ'יפים שמעליו.""",
@@ -12412,4 +12454,24 @@ Map<String, String> get messagesHeMap => {
       """לחץ לחיצה ארוכה, הקש על הפלוס, ובחר את Pantry מהרשימה.""",
   """watchTips.tileStep3""":
       """הקש על רשימה באריח כדי לפתוח את האפליקציה ישירות עליה.""",
+  """tour.switcherTitle""": """החלפת רשימות כאן""",
+  """tour.switcherBody""":
+      """הקש על שם הרשימה כדי לעבור לרשימה אחרת או ליצור רשימה חדשה.""",
+  """tour.composeTitle""": """הוספת פריט""",
+  """tour.composeBody""":
+      """הקלד כאן משהו שצריך והוסף אותו. הצ׳יפים שמעליו קובעים קטגוריה, כמות ועוד.""",
+  """tour.menuTitle""": """הכול בתפריט אחד""",
+  """tour.menuBodyTouch""":
+      """לחיצה ארוכה על הפריט מציגה את כל מה שאפשר לעשות איתו.""",
+  """tour.menuBodyPointer""":
+      """לחיצה ימנית על הפריט מציגה את כל מה שאפשר לעשות איתו.""",
+  """tour.swipeTitle""": """החלקה לפעולות מהירות""",
+  """tour.swipeBody""":
+      """החלק את הפריט שמאלה כדי לסמן אותו, או ימינה כדי להסיר אותו או להעביר אותו לארכיון. החלקה עד הסוף מבצעת את הפעולה מיד.""",
+  """tour.hoverTitle""": """פעולות מהירות במעבר עכבר""",
+  """tour.hoverBody""":
+      """הצבע על הפריט והפעולות המהירות שלו יופיעו בפינה שלו.""",
+  """tour.listMenuTitle""": """התפריט של הרשימה""",
+  """tour.listMenuBody""":
+      """הקש על ⋮ למיון ולתצוגה, לבחירת פריטים, להגדרות הרשימה, ולקטגוריות, החנויות והתוויות שלה.""",
 };

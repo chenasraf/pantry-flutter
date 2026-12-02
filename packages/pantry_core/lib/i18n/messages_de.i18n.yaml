@@ -103,10 +103,7 @@ onboarding:
   skip: Überspringen
   done: Loslegen
   stepLabel(int current, int total): "Schritt ${current} von ${total}"
-  welcomeNewTitle: "Willkommen bei Pantry"
-  welcomeNewBody: "Lass uns kurz durchgehen, wie Pantry funktioniert, damit du das Beste herausholst."
   welcomeUpdateTitle: "Was ist neu"
-  welcomeUpdateBody: "Seit deinem letzten Besuch hat Pantry ein paar neue Tricks gelernt. Hier ein kurzer Überblick."
   checklistsRedesignTitle: "Checklisten im neuen Look"
   checklistsRedesignBody: "Die Checklisten-Seite wurde von Grund auf neu gebaut — übersichtlicheres Layout, schnelleres Hinzufügen und Schnellaktionen für jede Zeile. Die nächsten Seiten zeigen dir, was neu ist."
   checklistSelectorTitle: "Listen oben wechseln"
@@ -127,8 +124,6 @@ onboarding:
   contextMenuBody: "Halte einen Eintrag, eine Liste, eine Notiz oder ein Foto gedrückt, um alles zu sehen, was du damit tun kannst. Mit der Maus geht das per Rechtsklick."
   contextMenuHintTouch: "Gedrückt halten"
   contextMenuHintPointer: "Rechtsklick"
-  gridMenuTitle: "Das Menü deiner Liste"
-  gridMenuBody: "Tippe oben auf ⋮ für alles rund um die Liste selbst: wie sie sortiert und angezeigt wird, Einträge auswählen, ihre Einstellungen sowie ihre Kategorien, Geschäfte und Labels."
   addItemsTitle: "Einträge schneller hinzufügen"
   addItemsBody: "Tippe auf das Feld unten, um einen neuen Eintrag einzugeben, und versieh ihn dann über die Chips darüber mit Kategorie, Menge, Wiederholung oder Foto."
   mockComposeListName: "Lebensmittel"
@@ -2019,3 +2014,18 @@ watchTips:
   tileStep1: Wische vom Zifferblatt aus seitwärts, bis du bei den Kacheln bist.
   tileStep2: Halte gedrückt, tippe auf das Plus und wähle Pantry aus der Liste.
   tileStep3: Tippe auf der Kachel auf eine Liste, um die App direkt darauf zu öffnen.
+
+tour:
+  switcherTitle: "Listen hier wechseln"
+  switcherBody: "Tippe auf den Namen der Liste, um zu einer anderen zu wechseln oder eine neue anzulegen."
+  composeTitle: "Einen Eintrag hinzufügen"
+  composeBody: "Tippe hier ein, was du brauchst, und füge es hinzu. Die Chips darüber legen Kategorie, Menge und mehr fest."
+  menuTitle: "Alles in einem Menü"
+  menuBodyTouch: "Halte den Eintrag gedrückt, um alles zu sehen, was du damit tun kannst."
+  menuBodyPointer: "Klicke den Eintrag mit rechts an, um alles zu sehen, was du damit tun kannst."
+  swipeTitle: "Wischen für schnelle Aktionen"
+  swipeBody: "Wische den Eintrag nach rechts, um ihn abzuhaken, oder nach links, um ihn zu entfernen oder zu archivieren. Wische ganz durch, um es sofort zu tun."
+  hoverTitle: "Schnelle Aktionen beim Darüberfahren"
+  hoverBody: "Zeige mit der Maus auf den Eintrag, und seine schnellen Aktionen erscheinen an seiner Ecke."
+  listMenuTitle: "Das Menü deiner Liste"
+  listMenuBody: "Tippe auf ⋮ für Sortierung und Ansicht, Auswahl, die Einstellungen der Liste sowie ihre Kategorien, Geschäfte und Labels."
