@@ -1164,6 +1164,7 @@ checklists:
     weekly: Kvar veke
     everyNWeeks(int n): Kvar $n veke
   compose:
+    expand: "Opne heile skjemaet"
     chipCategory: Kategori
     chipStore: Butikkar
     chipLabel: Etikettar

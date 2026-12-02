@@ -42,6 +42,7 @@ import 'item_form_pickers.dart';
 import 'price_input.dart';
 import 'stock_cards.dart';
 import 'stock_link_parts.dart';
+import 'package:pantry/views/checklists/item_draft.dart';
 
 class ItemFormView extends StatefulWidget {
   final ChecklistsController controller;
@@ -49,7 +50,17 @@ class ItemFormView extends StatefulWidget {
   /// If non-null, we're editing this item. Otherwise creating a new one.
   final ListItem? item;
 
-  const ItemFormView({super.key, required this.controller, this.item});
+  /// The add bar's draft, when the bar was expanded into this form. Saving
+  /// writes the form back into it and closes with `true`; the bar then adds
+  /// the item, the way it adds any other.
+  final ExpandedDraft? expanded;
+
+  const ItemFormView({
+    super.key,
+    required this.controller,
+    this.item,
+    this.expanded,
+  });
 
   @override
   State<ItemFormView> createState() => _ItemFormViewState();
@@ -113,6 +124,7 @@ class _ItemFormViewState extends State<ItemFormView> {
   int? get _effectiveListId {
     final item = widget.item;
     if (item != null) return item.listId;
+    if (widget.expanded case final expanded?) return expanded.listId;
     final current = widget.controller.currentList;
     if (current == null || isAllListsId(current.id)) return null;
     return current.id;
@@ -121,7 +133,7 @@ class _ItemFormViewState extends State<ItemFormView> {
   /// The item defaults a new item on the current list starts from, or `null`
   /// when editing, in the All-lists view, or without the server capability.
   ItemDefaults? get _itemDefaults {
-    if (_isEditing) return null;
+    if (_isEditing || widget.expanded != null) return null;
     final current = widget.controller.currentList;
     if (current == null || isAllListsId(current.id)) return null;
     return current.activeItemDefaults;
@@ -205,7 +217,9 @@ class _ItemFormViewState extends State<ItemFormView> {
       if (item == null && start != null) _stock!.applyStart(start);
     }
     _priceEnabled = ServerFeature.itemPrice;
-    _prices = item != null
+    _prices = widget.expanded != null
+        ? widget.expanded!.draft.price.copy()
+        : item != null
         ? PricesDraft.fromItem(
             item,
             fallbackCurrency: widget.controller.lastCurrency,
@@ -215,6 +229,7 @@ class _ItemFormViewState extends State<ItemFormView> {
     if (item != null || _itemDefaults == null) {
       _customFields = List.of(item?.customFields ?? const []);
     }
+    if (widget.expanded case final expanded?) _seedFrom(expanded);
     _nameDir = detectTextDirection(item?.name);
     _nameController.addListener(() {
       final dir = detectTextDirection(_nameController.text);
@@ -240,6 +255,59 @@ class _ItemFormViewState extends State<ItemFormView> {
         }
       });
     }
+  }
+
+  /// Starts the form where the add bar left off. Every part is copied, so
+  /// cancelling leaves the bar's draft as it was.
+  void _seedFrom(ExpandedDraft expanded) {
+    final draft = expanded.draft;
+    _nameController.text = expanded.name;
+    _description = draft.description;
+    _quantityController.text = expanded.quantity ?? draft.quantity;
+    _selectedCategoryId = draft.categoryId ?? expanded.categoryId;
+    _selectedStoreIds
+      ..clear()
+      ..addAll(draft.storeIds);
+    _selectedLabelIds
+      ..clear()
+      ..addAll(draft.labelIds);
+    _lifecycle = draft.lifecycle;
+    _recurrence = RecurrenceState.fromRrule(
+      draft.recurrence.toRrule(),
+      repeatFromCompletion: draft.recurrence.repeatFromCompletion,
+    );
+    _stock = draft.stock?.copy();
+    if (expanded.quantity case final quantity?) {
+      if (_stock?.template == false) _stock!.quantity = quantity;
+    }
+    _customFields = List.of(expanded.customFields);
+    _pickedImage = draft.imageFile;
+    _pickedRemote = draft.remoteImage;
+  }
+
+  /// Writes the form back into the add bar's draft, for the bar to add.
+  Future<void> _saveToDraft(ExpandedDraft expanded) async {
+    final draft = expanded.draft
+      ..name = _nameController.text.trim()
+      ..description = _description.trim()
+      ..quantity = _quantityController.text.trim()
+      ..categoryId = _selectedCategoryId
+      ..storeIds = {..._selectedStoreIds}
+      ..labelIds = {..._selectedLabelIds}
+      ..lifecycle = _lifecycle
+      ..recurrence = _recurrence
+      ..stock = _stock
+      ..price = _prices
+      ..customFields = List.of(_customFields)
+      ..remoteImage = _pickedRemote;
+    final picked = _pickedImage;
+    if (picked != draft.imageFile) {
+      draft
+        ..imageFile = picked
+        ..imageBytes = picked == null ? null : await picked.readAsBytes();
+    }
+    if (picked == null && _pickedRemote == null) draft.clearImage();
+    if (mounted) Navigator.of(context).pop(true);
   }
 
   @override
@@ -268,6 +336,7 @@ class _ItemFormViewState extends State<ItemFormView> {
   Future<void> _save() async {
     final name = _nameController.text.trim();
     if (name.isEmpty) return;
+    if (widget.expanded case final expanded?) return _saveToDraft(expanded);
 
     setState(() => _saving = true);
     try {
@@ -634,7 +703,6 @@ class _ItemFormViewState extends State<ItemFormView> {
                       });
                     },
                     onCreateRequest: _openCreateCategory,
-                    parseColor: _parseColor,
                   ),
                 ],
                 if (_storesEnabled) ...[
@@ -659,7 +727,6 @@ class _ItemFormViewState extends State<ItemFormView> {
                         }
                       }),
                       onCreateRequest: _openCreateStore,
-                      parseColor: _parseColor,
                     ),
                   ],
                 ],
@@ -685,7 +752,6 @@ class _ItemFormViewState extends State<ItemFormView> {
                         }
                       }),
                       onCreateRequest: _openCreateLabel,
-                      parseColor: _parseColor,
                     ),
                   ],
                 ],
@@ -727,7 +793,7 @@ class _ItemFormViewState extends State<ItemFormView> {
                 : () => Navigator.of(context).maybePop(false),
             onSave: _saving ? null : _save,
             saving: _saving,
-            label: f.save,
+            label: _isEditing ? f.save : f.addTitle,
           ),
         ],
       ),

@@ -1043,6 +1043,7 @@ checklists:
     weekly: שבועי
     everyNWeeks(int n): "כל $n שבועות"
   compose:
+    expand: "פתיחת הטופס המלא"
     chipCategory: קטגוריה
     chipStore: חנויות
     chipLabel: תוויות

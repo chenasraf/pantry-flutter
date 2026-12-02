@@ -94,6 +94,10 @@ class ItemComposeBar extends StatefulWidget {
   /// default seeding.
   final List<FieldDefinition> customFieldDefs;
   final Future<bool> Function(ComposeSubmission submission) onSubmit;
+
+  /// Opens the full item form on the draft, resolving to whether it was
+  /// saved. Null hides the expand button.
+  final Future<bool> Function(ExpandedDraft draft)? onExpand;
   final bool initiallyFocused;
   final bool dimmedListBackground;
 
@@ -227,6 +231,7 @@ class ItemComposeBar extends StatefulWidget {
     this.labels = const [],
     this.customFieldDefs = const [],
     required this.onSubmit,
+    this.onExpand,
     this.initiallyFocused = false,
     this.dimmedListBackground = false,
     this.priceEnabled = false,
@@ -968,6 +973,38 @@ class ItemComposeBarState extends State<ItemComposeBar> {
               _submissionFor(typed, _drops, lineTyped: false),
           ];
     if (submissions.isEmpty) return;
+    await _submitAll(submissions);
+  }
+
+  /// Opens the full form on the draft. Saved, the form has written it back
+  /// into the draft, already read from the typed text, so it is added as it
+  /// stands rather than read a second time.
+  Future<void> _expand() async {
+    final open = widget.onExpand;
+    if (open == null || _submitting || _multiple || !_hasTarget) return;
+    final typed = _nameCtrl.text.trim();
+    final guess = typed.isEmpty ? null : _guessFor(typed, _drops);
+    final saved = await open(
+      ExpandedDraft(
+        draft: _draft,
+        name: guess?.name ?? '',
+        quantity: guess == null
+            ? null
+            : _quantityGuess(guess, lineTyped: false),
+        categoryId: guess == null ? null : _categoryGuess(guess),
+        customFields: _effectiveCustomFields,
+        listId: _targetListId,
+      ),
+    );
+    if (!mounted || !saved) return;
+    setState(() {
+      _customFieldsEdited = true;
+      _qtyCtrl.text = _draft.quantity;
+    });
+    await _submitAll([_buildSubmission(_draft.name)]);
+  }
+
+  Future<void> _submitAll(List<ComposeSubmission> submissions) async {
     setState(() => _submitting = true);
     bool allOk = true;
     for (final submission in submissions) {
@@ -1297,6 +1334,9 @@ class ItemComposeBarState extends State<ItemComposeBar> {
                     onActivate: _activate,
                     multiple: _multiple,
                     onScan: _multiple ? null : _scanBarcode,
+                    onExpand: _multiple || widget.onExpand == null
+                        ? null
+                        : _expand,
                     targetListLeading: widget._allListsMode
                         ? BarTargetChip(
                             list: widget.targetLists
@@ -1355,6 +1395,9 @@ class _Bar extends StatelessWidget {
   /// button (e.g. in multi-add mode, where a scan can't map to one item).
   final VoidCallback? onScan;
 
+  /// Opens the full item form on the draft. Null hides the button.
+  final VoidCallback? onExpand;
+
   /// In All-lists mode the host passes a target-list chip here that replaces
   /// the resting "+" icon on the leading edge of the input. Tapping it opens
   /// the target-list picker tray. Outside All-lists mode this is null and
@@ -1372,6 +1415,7 @@ class _Bar extends StatelessWidget {
     required this.submitting,
     required this.multiple,
     this.onScan,
+    this.onExpand,
     this.submitEnabled = true,
     this.targetListLeading,
   });
@@ -1449,6 +1493,16 @@ class _Bar extends StatelessWidget {
                     : m.checklists.barcode.manualTitle,
                 color: cs.primary,
                 onTap: onScan!,
+              ),
+            ),
+          if (active && onExpand != null)
+            Padding(
+              padding: EdgeInsetsDirectional.only(top: multiple ? 4 : 0),
+              child: _BarIconAction(
+                icon: Icons.open_in_full,
+                tooltip: m.checklists.compose.expand,
+                color: cs.primary,
+                onTap: onExpand!,
               ),
             ),
           if (active)

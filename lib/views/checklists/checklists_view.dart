@@ -39,6 +39,8 @@ import 'package:pantry_core/utils/search_operators.dart';
 import 'checklists_selection_bar.dart';
 import 'item_compose_bar.dart';
 import 'item_defaults_view.dart';
+import 'package:pantry/utils/item_modal_route.dart';
+import 'item_form_view.dart';
 import 'progress_hero.dart';
 import 'swipe_reveal_row.dart';
 import 'package:pantry/utils/app_toast.dart';
@@ -818,6 +820,17 @@ class _BodyState extends State<_Body> {
                                     : list.id,
                               )
                             : null,
+                        onExpand: (draft) async =>
+                            await Navigator.of(context).push<bool>(
+                              itemModalRoute(
+                                context,
+                                ItemFormView(
+                                  controller: controller,
+                                  expanded: draft,
+                                ),
+                              ),
+                            ) ==
+                            true,
                         onSubmit: (s) async {
                           final targetListId = meta
                               ? body.composeTargetListId

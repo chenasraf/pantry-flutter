@@ -5553,6 +5553,11 @@ class ComposeChecklistsMessagesNn extends ComposeChecklistsMessages {
   const ComposeChecklistsMessagesNn(this._parent) : super(_parent);
 
   /// ```dart
+  /// "Opne heile skjemaet"
+  /// ```
+  String get expand => """Opne heile skjemaet""";
+
+  /// ```dart
   /// "Kategori"
   /// ```
   String get chipCategory => """Kategori""";
@@ -11550,6 +11555,7 @@ Passord: pantry""",
   """checklists.itemTypes.recurringBody""":
       """Kjem tilbake basert på ein tidsplan""",
   """checklists.itemTypes.weekly""": """Kvar veke""",
+  """checklists.compose.expand""": """Opne heile skjemaet""",
   """checklists.compose.chipCategory""": """Kategori""",
   """checklists.compose.chipStore""": """Butikkar""",
   """checklists.compose.chipLabel""": """Etikettar""",

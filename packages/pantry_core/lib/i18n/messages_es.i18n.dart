@@ -5590,6 +5590,11 @@ class ComposeChecklistsMessagesEs extends ComposeChecklistsMessages {
   const ComposeChecklistsMessagesEs(this._parent) : super(_parent);
 
   /// ```dart
+  /// "Abrir el formulario completo"
+  /// ```
+  String get expand => """Abrir el formulario completo""";
+
+  /// ```dart
   /// "Categoría"
   /// ```
   String get chipCategory => """Categoría""";
@@ -11640,6 +11645,7 @@ Contraseña: pantry-rocks""",
   """checklists.itemTypes.recurring""": """Recurrente""",
   """checklists.itemTypes.recurringBody""": """Vuelve según un horario""",
   """checklists.itemTypes.weekly""": """Semanal""",
+  """checklists.compose.expand""": """Abrir el formulario completo""",
   """checklists.compose.chipCategory""": """Categoría""",
   """checklists.compose.chipStore""": """Tiendas""",
   """checklists.compose.chipLabel""": """Etiquetas""",

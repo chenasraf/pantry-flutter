@@ -5522,6 +5522,11 @@ class ComposeChecklistsMessages {
   const ComposeChecklistsMessages(this._parent);
 
   /// ```dart
+  /// "Open the full form"
+  /// ```
+  String get expand => """Open the full form""";
+
+  /// ```dart
   /// "Category"
   /// ```
   String get chipCategory => """Category""";
@@ -11482,6 +11487,7 @@ Password: pantry-rocks""",
   """checklists.itemTypes.recurring""": """Recurring""",
   """checklists.itemTypes.recurringBody""": """Comes back on a schedule""",
   """checklists.itemTypes.weekly""": """Weekly""",
+  """checklists.compose.expand""": """Open the full form""",
   """checklists.compose.chipCategory""": """Category""",
   """checklists.compose.chipStore""": """Stores""",
   """checklists.compose.chipLabel""": """Labels""",

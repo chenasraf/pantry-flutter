@@ -110,6 +110,27 @@ class ItemDraft {
 }
 
 /// Result returned by ItemComposeBar's onSubmit so caller can persist.
+/// What the add bar hands the full item form when it is expanded: its draft,
+/// with what was read from the typed text ([name], and the amount and
+/// category guessed from it), and the list the item is headed for.
+class ExpandedDraft {
+  final ItemDraft draft;
+  final String name;
+  final String? quantity;
+  final int? categoryId;
+  final List<FieldValue> customFields;
+  final int? listId;
+
+  const ExpandedDraft({
+    required this.draft,
+    required this.name,
+    required this.quantity,
+    required this.categoryId,
+    required this.customFields,
+    required this.listId,
+  });
+}
+
 class ComposeSubmission {
   final String name;
   final String? description;

@@ -1043,6 +1043,7 @@ checklists:
     weekly: Weekly
     everyNWeeks(int n): "Every $n wks"
   compose:
+    expand: "Open the full form"
     chipCategory: Category
     chipStore: Stores
     chipLabel: Labels

@@ -5537,6 +5537,11 @@ class ComposeChecklistsMessagesHe extends ComposeChecklistsMessages {
   const ComposeChecklistsMessagesHe(this._parent) : super(_parent);
 
   /// ```dart
+  /// "פתיחת הטופס המלא"
+  /// ```
+  String get expand => """פתיחת הטופס המלא""";
+
+  /// ```dart
   /// "קטגוריה"
   /// ```
   String get chipCategory => """קטגוריה""";
@@ -11458,6 +11463,7 @@ Map<String, String> get messagesHeMap => {
   """checklists.itemTypes.recurring""": """חוזר""",
   """checklists.itemTypes.recurringBody""": """חוזר ברשימה לפי לוח זמנים""",
   """checklists.itemTypes.weekly""": """שבועי""",
+  """checklists.compose.expand""": """פתיחת הטופס המלא""",
   """checklists.compose.chipCategory""": """קטגוריה""",
   """checklists.compose.chipStore""": """חנויות""",
   """checklists.compose.chipLabel""": """תוויות""",
