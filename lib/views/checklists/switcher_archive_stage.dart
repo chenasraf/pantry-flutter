@@ -5,13 +5,15 @@ import 'package:pantry_core/models/checklist.dart';
 import 'package:pantry_core/utils/list_kind_strings.dart';
 import 'package:pantry/utils/app_toast.dart';
 import 'package:pantry/views/checklists/checklists_controller.dart';
+import 'package:pantry/widgets/context_menu.dart';
+import 'package:pantry/widgets/selection_bar.dart';
 
 import 'switcher_trash_stage.dart';
 
 /// The archived-lists view: a hidden second state that mirrors the trash view
 /// but is never bulk-emptied (no "empty" button) or auto-purged. Tapping a tile
-/// opens the archived list into the normal item view; the trailing menu offers
-/// Unarchive as the one-tap recover action.
+/// opens the archived list into the normal item view; swipe, the menu and a
+/// selection offer Unarchive and Delete, which moves it to the trash.
 class ArchiveStage extends StatefulWidget {
   final ChecklistsController controller;
 
@@ -33,6 +35,10 @@ class ArchiveStage extends StatefulWidget {
 class _ArchiveStageState extends State<ArchiveStage> {
   bool _loading = true;
   String? _error;
+  final Set<int> _selected = {};
+
+  bool get _canUnarchive => widget.controller.permissions.canEditLists;
+  bool get _canDelete => widget.controller.permissions.canDeleteLists;
 
   @override
   void initState() {
@@ -64,26 +70,36 @@ class _ArchiveStageState extends State<ArchiveStage> {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Padding(
-          padding: const EdgeInsetsDirectional.only(bottom: 14),
-          child: Row(
-            children: [
-              IconButton(
-                icon: const Icon(Icons.arrow_back),
-                onPressed: widget.onBack,
-              ),
-              const SizedBox(width: 4),
-              Text(
-                widget.kind.strings.archiveTitle,
-                style: TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.w800,
-                  color: cs.onSurface,
+        if (_selected.isNotEmpty)
+          ListSelectionHeader(
+            count: _selected.length,
+            onClose: () => setState(_selected.clear),
+            onSelectAll: () => setState(
+              () => _selected.addAll([for (final l in archived) l.id]),
+            ),
+            actions: _selectionActions(),
+          )
+        else
+          Padding(
+            padding: const EdgeInsetsDirectional.only(bottom: 14),
+            child: Row(
+              children: [
+                IconButton(
+                  icon: const Icon(Icons.arrow_back),
+                  onPressed: widget.onBack,
                 ),
-              ),
-            ],
+                const SizedBox(width: 4),
+                Text(
+                  widget.kind.strings.archiveTitle,
+                  style: TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.w800,
+                    color: cs.onSurface,
+                  ),
+                ),
+              ],
+            ),
           ),
-        ),
         if (_loading)
           const Padding(
             padding: EdgeInsets.symmetric(vertical: 24),
@@ -122,17 +138,68 @@ class _ArchiveStageState extends State<ArchiveStage> {
               separatorBuilder: (_, _) => const SizedBox(height: 8),
               itemBuilder: (_, i) {
                 final list = archived[i];
-                // Unarchive needs canEditLists; a viewer can still browse the
-                // list's items by tapping, but gets no recover action.
-                final canUnarchive = widget.controller.permissions.canEditLists;
+                final selecting = _selected.isNotEmpty;
+                final hasActions = _canUnarchive || _canDelete;
                 return TrashedListTile(
+                  key: ValueKey(list.id),
                   list: list,
-                  onTap: () => _openList(list),
-                  onMenu: canUnarchive ? () => _showActions(list) : null,
                   glyph: Icons.archive_outlined,
+                  selected: selecting ? _selected.contains(list.id) : null,
+                  onTap: selecting
+                      ? () => _toggle(list)
+                      : () => _openList(list),
+                  // A viewer can still browse an archived list's items, but
+                  // gets nothing to do with it.
+                  actions: !hasActions
+                      ? null
+                      : () => [
+                          ContextMenuAction(
+                            icon: Icons.check_circle_outline,
+                            label: m.common.select,
+                            onSelected: () => _toggle(list),
+                          ),
+                          if (_canUnarchive)
+                            ContextMenuAction(
+                              icon: Icons.unarchive_outlined,
+                              label: m.checklists.unarchiveList,
+                              onSelected: () => _unarchive([list]),
+                            ),
+                          if (_canDelete)
+                            ContextMenuAction(
+                              icon: Icons.delete_outline,
+                              label: m.common.delete,
+                              destructive: true,
+                              onSelected: () => _delete([list]),
+                            ),
+                        ],
+                  startActions: [
+                    if (_canUnarchive)
+                      listSwipeAction(
+                        context,
+                        icon: Icons.unarchive_outlined,
+                        label: m.checklists.unarchiveList,
+                        positive: true,
+                        onPressed: () => _unarchive([list]),
+                      ),
+                  ],
+                  endActions: [
+                    if (_canDelete)
+                      listSwipeAction(
+                        context,
+                        icon: Icons.delete_outline,
+                        label: m.common.delete,
+                        positive: false,
+                        onPressed: () => _delete([list]),
+                      ),
+                  ],
                 );
               },
             ),
+          ),
+        if (_selected.isNotEmpty && selectionActionsAtBottom(context))
+          Padding(
+            padding: const EdgeInsets.only(top: 12),
+            child: SelectionBar(actions: _selectionActions()),
           ),
       ],
     );
@@ -143,26 +210,38 @@ class _ArchiveStageState extends State<ArchiveStage> {
     await widget.controller.selectList(list);
   }
 
-  Future<void> _showActions(ChecklistList list) async {
-    final action = await showModalBottomSheet<String>(
-      context: context,
-      builder: (ctx) => SafeArea(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            ListTile(
-              leading: const Icon(Icons.unarchive_outlined),
-              title: Text(m.checklists.unarchiveList),
-              onTap: () => Navigator.pop(ctx, 'unarchive'),
-            ),
-          ],
+  void _toggle(ChecklistList list) => setState(() {
+    if (!_selected.remove(list.id)) _selected.add(list.id);
+  });
+
+  List<ChecklistList> _picked() => [
+    for (final l in widget.controller.archivedLists)
+      if (_selected.contains(l.id)) l,
+  ];
+
+  SelectionActions _selectionActions() => SelectionActions(
+    primary: [
+      if (_canUnarchive)
+        SelectionAction(
+          icon: Icons.unarchive_outlined,
+          label: m.checklists.unarchiveList,
+          onTap: () => _unarchive(_picked()),
         ),
-      ),
-    );
-    if (action != 'unarchive' || !mounted) return;
+      if (_canDelete)
+        SelectionAction(
+          icon: Icons.delete_outline,
+          label: m.common.delete,
+          onTap: () => _delete(_picked()),
+        ),
+    ],
+  );
+
+  Future<void> _unarchive(List<ChecklistList> lists) async {
+    setState(_selected.clear);
     try {
-      await widget.controller.unarchiveList(list);
-      if (mounted) setState(() {});
+      for (final list in lists) {
+        await widget.controller.unarchiveList(list);
+      }
     } catch (_) {
       if (!mounted) return;
       showAppToast(
@@ -170,5 +249,30 @@ class _ArchiveStageState extends State<ArchiveStage> {
         kind: ToastKind.error,
       );
     }
+    if (mounted) setState(() {});
+  }
+
+  /// Deleting from the archive moves the lists to the trash, so Undo brings
+  /// them straight back here.
+  Future<void> _delete(List<ChecklistList> lists) async {
+    setState(_selected.clear);
+    for (final list in lists) {
+      await widget.controller.deleteArchivedList(list);
+    }
+    if (!mounted) return;
+    setState(() {});
+    showUndoToast(
+      message: lists.length == 1
+          ? widget.kind.strings.listMovedToTrash
+          : m.checklists.listRemoved,
+      undoLabel: m.checklists.undo,
+      onUndo: () async {
+        for (final list in lists) {
+          await widget.controller.restoreList(list);
+        }
+        if (mounted) setState(() {});
+      },
+      undoFailedMessage: m.checklists.restoreFailed,
+    );
   }
 }

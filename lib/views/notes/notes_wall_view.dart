@@ -20,6 +20,7 @@ import 'package:pantry/views/home/home_app_bar_spec.dart';
 import 'package:pantry/views/home/home_floating_nav.dart';
 import 'package:pantry/views/home/nav_slots.dart';
 import 'package:pantry/widgets/bottom_edge_switcher.dart';
+import 'package:pantry/widgets/context_menu.dart';
 import 'package:pantry/widgets/selection_bar.dart';
 import 'package:provider/provider.dart';
 import 'note_detail_view.dart';
@@ -183,16 +184,17 @@ class _NotesWallBody extends StatelessWidget {
   }
 
   HomeAppBarSpec _appBarSpec(BuildContext context, NotesController controller) {
-    // The trash banner carries everything the trash view offers.
-    if (controller.isTrashMode) return const HomeAppBarSpec();
-
     if (controller.selectMode) {
       final parts = SelectionAppBarParts(
         context: context,
         countLabel: m.notesWall.selected(controller.selected.length),
         onClose: controller.clearSelection,
         onSelectAll: () => controller.selectAll([
-          for (final x in controller.visibleNotes) x.id,
+          for (final x
+              in controller.isTrashMode
+                  ? controller.trashed
+                  : controller.visibleNotes)
+            x.id,
         ]),
         onClear: controller.clearSelection,
         actions: NoteSelection(controller).actions(context),
@@ -204,6 +206,9 @@ class _NotesWallBody extends StatelessWidget {
         hostRefresh: false,
       );
     }
+
+    // The trash banner carries everything else the trash view offers.
+    if (controller.isTrashMode) return const HomeAppBarSpec();
 
     return HomeAppBarSpec(
       actions: [
@@ -367,10 +372,13 @@ class _NotesWallBody extends StatelessWidget {
       onRefresh: () =>
           inTrash ? controller.refreshTrash() : controller.refresh(),
       child: PopScope(
-        canPop: !inTrash && !controller.bottomSearchOpen,
+        canPop:
+            !inTrash && !controller.bottomSearchOpen && !controller.selectMode,
         onPopInvokedWithResult: (didPop, _) {
           if (didPop) return;
-          if (controller.bottomSearchOpen) {
+          if (controller.selectMode) {
+            controller.clearSelection();
+          } else if (controller.bottomSearchOpen) {
             controller.closeBottomSearch();
           } else if (controller.isTrashMode) {
             controller.setTrashMode(false);
@@ -650,55 +658,109 @@ class _TrashedNoteTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     final tile = AppSurfaces.of(context).thumbnail();
     final bgColor = _parseColor(note.color) ?? tile.color!;
     final textColor = bgColor.computeLuminance() > 0.5
         ? Colors.black87
         : Colors.white;
+    final selecting = controller.selectMode;
+    final isSelected = controller.selected.contains(note.id);
 
-    return GestureDetector(
-      onTap: () => _showTrashActions(context),
-      child: Opacity(
-        opacity: 0.65,
-        child: Container(
-          padding: const EdgeInsets.all(12),
-          decoration: tile.copyWith(color: bgColor),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                children: [
+    final card = Opacity(
+      opacity: 0.65,
+      child: Container(
+        padding: const EdgeInsetsDirectional.fromSTEB(12, 12, 4, 12),
+        decoration: tile.copyWith(color: bgColor),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                if (selecting)
+                  Icon(
+                    isSelected ? Icons.check_circle : Icons.circle_outlined,
+                    color: isSelected ? theme.colorScheme.primary : textColor,
+                    size: 18,
+                  )
+                else
                   Icon(Icons.delete_outline, color: textColor, size: 16),
-                  const SizedBox(width: 6),
-                  Expanded(
-                    child: Text(
-                      note.title,
-                      style: TextStyle(
-                        color: textColor,
-                        fontWeight: FontWeight.w700,
-                      ),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                  ),
-                ],
-              ),
-              if (note.content != null && note.content!.isNotEmpty) ...[
-                const SizedBox(height: 6),
+                const SizedBox(width: 6),
                 Expanded(
+                  child: Text(
+                    note.title,
+                    style: TextStyle(
+                      color: textColor,
+                      fontWeight: FontWeight.w700,
+                    ),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+                if (!selecting)
+                  ContextMenuButton(
+                    actions: () => _actions(context),
+                    color: textColor,
+                  ),
+              ],
+            ),
+            if (note.content != null && note.content!.isNotEmpty) ...[
+              const SizedBox(height: 6),
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsetsDirectional.only(end: 8),
                   child: Text(
                     note.content!,
                     style: TextStyle(color: textColor, fontSize: 12),
                     overflow: TextOverflow.fade,
                   ),
                 ),
-              ],
+              ),
             ],
-          ),
+          ],
         ),
       ),
     );
+
+    if (selecting) {
+      return GestureDetector(
+        onTap: () => controller.toggleSelection(note.id),
+        child: card,
+      );
+    }
+    // A trashed note has nothing to open, so a tap offers what can be done
+    // with it, the same menu a long-press, right-click or its ⋮ opens.
+    return ContextMenuArea(
+      actions: () => _actions(context),
+      child: GestureDetector(
+        onTapUp: (d) => showContextMenu(
+          context,
+          position: d.globalPosition,
+          actions: _actions(context),
+        ),
+        child: card,
+      ),
+    );
   }
+
+  List<ContextMenuAction> _actions(BuildContext context) => [
+    ContextMenuAction(
+      icon: Icons.check_circle_outline,
+      label: m.common.select,
+      onSelected: () => controller.selectAll([note.id]),
+    ),
+    ContextMenuAction(
+      icon: Icons.restore_from_trash,
+      label: m.notesWall.restore,
+      onSelected: () => _restore(context),
+    ),
+    ContextMenuAction(
+      icon: Icons.delete_forever,
+      label: m.notesWall.permanentlyDelete,
+      destructive: true,
+      onSelected: () => _permanentlyDelete(context),
+    ),
+  ];
 
   Color? _parseColor(String? hex) {
     if (hex == null || hex.isEmpty) return null;
@@ -708,67 +770,40 @@ class _TrashedNoteTile extends StatelessWidget {
     return v != null ? Color(v) : null;
   }
 
-  Future<void> _showTrashActions(BuildContext context) async {
-    final action = await showModalBottomSheet<String>(
+  Future<void> _restore(BuildContext context) async {
+    try {
+      await controller.restoreNote(note);
+    } catch (_) {
+      if (context.mounted) {
+        showAppToast(message: m.notesWall.restoreFailed, kind: ToastKind.error);
+      }
+    }
+  }
+
+  Future<void> _permanentlyDelete(BuildContext context) async {
+    final confirmed = await showDialog<bool>(
       context: context,
-      builder: (ctx) => SafeArea(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            ListTile(
-              leading: const Icon(Icons.restore_from_trash),
-              title: Text(m.notesWall.restore),
-              onTap: () => Navigator.pop(ctx, 'restore'),
-            ),
-            ListTile(
-              leading: const Icon(Icons.delete_forever),
-              title: Text(m.notesWall.permanentlyDelete),
-              onTap: () => Navigator.pop(ctx, 'permanent'),
-            ),
-          ],
-        ),
+      builder: (ctx) => AlertDialog(
+        title: Text(m.notesWall.permanentlyDeleteConfirm),
+        content: Text(m.notesWall.permanentlyDeleteConfirmBody),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: Text(m.common.cancel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            child: Text(m.notesWall.permanentlyDelete),
+          ),
+        ],
       ),
     );
-    if (action == null || !context.mounted) return;
-    if (action == 'restore') {
-      try {
-        await controller.restoreNote(note);
-      } catch (_) {
-        if (context.mounted) {
-          showAppToast(
-            message: m.notesWall.restoreFailed,
-            kind: ToastKind.error,
-          );
-        }
-      }
-    } else if (action == 'permanent') {
-      final confirmed = await showDialog<bool>(
-        context: context,
-        builder: (ctx) => AlertDialog(
-          title: Text(m.notesWall.permanentlyDeleteConfirm),
-          content: Text(m.notesWall.permanentlyDeleteConfirmBody),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(ctx, false),
-              child: Text(m.common.cancel),
-            ),
-            FilledButton(
-              onPressed: () => Navigator.pop(ctx, true),
-              child: Text(m.notesWall.permanentlyDelete),
-            ),
-          ],
-        ),
-      );
-      if (confirmed != true) return;
-      try {
-        await controller.permanentlyDeleteNote(note);
-      } catch (_) {
-        if (context.mounted) {
-          showAppToast(
-            message: m.notesWall.deleteFailed,
-            kind: ToastKind.error,
-          );
-        }
+    if (confirmed != true) return;
+    try {
+      await controller.permanentlyDeleteNote(note);
+    } catch (_) {
+      if (context.mounted) {
+        showAppToast(message: m.notesWall.deleteFailed, kind: ToastKind.error);
       }
     }
   }

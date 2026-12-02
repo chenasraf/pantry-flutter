@@ -3541,6 +3541,12 @@ class ChecklistsMessages {
   String get permanentlyDeleteList => """Delete forever""";
 
   /// ```dart
+  /// "Delete ${_plural(count, one: '1 list', many: '$count lists')} forever?"
+  /// ```
+  String permanentlyDeleteListsConfirm(int count) =>
+      """Delete ${_plural(count, one: '1 list', many: '$count lists')} forever?""";
+
+  /// ```dart
   /// "List removed"
   /// ```
   String get listRemoved => """List removed""";

@@ -415,8 +415,12 @@ extension ChecklistsControllerListCrud on ChecklistsController {
 
   Future<void> restoreList(ChecklistList list) async {
     _trashedLists.removeWhere((l) => l.id == list.id);
-    final exists = _lists.any((l) => l.id == list.id);
-    if (!exists) {
+    // A list deleted from the archive goes back to the archive.
+    if (list.archivedAt != null) {
+      if (!_archivedLists.any((l) => l.id == list.id)) {
+        _archivedLists = [list, ..._archivedLists];
+      }
+    } else if (!_lists.any((l) => l.id == list.id)) {
       _lists = [..._lists, list];
       _checklistService.cacheListsOfEveryKind(houseId, _lists);
     }
@@ -429,6 +433,22 @@ extension ChecklistsControllerListCrud on ChecklistsController {
         houseId: houseId,
         entityId: list.id,
         body: {'kind': list.kind.wire},
+        createdAt: _now(),
+      ),
+    );
+  }
+
+  /// Moves an archived list to the trash.
+  Future<void> deleteArchivedList(ChecklistList list) async {
+    _archivedLists.removeWhere((l) => l.id == list.id);
+    notifyListeners();
+    _sync.enqueue(
+      SyncOp(
+        uuid: SyncIds.newOpUuid(),
+        entity: SyncEntity.checklistList,
+        op: SyncOpKind.delete,
+        houseId: houseId,
+        entityId: list.id,
         createdAt: _now(),
       ),
     );

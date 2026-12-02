@@ -778,6 +778,7 @@ checklists:
   removeListFailed: "Impossible de retirer la liste."
   restoreList: "Restaurer la liste"
   permanentlyDeleteList: "Supprimer définitivement"
+  permanentlyDeleteListsConfirm(int count): "Supprimer définitivement ${_plural(count, one: '1 liste', many: '$count listes')} ?"
   listRemoved: "Liste retirée"
   archivedLists: "Listes archivées"
   archivedListsTitle: "Listes archivées"

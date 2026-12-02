@@ -16,6 +16,22 @@ class PhotoSelection {
   SelectionActions actions(BuildContext context) {
     final none = controller.selected.isEmpty;
     final perms = controller.permissions;
+    if (controller.isTrashMode) {
+      return SelectionActions(
+        primary: [
+          SelectionAction(
+            icon: Icons.restore_from_trash,
+            label: m.photoBoard.restore,
+            onTap: none ? null : () => _restore(context),
+          ),
+          SelectionAction(
+            icon: Icons.delete_forever,
+            label: m.photoBoard.permanentlyDelete,
+            onTap: none ? null : () => _confirmPermanentDelete(context),
+          ),
+        ],
+      );
+    }
     return SelectionActions(
       primary: [
         if (perms.canMovePhotos)
@@ -32,6 +48,42 @@ class PhotoSelection {
           ),
       ],
     );
+  }
+
+  Future<void> _restore(BuildContext context) async {
+    try {
+      await controller.restoreSelected();
+    } catch (_) {
+      showAppToast(message: m.photoBoard.restoreFailed, kind: ToastKind.error);
+    }
+  }
+
+  Future<void> _confirmPermanentDelete(BuildContext context) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(
+          m.photoBoard.deleteSelectedConfirm(controller.selected.length),
+        ),
+        content: Text(m.photoBoard.permanentlyDeleteConfirmBody),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: Text(m.common.cancel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            child: Text(m.photoBoard.permanentlyDelete),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true) return;
+    try {
+      await controller.permanentlyDeleteSelected();
+    } catch (_) {
+      showAppToast(message: m.photoBoard.deleteFailed, kind: ToastKind.error);
+    }
   }
 
   void _confirmDelete(BuildContext context) {

@@ -3577,6 +3577,12 @@ class ChecklistsMessagesDe extends ChecklistsMessages {
   String get permanentlyDeleteList => """Endgültig löschen""";
 
   /// ```dart
+  /// "${_plural(count, one: '1 Liste', many: '$count Listen')} endgültig löschen?"
+  /// ```
+  String permanentlyDeleteListsConfirm(int count) =>
+      """${_plural(count, one: '1 Liste', many: '$count Listen')} endgültig löschen?""";
+
+  /// ```dart
   /// "Liste entfernt"
   /// ```
   String get listRemoved => """Liste entfernt""";

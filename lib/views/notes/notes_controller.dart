@@ -450,6 +450,9 @@ class NotesController extends ChangeNotifier {
   Future<void> setTrashMode(bool enabled) async {
     if (_isTrashMode == enabled) return;
     _isTrashMode = enabled;
+    // A selection belongs to the view it was made in.
+    _selected.clear();
+    _selectMode = false;
     if (enabled) {
       _trashed = [];
       _isLoading = true;
@@ -512,6 +515,29 @@ class NotesController extends ChangeNotifier {
         createdAt: _now(),
       ),
     );
+  }
+
+  /// The selected notes in the trash, taken out of the selection.
+  List<Note> _takeSelectedTrashed() {
+    final picked = [
+      for (final n in _trashed)
+        if (_selected.contains(n.id)) n,
+    ];
+    _selected.clear();
+    _selectMode = false;
+    return picked;
+  }
+
+  Future<void> restoreSelected() async {
+    for (final note in _takeSelectedTrashed()) {
+      await restoreNote(note);
+    }
+  }
+
+  Future<void> permanentlyDeleteSelected() async {
+    for (final note in _takeSelectedTrashed()) {
+      await permanentlyDeleteNote(note);
+    }
   }
 
   Future<void> emptyTrash() async {

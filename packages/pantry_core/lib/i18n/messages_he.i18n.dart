@@ -3546,6 +3546,12 @@ class ChecklistsMessagesHe extends ChecklistsMessages {
   String get permanentlyDeleteList => """מחק לצמיתות""";
 
   /// ```dart
+  /// "למחוק לצמיתות ${_plural(count, one: 'רשימה אחת', many: '$count רשימות')}?"
+  /// ```
+  String permanentlyDeleteListsConfirm(int count) =>
+      """למחוק לצמיתות ${_plural(count, one: 'רשימה אחת', many: '$count רשימות')}?""";
+
+  /// ```dart
   /// "הרשימה הוסרה"
   /// ```
   String get listRemoved => """הרשימה הוסרה""";

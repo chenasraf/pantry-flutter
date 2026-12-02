@@ -778,6 +778,7 @@ checklists:
   removeListFailed: הסרת הרשימה נכשלה.
   restoreList: שחזר רשימה
   permanentlyDeleteList: מחק לצמיתות
+  permanentlyDeleteListsConfirm(int count): "למחוק לצמיתות ${_plural(count, one: 'רשימה אחת', many: '$count רשימות')}?"
   listRemoved: הרשימה הוסרה
   archivedLists: רשימות בארכיון
   archivedListsTitle: רשימות בארכיון

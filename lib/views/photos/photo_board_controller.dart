@@ -650,6 +650,9 @@ class PhotoBoardController extends ChangeNotifier {
   Future<void> setTrashMode(bool enabled) async {
     if (_isTrashMode == enabled) return;
     _isTrashMode = enabled;
+    // A selection belongs to the view it was made in.
+    _selected.clear();
+    _selectMode = false;
     if (enabled) {
       _trashed = [];
       _isLoading = true;
@@ -694,6 +697,37 @@ class PhotoBoardController extends ChangeNotifier {
     await _service.permanentlyDeletePhoto(houseId, photo.id);
     _trashed.removeWhere((p) => p.id == photo.id);
     notifyListeners();
+  }
+
+  /// The selected photos in the trash, taken out of the selection.
+  List<Photo> _takeSelectedTrashed() {
+    final picked = [
+      for (final p in _trashed)
+        if (_selected.contains(p.id)) p,
+    ];
+    _selected.clear();
+    _selectMode = false;
+    notifyListeners();
+    return picked;
+  }
+
+  /// Restores each selected photo, carrying on past one that fails, and
+  /// throws once the rest are done if any did.
+  Future<void> restoreSelected() => _eachSelectedTrashed(restorePhoto);
+
+  Future<void> permanentlyDeleteSelected() =>
+      _eachSelectedTrashed(permanentlyDeletePhoto);
+
+  Future<void> _eachSelectedTrashed(Future<void> Function(Photo) act) async {
+    Object? failure;
+    for (final photo in _takeSelectedTrashed()) {
+      try {
+        await act(photo);
+      } catch (e) {
+        failure ??= e;
+      }
+    }
+    if (failure != null) throw failure;
   }
 
   Future<void> emptyTrash() async {

@@ -3540,6 +3540,12 @@ class ChecklistsMessagesNn extends ChecklistsMessages {
   String get permanentlyDeleteList => """Slett permanent""";
 
   /// ```dart
+  /// "Slette ${_plural(count, one: '1 liste', many: '$count lister')} for godt?"
+  /// ```
+  String permanentlyDeleteListsConfirm(int count) =>
+      """Slette ${_plural(count, one: '1 liste', many: '$count lister')} for godt?""";
+
+  /// ```dart
   /// "Liste fjerna"
   /// ```
   String get listRemoved => """Liste fjerna""";

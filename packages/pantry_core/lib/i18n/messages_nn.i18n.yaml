@@ -891,6 +891,7 @@ checklists:
   removeListFailed: Kunne ikkje fjerne liste.
   restoreList: Gjenopprett liste
   permanentlyDeleteList: Slett permanent
+  permanentlyDeleteListsConfirm(int count): "Slette ${_plural(count, one: '1 liste', many: '$count lister')} for godt?"
   listRemoved: Liste fjerna
   archivedLists: Arkiverte lister
   archivedListsTitle: Arkiverte lister

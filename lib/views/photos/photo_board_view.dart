@@ -19,6 +19,7 @@ import 'package:pantry/views/home/home_app_bar_spec.dart';
 import 'package:pantry/views/home/home_floating_nav.dart';
 import 'package:pantry/views/home/nav_slots.dart';
 import 'package:pantry/widgets/bottom_edge_switcher.dart';
+import 'package:pantry/widgets/context_menu.dart';
 import 'package:pantry/widgets/selection_bar.dart';
 import 'package:pantry/widgets/photo_selection_actions.dart';
 import 'package:pantry/widgets/photo_tile.dart';
@@ -184,16 +185,17 @@ class _PhotoBoardBody extends StatelessWidget {
     BuildContext context,
     PhotoBoardController controller,
   ) {
-    // The trash banner carries everything the trash view offers.
-    if (controller.isTrashMode) return const HomeAppBarSpec();
-
     if (controller.selectMode) {
       final parts = SelectionAppBarParts(
         context: context,
         countLabel: m.photoBoard.selected(controller.selected.length),
         onClose: controller.clearSelection,
         onSelectAll: () => controller.selectAll([
-          for (final x in controller.visiblePhotos) x.id,
+          for (final x
+              in controller.isTrashMode
+                  ? controller.trashed
+                  : controller.visiblePhotos)
+            x.id,
         ]),
         onClear: controller.clearSelection,
         actions: PhotoSelection(controller).actions(context),
@@ -205,6 +207,9 @@ class _PhotoBoardBody extends StatelessWidget {
         hostRefresh: false,
       );
     }
+
+    // The trash banner carries everything else the trash view offers.
+    if (controller.isTrashMode) return const HomeAppBarSpec();
 
     final folder = controller.currentFolder;
     return HomeAppBarSpec(
@@ -359,9 +364,14 @@ class _PhotoBoardBody extends StatelessWidget {
       onRefresh: () =>
           inTrash ? controller.refreshTrash() : controller.refresh(),
       child: PopScope(
-        canPop: !inFolder && !inTrash && !bottomSearch,
+        canPop:
+            !inFolder && !inTrash && !bottomSearch && !controller.selectMode,
         onPopInvokedWithResult: (didPop, _) {
           if (didPop) return;
+          if (controller.selectMode) {
+            controller.clearSelection();
+            return;
+          }
           if (bottomSearch) {
             controller.closeBottomSearch();
             return;
@@ -589,108 +599,137 @@ class _TrashedPhotoTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     final uri = PhotoService.instance.photoPreviewUri(
       controller.houseId,
       photo.id,
     );
     final headers = AuthService.instance.credentials?.basicAuthHeaders ?? {};
+    final selecting = controller.selectMode;
+    final isSelected = controller.selected.contains(photo.id);
 
-    return GestureDetector(
-      onTap: () => _showTrashActions(context),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(SurfaceRadius.tile),
-        child: Stack(
-          fit: StackFit.expand,
-          children: [
-            Opacity(
-              opacity: 0.7,
-              child: AvifNetworkImage(
-                imageUrl: uri.toString(),
-                headers: headers,
-                fit: BoxFit.cover,
-                errorWidget: Container(
-                  color: AppSurfaces.of(context).raised,
-                  child: const Icon(Icons.broken_image_outlined, size: 32),
-                ),
+    final tile = ClipRRect(
+      borderRadius: BorderRadius.circular(SurfaceRadius.tile),
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          Opacity(
+            opacity: 0.7,
+            child: AvifNetworkImage(
+              imageUrl: uri.toString(),
+              headers: headers,
+              fit: BoxFit.cover,
+              errorWidget: Container(
+                color: AppSurfaces.of(context).raised,
+                child: const Icon(Icons.broken_image_outlined, size: 32),
               ),
             ),
-            Positioned(
-              top: 4,
-              left: 4,
-              child: Icon(
-                Icons.delete_outline,
+          ),
+          PositionedDirectional(
+            top: 4,
+            start: 4,
+            child: Icon(
+              selecting
+                  ? (isSelected ? Icons.check_circle : Icons.circle_outlined)
+                  : Icons.delete_outline,
+              color: selecting && isSelected
+                  ? theme.colorScheme.primary
+                  : Colors.white,
+              size: selecting ? 24 : 20,
+              shadows: const [Shadow(blurRadius: 4)],
+            ),
+          ),
+          if (!selecting)
+            PositionedDirectional(
+              top: 2,
+              end: 2,
+              child: ContextMenuButton(
+                actions: () => _actions(context),
                 color: Colors.white,
-                size: 20,
                 shadows: const [Shadow(blurRadius: 4)],
               ),
             ),
-          ],
+        ],
+      ),
+    );
+
+    if (selecting) {
+      return GestureDetector(
+        onTap: () => controller.toggleSelection(photo.id),
+        child: tile,
+      );
+    }
+    // A trashed photo has nothing to open, so a tap offers what can be done
+    // with it, the same menu a long-press, right-click or its ⋮ opens.
+    return ContextMenuArea(
+      actions: () => _actions(context),
+      child: GestureDetector(
+        onTapUp: (d) => showContextMenu(
+          context,
+          position: d.globalPosition,
+          actions: _actions(context),
         ),
+        child: tile,
       ),
     );
   }
 
-  Future<void> _showTrashActions(BuildContext context) async {
-    final action = await showModalBottomSheet<String>(
+  List<ContextMenuAction> _actions(BuildContext context) => [
+    ContextMenuAction(
+      icon: Icons.check_circle_outline,
+      label: m.common.select,
+      onSelected: () => controller.selectAll([photo.id]),
+    ),
+    ContextMenuAction(
+      icon: Icons.restore_from_trash,
+      label: m.photoBoard.restore,
+      onSelected: () => _restore(context),
+    ),
+    ContextMenuAction(
+      icon: Icons.delete_forever,
+      label: m.photoBoard.permanentlyDelete,
+      destructive: true,
+      onSelected: () => _permanentlyDelete(context),
+    ),
+  ];
+
+  Future<void> _restore(BuildContext context) async {
+    try {
+      await controller.restorePhoto(photo);
+    } catch (_) {
+      if (context.mounted) {
+        showAppToast(
+          message: m.photoBoard.restoreFailed,
+          kind: ToastKind.error,
+        );
+      }
+    }
+  }
+
+  Future<void> _permanentlyDelete(BuildContext context) async {
+    final confirmed = await showDialog<bool>(
       context: context,
-      builder: (ctx) => SafeArea(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            ListTile(
-              leading: const Icon(Icons.restore_from_trash),
-              title: Text(m.photoBoard.restore),
-              onTap: () => Navigator.pop(ctx, 'restore'),
-            ),
-            ListTile(
-              leading: const Icon(Icons.delete_forever),
-              title: Text(m.photoBoard.permanentlyDelete),
-              onTap: () => Navigator.pop(ctx, 'permanent'),
-            ),
-          ],
-        ),
+      builder: (ctx) => AlertDialog(
+        title: Text(m.photoBoard.permanentlyDeleteConfirm),
+        content: Text(m.photoBoard.permanentlyDeleteConfirmBody),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: Text(m.common.cancel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            child: Text(m.photoBoard.permanentlyDelete),
+          ),
+        ],
       ),
     );
-    if (action == null || !context.mounted) return;
-    if (action == 'restore') {
-      try {
-        await controller.restorePhoto(photo);
-      } catch (_) {
-        if (context.mounted) {
-          showAppToast(
-            message: m.photoBoard.restoreFailed,
-            kind: ToastKind.error,
-          );
-        }
-      }
-    } else if (action == 'permanent') {
-      final confirmed = await showDialog<bool>(
-        context: context,
-        builder: (ctx) => AlertDialog(
-          title: Text(m.photoBoard.permanentlyDeleteConfirm),
-          content: Text(m.photoBoard.permanentlyDeleteConfirmBody),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(ctx, false),
-              child: Text(m.common.cancel),
-            ),
-            FilledButton(
-              onPressed: () => Navigator.pop(ctx, true),
-              child: Text(m.photoBoard.permanentlyDelete),
-            ),
-          ],
-        ),
-      );
-      if (confirmed != true) return;
-      try {
-        await controller.permanentlyDeletePhoto(photo);
-      } catch (_) {
-        if (context.mounted) {
-          showAppToast(
-            message: m.photoBoard.deleteFailed,
-            kind: ToastKind.error,
-          );
-        }
+    if (confirmed != true) return;
+    try {
+      await controller.permanentlyDeletePhoto(photo);
+    } catch (_) {
+      if (context.mounted) {
+        showAppToast(message: m.photoBoard.deleteFailed, kind: ToastKind.error);
       }
     }
   }

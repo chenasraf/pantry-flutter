@@ -13,18 +13,60 @@ class NoteSelection {
 
   const NoteSelection(this.controller);
 
-  SelectionActions actions(BuildContext context) => SelectionActions(
-    primary: [
-      if (controller.permissions.canDeleteNotes)
-        SelectionAction(
-          icon: Icons.delete_outlined,
-          label: ServerFeature.noteTrash ? m.common.remove : m.common.delete,
-          onTap: controller.selected.isEmpty
-              ? null
-              : () => _confirmDelete(context),
+  SelectionActions actions(BuildContext context) {
+    if (controller.isTrashMode) {
+      final none = controller.selected.isEmpty;
+      return SelectionActions(
+        primary: [
+          SelectionAction(
+            icon: Icons.restore_from_trash,
+            label: m.notesWall.restore,
+            onTap: none ? null : controller.restoreSelected,
+          ),
+          SelectionAction(
+            icon: Icons.delete_forever,
+            label: m.notesWall.permanentlyDelete,
+            onTap: none ? null : () => _confirmPermanentDelete(context),
+          ),
+        ],
+      );
+    }
+    return SelectionActions(
+      primary: [
+        if (controller.permissions.canDeleteNotes)
+          SelectionAction(
+            icon: Icons.delete_outlined,
+            label: ServerFeature.noteTrash ? m.common.remove : m.common.delete,
+            onTap: controller.selected.isEmpty
+                ? null
+                : () => _confirmDelete(context),
+          ),
+      ],
+    );
+  }
+
+  Future<void> _confirmPermanentDelete(BuildContext context) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(
+          m.notesWall.deleteSelectedConfirm(controller.selected.length),
         ),
-    ],
-  );
+        content: Text(m.notesWall.permanentlyDeleteConfirmBody),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: Text(m.common.cancel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            child: Text(m.notesWall.permanentlyDelete),
+          ),
+        ],
+      ),
+    );
+    if (confirmed == true) await controller.permanentlyDeleteSelected();
+  }
 
   void _confirmDelete(BuildContext context) {
     final count = controller.selected.length;
