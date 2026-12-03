@@ -68,9 +68,22 @@ class _ShoppingHistoryViewState extends State<ShoppingHistoryView> {
 
   SearchQuery _search = SearchQuery('');
 
-  /// Trips the search finds by store or by who shopped. Item names aren't on
-  /// a history row, so they can't be matched here.
-  List<ShoppingHistoryRow> get _shownRows => _search.isEmpty
+  /// A server that can search history also finds trips by the items bought on
+  /// them, which a history row doesn't carry, and pages through matches only.
+  bool get _serverSearch => ServerFeature.shoppingHistorySearch;
+
+  /// The search the loaded rows were fetched for, on a server that searches.
+  String _fetchedSearch = '';
+
+  Timer? _searchDebounce;
+
+  /// Bumped by each reload, so a page that lands after the scope or search
+  /// changed is dropped rather than mixed into the new list.
+  int _generation = 0;
+
+  /// Trips the in-app search finds by store or by who shopped. Item names
+  /// aren't on a history row, so they can't be matched here.
+  List<ShoppingHistoryRow> get _shownRows => _search.isEmpty || _serverSearch
       ? _rows
       : [
           for (final r in _rows)
@@ -81,18 +94,33 @@ class _ShoppingHistoryViewState extends State<ShoppingHistoryView> {
               r,
         ];
 
-  /// History arrives a page at a time, and a search has to see every trip,
-  /// so it keeps loading pages until there are none left.
+  /// The server is asked once typing pauses. Searching in the app instead has
+  /// to see every trip, and history arrives a page at a time, so it keeps
+  /// loading pages until there are none left.
   void _setSearch(SearchQuery query) {
     setState(() => _search = query);
-    if (query.isNotEmpty) unawaited(_loadAllPages());
+    if (_serverSearch) {
+      _searchDebounce?.cancel();
+      final text = query.words.join(' ');
+      if (text == _fetchedSearch) return;
+      _searchDebounce = Timer(const Duration(milliseconds: 300), () {
+        if (mounted) unawaited(_reload());
+      });
+    } else if (query.isNotEmpty) {
+      unawaited(_loadAllPages());
+    }
   }
 
-  /// Loads the next page while a search is on. Each page that lands asks for
-  /// the next, so a load already in flight, or a reload for a new scope,
-  /// carries the search through to the end too.
+  /// Loads the next page while an in-app search is on. Each page that lands
+  /// asks for the next, so a load already in flight, or a reload for a new
+  /// scope, carries the search through to the end too.
   Future<void> _loadAllPages() async {
-    if (!mounted || _search.isEmpty || !_hasMore || _loading || _loadingMore) {
+    if (!mounted ||
+        _serverSearch ||
+        _search.isEmpty ||
+        !_hasMore ||
+        _loading ||
+        _loadingMore) {
       return;
     }
     setState(() => _loadingMore = true);
@@ -109,6 +137,7 @@ class _ShoppingHistoryViewState extends State<ShoppingHistoryView> {
   @override
   void dispose() {
     _appliedSub?.cancel();
+    _searchDebounce?.cancel();
     super.dispose();
   }
 
@@ -130,8 +159,12 @@ class _ShoppingHistoryViewState extends State<ShoppingHistoryView> {
   }
 
   Future<void> _reload() async {
+    _searchDebounce?.cancel();
     setState(() {
+      _generation++;
+      if (_serverSearch) _fetchedSearch = _search.words.join(' ');
       _loading = true;
+      _loadingMore = false;
       _error = null;
       _rows.clear();
       _hasMore = true;
@@ -156,14 +189,16 @@ class _ShoppingHistoryViewState extends State<ShoppingHistoryView> {
   }
 
   Future<void> _fetch({bool reset = false}) async {
+    final generation = _generation;
     try {
       final rows = await _service.getHistory(
         widget.houseId,
         scope: _scope,
         limit: _pageSize,
         offset: reset ? 0 : _rows.length,
+        search: _fetchedSearch,
       );
-      if (!mounted) return;
+      if (!mounted || generation != _generation) return;
       setState(() {
         _rows.addAll([
           for (final r in rows)
@@ -175,7 +210,7 @@ class _ShoppingHistoryViewState extends State<ShoppingHistoryView> {
       });
       unawaited(_loadAllPages());
     } catch (_) {
-      if (!mounted) return;
+      if (!mounted || generation != _generation) return;
       setState(() {
         _loading = false;
         _loadingMore = false;
@@ -388,6 +423,7 @@ class _ShoppingHistoryViewState extends State<ShoppingHistoryView> {
         scope: _scope,
         limit: 1,
         offset: index,
+        search: _fetchedSearch,
       );
       if (!mounted) return;
       if (fetched.length == 1 && fetched.first.id == sessionId) {
@@ -483,6 +519,10 @@ class _ShoppingHistoryViewState extends State<ShoppingHistoryView> {
     if (_error != null) {
       return _ErrorRetry(message: _error!, onRetry: _reload);
     }
+    final searching = _search.isNotEmpty;
+    if (_rows.isEmpty && searching && _serverSearch) {
+      return Center(child: Text(m.common.noSearchResults));
+    }
     if (_rows.isEmpty) {
       return Center(
         child: Padding(
@@ -500,7 +540,7 @@ class _ShoppingHistoryViewState extends State<ShoppingHistoryView> {
       );
     }
     final rows = _shownRows;
-    final searching = _search.isNotEmpty;
+    final loadsRestItself = searching && !_serverSearch;
     if (rows.isEmpty && searching && !_hasMore) {
       return Center(child: Text(m.common.noSearchResults));
     }
@@ -514,8 +554,7 @@ class _ShoppingHistoryViewState extends State<ShoppingHistoryView> {
             return Padding(
               padding: const EdgeInsets.all(12),
               child: Center(
-                // A search loads the rest by itself.
-                child: _loadingMore || searching
+                child: _loadingMore || loadsRestItself
                     ? const CircularProgressIndicator()
                     : OutlinedButton(
                         onPressed: _loadMore,

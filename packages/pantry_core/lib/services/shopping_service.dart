@@ -477,17 +477,24 @@ class ShoppingService {
 
   // -- History ---------------------------------------------------------------
 
-  /// (20) Read-only list of closed trips (Phase 3). Scope selects mine vs
-  /// house-wide.
+  /// (20) Read-only list of closed trips. Scope selects mine vs
+  /// house-wide. A non-empty [search] returns only the trips it matches, by
+  /// store, item bought or shopper, with [offset] counting matches.
   Future<List<ShoppingHistoryRow>> getHistory(
     int houseId, {
     ShoppingHistoryScope scope = ShoppingHistoryScope.mine,
     int limit = 30,
     int offset = 0,
+    String search = '',
   }) {
     return _api.get<List, List<ShoppingHistoryRow>>(
       '${_base(houseId)}/sessions/history',
-      query: {'scope': scope.wire, 'limit': '$limit', 'offset': '$offset'},
+      query: {
+        'scope': scope.wire,
+        'limit': '$limit',
+        'offset': '$offset',
+        if (search.isNotEmpty) 'q': search,
+      },
       fromJson: (data) => data
           .map((e) => ShoppingHistoryRow.fromJson(e as Map<String, dynamic>))
           .toList(),
