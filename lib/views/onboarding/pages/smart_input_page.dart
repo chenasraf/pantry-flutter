@@ -54,6 +54,7 @@ class SmartInputOnboardingPage extends StatelessWidget {
             text: ob.smartInputHow(
               m.settings.title,
               m.settings.interfaceSection,
+              m.settings.interfaceListsSection,
               m.settings.smartItemInput,
             ),
           ),

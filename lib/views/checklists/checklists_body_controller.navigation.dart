@@ -14,6 +14,7 @@ extension ChecklistsBodyNavigation on ChecklistsBodyController {
       );
     } else {
       final currentId = domain.currentList?.id;
+      var tripUndone = false;
       final created = await Navigator.of(context).push<ShoppingSession?>(
         MaterialPageRoute(
           builder: (_) => ShoppingStartView(
@@ -21,9 +22,11 @@ extension ChecklistsBodyNavigation on ChecklistsBodyController {
             preselectListId: (currentId != null && currentId > 0)
                 ? currentId
                 : null,
+            onTripUndone: () => tripUndone = true,
           ),
         ),
       );
+      if (tripUndone) await domain.refresh();
       if (created != null && context.mounted) {
         await Navigator.of(context).push(
           MaterialPageRoute(
@@ -131,7 +134,10 @@ extension ChecklistsBodyNavigation on ChecklistsBodyController {
   Future<void> openManageCustomFields(BuildContext context) async {
     await Navigator.of(context).push(
       MaterialPageRoute(
-        builder: (_) => CustomFieldsView(houseId: domain.houseId),
+        builder: (_) => CustomFieldsView(
+          houseId: domain.houseId,
+          listId: domain.isMetaMode ? null : domain.currentList?.id,
+        ),
       ),
     );
   }
@@ -146,6 +152,7 @@ extension ChecklistsBodyNavigation on ChecklistsBodyController {
   }) async {
     final created = await Navigator.of(context).push<models.Category>(
       itemModalRoute(
+        context,
         CategoryFormView(houseId: domain.houseId, defaultListId: defaultListId),
       ),
     );
@@ -164,7 +171,12 @@ extension ChecklistsBodyNavigation on ChecklistsBodyController {
 
   Future<void> openManageLabels(BuildContext context) async {
     await Navigator.of(context).push(
-      MaterialPageRoute(builder: (_) => LabelsView(houseId: domain.houseId)),
+      MaterialPageRoute(
+        builder: (_) => LabelsView(
+          houseId: domain.houseId,
+          listId: domain.isMetaMode ? null : domain.currentList?.id,
+        ),
+      ),
     );
     await domain.onLabelsChanged();
   }
@@ -173,9 +185,9 @@ extension ChecklistsBodyNavigation on ChecklistsBodyController {
   /// success, refreshes the controller's store list (so the new option shows up
   /// in the tray) and returns the new Store so compose bar can auto-select it.
   Future<models.Store?> createStore(BuildContext context) async {
-    final created = await showDialog<models.Store>(
-      context: context,
-      builder: (_) => CreateStoreDialog(houseId: domain.houseId),
+    final created = await openCatalogForm<models.Store>(
+      context,
+      StoreFormView(houseId: domain.houseId),
     );
     if (created != null) {
       await domain.onStoresChanged();
@@ -190,12 +202,9 @@ extension ChecklistsBodyNavigation on ChecklistsBodyController {
     BuildContext context, {
     int? defaultListId,
   }) async {
-    final created = await showDialog<models.Label>(
-      context: context,
-      builder: (_) => CreateLabelDialog(
-        houseId: domain.houseId,
-        defaultListId: defaultListId,
-      ),
+    final created = await openCatalogForm<models.Label>(
+      context,
+      LabelFormView(houseId: domain.houseId, defaultListId: defaultListId),
     );
     if (created != null) {
       await domain.onLabelsChanged();

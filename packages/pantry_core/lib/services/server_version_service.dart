@@ -411,4 +411,10 @@ abstract final class ServerFeature {
   static bool get templateLearnItems => _since('0.40.0');
 
   static bool get tasksSync => _since('0.41.0');
+  static bool get houseTimezone => _since('0.41.0');
+
+  // House settings, by the release that added each to the house payload.
+  static bool get houseTrashRetention => _since('0.17.0');
+  static bool get houseRecurrenceTime => _since('0.25.0');
+  static bool get houseFieldReminderTime => _since('0.30.0');
 }

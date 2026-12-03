@@ -3,6 +3,9 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../theme/app_theme.dart';
+import '../utils/form_factor.dart';
+import '../views/onboarding/app_tour.dart';
+import 'adaptive_panel.dart';
 import 'overflow_menu.dart';
 import 'top_sheet.dart';
 
@@ -351,12 +354,16 @@ Future<String?> showOverflowGridSheet(
   return showTopSheet<String>(
     context,
     builder: (sheetContext) => SingleChildScrollView(
-      child: OverflowGridPanel(
-        groups: groups,
-        listenable: listenable,
-        columns: MediaQuery.sizeOf(sheetContext).width >= 520 ? 4 : 3,
-        onToggle: onToggle,
-        onAction: (value) => Navigator.of(sheetContext).pop(value),
+      child: TourTarget(
+        step: TourStep.gridMenu,
+        completesOnTap: true,
+        child: OverflowGridPanel(
+          groups: groups,
+          listenable: listenable,
+          columns: MediaQuery.sizeOf(sheetContext).width >= 520 ? 4 : 3,
+          onToggle: onToggle,
+          onAction: (value) => Navigator.of(sheetContext).pop(value),
+        ),
       ),
     ),
   );
@@ -369,51 +376,62 @@ Future<String?> showOverflowGridPopover(
   required List<OverflowGroup> Function() groups,
   required ValueChanged<String> onToggle,
   Listenable? listenable,
-}) => _showPopover(
+}) => showAnchoredPopover(
   anchorContext,
   // Three tiles a row with room for a two-word label on each.
   width: 460,
-  builder: (routeContext) => OverflowGridPanel(
-    groups: groups,
-    listenable: listenable,
-    dense: true,
-    onToggle: onToggle,
-    onAction: (value) => Navigator.of(routeContext).pop(value),
+  builder: (routeContext) => TourTarget(
+    step: TourStep.gridMenu,
+    completesOnTap: true,
+    child: OverflowGridPanel(
+      groups: groups,
+      listenable: listenable,
+      dense: true,
+      onToggle: onToggle,
+      onAction: (value) => Navigator.of(routeContext).pop(value),
+    ),
   ),
 );
 
-/// Shows [entries] as a list in a popover anchored under the widget that owns
-/// [anchorContext], resolving to the value of the row picked, or null if it
+/// Shows [entries] as a list opening from the control at [anchorContext],
+/// placed by [showAdaptivePanel], resolving to the value of the row picked, or null if it
 /// was dismissed.
 ///
 /// With [onToggle], toggles and radio choices apply through it and keep the
 /// popover open, rebuilding from [entries] whenever [listenable] changes;
 /// without it, every row closes the popover.
-Future<String?> showOverflowListPopover(
+Future<String?> showOverflowList(
   BuildContext anchorContext, {
   required List<OverflowEntry> Function() entries,
   ValueChanged<String>? onToggle,
   Listenable? listenable,
-}) => _showPopover(
-  anchorContext,
-  width: 280,
-  builder: (routeContext) => _OverflowListPanel(
-    entries: entries,
-    listenable: listenable,
-    onToggle: onToggle,
-    onAction: (value) => Navigator.of(routeContext).pop(value),
-  ),
-);
+}) {
+  // Pointer-sized rows in a popover, finger-sized ones in a sheet.
+  final dense = usesPointer(anchorContext) || isWideWindow(anchorContext);
+  return showAdaptivePanel<String>(
+    anchorContext,
+    popoverWidth: 280,
+    builder: (routeContext) => _OverflowListPanel(
+      entries: entries,
+      listenable: listenable,
+      onToggle: onToggle,
+      dense: dense,
+      onAction: (value) => Navigator.of(routeContext).pop(value),
+    ),
+  );
+}
 
 class _OverflowListPanel extends StatelessWidget {
   const _OverflowListPanel({
     required this.entries,
     required this.onAction,
+    required this.dense,
     this.onToggle,
     this.listenable,
   });
 
   final List<OverflowEntry> Function() entries;
+  final bool dense;
   final ValueChanged<String> onAction;
   final ValueChanged<String>? onToggle;
   final Listenable? listenable;
@@ -438,7 +456,7 @@ class _OverflowListPanel extends StatelessWidget {
         for (final entry in entries())
           OverflowSheetRow(
             entry: entry,
-            dense: true,
+            dense: dense,
             onTap: (_) => _pick(entry),
           ),
       ],
@@ -456,7 +474,10 @@ class _OverflowListPanel extends StatelessWidget {
   }
 }
 
-Future<String?> _showPopover(
+/// Shows what [builder] makes in a popover hanging under the widget that owns
+/// [anchorContext], aligned to its end edge, resolving to what the popover is
+/// closed with.
+Future<T?> showAnchoredPopover<T>(
   BuildContext anchorContext, {
   required double width,
   required WidgetBuilder builder,
@@ -470,7 +491,7 @@ Future<String?> _showPopover(
     box.localToGlobal(box.size.bottomRight(Offset.zero), ancestor: overlayBox),
   );
   return navigator.push(
-    _PopoverRoute<String>(
+    _PopoverRoute<T>(
       anchor: anchor,
       textDirection: Directionality.of(anchorContext),
       barrierLabel: MaterialLocalizations.of(

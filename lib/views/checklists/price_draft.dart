@@ -51,6 +51,14 @@ class PriceDraft {
     );
   }
 
+  /// An independent copy, for a form that may be cancelled.
+  PriceDraft copy() => PriceDraft(
+    isRange: isRange,
+    minText: minText,
+    maxText: maxText,
+    currency: currency,
+  );
+
   double? get _min => _parseAmount(minText);
   double? get _max => _parseAmount(maxText);
 
@@ -104,6 +112,16 @@ class PricesDraft {
     required this.rows,
     required this.defaultCurrency,
   });
+
+  /// An independent copy, for a form that may be cancelled.
+  PricesDraft copy() => PricesDraft(
+    storeless: storeless.copy(),
+    rows: [
+      for (final row in rows)
+        StorePriceRow(storeId: row.storeId, draft: row.draft.copy()),
+    ],
+    defaultCurrency: defaultCurrency,
+  );
 
   factory PricesDraft.empty(String currency) => PricesDraft(
     storeless: PriceDraft(currency: currency),

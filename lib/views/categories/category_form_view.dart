@@ -6,14 +6,11 @@ import 'package:pantry_core/services/category_service.dart';
 import 'package:pantry_core/services/checklist_service.dart';
 import 'package:pantry_core/services/server_version_service.dart';
 import 'package:pantry_core/utils/category_icons.dart';
-import 'package:pantry_core/utils/list_kind_strings.dart';
-import 'package:pantry_core/utils/platform_info.dart';
 import 'package:pantry_core/utils/text_direction.dart';
 import 'package:pantry_core/sync/sync_ids.dart';
 import 'package:pantry_core/sync/sync_manager.dart';
 import 'package:pantry_core/sync/sync_op.dart';
-import 'package:pantry/theme/app_theme.dart';
-import 'package:pantry/views/checklists/item_form_fields.dart';
+import 'package:pantry/widgets/catalog_form.dart';
 
 const categoryColors = [
   '#ef4444',
@@ -215,233 +212,53 @@ class _CategoryFormViewState extends State<CategoryFormView> {
     if (mounted) Navigator.of(context).pop(result);
   }
 
-  Color _parseHex(String hex) {
-    hex = hex.replaceFirst('#', '');
-    if (hex.length == 6) hex = 'FF$hex';
-    return Color(int.parse(hex, radix: 16));
-  }
-
-  Widget _buildListSelector() {
-    // The current scope must always have a matching item, or the dropdown
-    // asserts. When editing a category whose list hasn't loaded yet (cache
-    // miss), show the global option until [_loadLists] fills it in — only the
-    // display falls back; [_selectedListId] keeps the real scope for saving.
-    final knownIds = _lists.map((l) => l.id).toSet();
-    final value = _selectedListId == null || knownIds.contains(_selectedListId)
-        ? _selectedListId
-        : null;
-    return DropdownButtonFormField<int?>(
-      initialValue: value,
-      isExpanded: true,
-      decoration: InputDecoration(labelText: m.categories.list),
-      items: [
-        DropdownMenuItem<int?>(
-          value: null,
-          child: Text(m.categories.globalList),
-        ),
-        for (final list in _lists)
-          DropdownMenuItem<int?>(
-            value: list.id,
-            child: Text(
-              scopedListName(list, _lists),
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-            ),
-          ),
-      ],
-      onChanged: (v) => setState(() => _selectedListId = v),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final cs = theme.colorScheme;
     final f = m.checklists.itemForm;
-
-    return Scaffold(
-      backgroundColor: cs.surface,
-      appBar: AppBar(
-        // Desktop opens the form as a modal — give it a close affordance
-        // instead of the platform-default Back chevron, which would read as
-        // navigating away from a page that doesn't exist on the stack.
-        leading: PlatformInfo.isDesktop
-            ? IconButton(
-                icon: const Icon(Icons.close),
-                tooltip: m.common.cancel,
-                onPressed: () => Navigator.of(context).maybePop(),
-              )
-            : null,
-        title: Text(
-          _isEditing ? m.categories.editTitle : m.categories.addTitle,
-        ),
-      ),
-      body: Column(
-        children: [
-          Expanded(
-            child: ListView(
-              padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
-              children: [
-                _CategoryHeaderPreview(
-                  name: _nameController.text.trim().isEmpty
-                      ? (_isEditing
-                            ? m.categories.editTitle
-                            : m.categories.addTitle)
-                      : _nameController.text.trim(),
-                  icon: _selectedIcon,
-                  color: _parseHex(_selectedColor),
-                ),
-                const SizedBox(height: 20),
-                TextField(
-                  controller: _nameController,
-                  autofocus: !_isEditing,
-                  textCapitalization: TextCapitalization.sentences,
-                  textDirection: _nameDir,
-                  onChanged: (_) => setState(() {}),
-                  decoration: InputDecoration(
-                    labelText: f.categoryName,
-                    errorText: _nameTaken ? m.categories.nameTaken : null,
-                  ),
-                ),
-                if (_scopingEnabled) ...[
-                  const SizedBox(height: 16),
-                  _buildListSelector(),
-                ],
-                const SizedBox(height: 20),
-                _SectionLabel(text: f.categoryIcon),
-                const SizedBox(height: 10),
-                Wrap(
-                  spacing: 6,
-                  runSpacing: 6,
-                  children: categoryIconMap.entries.map((entry) {
-                    final isSelected = _selectedIcon == entry.key;
-                    return InkWell(
-                      onTap: () => setState(() => _selectedIcon = entry.key),
-                      borderRadius: BorderRadius.circular(SurfaceRadius.chip),
-                      child: Container(
-                        width: 46,
-                        height: 46,
-                        decoration: isSelected
-                            ? AppSurfaces.of(context).chip(selected: true)
-                            : null,
-                        child: Icon(
-                          entry.value,
-                          size: 22,
-                          color: isSelected ? cs.primary : cs.onSurfaceVariant,
-                        ),
-                      ),
-                    );
-                  }).toList(),
-                ),
-                const SizedBox(height: 20),
-                _SectionLabel(text: f.categoryColor),
-                const SizedBox(height: 10),
-                Wrap(
-                  spacing: 10,
-                  runSpacing: 10,
-                  children: categoryColors.map((hex) {
-                    final color = _parseHex(hex);
-                    final isSelected = _selectedColor == hex;
-                    return GestureDetector(
-                      onTap: () => setState(() => _selectedColor = hex),
-                      child: Container(
-                        width: 40,
-                        height: 40,
-                        decoration: BoxDecoration(
-                          color: color,
-                          shape: BoxShape.circle,
-                          border: isSelected
-                              ? Border.all(color: cs.primary, width: 3)
-                              : Border.all(color: cs.outlineVariant),
-                        ),
-                        child: isSelected
-                            ? const Icon(
-                                Icons.check,
-                                size: 20,
-                                color: Colors.white,
-                              )
-                            : null,
-                      ),
-                    );
-                  }).toList(),
-                ),
-                const SizedBox(height: 8),
-              ],
-            ),
-          ),
-          DockedSaveBar(
-            onCancel: _saving ? null : () => Navigator.of(context).maybePop(),
-            onSave: _saving || _nameTaken ? null : _save,
-            saving: _saving,
-            label: m.common.save,
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-/// Live preview of the category's icon, color and name as edits are made.
-class _CategoryHeaderPreview extends StatelessWidget {
-  final String name;
-  final String icon;
-  final Color color;
-
-  const _CategoryHeaderPreview({
-    required this.name,
-    required this.icon,
-    required this.color,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.center,
+    final title = _isEditing ? m.categories.editTitle : m.categories.addTitle;
+    final name = _nameController.text.trim();
+    return CatalogFormPage(
+      title: title,
+      saving: _saving,
+      onSave: _nameTaken ? null : _save,
       children: [
-        Container(
-          width: 54,
-          height: 54,
-          decoration: AppSurfaces.of(context).iconTile(color, bordered: true),
-          child: Icon(categoryIcon(icon), color: color, size: 26),
+        CatalogFormPreview(
+          name: name.isEmpty ? title : name,
+          icon: categoryIcon(_selectedIcon),
+          color: catalogColor(_selectedColor),
         ),
-        const SizedBox(width: 13),
-        Expanded(
-          child: Text(
-            name,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: TextStyle(
-              fontSize: 19,
-              fontWeight: FontWeight.w800,
-              color: cs.onSurface,
-            ),
+        TextField(
+          controller: _nameController,
+          autofocus: !_isEditing,
+          textCapitalization: TextCapitalization.sentences,
+          textDirection: _nameDir,
+          onChanged: (_) => setState(() {}),
+          decoration: InputDecoration(
+            labelText: f.categoryName,
+            errorText: _nameTaken ? m.categories.nameTaken : null,
           ),
+        ),
+        if (_scopingEnabled)
+          CatalogScopeField(
+            label: m.categories.list,
+            globalLabel: m.categories.globalList,
+            lists: _lists,
+            value: _selectedListId,
+            onChanged: (v) => setState(() => _selectedListId = v),
+          ),
+        CatalogFormSection(f.categoryIcon),
+        CatalogIconPicker(
+          icons: categoryIconMap,
+          selected: _selectedIcon,
+          onSelected: (icon) => setState(() => _selectedIcon = icon),
+        ),
+        CatalogFormSection(f.categoryColor),
+        CatalogColorPicker(
+          colors: categoryColors,
+          selected: _selectedColor,
+          onSelected: (color) => setState(() => _selectedColor = color),
         ),
       ],
-    );
-  }
-}
-
-class _SectionLabel extends StatelessWidget {
-  final String text;
-
-  const _SectionLabel({required this.text});
-
-  @override
-  Widget build(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
-    return Padding(
-      padding: const EdgeInsetsDirectional.only(start: 2),
-      child: Text(
-        text.toUpperCase(),
-        style: TextStyle(
-          fontSize: 11,
-          fontWeight: FontWeight.w700,
-          letterSpacing: 0.6,
-          color: cs.onSurfaceVariant,
-        ),
-      ),
     );
   }
 }

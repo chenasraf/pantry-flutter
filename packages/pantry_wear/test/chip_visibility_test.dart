@@ -251,7 +251,7 @@ void main() {
 
     Future<void> pumpPicker(WidgetTester tester) async {
       await pumpSettings(tester);
-      await tester.tap(await revealRow(tester, m.settings.visibleChipsTitle));
+      await tester.tap(await revealRow(tester, m.wear.chipsTitle));
       await tester.pumpAndSettle();
     }
 
@@ -260,10 +260,10 @@ void main() {
     ) async {
       await pumpSettings(tester);
 
-      await revealRow(tester, m.settings.visibleChipsTitle);
+      await revealRow(tester, m.wear.chipsTitle);
       expect(find.text(m.wear.nSelected(9)), findsOneWidget);
 
-      await tester.tap(find.text(m.settings.visibleChipsTitle));
+      await tester.tap(find.text(m.wear.chipsTitle));
       await tester.pumpAndSettle();
 
       expect(find.byType(ChipVisibilityPage), findsOneWidget);

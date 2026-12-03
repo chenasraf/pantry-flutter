@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart' show TextEditingController;
 import 'package:pantry_core/i18n.dart';
 import 'package:pantry_core/models/house.dart';
 import 'package:pantry_core/models/note.dart';
@@ -11,6 +12,7 @@ import 'package:pantry_core/sync/sync_ids.dart';
 import 'package:pantry_core/sync/sync_manager.dart';
 import 'package:pantry_core/sync/sync_op.dart';
 import 'package:pantry_core/utils/markdown_list.dart';
+import 'package:pantry_core/utils/search_match.dart';
 
 class NotesController extends ChangeNotifier {
   final int houseId;
@@ -30,6 +32,7 @@ class NotesController extends ChangeNotifier {
   void dispose() {
     _disposed = true;
     _appliedSub?.cancel();
+    searchText.dispose();
     super.dispose();
   }
 
@@ -44,6 +47,45 @@ class NotesController extends ChangeNotifier {
 
   List<Note> _notes = [];
   List<Note> get notes => _notes;
+
+  SearchQuery _search = SearchQuery('');
+  SearchQuery get search => _search;
+
+  void setSearch(SearchQuery query) {
+    _search = query;
+    notifyListeners();
+  }
+
+  /// The search text, shared by the field at the top and the one at the
+  /// bottom so either shows what was typed.
+  final searchText = TextEditingController();
+
+  /// Whether the bottom search bar is open.
+  bool _bottomSearchOpen = false;
+  bool get bottomSearchOpen => _bottomSearchOpen;
+
+  void openBottomSearch() {
+    _bottomSearchOpen = true;
+    notifyListeners();
+  }
+
+  /// Puts the bottom search bar away; what was typed stays applied.
+  void closeBottomSearch() {
+    _bottomSearchOpen = false;
+    notifyListeners();
+  }
+
+  /// The notes the wall shows: those matching the search by title or body,
+  /// checklist lines included, which live in the body.
+  List<Note> get visibleNotes => _search.isEmpty
+      ? _notes
+      : [
+          for (final n in _notes)
+            if (_search.matches([n.title, n.content])) n,
+        ];
+
+  /// Dragging reorders the full wall, which a filtered one doesn't show.
+  bool get canReorder => _search.isEmpty;
 
   String _sortBy = 'custom';
   String get sortBy => _sortBy;
@@ -83,6 +125,12 @@ class NotesController extends ChangeNotifier {
     notifyListeners();
   }
 
+  void selectAll(Iterable<int> ids) {
+    _selected.addAll(ids);
+    _selectMode = true;
+    notifyListeners();
+  }
+
   void clearSelection() {
     _selected.clear();
     _selectMode = false;
@@ -106,6 +154,10 @@ class NotesController extends ChangeNotifier {
 
   int? _draggingId;
   int? get draggingId => _draggingId;
+
+  /// Whether the held note has actually landed somewhere else. A lift that
+  /// ends where it started owes the server nothing.
+  bool _dragMoved = false;
 
   /// [notes] as they should be seen: each body with every tick still waiting in
   /// the queue laid back over it.
@@ -398,6 +450,9 @@ class NotesController extends ChangeNotifier {
   Future<void> setTrashMode(bool enabled) async {
     if (_isTrashMode == enabled) return;
     _isTrashMode = enabled;
+    // A selection belongs to the view it was made in.
+    _selected.clear();
+    _selectMode = false;
     if (enabled) {
       _trashed = [];
       _isLoading = true;
@@ -462,6 +517,29 @@ class NotesController extends ChangeNotifier {
     );
   }
 
+  /// The selected notes in the trash, taken out of the selection.
+  List<Note> _takeSelectedTrashed() {
+    final picked = [
+      for (final n in _trashed)
+        if (_selected.contains(n.id)) n,
+    ];
+    _selected.clear();
+    _selectMode = false;
+    return picked;
+  }
+
+  Future<void> restoreSelected() async {
+    for (final note in _takeSelectedTrashed()) {
+      await restoreNote(note);
+    }
+  }
+
+  Future<void> permanentlyDeleteSelected() async {
+    for (final note in _takeSelectedTrashed()) {
+      await permanentlyDeleteNote(note);
+    }
+  }
+
   Future<void> emptyTrash() async {
     if (_isTrashMode) {
       _trashed = [];
@@ -482,6 +560,7 @@ class NotesController extends ChangeNotifier {
 
   void startDrag(int noteId) {
     _draggingId = noteId;
+    _dragMoved = false;
     notifyListeners();
   }
 
@@ -494,6 +573,7 @@ class NotesController extends ChangeNotifier {
 
     final item = _notes.removeAt(fromIndex);
     _notes.insert(toIndex, item);
+    _dragMoved = true;
     notifyListeners();
   }
 
@@ -513,6 +593,11 @@ class NotesController extends ChangeNotifier {
   void endDrag() {
     if (_draggingId == null) return;
     _draggingId = null;
+    if (!_dragMoved) {
+      notifyListeners();
+      return;
+    }
+    _dragMoved = false;
 
     final order = <Map<String, int>>[];
     for (var i = 0; i < _notes.length; i++) {
@@ -534,6 +619,7 @@ class NotesController extends ChangeNotifier {
 
   void cancelDrag() {
     _draggingId = null;
+    _dragMoved = false;
     notifyListeners();
   }
 

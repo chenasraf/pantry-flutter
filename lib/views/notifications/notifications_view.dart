@@ -4,9 +4,14 @@ import 'package:provider/provider.dart';
 import 'package:pantry_core/i18n.dart';
 import 'package:pantry_core/models/notification.dart';
 import 'package:pantry_core/services/deep_link_service.dart';
-import 'package:pantry_core/utils/platform_info.dart';
+import 'package:pantry/utils/app_toast.dart';
+import 'package:pantry/utils/form_factor.dart';
+import 'package:pantry/utils/item_modal_route.dart';
+import 'package:pantry/views/checklists/swipe_reveal_row.dart';
 import 'package:pantry/services/background_notification_task.dart';
 import 'notifications_controller.dart';
+import 'package:pantry/widgets/readable_width.dart';
+import 'package:pantry/widgets/refresh_shortcuts.dart';
 
 class NotificationsView extends StatefulWidget {
   final NotificationsController controller;
@@ -36,6 +41,17 @@ class _NotificationsViewState extends State<NotificationsView> {
 class _NotificationsBody extends StatelessWidget {
   const _NotificationsBody();
 
+  void _dismiss(NotificationsController controller, NcNotification n) {
+    final index = controller.hide(n);
+    if (index == -1) return;
+    showDeferredUndoToast(
+      message: m.notifications.dismissed,
+      undoLabel: m.checklists.undo,
+      onUndo: () => controller.restore(n, index),
+      commit: () => controller.commitDismiss(n),
+    );
+  }
+
   void _openNotification(BuildContext context, NcNotification n) {
     final link = notificationDeepLinkFor(n);
     if (link == null) return;
@@ -48,25 +64,35 @@ class _NotificationsBody extends StatelessWidget {
   Widget build(BuildContext context) {
     final controller = context.watch<NotificationsController>();
 
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(m.notifications.title),
-        actions: [
-          if (PlatformInfo.isDesktop)
-            IconButton(
-              icon: const Icon(Icons.refresh),
-              tooltip: m.common.refresh,
-              onPressed: controller.refresh,
-            ),
-          if (controller.notifications.isNotEmpty)
-            IconButton(
-              icon: const Icon(Icons.done_all),
-              tooltip: m.notifications.dismissAll,
-              onPressed: controller.dismissAll,
-            ),
-        ],
+    return RefreshShortcuts(
+      onRefresh: controller.refresh,
+      child: Scaffold(
+        appBar: AppBar(
+          leading: presentedAsDialog(context)
+              ? IconButton(
+                  icon: const Icon(Icons.close),
+                  tooltip: m.common.closeDialog,
+                  onPressed: () => Navigator.of(context).maybePop(),
+                )
+              : null,
+          title: Text(m.notifications.title),
+          actions: [
+            if (controller.notifications.isNotEmpty)
+              IconButton(
+                icon: const Icon(Icons.done_all),
+                tooltip: m.notifications.dismissAll,
+                onPressed: controller.dismissAll,
+              ),
+            if (usesPointer(context))
+              IconButton(
+                icon: const Icon(Icons.refresh),
+                tooltip: m.common.refresh,
+                onPressed: controller.refresh,
+              ),
+          ],
+        ),
+        body: ReadableWidth(child: _buildBody(context, controller)),
       ),
-      body: _buildBody(context, controller),
     );
   }
 
@@ -115,7 +141,7 @@ class _NotificationsBody extends StatelessWidget {
           final n = controller.notifications[index];
           return _NotificationTile(
             notification: n,
-            onDismiss: () => controller.dismiss(n),
+            onDismiss: () => _dismiss(controller, n),
             onTap: () => _openNotification(context, n),
           );
         },
@@ -139,16 +165,20 @@ class _NotificationTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
 
-    return Dismissible(
+    final cs = theme.colorScheme;
+    return SwipeRevealRow(
       key: ValueKey(notification.notificationId),
-      direction: DismissDirection.endToStart,
-      onDismissed: (_) => onDismiss(),
-      background: Container(
-        color: theme.colorScheme.errorContainer,
-        alignment: AlignmentDirectional.centerEnd,
-        padding: const EdgeInsets.symmetric(horizontal: 24),
-        child: Icon(Icons.delete, color: theme.colorScheme.onErrorContainer),
-      ),
+      hoverWithPointer: false,
+      endActions: [
+        SwipeAction(
+          icon: Icons.delete_outline,
+          label: m.common.dismiss,
+          tint: cs.onErrorContainer,
+          background: cs.errorContainer,
+          onPressed: onDismiss,
+          carriesRow: true,
+        ),
+      ],
       child: ListTile(
         onTap: notification.target != null ? onTap : null,
         leading: CircleAvatar(

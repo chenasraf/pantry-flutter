@@ -8,6 +8,7 @@ import 'package:pantry_core/services/nextcloud_files_service.dart';
 import 'package:pantry_core/utils/text_direction.dart';
 import 'package:pantry_core/widgets/avif_image.dart';
 import 'package:pantry/utils/item_modal_route.dart';
+import 'package:pantry/widgets/adaptive_panel.dart';
 
 enum NextcloudPickMode {
   /// Pick a folder a new file can be created in.
@@ -26,20 +27,22 @@ enum NextcloudPickMode {
 Future<String?> pickNextcloudPath(
   BuildContext context, {
   required NextcloudPickMode mode,
-}) async => (await Navigator.of(
-  context,
-).push<RemoteFileEntry>(itemModalRoute(NextcloudFilePicker(mode: mode))))?.path;
+}) async => (await Navigator.of(context).push<RemoteFileEntry>(
+  itemModalRoute(context, NextcloudFilePicker(mode: mode)),
+))?.path;
 
 /// Browse the account's Nextcloud files for an image, then ask whether to link
 /// it or import a copy. Null when either step is dismissed.
 Future<NextcloudImagePick?> pickNextcloudImage(BuildContext context) async {
   final entry = await Navigator.of(context).push<RemoteFileEntry>(
-    itemModalRoute(const NextcloudFilePicker(mode: NextcloudPickMode.image)),
+    itemModalRoute(
+      context,
+      const NextcloudFilePicker(mode: NextcloudPickMode.image),
+    ),
   );
   if (entry == null || !context.mounted) return null;
-  final mode = await showModalBottomSheet<FileAttachMode>(
-    context: context,
-    showDragHandle: true,
+  final mode = await showSheetOrDialog<FileAttachMode>(
+    context,
     builder: (_) => _AttachModeSheet(entry: entry),
   );
   if (mode == null) return null;
@@ -105,8 +108,9 @@ class _FileThumb extends StatelessWidget {
   Widget build(BuildContext context) {
     final fileId = entry.fileId;
     final fallback = Icon(Icons.image_outlined, size: size * 0.6);
-    if (fileId == null)
+    if (fileId == null) {
       return SizedBox.square(dimension: size, child: fallback);
+    }
     final dpr = MediaQuery.devicePixelRatioOf(context);
     return ClipRRect(
       borderRadius: BorderRadius.circular(6),

@@ -131,13 +131,55 @@ extension PrefsServiceChecklistSetters on PrefsService {
     notifyListeners();
   }
 
-  Future<void> setStartShoppingFabEnabled(bool value) async {
-    if (_startShoppingFabEnabled == value) return;
-    _startShoppingFabEnabled = value;
+  Future<void> setSwipeAction(String setting, String value) async {
+    final choices = PrefsService.swipeChoices[setting];
+    if (choices == null || !choices.contains(value)) return;
+    if (swipeAction(setting) == value) return;
+    _swipeActions[setting] = value;
     await _storage.write(
-      key: PrefsService._startShoppingFabEnabledKey,
-      value: value.toString(),
+      key: PrefsService._swipeActionKey(setting),
+      value: value,
     );
+    notifyListeners();
+  }
+
+  Future<void> setGestureAction(String setting, String value) async {
+    final choices = PrefsService.gestureChoices[setting];
+    if (choices == null || !choices.contains(value)) return;
+    if (gestureAction(setting) == value) return;
+    _gestureActions[setting] = value;
+    await _storage.write(
+      key: PrefsService._gestureActionKey(setting),
+      value: value,
+    );
+    notifyListeners();
+  }
+
+  /// Puts [value] in [tab]'s main button (or its side button when [main] is
+  /// false). Picking what the other button already holds swaps the two, so the
+  /// same thing is never offered twice.
+  Future<void> setNavButton(
+    String tab, {
+    required bool main,
+    required String value,
+  }) async {
+    if (!PrefsService.navButtonTabs.contains(tab) ||
+        !PrefsService.navButtonChoices.contains(value)) {
+      return;
+    }
+    var mainValue = navMainButton(tab);
+    var sideValue = navSideButton(tab);
+    if (main) {
+      if (value != 'none' && sideValue == value) sideValue = mainValue;
+      mainValue = value;
+    } else {
+      if (value != 'none' && mainValue == value) mainValue = sideValue;
+      sideValue = value;
+    }
+    _navMain[tab] = mainValue;
+    _navSide[tab] = sideValue;
+    await _storage.write(key: PrefsService._navMainKey(tab), value: mainValue);
+    await _storage.write(key: PrefsService._navSideKey(tab), value: sideValue);
     notifyListeners();
   }
 
@@ -146,6 +188,16 @@ extension PrefsServiceChecklistSetters on PrefsService {
     if (_listMenuStyle == value) return;
     _listMenuStyle = value;
     await _storage.write(key: PrefsService._listMenuStyleKey, value: value);
+    notifyListeners();
+  }
+
+  Future<void> setListFiltersShared(bool value) async {
+    if (_listFiltersShared == value) return;
+    _listFiltersShared = value;
+    await _storage.write(
+      key: PrefsService._listFiltersSharedKey,
+      value: value.toString(),
+    );
     notifyListeners();
   }
 

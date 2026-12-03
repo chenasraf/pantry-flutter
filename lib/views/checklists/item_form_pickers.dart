@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:pantry_core/utils/color.dart';
 
 import 'package:pantry_core/i18n.dart';
 import 'package:pantry_core/models/category.dart' as models;
@@ -94,7 +95,6 @@ class CategoryPickerPanel extends StatelessWidget {
   final int? selectedId;
   final ValueChanged<int?> onSelect;
   final Future<void> Function() onCreateRequest;
-  final Color? Function(String hex) parseColor;
 
   const CategoryPickerPanel({
     super.key,
@@ -102,39 +102,18 @@ class CategoryPickerPanel extends StatelessWidget {
     required this.selectedId,
     required this.onSelect,
     required this.onCreateRequest,
-    required this.parseColor,
   });
 
   @override
   Widget build(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
     return Container(
       padding: const EdgeInsets.fromLTRB(13, 13, 13, 14),
       decoration: AppSurfaces.of(context).card(),
-      child: Wrap(
-        spacing: 8,
-        runSpacing: 8,
-        children: [
-          CategorySwatch(
-            label: m.checklists.itemForm.noCategory,
-            color: cs.onSurfaceVariant,
-            selected: selectedId == null,
-            onTap: () => onSelect(null),
-          ),
-          for (final c in categories)
-            CategorySwatch(
-              icon: categoryIcon(c.icon),
-              label: c.name,
-              color: parseColor(c.color) ?? cs.primary,
-              selected: selectedId == c.id,
-              onTap: () => onSelect(c.id),
-            ),
-          NewCategoryChipButton(
-            color: cs.primary,
-            label: m.checklists.itemForm.createCategory,
-            onTap: () => onCreateRequest(),
-          ),
-        ],
+      child: CategoryChoices(
+        categories: categories,
+        selectedId: selectedId,
+        onSelect: onSelect,
+        onCreate: onCreateRequest,
       ),
     );
   }
@@ -230,7 +209,6 @@ class StorePickerPanel extends StatelessWidget {
   final Set<int> selectedIds;
   final ValueChanged<int> onToggle;
   final Future<void> Function() onCreateRequest;
-  final Color? Function(String hex) parseColor;
 
   const StorePickerPanel({
     super.key,
@@ -238,33 +216,18 @@ class StorePickerPanel extends StatelessWidget {
     required this.selectedIds,
     required this.onToggle,
     required this.onCreateRequest,
-    required this.parseColor,
   });
 
   @override
   Widget build(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
     return Container(
       padding: const EdgeInsets.fromLTRB(13, 13, 13, 14),
       decoration: AppSurfaces.of(context).card(),
-      child: Wrap(
-        spacing: 8,
-        runSpacing: 8,
-        children: [
-          for (final s in stores)
-            CategorySwatch(
-              icon: storeIcon(s.icon),
-              label: s.name,
-              color: parseColor(s.color) ?? cs.primary,
-              selected: selectedIds.contains(s.id),
-              onTap: () => onToggle(s.id),
-            ),
-          NewCategoryChipButton(
-            color: cs.primary,
-            label: m.checklists.itemForm.createStore,
-            onTap: () => onCreateRequest(),
-          ),
-        ],
+      child: StoreChoices(
+        stores: stores,
+        selectedIds: selectedIds,
+        onToggle: onToggle,
+        onCreate: onCreateRequest,
       ),
     );
   }
@@ -361,7 +324,6 @@ class LabelPickerPanel extends StatelessWidget {
   final Set<int> selectedIds;
   final ValueChanged<int> onToggle;
   final Future<void> Function() onCreateRequest;
-  final Color? Function(String hex) parseColor;
 
   const LabelPickerPanel({
     super.key,
@@ -369,33 +331,18 @@ class LabelPickerPanel extends StatelessWidget {
     required this.selectedIds,
     required this.onToggle,
     required this.onCreateRequest,
-    required this.parseColor,
   });
 
   @override
   Widget build(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
     return Container(
       padding: const EdgeInsets.fromLTRB(13, 13, 13, 14),
       decoration: AppSurfaces.of(context).card(),
-      child: Wrap(
-        spacing: 8,
-        runSpacing: 8,
-        children: [
-          for (final l in labels)
-            CategorySwatch(
-              icon: labelIcon(l.icon),
-              label: l.name,
-              color: parseColor(l.color) ?? cs.primary,
-              selected: selectedIds.contains(l.id),
-              onTap: () => onToggle(l.id),
-            ),
-          NewCategoryChipButton(
-            color: cs.primary,
-            label: m.checklists.itemForm.createLabel,
-            onTap: () => onCreateRequest(),
-          ),
-        ],
+      child: LabelChoices(
+        labels: labels,
+        selectedIds: selectedIds,
+        onToggle: onToggle,
+        onCreate: onCreateRequest,
       ),
     );
   }
@@ -436,6 +383,138 @@ class LifecyclePicker extends StatelessWidget {
           selected: value == ItemLifecycle.recurring,
           onTap: () => onChanged(ItemLifecycle.recurring),
         ),
+      ],
+    );
+  }
+}
+
+/// The category chips the add bar's tray and the item form both offer: none,
+/// each category, and a chip that creates one when [onCreate] is given.
+class CategoryChoices extends StatelessWidget {
+  final List<models.Category> categories;
+  final int? selectedId;
+  final ValueChanged<int?> onSelect;
+  final Future<void> Function()? onCreate;
+
+  const CategoryChoices({
+    super.key,
+    required this.categories,
+    required this.selectedId,
+    required this.onSelect,
+    this.onCreate,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
+    return Wrap(
+      spacing: 8,
+      runSpacing: 8,
+      children: [
+        CategorySwatch(
+          label: m.checklists.itemForm.noCategory,
+          color: cs.onSurfaceVariant,
+          selected: selectedId == null,
+          onTap: () => onSelect(null),
+        ),
+        for (final c in categories)
+          CategorySwatch(
+            icon: categoryIcon(c.icon),
+            label: c.name,
+            color: parseHexColor(c.color) ?? cs.primary,
+            selected: selectedId == c.id,
+            onTap: () => onSelect(c.id),
+          ),
+        if (onCreate case final create?)
+          NewCategoryChipButton(
+            color: cs.primary,
+            label: m.checklists.itemForm.createCategory,
+            onTap: create,
+          ),
+      ],
+    );
+  }
+}
+
+/// The store chips the add bar's tray and the item form both offer. Several
+/// can be picked; none picked means no stores.
+class StoreChoices extends StatelessWidget {
+  final List<models.Store> stores;
+  final Set<int> selectedIds;
+  final ValueChanged<int> onToggle;
+  final Future<void> Function()? onCreate;
+
+  const StoreChoices({
+    super.key,
+    required this.stores,
+    required this.selectedIds,
+    required this.onToggle,
+    this.onCreate,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
+    return Wrap(
+      spacing: 8,
+      runSpacing: 8,
+      children: [
+        for (final s in stores)
+          CategorySwatch(
+            icon: storeIcon(s.icon),
+            label: s.name,
+            color: parseHexColor(s.color) ?? cs.primary,
+            selected: selectedIds.contains(s.id),
+            onTap: () => onToggle(s.id),
+          ),
+        if (onCreate case final create?)
+          NewCategoryChipButton(
+            color: cs.primary,
+            label: m.checklists.itemForm.createStore,
+            onTap: create,
+          ),
+      ],
+    );
+  }
+}
+
+/// The label chips the add bar's tray and the item form both offer. Several
+/// can be picked; none picked means no labels.
+class LabelChoices extends StatelessWidget {
+  final List<models.Label> labels;
+  final Set<int> selectedIds;
+  final ValueChanged<int> onToggle;
+  final Future<void> Function()? onCreate;
+
+  const LabelChoices({
+    super.key,
+    required this.labels,
+    required this.selectedIds,
+    required this.onToggle,
+    this.onCreate,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
+    return Wrap(
+      spacing: 8,
+      runSpacing: 8,
+      children: [
+        for (final l in labels)
+          CategorySwatch(
+            icon: labelIcon(l.icon),
+            label: l.name,
+            color: parseHexColor(l.color) ?? cs.primary,
+            selected: selectedIds.contains(l.id),
+            onTap: () => onToggle(l.id),
+          ),
+        if (onCreate case final create?)
+          NewCategoryChipButton(
+            color: cs.primary,
+            label: m.checklists.itemForm.createLabel,
+            onTap: create,
+          ),
       ],
     );
   }

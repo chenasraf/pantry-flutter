@@ -114,6 +114,19 @@ class House {
   final int createdAt;
   final int updatedAt;
 
+  /// Days an item stays in the trash before it's deleted for good; 0 keeps
+  /// it until removed by hand.
+  final int? trashRetentionDays;
+
+  /// Minutes after midnight, in [timezone], at which repeating items reopen.
+  final int? recurrenceTime;
+
+  /// Minutes after midnight, in [timezone], at which date reminders are sent.
+  final int? fieldReminderTime;
+
+  /// IANA name of the timezone the house's days and times are counted in.
+  final String? timezone;
+
   const House({
     required this.id,
     required this.name,
@@ -124,6 +137,10 @@ class House {
     this.permissions = HousePermissions.unrestricted,
     required this.createdAt,
     required this.updatedAt,
+    this.trashRetentionDays,
+    this.recurrenceTime,
+    this.fieldReminderTime,
+    this.timezone,
   });
 
   factory House.fromJson(Map<String, dynamic> json) => House(
@@ -140,6 +157,10 @@ class House {
           ),
     createdAt: json['createdAt'] as int,
     updatedAt: json['updatedAt'] as int,
+    trashRetentionDays: json['trashRetentionDays'] as int?,
+    recurrenceTime: json['recurrenceTime'] as int?,
+    fieldReminderTime: json['fieldReminderTime'] as int?,
+    timezone: json['timezone'] as String?,
   );
 
   Map<String, dynamic> toJson() => {
@@ -152,6 +173,10 @@ class House {
     'permissions': permissions.toJson(),
     'createdAt': createdAt,
     'updatedAt': updatedAt,
+    'trashRetentionDays': ?trashRetentionDays,
+    'recurrenceTime': ?recurrenceTime,
+    'fieldReminderTime': ?fieldReminderTime,
+    'timezone': ?timezone,
   };
 }
 

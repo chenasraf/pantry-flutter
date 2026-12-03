@@ -15,15 +15,22 @@ import 'package:pantry_core/services/store_service.dart';
 import 'package:pantry_core/sync/sync_manager.dart';
 import 'package:pantry_core/sync/sync_op.dart';
 import 'package:pantry_core/utils/date_format.dart';
-import 'package:pantry_core/utils/platform_info.dart';
+import 'package:pantry/utils/form_factor.dart';
 import 'package:pantry_core/utils/text_direction.dart';
 import 'package:pantry/theme/app_theme.dart';
 import 'package:pantry/utils/app_toast.dart';
+import 'package:pantry_core/utils/search_match.dart';
+import 'package:pantry/views/checklists/swipe_reveal_row.dart';
 import 'package:pantry/views/shopping/delete_trip_dialog.dart';
 import 'package:pantry/views/shopping/shopping_review_view.dart';
 import 'package:pantry/views/shopping/undo_trip_dialog.dart';
-import 'package:pantry/widgets/context_menu_region.dart';
+import 'package:pantry/widgets/context_menu.dart';
 import 'package:pantry/widgets/member_avatar.dart';
+import 'package:pantry/widgets/search_field.dart';
+import 'package:pantry/widgets/search_highlight.dart';
+import 'package:pantry/widgets/selection_bar.dart';
+import 'package:pantry/widgets/readable_width.dart';
+import 'package:pantry/widgets/refresh_shortcuts.dart';
 
 /// List of closed trips. A Mine/House scope toggle selects which trips are
 /// shown; tapping a row opens its per-store summary, which the shopper who
@@ -58,6 +65,39 @@ class _ShoppingHistoryViewState extends State<ShoppingHistoryView> {
   final List<ShoppingHistoryRow> _rows = [];
   Map<int, Store> _stores = {};
   Map<String, String> _memberNames = {};
+
+  SearchQuery _search = SearchQuery('');
+
+  /// Trips the search finds by store or by who shopped. Item names aren't on
+  /// a history row, so they can't be matched here.
+  List<ShoppingHistoryRow> get _shownRows => _search.isEmpty
+      ? _rows
+      : [
+          for (final r in _rows)
+            if (_search.matches([
+              ...r.stores,
+              for (final id in {r.userId, ...r.memberIds}) _memberNames[id],
+            ]))
+              r,
+        ];
+
+  /// History arrives a page at a time, and a search has to see every trip,
+  /// so it keeps loading pages until there are none left.
+  void _setSearch(SearchQuery query) {
+    setState(() => _search = query);
+    if (query.isNotEmpty) unawaited(_loadAllPages());
+  }
+
+  /// Loads the next page while a search is on. Each page that lands asks for
+  /// the next, so a load already in flight, or a reload for a new scope,
+  /// carries the search through to the end too.
+  Future<void> _loadAllPages() async {
+    if (!mounted || _search.isEmpty || !_hasMore || _loading || _loadingMore) {
+      return;
+    }
+    setState(() => _loadingMore = true);
+    await _fetch();
+  }
 
   bool _loading = true;
   bool _loadingMore = false;
@@ -125,11 +165,15 @@ class _ShoppingHistoryViewState extends State<ShoppingHistoryView> {
       );
       if (!mounted) return;
       setState(() {
-        _rows.addAll(rows);
+        _rows.addAll([
+          for (final r in rows)
+            if (!_deleting.contains(r.id)) r,
+        ]);
         _hasMore = rows.length == _pageSize;
         _loading = false;
         _loadingMore = false;
       });
+      unawaited(_loadAllPages());
     } catch (_) {
       if (!mounted) return;
       setState(() {
@@ -197,6 +241,86 @@ class _ShoppingHistoryViewState extends State<ShoppingHistoryView> {
   void _removeRow(int sessionId) {
     if (!mounted) return;
     setState(() => _rows.removeWhere((r) => r.id == sessionId));
+  }
+
+  /// Swiped away but not yet deleted on the server, while Undo is still on
+  /// offer. A fetch in that window would otherwise bring them back.
+  final Set<int> _deleting = {};
+
+  /// A swiped trip leaves the list at once and is deleted only once its Undo
+  /// toast has closed, since a deleted trip can't be brought back.
+  void _swipeDelete(ShoppingHistoryRow row) {
+    final index = _rows.indexWhere((r) => r.id == row.id);
+    if (index == -1) return;
+    _deleting.add(row.id);
+    setState(() => _rows.removeAt(index));
+    void putBack() {
+      _deleting.remove(row.id);
+      if (!mounted || _rows.any((r) => r.id == row.id)) return;
+      setState(() => _rows.insert(index.clamp(0, _rows.length), row));
+    }
+
+    showDeferredUndoToast(
+      message: m.shopping.tripDeleted,
+      undoLabel: m.shopping.undo,
+      onUndo: putBack,
+      commit: () async {
+        if (await _delete(row)) {
+          _deleting.remove(row.id);
+        } else {
+          putBack();
+        }
+      },
+    );
+  }
+
+  /// Selecting trips works as it does for list items: entered from a trip's
+  /// menu, then a tap adds or removes a trip.
+  bool _selecting = false;
+  final Set<int> _selectedIds = {};
+
+  void _startSelection(ShoppingHistoryRow row) => setState(() {
+    _selecting = true;
+    _selectedIds.add(row.id);
+  });
+
+  void _toggleSelected(ShoppingHistoryRow row) => setState(() {
+    if (!_selectedIds.remove(row.id)) _selectedIds.add(row.id);
+    if (_selectedIds.isEmpty) _selecting = false;
+  });
+
+  void _exitSelection() => setState(() {
+    _selecting = false;
+    _selectedIds.clear();
+  });
+
+  void _selectAll() => setState(() {
+    _selectedIds.addAll([
+      for (final r in _shownRows)
+        if (_canDelete(r)) r.id,
+    ]);
+  });
+
+  SelectionActions _selectionActions() => SelectionActions(
+    primary: [
+      SelectionAction(
+        icon: Icons.delete_outline,
+        label: m.common.delete,
+        onTap: _selectedIds.isEmpty ? null : _deleteSelected,
+      ),
+    ],
+  );
+
+  Future<void> _deleteSelected() async {
+    if (!await confirmDeleteTrip(context)) return;
+    final rows = [
+      for (final r in _rows)
+        if (_selectedIds.contains(r.id)) r,
+    ];
+    _exitSelection();
+    for (final row in rows) {
+      await _deleteAndRemove(row);
+    }
   }
 
   Future<bool> _deleteAndRemove(ShoppingHistoryRow row) async {
@@ -278,29 +402,78 @@ class _ShoppingHistoryViewState extends State<ShoppingHistoryView> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: Text(m.shopping.historyTitle)),
-      body: Column(
-        children: [
-          Padding(
-            padding: const EdgeInsets.all(12),
-            child: SegmentedButton<ShoppingHistoryScope>(
-              segments: [
-                ButtonSegment(
-                  value: ShoppingHistoryScope.mine,
-                  label: Text(m.shopping.scopeMine),
+    final selectionParts = _selecting
+        ? SelectionAppBarParts(
+            context: context,
+            countLabel: m.common.selected(_selectedIds.length),
+            onClose: _exitSelection,
+            onSelectAll: _selectAll,
+            onClear: _exitSelection,
+            actions: _selectionActions(),
+          )
+        : null;
+    return RefreshShortcuts(
+      onRefresh: _reload,
+      child: PopScope(
+        canPop: !_selecting,
+        onPopInvokedWithResult: (didPop, _) {
+          if (!didPop) _exitSelection();
+        },
+        child: Scaffold(
+          appBar: selectionParts == null
+              ? AppBar(
+                  title: Text(m.shopping.historyTitle),
+                  actions: [
+                    if (usesPointer(context))
+                      IconButton(
+                        icon: const Icon(Icons.refresh),
+                        tooltip: m.common.refresh,
+                        onPressed: _reload,
+                      ),
+                  ],
+                )
+              : AppBar(
+                  leading: selectionParts.leading,
+                  title: selectionParts.title,
+                  actions: selectionParts.actions,
                 ),
-                ButtonSegment(
-                  value: ShoppingHistoryScope.house,
-                  label: Text(m.shopping.scopeHouse),
+          bottomNavigationBar: _selecting && selectionActionsAtBottom(context)
+              ? SelectionBar(actions: _selectionActions())
+              : null,
+          body: ReadableWidth(
+            child: Column(
+              children: [
+                Padding(
+                  padding: const EdgeInsets.all(12),
+                  child: SegmentedButton<ShoppingHistoryScope>(
+                    segments: [
+                      ButtonSegment(
+                        value: ShoppingHistoryScope.mine,
+                        label: Text(m.shopping.scopeMine),
+                      ),
+                      ButtonSegment(
+                        value: ShoppingHistoryScope.house,
+                        label: Text(m.shopping.scopeHouse),
+                      ),
+                    ],
+                    selected: {_scope},
+                    onSelectionChanged: (s) => _setScope(s.first),
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsetsDirectional.fromSTEB(12, 0, 12, 4),
+                  child: SearchField(onChanged: _setSearch),
+                ),
+                Expanded(
+                  child: SearchHighlightScope(
+                    query: _search,
+                    child: _buildBody(),
+                  ),
                 ),
               ],
-              selected: {_scope},
-              onSelectionChanged: (s) => _setScope(s.first),
             ),
           ),
-          Expanded(child: _buildBody()),
-        ],
+        ),
       ),
     );
   }
@@ -326,17 +499,23 @@ class _ShoppingHistoryViewState extends State<ShoppingHistoryView> {
         ),
       );
     }
+    final rows = _shownRows;
+    final searching = _search.isNotEmpty;
+    if (rows.isEmpty && searching && !_hasMore) {
+      return Center(child: Text(m.common.noSearchResults));
+    }
     return RefreshIndicator(
       onRefresh: _reload,
       child: ListView.builder(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-        itemCount: _rows.length + (_hasMore ? 1 : 0),
+        itemCount: rows.length + (_hasMore ? 1 : 0),
         itemBuilder: (context, index) {
-          if (index >= _rows.length) {
+          if (index >= rows.length) {
             return Padding(
               padding: const EdgeInsets.all(12),
               child: Center(
-                child: _loadingMore
+                // A search loads the rest by itself.
+                child: _loadingMore || searching
                     ? const CircularProgressIndicator()
                     : OutlinedButton(
                         onPressed: _loadMore,
@@ -345,25 +524,38 @@ class _ShoppingHistoryViewState extends State<ShoppingHistoryView> {
               ),
             );
           }
-          final row = _rows[index];
+          final row = rows[index];
           final canDelete = _canDelete(row);
           final card = _HistoryCard(
             row: row,
             memberName: _memberNames[row.userId],
-            onTap: () => _openSummary(row),
+            selected: _selecting ? _selectedIds.contains(row.id) : null,
+            onTap: _selecting
+                ? (canDelete ? () => _toggleSelected(row) : null)
+                : () => _openSummary(row),
+            onSelect: canDelete && !_selecting
+                ? () => _startSelection(row)
+                : null,
             onDelete: canDelete ? () => _confirmAndDelete(row) : null,
             onUndo: _canUndo(row) ? () => _confirmAndUndo(row) : null,
           );
-          // A swipe is awkward with a mouse or trackpad; desktop reaches the
+          // A swipe is awkward with a mouse or trackpad; a pointer reaches the
           // same action through the card's menu instead.
-          if (!canDelete || !PlatformInfo.isMobile) return card;
-          return Dismissible(
+          if (!canDelete || usesPointer(context) || _selecting) return card;
+          final cs = Theme.of(context).colorScheme;
+          return SwipeRevealRow(
             key: ValueKey('trip-${row.id}'),
-            direction: DismissDirection.endToStart,
-            confirmDismiss: (_) async =>
-                await confirmDeleteTrip(context) && await _delete(row),
-            onDismissed: (_) => _removeRow(row.id),
-            background: const _DeleteBackground(),
+            hoverWithPointer: false,
+            endActions: [
+              SwipeAction(
+                icon: Icons.delete_outline,
+                label: m.common.delete,
+                tint: cs.onErrorContainer,
+                background: cs.errorContainer,
+                onPressed: () => _swipeDelete(row),
+                carriesRow: true,
+              ),
+            ],
             child: card,
           );
         },
@@ -375,7 +567,16 @@ class _ShoppingHistoryViewState extends State<ShoppingHistoryView> {
 class _HistoryCard extends StatelessWidget {
   final ShoppingHistoryRow row;
   final String? memberName;
-  final VoidCallback onTap;
+
+  /// Null while the trip can't be acted on, such as another shopper's trip
+  /// during a selection.
+  final VoidCallback? onTap;
+
+  /// Whether the trip is picked, while selecting; null otherwise.
+  final bool? selected;
+
+  /// Starts a selection with this trip; null when it can't be selected.
+  final VoidCallback? onSelect;
 
   /// Asks to delete the trip; null when the viewer may not.
   final VoidCallback? onDelete;
@@ -387,80 +588,36 @@ class _HistoryCard extends StatelessWidget {
     required this.row,
     required this.memberName,
     required this.onTap,
+    this.selected,
+    this.onSelect,
     this.onDelete,
     this.onUndo,
   });
 
-  bool get _hasActions => onDelete != null || onUndo != null;
+  bool get _hasActions =>
+      onSelect != null || onDelete != null || onUndo != null;
 
-  List<PopupMenuEntry<String>> _menuItems(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
-    return [
-      if (onUndo != null)
-        PopupMenuItem(
-          value: 'undo',
-          child: Row(
-            children: [
-              const Icon(Icons.undo, size: 20),
-              const SizedBox(width: 12),
-              Text(m.shopping.undoTrip),
-            ],
-          ),
-        ),
-      if (onDelete != null)
-        PopupMenuItem(
-          value: 'delete',
-          child: Row(
-            children: [
-              Icon(Icons.delete_outline, size: 20, color: cs.error),
-              const SizedBox(width: 12),
-              Text(m.shopping.deleteTrip, style: TextStyle(color: cs.error)),
-            ],
-          ),
-        ),
-    ];
-  }
-
-  void _onMenuSelected(String value) {
-    switch (value) {
-      case 'undo':
-        onUndo?.call();
-      case 'delete':
-        onDelete?.call();
-    }
-  }
-
-  /// Swiping is the quick path on a phone, but a hidden gesture alone is easy
-  /// to miss, so a long press offers the same action.
-  Future<void> _showActionSheet(BuildContext context) async {
-    final cs = Theme.of(context).colorScheme;
-    final selected = await showModalBottomSheet<String>(
-      context: context,
-      builder: (ctx) => SafeArea(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            if (onUndo != null)
-              ListTile(
-                leading: const Icon(Icons.undo),
-                title: Text(m.shopping.undoTrip),
-                onTap: () => Navigator.pop(ctx, 'undo'),
-              ),
-            if (onDelete != null)
-              ListTile(
-                leading: Icon(Icons.delete_outline, color: cs.error),
-                title: Text(
-                  m.shopping.deleteTrip,
-                  style: TextStyle(color: cs.error),
-                ),
-                onTap: () => Navigator.pop(ctx, 'delete'),
-              ),
-          ],
-        ),
+  List<ContextMenuAction> _menuActions() => [
+    if (onSelect case final select?)
+      ContextMenuAction(
+        icon: Icons.check_circle_outline,
+        label: m.common.select,
+        onSelected: select,
       ),
-    );
-    if (selected != null) _onMenuSelected(selected);
-  }
+    if (onUndo case final undo?)
+      ContextMenuAction(
+        icon: Icons.undo,
+        label: m.shopping.undoTrip,
+        onSelected: undo,
+      ),
+    if (onDelete case final delete?)
+      ContextMenuAction(
+        icon: Icons.delete_outline,
+        label: m.shopping.deleteTrip,
+        destructive: true,
+        onSelected: delete,
+      ),
+  ];
 
   /// Human trip duration (createdAt → closedAt), or null when still open.
   String? get _duration {
@@ -484,27 +641,40 @@ class _HistoryCard extends StatelessWidget {
     final timeLabel = duration == null
         ? formatDate(when)
         : '${formatDate(when)} · $duration';
-    final desktopMenu = _hasActions && !PlatformInfo.isMobile;
+    final selecting = selected != null;
+    final hasMenu = _hasActions && !selecting;
     final showTotal = !row.isCancelled && !row.isUndone;
 
     final card = Card(
       margin: const EdgeInsets.symmetric(vertical: 4),
+      color: selected == true ? theme.colorScheme.primaryContainer : null,
       child: InkWell(
         onTap: onTap,
-        onLongPress: _hasActions && PlatformInfo.isMobile
-            ? () => _showActionSheet(context)
-            : null,
+        onLongPress: selecting ? onTap : null,
         borderRadius: BorderRadius.circular(SurfaceRadius.card),
         child: Padding(
           padding: const EdgeInsets.all(12),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              MemberAvatar(
-                userId: row.userId,
-                displayName: memberName ?? row.userId,
-                size: 32,
-              ),
+              if (selecting)
+                SizedBox.square(
+                  dimension: 32,
+                  child: Icon(
+                    selected!
+                        ? Icons.check_circle
+                        : Icons.radio_button_unchecked,
+                    color: selected!
+                        ? theme.colorScheme.primary
+                        : theme.colorScheme.onSurfaceVariant,
+                  ),
+                )
+              else
+                MemberAvatar(
+                  userId: row.userId,
+                  displayName: memberName ?? row.userId,
+                  size: 32,
+                ),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(
@@ -554,18 +724,11 @@ class _HistoryCard extends StatelessWidget {
                   ),
                 ),
               ],
-              if (desktopMenu) ...[
+              if (hasMenu && usesPointer(context)) ...[
                 const SizedBox(width: 4),
-                PopupMenuButton<String>(
-                  icon: Icon(
-                    Icons.more_vert,
-                    size: 20,
-                    color: theme.colorScheme.onSurfaceVariant,
-                  ),
-                  padding: EdgeInsets.zero,
-                  constraints: const BoxConstraints(),
-                  onSelected: _onMenuSelected,
-                  itemBuilder: _menuItems,
+                ContextMenuButton(
+                  actions: _menuActions,
+                  color: theme.colorScheme.onSurfaceVariant,
                 ),
               ],
             ],
@@ -574,44 +737,8 @@ class _HistoryCard extends StatelessWidget {
       ),
     );
 
-    if (!desktopMenu) return card;
-    return ContextMenuRegion<String>(
-      itemBuilder: () => _menuItems(context),
-      onSelected: _onMenuSelected,
-      child: card,
-    );
-  }
-}
-
-class _DeleteBackground extends StatelessWidget {
-  const _DeleteBackground();
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final cs = theme.colorScheme;
-    return Container(
-      margin: const EdgeInsets.symmetric(vertical: 4),
-      decoration: BoxDecoration(
-        color: cs.errorContainer,
-        borderRadius: BorderRadius.circular(SurfaceRadius.card),
-      ),
-      alignment: AlignmentDirectional.centerEnd,
-      padding: const EdgeInsetsDirectional.symmetric(horizontal: 20),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(
-            m.shopping.deleteTrip,
-            style: theme.textTheme.labelLarge?.copyWith(
-              color: cs.onErrorContainer,
-            ),
-          ),
-          const SizedBox(width: 8),
-          Icon(Icons.delete_outline, color: cs.onErrorContainer),
-        ],
-      ),
-    );
+    if (!hasMenu) return card;
+    return ContextMenuArea(actions: _menuActions, child: card);
   }
 }
 
@@ -640,7 +767,7 @@ class _StorePath extends StatelessWidget {
               size: 16,
               color: theme.colorScheme.onSurfaceVariant,
             ),
-          Text(
+          HighlightedText(
             stores[i],
             textDirection: detectTextDirection(stores[i]),
             style: theme.textTheme.titleSmall,

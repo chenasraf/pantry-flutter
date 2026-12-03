@@ -5,26 +5,24 @@ extension ChecklistsBodyMenus on ChecklistsBodyController {
     final cs = Theme.of(context).colorScheme;
 
     // While selecting, the shared AppBar becomes a contextual bar: close to
-    // exit, and a live count. The group actions live in the bottom bar.
+    // exit, the live count, Select all and Clear, and with a pointer the
+    // group actions, which touch has in the bottom bar.
     if (domain.selectionMode) {
+      final parts = SelectionAppBarParts(
+        context: context,
+        countLabel: m.checklists.batch.selected(domain.selectedCount),
+        onClose: domain.exitSelection,
+        onSelectAll: () => domain.selectAllVisible(visibleItemIds),
+        onClear: domain.exitSelection,
+        actions: ChecklistSelection(domain).actions(context),
+      );
       return HomeAppBarSpec(
         hostRefresh: false,
         titleSpacing: 4,
         leadingWidth: 56,
-        leading: IconButton(
-          icon: const Icon(Icons.close),
-          tooltip: m.common.cancel,
-          onPressed: domain.exitSelection,
-        ),
-        title: Text(
-          m.checklists.batch.selected(domain.selectedCount),
-          style: TextStyle(
-            fontSize: 20,
-            fontWeight: FontWeight.w800,
-            letterSpacing: -0.3,
-            color: cs.onSurface,
-          ),
-        ),
+        leading: parts.leading,
+        title: parts.title,
+        actions: parts.actions,
       );
     }
 
@@ -74,43 +72,48 @@ extension ChecklistsBodyMenus on ChecklistsBodyController {
           ? (ServerFeature.listKinds
                 ? _emptySectionTitle(context)
                 : const SizedBox.shrink())
-          : InkWell(
-              key: switcherAnchorKey,
-              onTap: () => openSwitcher(context),
-              borderRadius: BorderRadius.circular(8),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Flexible(
-                      child: Text(
-                        list.name,
-                        style: TextStyle(
-                          fontSize: 20,
-                          fontWeight: FontWeight.w800,
-                          letterSpacing: -0.3,
-                          color: cs.onSurface,
+          : TourTarget(
+              step: TourStep.switcher,
+              completesOnTap: true,
+              // The list tour runs on the Lists page, which an inventory's
+              // switcher would otherwise start it on.
+              enabled: domain.kind.isChecklist,
+              child: InkWell(
+                key: switcherAnchorKey,
+                onTap: () => openSwitcher(context),
+                borderRadius: BorderRadius.circular(8),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 4,
+                    vertical: 4,
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Flexible(
+                        child: Text(
+                          list.name,
+                          style: TextStyle(
+                            fontSize: 20,
+                            fontWeight: FontWeight.w800,
+                            letterSpacing: -0.3,
+                            color: cs.onSurface,
+                          ),
+                          overflow: TextOverflow.ellipsis,
                         ),
-                        overflow: TextOverflow.ellipsis,
                       ),
-                    ),
-                    const SizedBox(width: 4),
-                    Icon(
-                      Icons.keyboard_arrow_down,
-                      color: cs.onSurfaceVariant,
-                      size: 22,
-                    ),
-                  ],
+                      const SizedBox(width: 4),
+                      Icon(
+                        Icons.keyboard_arrow_down,
+                        color: cs.onSurfaceVariant,
+                        size: 22,
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),
       actions: [
-        IconButton(
-          icon: Icon(searchOpen ? Icons.close : Icons.search),
-          tooltip: searchOpen ? m.common.cancel : m.checklists.searchHint,
-          onPressed: toggleSearch,
-        ),
         // Reads the window width, so resizing re-decides which groups earn a
         // toolbar button and which fold into the overflow.
         Builder(builder: _toolbarActions),
@@ -163,7 +166,11 @@ extension ChecklistsBodyMenus on ChecklistsBodyController {
         for (final id in _toolbarPriority)
           if (promoted.contains(id) && groups[id] != null)
             _toolbarButton(context, groups[id]!),
-        _overflowButton(context, promoted),
+        TourTarget(
+          step: TourStep.listMenu,
+          completesOnTap: true,
+          child: _overflowButton(context, promoted),
+        ),
       ],
     );
   }
@@ -182,9 +189,9 @@ extension ChecklistsBodyMenus on ChecklistsBodyController {
   /// many of [_toolbarPriority] as the window has room for.
   Set<String> promotedGroupIds(BuildContext context) {
     if (!PlatformInfo.isDesktop || domain.isSoftView) return const {};
-    // Room left once the nav rail, the list's icon and name, and the search
-    // and overflow buttons have theirs.
-    var slots = ((MediaQuery.sizeOf(context).width - 560) / 48).floor();
+    // Room left once the nav rail, the list's icon and name, and the overflow
+    // button have theirs.
+    var slots = ((MediaQuery.sizeOf(context).width - 512) / 48).floor();
     final available = {for (final g in overflowGroups()) g.id};
     final promoted = <String>{};
     for (final id in _toolbarPriority) {
@@ -208,32 +215,23 @@ extension ChecklistsBodyMenus on ChecklistsBodyController {
     List<OverflowEntry> entries() =>
         overflowGroups().where((g) => g.id == group.id).firstOrNull?.entries ??
         const [];
-    if (PlatformInfo.isDesktop) {
-      return Builder(
-        builder: (anchorContext) => IconButton(
-          icon: Icon(group.icon),
-          tooltip: group.label,
-          onPressed: () => _showListPopover(anchorContext, entries),
-        ),
-      );
-    }
-    return PopupMenuButton<String>(
-      icon: Icon(group.icon),
-      tooltip: group.label,
-      onSelected: (v) => onOverflow(context, v),
-      itemBuilder: (_) => overflowMenuItems(entries()),
+    return Builder(
+      builder: (anchorContext) => IconButton(
+        icon: Icon(group.icon),
+        tooltip: group.label,
+        onPressed: () => _showOverflowList(anchorContext, entries),
+      ),
     );
   }
 
-  /// The desktop list menus open in the same popover as the grid, so every
-  /// toolbar menu enters the same way and a toggle can be flipped without
-  /// the menu closing under the pointer.
-  Future<void> _showListPopover(
+  /// Opens [entries] from the button at [anchorContext]. A toggle can be
+  /// flipped without the menu closing under the finger or pointer.
+  Future<void> _showOverflowList(
     BuildContext anchorContext,
     List<OverflowEntry> Function() entries,
   ) async {
     if (entries().isEmpty) return;
-    final selected = await showOverflowListPopover(
+    final selected = await showOverflowList(
       anchorContext,
       entries: entries,
       listenable: Listenable.merge([domain, this, PrefsService.instance]),
@@ -244,25 +242,13 @@ extension ChecklistsBodyMenus on ChecklistsBodyController {
     }
   }
 
-  Widget _overflowButton(BuildContext context, Set<String> promoted) {
-    if (PlatformInfo.isDesktop && !_usesGrid) {
-      return Builder(
-        builder: (anchorContext) => IconButton(
-          icon: const Icon(Icons.more_vert),
-          tooltip: m.common.more,
-          onPressed: () =>
-              _showListPopover(anchorContext, () => overflowItems(promoted)),
-        ),
-      );
-    }
-    return Builder(
-      builder: (anchorContext) => IconButton(
-        icon: const Icon(Icons.more_vert),
-        tooltip: m.common.more,
-        onPressed: () => showOverflowSheet(anchorContext, promoted),
-      ),
-    );
-  }
+  Widget _overflowButton(BuildContext context, Set<String> promoted) => Builder(
+    builder: (anchorContext) => IconButton(
+      icon: const Icon(Icons.more_vert),
+      tooltip: m.common.more,
+      onPressed: () => showOverflow(anchorContext, promoted),
+    ),
+  );
 
   /// Whether the overflow shows the category grid. Trash and archive keep the
   /// plain list: their menus hold two or three rows.
@@ -312,8 +298,8 @@ extension ChecklistsBodyMenus on ChecklistsBodyController {
           ),
       ]);
     }
-    // Sort choices collapse to one "Sort: current" row that opens a dialog;
-    // inlined, they would make the list menu much longer.
+    // Sort choices collapse to one "Sort: current" row that opens the sort
+    // picker; inlined, they would make the list menu much longer.
     return flattenOverflowGroups([
       for (final g in overflowGroups(inlineSort: false))
         if (!promoted.contains(g.id)) g,
@@ -387,6 +373,12 @@ extension ChecklistsBodyMenus on ChecklistsBodyController {
               label: m.checklists.resetOrder.menuLabel,
             ),
           ],
+          const OverflowDivider(),
+          OverflowAction(
+            value: 'display_settings',
+            icon: Icons.tune,
+            label: m.checklists.menu.moreDisplaySettings,
+          ),
         ],
       ),
       OverflowGroup(
@@ -396,19 +388,11 @@ extension ChecklistsBodyMenus on ChecklistsBodyController {
         entries: [
           if (!isMeta &&
               list != null &&
-              list.kind == ListKind.inventory &&
-              ServerFeature.inventoryStock &&
-              domain.canEditCurrentListSettings)
+              ListSettingsView.hasSettings(domain, list))
             OverflowAction(
-              value: 'inventory_settings',
-              icon: Icons.settings_outlined,
-              label: m.stock.settings.action,
-            ),
-          if (!isMeta && list?.activeItemDefaults != null)
-            OverflowAction(
-              value: 'item_defaults',
+              value: 'list_settings',
               icon: Icons.tune,
-              label: m.checklists.itemDefaults.title,
+              label: m.checklists.listSettingsTitle,
             ),
           const OverflowDivider(),
           if (canEditLists)
@@ -510,8 +494,8 @@ extension ChecklistsBodyMenus on ChecklistsBodyController {
         label: m.checklists.menu.shopping,
         entries: [
           if (ServerFeature.shopping) ...[
-            // When the FAB is turned off, its action lives here, above history.
-            if (!prefs.startShoppingFabEnabled && domain.isChecklistKind)
+            // In neither bottom button, Start shopping lives here, above history.
+            if (!tabActionInNavButton(prefs, 'lists') && domain.isChecklistKind)
               OverflowAction(
                 value: 'start_shopping',
                 icon: shoppingSession != null
@@ -561,13 +545,13 @@ extension ChecklistsBodyMenus on ChecklistsBodyController {
             ),
         ],
       ),
-      // Mobile has pull-to-refresh; desktop has no such gesture.
+      // Touch has pull-to-refresh; a pointer has no such gesture.
       OverflowGroup(
         id: 'refresh',
         icon: Icons.refresh,
         label: m.common.refresh,
         entries: [
-          if (PlatformInfo.isDesktop)
+          if (InputKindService.instance.isPointer)
             OverflowAction(
               value: 'refresh',
               icon: Icons.refresh,
@@ -590,6 +574,11 @@ extension ChecklistsBodyMenus on ChecklistsBodyController {
               value: 'dev_force_all_features',
               label: m.onboarding.dev.forceAllFeatures,
               checked: prefs.devForceAllFeatures,
+            ),
+            OverflowCheckboxAction(
+              value: 'dev_pretend_touch',
+              label: m.onboarding.dev.pretendTouch,
+              checked: InputKindService.instance.debugForced == InputKind.touch,
             ),
             OverflowAction(
               value: 'dev_test_notification',

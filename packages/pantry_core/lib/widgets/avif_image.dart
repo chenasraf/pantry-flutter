@@ -135,7 +135,7 @@ class AvifAwareNetworkImage extends ImageProvider<AvifAwareNetworkImage> {
         throw StateError('$url is empty and cannot be loaded as an image.');
       }
 
-      return _codecForBytes(bytes, decode, key.hashCode);
+      return await _codecForBytes(bytes, decode, key.hashCode);
     } finally {
       await chunkEvents.close();
     }

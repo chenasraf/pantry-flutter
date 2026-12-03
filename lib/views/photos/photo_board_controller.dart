@@ -2,6 +2,9 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart' show TextEditingController;
+
+import 'package:pantry/views/home/home_floating_nav.dart' show NavMenuAction;
 import 'package:image_picker/image_picker.dart';
 import 'package:pantry_core/i18n.dart';
 import 'package:pantry_core/models/file_attach.dart';
@@ -16,6 +19,7 @@ import 'package:pantry_core/services/photo_service.dart';
 import 'package:pantry_core/sync/sync_ids.dart';
 import 'package:pantry_core/sync/sync_manager.dart';
 import 'package:pantry_core/sync/sync_op.dart';
+import 'package:pantry_core/utils/search_match.dart';
 
 class UploadTask {
   final String fileName;
@@ -88,6 +92,7 @@ class PhotoBoardController extends ChangeNotifier {
     _disposed = true;
     _appliedSub?.cancel();
     _skippedSub?.cancel();
+    searchText.dispose();
     PendingPhotoShareService.instance.removeListener(_consumePendingShares);
     super.dispose();
   }
@@ -161,6 +166,12 @@ class PhotoBoardController extends ChangeNotifier {
     notifyListeners();
   }
 
+  void selectAll(Iterable<int> ids) {
+    _selected.addAll(ids);
+    _selectMode = true;
+    notifyListeners();
+  }
+
   void clearSelection() {
     _selected.clear();
     _selectMode = false;
@@ -205,18 +216,71 @@ class PhotoBoardController extends ChangeNotifier {
     await _reloadPhotos();
   }
 
-  /// Items visible in the current view (folders at root + photos in current folder).
+  SearchQuery _search = SearchQuery('');
+  SearchQuery get search => _search;
+
+  void setSearch(SearchQuery query) {
+    _search = query;
+    notifyListeners();
+  }
+
+  /// The search text, shared by the field at the top and the one at the
+  /// bottom so either shows what was typed.
+  final searchText = TextEditingController();
+
+  /// The board's ways of adding a photo, as last offered by
+  /// [PhotoAddActions]: the overflow offers them when neither bottom button
+  /// holds them.
+  List<NavMenuAction> addActions = const [];
+
+  /// Whether the bottom search bar is open.
+  bool _bottomSearchOpen = false;
+  bool get bottomSearchOpen => _bottomSearchOpen;
+
+  void openBottomSearch() {
+    _bottomSearchOpen = true;
+    notifyListeners();
+  }
+
+  /// Puts the bottom search bar away; what was typed stays applied.
+  void closeBottomSearch() {
+    _bottomSearchOpen = false;
+    notifyListeners();
+  }
+
+  /// Whether the photos on screen come from more than one folder, so each
+  /// needs its folder named: a search from the board covers all of them.
+  bool get searchingEverywhere =>
+      _search.isNotEmpty && _currentFolderId == null;
+
+  /// Items visible in the current view (folders at root + photos in current
+  /// folder). A search matches captions and folder names; from the board it
+  /// looks through every folder, inside one it covers that folder only. The
+  /// folder name counts inside it too, so opening a folder the search found
+  /// shows the same photos the board did.
   List<Photo> get visiblePhotos {
-    if (_currentFolderId != null) {
-      return photos.where((p) => p.folderId == _currentFolderId).toList();
-    }
-    return photos.where((p) => p.folderId == null).toList();
+    final inView = searchingEverywhere
+        ? photos
+        : _currentFolderId != null
+        ? photos.where((p) => p.folderId == _currentFolderId)
+        : photos.where((p) => p.folderId == null);
+    return [
+      for (final p in inView)
+        if (_search.matches([p.caption, folderName(p.folderId)])) p,
+    ];
   }
 
   List<PhotoFolder> get visibleFolders {
     if (_currentFolderId != null) return [];
-    return _folders;
+    return [
+      for (final f in _folders)
+        if (_search.matches([f.name])) f,
+    ];
   }
+
+  String? folderName(int? folderId) => folderId == null
+      ? null
+      : _folders.where((f) => f.id == folderId).firstOrNull?.name;
 
   int folderPhotoCount(int folderId) =>
       _photos.where((p) => p.folderId == folderId).length;
@@ -586,6 +650,9 @@ class PhotoBoardController extends ChangeNotifier {
   Future<void> setTrashMode(bool enabled) async {
     if (_isTrashMode == enabled) return;
     _isTrashMode = enabled;
+    // A selection belongs to the view it was made in.
+    _selected.clear();
+    _selectMode = false;
     if (enabled) {
       _trashed = [];
       _isLoading = true;
@@ -630,6 +697,37 @@ class PhotoBoardController extends ChangeNotifier {
     await _service.permanentlyDeletePhoto(houseId, photo.id);
     _trashed.removeWhere((p) => p.id == photo.id);
     notifyListeners();
+  }
+
+  /// The selected photos in the trash, taken out of the selection.
+  List<Photo> _takeSelectedTrashed() {
+    final picked = [
+      for (final p in _trashed)
+        if (_selected.contains(p.id)) p,
+    ];
+    _selected.clear();
+    _selectMode = false;
+    notifyListeners();
+    return picked;
+  }
+
+  /// Restores each selected photo, carrying on past one that fails, and
+  /// throws once the rest are done if any did.
+  Future<void> restoreSelected() => _eachSelectedTrashed(restorePhoto);
+
+  Future<void> permanentlyDeleteSelected() =>
+      _eachSelectedTrashed(permanentlyDeletePhoto);
+
+  Future<void> _eachSelectedTrashed(Future<void> Function(Photo) act) async {
+    Object? failure;
+    for (final photo in _takeSelectedTrashed()) {
+      try {
+        await act(photo);
+      } catch (e) {
+        failure ??= e;
+      }
+    }
+    if (failure != null) throw failure;
   }
 
   Future<void> emptyTrash() async {
@@ -720,7 +818,7 @@ class PhotoBoardController extends ChangeNotifier {
   /// Whether a drag can say anything. `sort_order` is only what the board is
   /// read by under the custom sort; under any other the server answers by date
   /// or caption, so a drag would be undone by the next load.
-  bool get canReorder => _sortBy == 'custom';
+  bool get canReorder => _sortBy == 'custom' && _search.isEmpty;
 
   /// Whether the photo the user is holding has actually landed somewhere else.
   /// A lift that ends where it started owes the server nothing.

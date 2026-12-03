@@ -9,18 +9,30 @@ import 'package:pantry/theme/app_theme.dart';
 import 'switcher_widgets.dart' show listKindIcon;
 
 class ChecklistsNoMatchesEmptyState extends StatelessWidget {
-  const ChecklistsNoMatchesEmptyState({super.key});
+  /// Offered under the message, such as widening the search to every list.
+  final Widget? action;
+
+  /// Replaces the generic message, to say what the search couldn't find.
+  final String? message;
+
+  const ChecklistsNoMatchesEmptyState({super.key, this.action, this.message});
 
   @override
   Widget build(BuildContext context) {
     return Center(
       child: Padding(
         padding: const EdgeInsets.all(32),
-        child: Text(
-          m.checklists.noSearchResults,
-          style: TextStyle(
-            color: Theme.of(context).colorScheme.onSurfaceVariant,
-          ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              message ?? m.checklists.noSearchResults,
+              style: TextStyle(
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
+              ),
+            ),
+            ?action,
+          ],
         ),
       ),
     );

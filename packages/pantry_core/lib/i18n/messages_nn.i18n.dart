@@ -92,11 +92,27 @@ class MessagesNn extends Messages {
   WearMessagesNn get wear => WearMessagesNn(this);
   WatchMessagesNn get watch => WatchMessagesNn(this);
   WatchTipsMessagesNn get watchTips => WatchTipsMessagesNn(this);
+  TourMessagesNn get tour => TourMessagesNn(this);
 }
 
 class CommonMessagesNn extends CommonMessages {
   final MessagesNn _parent;
   const CommonMessagesNn(this._parent) : super(_parent);
+
+  /// ```dart
+  /// "Vis"
+  /// ```
+  String get scopeFilter => """Vis""";
+
+  /// ```dart
+  /// "Alt"
+  /// ```
+  String get scopeEverything => """Alt""";
+
+  /// ```dart
+  /// "Berre globale"
+  /// ```
+  String get scopeGlobalOnly => """Berre globale""";
 
   /// ```dart
   /// "Pantry"
@@ -172,6 +188,37 @@ class CommonMessagesNn extends CommonMessages {
   /// "Fjern"
   /// ```
   String get remove => """Fjern""";
+
+  /// ```dart
+  /// "Ingenting passar med søket."
+  /// ```
+  String get noSearchResults => """Ingenting passar med søket.""";
+
+  /// ```dart
+  /// "Vel alle"
+  /// ```
+  String get selectAll => """Vel alle""";
+
+  /// ```dart
+  /// "Fjern utvalet"
+  /// ```
+  String get clearSelection => """Fjern utvalet""";
+
+  /// ```dart
+  /// "Vel"
+  /// ```
+  String get select => """Vel""";
+
+  /// ```dart
+  /// "${_plural(count, one: '1 vald', many: '$count vald')}"
+  /// ```
+  String selected(int count) =>
+      """${_plural(count, one: '1 vald', many: '$count vald')}""";
+
+  /// ```dart
+  /// "Søk"
+  /// ```
+  String get search => """Søk""";
 
   /// ```dart
   /// "Tøm"
@@ -568,26 +615,9 @@ class OnboardingMessagesNn extends OnboardingMessages {
   String stepLabel(int current, int total) => """Steg ${current} av ${total}""";
 
   /// ```dart
-  /// "Velkomen til Pantry"
-  /// ```
-  String get welcomeNewTitle => """Velkomen til Pantry""";
-
-  /// ```dart
-  /// "Få ein kort introduksjon til korleis Pantry fungerer og korleis du kan få mest mogleg ut av den."
-  /// ```
-  String get welcomeNewBody =>
-      """Få ein kort introduksjon til korleis Pantry fungerer og korleis du kan få mest mogleg ut av den.""";
-
-  /// ```dart
   /// "Kva er nytt"
   /// ```
   String get welcomeUpdateTitle => """Kva er nytt""";
-
-  /// ```dart
-  /// "Pantry har fått nokre nye funksjonar sidan du opna den sist. Her er ein kort gjennomgang av kva som er endra."
-  /// ```
-  String get welcomeUpdateBody =>
-      """Pantry har fått nokre nye funksjonar sidan du opna den sist. Her er ein kort gjennomgang av kva som er endra.""";
 
   /// ```dart
   /// "Sjekklister har fått ein ny utsjånad"
@@ -643,15 +673,15 @@ class OnboardingMessagesNn extends OnboardingMessages {
   String get newListLabel => """Ny liste""";
 
   /// ```dart
-  /// "Svei på oppføringar for å handsame dei"
+  /// "Sveip for snarhandlingar"
   /// ```
-  String get swipeActionsTitle => """Svei på oppføringar for å handsame dei""";
+  String get swipeActionsTitle => """Sveip for snarhandlingar""";
 
   /// ```dart
-  /// "Sveip frå høgre til venstre på ei oppføring for å vise hurtighandlingar for redigering, flytting og sletting."
+  /// "Sveip ei oppføring mot høgre for å hake henne av, eller mot venstre for å fjerne eller arkivere henne. Sveip heilt over for å gjere det med ein gong, med Angre rett for handa om det var eit mistak."
   /// ```
   String get swipeActionsBody =>
-      """Sveip frå høgre til venstre på ei oppføring for å vise hurtighandlingar for redigering, flytting og sletting.""";
+      """Sveip ei oppføring mot høgre for å hake henne av, eller mot venstre for å fjerne eller arkivere henne. Sveip heilt over for å gjere det med ein gong, med Angre rett for handa om det var eit mistak.""";
 
   /// ```dart
   /// "Sveip mot venstre"
@@ -664,15 +694,36 @@ class OnboardingMessagesNn extends OnboardingMessages {
   String get swipeActionsHintBack => """Sveip mot høgre""";
 
   /// ```dart
-  /// "Hurtighandlingar på kvar oppføring"
+  /// "Snarhandlingar når du peikar"
   /// ```
-  String get quickActionsTitle => """Hurtighandlingar på kvar oppføring""";
+  String get quickActionsTitle => """Snarhandlingar når du peikar""";
 
   /// ```dart
-  /// "Kvar oppføring viser handlingsknappar, trykk på ein av dei for å redigere, flytte eller slette ein oppføring utan å opne den."
+  /// "Peik på ei oppføring, så dukkar snarhandlingane opp i hjørnet hennar. Klikk på ei for å fjerne eller arkivere oppføringa utan å opne henne, eller på ⋮ for alt anna."
   /// ```
   String get quickActionsBody =>
-      """Kvar oppføring viser handlingsknappar, trykk på ein av dei for å redigere, flytte eller slette ein oppføring utan å opne den.""";
+      """Peik på ei oppføring, så dukkar snarhandlingane opp i hjørnet hennar. Klikk på ei for å fjerne eller arkivere oppføringa utan å opne henne, eller på ⋮ for alt anna.""";
+
+  /// ```dart
+  /// "Alt i éin meny"
+  /// ```
+  String get contextMenuTitle => """Alt i éin meny""";
+
+  /// ```dart
+  /// "Hald inne på ei oppføring, ei liste, eit notat eller eit bilete for å sjå alt du kan gjere med det. Med mus høgreklikkar du i staden."
+  /// ```
+  String get contextMenuBody =>
+      """Hald inne på ei oppføring, ei liste, eit notat eller eit bilete for å sjå alt du kan gjere med det. Med mus høgreklikkar du i staden.""";
+
+  /// ```dart
+  /// "Hald inne"
+  /// ```
+  String get contextMenuHintTouch => """Hald inne""";
+
+  /// ```dart
+  /// "Høgreklikk"
+  /// ```
+  String get contextMenuHintPointer => """Høgreklikk""";
 
   /// ```dart
   /// "Ein raskare måte å leggje til oppføringar"
@@ -767,10 +818,10 @@ class OnboardingMessagesNn extends OnboardingMessages {
   String get pinnedNotesTitle => """Hald viktige notat på toppen""";
 
   /// ```dart
-  /// "Fest eit notat frå overflytsmenyen for å låse det til toppen av notatveggen, sånn at det alltid er synleg."
+  /// "Fest eit notat frå menyen til notatet – hald inne eller høgreklikk – så det blir liggjande øvst på notatveggen, over nyare notat."
   /// ```
   String get pinnedNotesBody =>
-      """Fest eit notat frå overflytsmenyen for å låse det til toppen av notatveggen, sånn at det alltid er synleg.""";
+      """Fest eit notat frå menyen til notatet – hald inne eller høgreklikk – så det blir liggjande øvst på notatveggen, over nyare notat.""";
 
   /// ```dart
   /// "Wi-Fi passord"
@@ -845,10 +896,10 @@ Passord: pantry""";
       """Utfør handlingar på fleire oppføringar om gangen""";
 
   /// ```dart
-  /// "Trykk og hald nede på ei oppføring eller trykk på «Vel oppføringar» i menyen for å flytte, kopiere, endre kategori eller slette alle dei valde på ein gang."
+  /// "Vel «Vel» i menyen til ei oppføring – eller «Vel oppføringar» i listemenyen – for å byrje å velje, og flytt, kopier, set kategori på eller slett alt du valde på ein gong."
   /// ```
   String get bulkSelectBody =>
-      """Trykk og hald nede på ei oppføring eller trykk på «Vel oppføringar» i menyen for å flytte, kopiere, endre kategori eller slette alle dei valde på ein gang.""";
+      """Vel «Vel» i menyen til ei oppføring – eller «Vel oppføringar» i listemenyen – for å byrje å velje, og flytt, kopier, set kategori på eller slett alt du valde på ein gong.""";
 
   /// ```dart
   /// "Skann ein strekkode for å legge til oppføringar"
@@ -1093,10 +1144,15 @@ Passord: pantry""";
       """Skriv "2 L mjølk", så fyller Pantry inn mengda og føreslår ein kategori ut frå kva hushaldet ditt valde for varen før. Det du skriv eller vel sjølv, går alltid føre.""";
 
   /// ```dart
-  /// "Fjern eit forslag du ikkje vil ha med ✕-en. For å slutte med forslag heilt, slå av ${toggle} under ${settings} → ${section}."
+  /// "Fjern eit forslag du ikkje vil ha med ✕-en. For å slutte med forslag heilt, slå av ${toggle} under ${settings} → ${section} → ${page}."
   /// ```
-  String smartInputHow(String settings, String section, String toggle) =>
-      """Fjern eit forslag du ikkje vil ha med ✕-en. For å slutte med forslag heilt, slå av ${toggle} under ${settings} → ${section}.""";
+  String smartInputHow(
+    String settings,
+    String section,
+    String page,
+    String toggle,
+  ) =>
+      """Fjern eit forslag du ikkje vil ha med ✕-en. For å slutte med forslag heilt, slå av ${toggle} under ${settings} → ${section} → ${page}.""";
 
   /// ```dart
   /// "2 L mjølk"
@@ -1160,6 +1216,11 @@ class DevOnboardingMessagesNn extends DevOnboardingMessages {
   /// "Send ein testvarsling"
   /// ```
   String get sendTestNotification => """Send ein testvarsling""";
+
+  /// ```dart
+  /// "Lat som det er berøring"
+  /// ```
+  String get pretendTouch => """Lat som det er berøring""";
 }
 
 class NotificationsIntroMessagesNn extends NotificationsIntroMessages {
@@ -1239,6 +1300,27 @@ class AboutMessagesNn extends AboutMessages {
   String get documentation => """Dokumentasjon""";
 
   /// ```dart
+  /// "Ta omvisinga"
+  /// ```
+  String get tour => """Ta omvisinga""";
+
+  /// ```dart
+  /// "Dette tek deg attende til listene dine og startar omvisinga der. Dei andre tipsa, som dei for lager og handleturar, blir viste att når du kjem til dei."
+  /// ```
+  String get tourConfirmBody =>
+      """Dette tek deg attende til listene dine og startar omvisinga der. Dei andre tipsa, som dei for lager og handleturar, blir viste att når du kjem til dei.""";
+
+  /// ```dart
+  /// "Start omvisinga"
+  /// ```
+  String get tourConfirmStart => """Start omvisinga""";
+
+  /// ```dart
+  /// "Kva er nytt"
+  /// ```
+  String get whatsNew => """Kva er nytt""";
+
+  /// ```dart
   /// "Kjeldekode"
   /// ```
   String get repository => """Kjeldekode""";
@@ -1289,6 +1371,16 @@ class SettingsMessagesNn extends SettingsMessages {
   String get title => """Innstillingar""";
 
   /// ```dart
+  /// "Søk i innstillingane"
+  /// ```
+  String get searchHint => """Søk i innstillingane""";
+
+  /// ```dart
+  /// "Ingen innstillingar passar til søket."
+  /// ```
+  String get searchEmpty => """Ingen innstillingar passar til søket.""";
+
+  /// ```dart
   /// "Generelt"
   /// ```
   String get generalSection => """Generelt""";
@@ -1304,10 +1396,204 @@ class SettingsMessagesNn extends SettingsMessages {
   String get interfaceSection => """Brukargrensesnitt""";
 
   /// ```dart
-  /// "Navigasjon, lister og handlingar på oppføringar"
+  /// "Navigasjon, lister, notat og bilete"
   /// ```
-  String get interfaceSectionBody =>
-      """Navigasjon, lister og handlingar på oppføringar""";
+  String get interfaceSectionBody => """Navigasjon, lister, notat og bilete""";
+
+  /// ```dart
+  /// "Hushald"
+  /// ```
+  String get houseSection => """Hushald""";
+
+  /// ```dart
+  /// "Namn, tider, papirkorg, kategoriar, butikkar og meir"
+  /// ```
+  String get houseSectionBody =>
+      """Namn, tider, papirkorg, kategoriar, butikkar og meir""";
+
+  /// ```dart
+  /// "Delt av alle i ${house}."
+  /// ```
+  String houseBody(String house) => """Delt av alle i ${house}.""";
+
+  /// ```dart
+  /// "Kategoriar"
+  /// ```
+  String get houseCategories => """Kategoriar""";
+
+  /// ```dart
+  /// "Grupper oppføringar og vel rekkjefølgja du handlar i"
+  /// ```
+  String get houseCategoriesBody =>
+      """Grupper oppføringar og vel rekkjefølgja du handlar i""";
+
+  /// ```dart
+  /// "Etikettar"
+  /// ```
+  String get houseLabels => """Etikettar""";
+
+  /// ```dart
+  /// "Merk oppføringar på tvers av listene"
+  /// ```
+  String get houseLabelsBody => """Merk oppføringar på tvers av listene""";
+
+  /// ```dart
+  /// "Eigendefinerte felt"
+  /// ```
+  String get houseCustomFields => """Eigendefinerte felt""";
+
+  /// ```dart
+  /// "Ekstra detaljar å halde på oppføringar"
+  /// ```
+  String get houseCustomFieldsBody =>
+      """Ekstra detaljar å halde på oppføringar""";
+
+  /// ```dart
+  /// "Butikkar"
+  /// ```
+  String get houseStores => """Butikkar""";
+
+  /// ```dart
+  /// "Kvar du handlar og kva du kjøper der"
+  /// ```
+  String get houseStoresBody => """Kvar du handlar og kva du kjøper der""";
+
+  /// ```dart
+  /// "Handlepåminningar"
+  /// ```
+  String get houseReminders => """Handlepåminningar""";
+
+  /// ```dart
+  /// "Kva du skal hugse når ein handletur byrjar"
+  /// ```
+  String get houseRemindersBody =>
+      """Kva du skal hugse når ein handletur byrjar""";
+
+  /// ```dart
+  /// "Generelt"
+  /// ```
+  String get houseGeneral => """Generelt""";
+
+  /// ```dart
+  /// "Berre administratorane i huset kan endre dette."
+  /// ```
+  String get houseAdminOnly =>
+      """Berre administratorane i huset kan endre dette.""";
+
+  /// ```dart
+  /// "Skildring"
+  /// ```
+  String get houseDescriptionTitle => """Skildring""";
+
+  /// ```dart
+  /// "Inga skildring"
+  /// ```
+  String get houseNoDescription => """Inga skildring""";
+
+  /// ```dart
+  /// "Tider"
+  /// ```
+  String get houseTimes => """Tider""";
+
+  /// ```dart
+  /// "Tidssone"
+  /// ```
+  String get houseTimezone => """Tidssone""";
+
+  /// ```dart
+  /// "Tidene for gjenopning og påminningar, og når kvar dag byrjar, følgjer denne tidssona."
+  /// ```
+  String get houseTimezoneBody =>
+      """Tidene for gjenopning og påminningar, og når kvar dag byrjar, følgjer denne tidssona.""";
+
+  /// ```dart
+  /// "Søk i tidssoner"
+  /// ```
+  String get houseTimezoneSearch => """Søk i tidssoner""";
+
+  /// ```dart
+  /// "Gjentakande oppføringar opnar att"
+  /// ```
+  String get houseRecurrenceTime => """Gjentakande oppføringar opnar att""";
+
+  /// ```dart
+  /// "Gjentakande oppføringar blir aktuelle att rundt dette klokkeslettet, i tidssona til huset."
+  /// ```
+  String get houseRecurrenceTimeBody =>
+      """Gjentakande oppføringar blir aktuelle att rundt dette klokkeslettet, i tidssona til huset.""";
+
+  /// ```dart
+  /// "Gjentakande oppføringar blir aktuelle att rundt dette klokkeslettet, i tidssona til tenaren."
+  /// ```
+  String get houseRecurrenceTimeBodyServer =>
+      """Gjentakande oppføringar blir aktuelle att rundt dette klokkeslettet, i tidssona til tenaren.""";
+
+  /// ```dart
+  /// "Datopåminningar"
+  /// ```
+  String get houseFieldReminderTime => """Datopåminningar""";
+
+  /// ```dart
+  /// "Påminningar for datofelt blir sende rundt dette klokkeslettet, i tidssona til huset."
+  /// ```
+  String get houseFieldReminderTimeBody =>
+      """Påminningar for datofelt blir sende rundt dette klokkeslettet, i tidssona til huset.""";
+
+  /// ```dart
+  /// "Påminningar for datofelt blir sende rundt dette klokkeslettet, i tidssona til tenaren."
+  /// ```
+  String get houseFieldReminderTimeBodyServer =>
+      """Påminningar for datofelt blir sende rundt dette klokkeslettet, i tidssona til tenaren.""";
+
+  /// ```dart
+  /// "Papirkorg"
+  /// ```
+  String get houseTrash => """Papirkorg""";
+
+  /// ```dart
+  /// "Ta vare på i papirkorga"
+  /// ```
+  String get houseTrashRetention => """Ta vare på i papirkorga""";
+
+  /// ```dart
+  /// "Kor lenge sletta lister, oppføringar, notat og bilete blir verande i papirkorga før dei er borte for godt."
+  /// ```
+  String get houseTrashRetentionBody =>
+      """Kor lenge sletta lister, oppføringar, notat og bilete blir verande i papirkorga før dei er borte for godt.""";
+
+  /// ```dart
+  /// "${_plural(count, one: '1 dag', many: '$count dagar')}"
+  /// ```
+  String houseTrashRetentionDays(int count) =>
+      """${_plural(count, one: '1 dag', many: '$count dagar')}""";
+
+  /// ```dart
+  /// "Til dei blir fjerna"
+  /// ```
+  String get houseTrashRetentionForever => """Til dei blir fjerna""";
+
+  /// ```dart
+  /// "Dagar"
+  /// ```
+  String get houseTrashRetentionLabel => """Dagar""";
+
+  /// ```dart
+  /// "Med 0 blir dei verande til du fjernar dei."
+  /// ```
+  String get houseTrashRetentionHint =>
+      """Med 0 blir dei verande til du fjernar dei.""";
+
+  /// ```dart
+  /// "Skriv eit heiltal frå 0 til 3650."
+  /// ```
+  String get houseTrashRetentionInvalid =>
+      """Skriv eit heiltal frå 0 til 3650.""";
+
+  /// ```dart
+  /// "Kunne ikkje lagre innstillingane for huset."
+  /// ```
+  String get houseSaveFailed =>
+      """Kunne ikkje lagre innstillingane for huset.""";
 
   /// ```dart
   /// "Navigasjon"
@@ -1334,12 +1620,161 @@ class SettingsMessagesNn extends SettingsMessages {
   /// ```
   String get interfaceNotesSection => """Notat""";
 
+  /// ```dart
+  /// "Bilete"
+  /// ```
+  String get interfacePhotosSection => """Bilete""";
+
+  /// ```dart
+  /// "Navigasjon og menyar"
+  /// ```
+  String get interfaceNavigationPage => """Navigasjon og menyar""";
+
+  /// ```dart
+  /// "Rekkjefølgja på fanene, knappane nedst og menystil"
+  /// ```
+  String get interfaceNavigationPageBody =>
+      """Rekkjefølgja på fanene, knappane nedst og menystil""";
+
+  /// ```dart
+  /// "Rader, trykk, sveip og å leggje til oppføringar"
+  /// ```
+  String get interfaceListsPageBody =>
+      """Rader, trykk, sveip og å leggje til oppføringar""";
+
+  /// ```dart
+  /// "Rekkjefølgje, trykk og langt trykk"
+  /// ```
+  String get interfaceNotesPageBody => """Rekkjefølgje, trykk og langt trykk""";
+
+  /// ```dart
+  /// "Trykk og langt trykk"
+  /// ```
+  String get interfacePhotosPageBody => """Trykk og langt trykk""";
+
+  /// ```dart
+  /// "Eining"
+  /// ```
+  String get interfaceDevicePage => """Eining""";
+
+  /// ```dart
+  /// "Halde skjermen på"
+  /// ```
+  String get interfaceDevicePageBody => """Halde skjermen på""";
+
+  /// ```dart
+  /// "Vising"
+  /// ```
+  String get interfaceDisplaySection => """Vising""";
+
+  /// ```dart
+  /// "Trykk på eit notat"
+  /// ```
+  String get noteTapAction => """Trykk på eit notat""";
+
+  /// ```dart
+  /// "Kva som skjer når du trykkar på eit notat."
+  /// ```
+  String get noteTapActionBody =>
+      """Kva som skjer når du trykkar på eit notat.""";
+
+  /// ```dart
+  /// "Langt trykk på eit notat"
+  /// ```
+  String get noteLongPressAction => """Langt trykk på eit notat""";
+
+  /// ```dart
+  /// "Kva som skjer når du held inne eit notat utan å dra det."
+  /// ```
+  String get noteLongPressActionBody =>
+      """Kva som skjer når du held inne eit notat utan å dra det.""";
+
+  /// ```dart
+  /// "Trykk på eit bilete"
+  /// ```
+  String get photoTapAction => """Trykk på eit bilete""";
+
+  /// ```dart
+  /// "Kva som skjer når du trykkar på eit bilete."
+  /// ```
+  String get photoTapActionBody =>
+      """Kva som skjer når du trykkar på eit bilete.""";
+
+  /// ```dart
+  /// "Langt trykk på eit bilete"
+  /// ```
+  String get photoLongPressAction => """Langt trykk på eit bilete""";
+
+  /// ```dart
+  /// "Kva som skjer når du held inne eit bilete utan å dra det."
+  /// ```
+  String get photoLongPressActionBody =>
+      """Kva som skjer når du held inne eit bilete utan å dra det.""";
+  GestureActionNamesSettingsMessagesNn get gestureActionNames =>
+      GestureActionNamesSettingsMessagesNn(this);
+
+  /// ```dart
+  /// "Hovudknapp"
+  /// ```
+  String get mainButton => """Hovudknapp""";
+
+  /// ```dart
+  /// "Den store knappen nedst på skjermen."
+  /// ```
+  String get mainButtonBody => """Den store knappen nedst på skjermen.""";
+
+  /// ```dart
+  /// "Sideknapp"
+  /// ```
+  String get sideButton => """Sideknapp""";
+
+  /// ```dart
+  /// "Den vesle knappen over han, innanfor rekkjevidd for tommelen."
+  /// ```
+  String get sideButtonBody =>
+      """Den vesle knappen over han, innanfor rekkjevidd for tommelen.""";
+  NavButtonNamesSettingsMessagesNn get navButtonNames =>
+      NavButtonNamesSettingsMessagesNn(this);
+
   String get interfaceBarcodeSection => """null""";
 
   /// ```dart
-  /// "Handel"
+  /// "Filter"
   /// ```
-  String get interfaceShoppingSection => """Handel""";
+  String get interfaceFiltersSection => """Filter""";
+
+  /// ```dart
+  /// "Hugs filter"
+  /// ```
+  String get listFilters => """Hugs filter""";
+
+  /// ```dart
+  /// "Om sjekklister og lagerlister held på sine eigne filter."
+  /// ```
+  String get listFiltersBody =>
+      """Om sjekklister og lagerlister held på sine eigne filter.""";
+
+  /// ```dart
+  /// "Skilde for sjekklister og lagerlister"
+  /// ```
+  String get listFiltersSeparate => """Skilde for sjekklister og lagerlister""";
+
+  /// ```dart
+  /// "Kvar type liste held på filtera du vel på han."
+  /// ```
+  String get listFiltersSeparateHint =>
+      """Kvar type liste held på filtera du vel på han.""";
+
+  /// ```dart
+  /// "Delte av alle lister"
+  /// ```
+  String get listFiltersShared => """Delte av alle lister""";
+
+  /// ```dart
+  /// "Eit filter du vel, gjeld alle lister."
+  /// ```
+  String get listFiltersSharedHint =>
+      """Eit filter du vel, gjeld alle lister.""";
 
   /// ```dart
   /// "Standardhandling for rad"
@@ -1365,6 +1800,8 @@ class SettingsMessagesNn extends SettingsMessages {
   /// ```
   String get defaultItemLongPressActionBody =>
       """Kva som skjer når du trykkar og hald nede på ei rad""";
+  ItemLongPressActionHintsSettingsMessagesNn get itemLongPressActionHints =>
+      ItemLongPressActionHintsSettingsMessagesNn(this);
   ItemLongPressActionNamesSettingsMessagesNn get itemLongPressActionNames =>
       ItemLongPressActionNamesSettingsMessagesNn(this);
 
@@ -1395,6 +1832,19 @@ class SettingsMessagesNn extends SettingsMessages {
       ComposeBarPositionNamesSettingsMessagesNn(this);
 
   /// ```dart
+  /// "Vising av element"
+  /// ```
+  String get itemView => """Vising av element""";
+
+  /// ```dart
+  /// "Vis elementa som rader eller som eit rutenett av kort."
+  /// ```
+  String get itemViewBody =>
+      """Vis elementa som rader eller som eit rutenett av kort.""";
+  ItemViewNamesSettingsMessagesNn get itemViewNames =>
+      ItemViewNamesSettingsMessagesNn(this);
+
+  /// ```dart
   /// "Listetettleik"
   /// ```
   String get density => """Listetettleik""";
@@ -1403,6 +1853,8 @@ class SettingsMessagesNn extends SettingsMessages {
   /// "Kor mykje plass kvar oppføring får i listene."
   /// ```
   String get densityBody => """Kor mykje plass kvar oppføring får i listene.""";
+  DensityHintsSettingsMessagesNn get densityHints =>
+      DensityHintsSettingsMessagesNn(this);
   DensityNamesSettingsMessagesNn get densityNames =>
       DensityNamesSettingsMessagesNn(this);
 
@@ -1412,10 +1864,42 @@ class SettingsMessagesNn extends SettingsMessages {
   String get swipeActions => """Sveiphandlingar""";
 
   /// ```dart
-  /// "Sveip på oppføringar for å vise hurtighandlingar. Når slått av vil desse handlingane bli flytta til ein menyknapp på kvar oppføring."
+  /// "Sveip oppføringar til éi av sidene for å vise hurtighandlingar. Når slått av vil handlingane bli flytta til ein menyknapp på kvar oppføring."
   /// ```
   String get swipeActionsBody =>
-      """Sveip på oppføringar for å vise hurtighandlingar. Når slått av vil desse handlingane bli flytta til ein menyknapp på kvar oppføring.""";
+      """Sveip oppføringar til éi av sidene for å vise hurtighandlingar. Når slått av vil handlingane bli flytta til ein menyknapp på kvar oppføring.""";
+
+  /// ```dart
+  /// "Sveip til høgre i ei sjekkliste"
+  /// ```
+  String get swipeChecklistRight => """Sveip til høgre i ei sjekkliste""";
+
+  /// ```dart
+  /// "Sveip til venstre i ei sjekkliste"
+  /// ```
+  String get swipeChecklistLeft => """Sveip til venstre i ei sjekkliste""";
+
+  /// ```dart
+  /// "Sveip til høgre i eit lager"
+  /// ```
+  String get swipeInventoryRight => """Sveip til høgre i eit lager""";
+
+  /// ```dart
+  /// "Sveip til venstre i eit lager"
+  /// ```
+  String get swipeInventoryLeft => """Sveip til venstre i eit lager""";
+
+  /// ```dart
+  /// "Sveip til høgre medan du handlar"
+  /// ```
+  String get swipeShoppingRight => """Sveip til høgre medan du handlar""";
+
+  /// ```dart
+  /// "Eit heilt sveip køyrer det med ein gong."
+  /// ```
+  String get swipeSideBody => """Eit heilt sveip køyrer det med ein gong.""";
+  SwipeActionNamesSettingsMessagesNn get swipeActionNames =>
+      SwipeActionNamesSettingsMessagesNn(this);
 
   /// ```dart
   /// "Handlingar"
@@ -1423,21 +1907,10 @@ class SettingsMessagesNn extends SettingsMessages {
   String get itemActions => """Handlingar""";
 
   /// ```dart
-  /// "Vis hurtighandlingar på kvar oppføring. Når slått av vil handlingane bli flytta til ein menyknapp på kvar oppføring."
+  /// "Vis hurtighandlingar når du peikar på ei oppføring. Når slått av vil handlingane bli flytta til ein menyknapp på kvar oppføring."
   /// ```
   String get itemActionsBody =>
-      """Vis hurtighandlingar på kvar oppføring. Når slått av vil handlingane bli flytta til ein menyknapp på kvar oppføring.""";
-
-  /// ```dart
-  /// "Knapp for «Start handel»"
-  /// ```
-  String get startShoppingButton => """Knapp for «Start handel»""";
-
-  /// ```dart
-  /// "Vis den flytande «Start handel»-knappen på sjekklistesida. Når slått av blir han flytta til menyen."
-  /// ```
-  String get startShoppingButtonBody =>
-      """Vis den flytande «Start handel»-knappen på sjekklistesida. Når slått av blir han flytta til menyen.""";
+      """Vis hurtighandlingar når du peikar på ei oppføring. Når slått av vil handlingane bli flytta til ein menyknapp på kvar oppføring.""";
 
   /// ```dart
   /// "Stil på listemenyen"
@@ -1445,10 +1918,12 @@ class SettingsMessagesNn extends SettingsMessages {
   String get listMenuStyle => """Stil på listemenyen""";
 
   /// ```dart
-  /// "Korleis listemenyen viser handlingane sine: eit rutenett av kategoriar, eller éi liste med alle handlingane."
+  /// "Korleis listemenyen viser handlingane sine: kort etter kategori, eller éi liste med alle handlingane."
   /// ```
   String get listMenuStyleBody =>
-      """Korleis listemenyen viser handlingane sine: eit rutenett av kategoriar, eller éi liste med alle handlingane.""";
+      """Korleis listemenyen viser handlingane sine: kort etter kategori, eller éi liste med alle handlingane.""";
+  ListMenuStyleHintsSettingsMessagesNn get listMenuStyleHints =>
+      ListMenuStyleHintsSettingsMessagesNn(this);
   ListMenuStyleNamesSettingsMessagesNn get listMenuStyleNames =>
       ListMenuStyleNamesSettingsMessagesNn(this);
 
@@ -1495,6 +1970,8 @@ class SettingsMessagesNn extends SettingsMessages {
   /// ```
   String get itemDescriptionBody =>
       """Kvar skildringa til ei oppføring blir vist i linja hennar. Ei skildring som er for lang, sluttar med ellipse i begge tilfelle.""";
+  ItemDescriptionHintsSettingsMessagesNn get itemDescriptionHints =>
+      ItemDescriptionHintsSettingsMessagesNn(this);
   ItemDescriptionNamesSettingsMessagesNn get itemDescriptionNames =>
       ItemDescriptionNamesSettingsMessagesNn(this);
 
@@ -1509,6 +1986,8 @@ class SettingsMessagesNn extends SettingsMessages {
   /// ```
   String get reuseExistingItemsBody =>
       """Når du prøver å leggje til ei oppføring som allereie finst, bruk den eksisterande oppføringa på nytt i staden for å lage ei ny oppføring.""";
+  ReuseExistingItemsHintsSettingsMessagesNn get reuseExistingItemsHints =>
+      ReuseExistingItemsHintsSettingsMessagesNn(this);
   ReuseExistingItemsNamesSettingsMessagesNn get reuseExistingItemsNames =>
       ReuseExistingItemsNamesSettingsMessagesNn(this);
 
@@ -1903,6 +2382,62 @@ class SettingsMessagesNn extends SettingsMessages {
       DiagnosticsSettingsMessagesNn(this);
 }
 
+class GestureActionNamesSettingsMessagesNn
+    extends GestureActionNamesSettingsMessages {
+  final SettingsMessagesNn _parent;
+  const GestureActionNamesSettingsMessagesNn(this._parent) : super(_parent);
+
+  /// ```dart
+  /// "Opne"
+  /// ```
+  String get open => """Opne""";
+
+  /// ```dart
+  /// "Rediger"
+  /// ```
+  String get edit => """Rediger""";
+
+  /// ```dart
+  /// "Vis handlingar"
+  /// ```
+  String get menu => """Vis handlingar""";
+
+  /// ```dart
+  /// "Vel"
+  /// ```
+  String get select => """Vel""";
+
+  /// ```dart
+  /// "Ingenting"
+  /// ```
+  String get none => """Ingenting""";
+}
+
+class NavButtonNamesSettingsMessagesNn extends NavButtonNamesSettingsMessages {
+  final SettingsMessagesNn _parent;
+  const NavButtonNamesSettingsMessagesNn(this._parent) : super(_parent);
+
+  /// ```dart
+  /// "Søk"
+  /// ```
+  String get search => """Søk""";
+
+  /// ```dart
+  /// "Ingenting"
+  /// ```
+  String get none => """Ingenting""";
+
+  /// ```dart
+  /// "Nytt notat"
+  /// ```
+  String get addNote => """Nytt notat""";
+
+  /// ```dart
+  /// "Legg til bilete"
+  /// ```
+  String get addPhoto => """Legg til bilete""";
+}
+
 class ItemTapActionNamesSettingsMessagesNn
     extends ItemTapActionNamesSettingsMessages {
   final SettingsMessagesNn _parent;
@@ -1929,11 +2464,35 @@ class ItemTapActionNamesSettingsMessagesNn
   String get none => """Ingen""";
 }
 
+class ItemLongPressActionHintsSettingsMessagesNn
+    extends ItemLongPressActionHintsSettingsMessages {
+  final SettingsMessagesNn _parent;
+  const ItemLongPressActionHintsSettingsMessagesNn(this._parent)
+    : super(_parent);
+
+  /// ```dart
+  /// "Opnar handlingane for oppføringa. Hald inne og dra for å endre rekkjefølgja."
+  /// ```
+  String get menu =>
+      """Opnar handlingane for oppføringa. Hald inne og dra for å endre rekkjefølgja.""";
+
+  /// ```dart
+  /// "Byrjar å velje oppføringar. Hald inne og dra for å endre rekkjefølgja."
+  /// ```
+  String get multiselect =>
+      """Byrjar å velje oppføringar. Hald inne og dra for å endre rekkjefølgja.""";
+}
+
 class ItemLongPressActionNamesSettingsMessagesNn
     extends ItemLongPressActionNamesSettingsMessages {
   final SettingsMessagesNn _parent;
   const ItemLongPressActionNamesSettingsMessagesNn(this._parent)
     : super(_parent);
+
+  /// ```dart
+  /// "Vis handlingar/Endre rekkefylgje"
+  /// ```
+  String get menu => """Vis handlingar/Endre rekkefylgje""";
 
   /// ```dart
   /// "Fleirval/Endre rekkefylgje"
@@ -1994,6 +2553,42 @@ class ComposeBarPositionNamesSettingsMessagesNn
   String get top => """Øvst""";
 }
 
+class ItemViewNamesSettingsMessagesNn extends ItemViewNamesSettingsMessages {
+  final SettingsMessagesNn _parent;
+  const ItemViewNamesSettingsMessagesNn(this._parent) : super(_parent);
+
+  /// ```dart
+  /// "Liste"
+  /// ```
+  String get list => """Liste""";
+
+  /// ```dart
+  /// "Kort"
+  /// ```
+  String get cards => """Kort""";
+}
+
+class DensityHintsSettingsMessagesNn extends DensityHintsSettingsMessages {
+  final SettingsMessagesNn _parent;
+  const DensityHintsSettingsMessagesNn(this._parent) : super(_parent);
+
+  /// ```dart
+  /// "Romslege rader som er lette å trykkje på."
+  /// ```
+  String get normal => """Romslege rader som er lette å trykkje på.""";
+
+  /// ```dart
+  /// "Tettare rader, så fleire får plass."
+  /// ```
+  String get dense => """Tettare rader, så fleire får plass.""";
+
+  /// ```dart
+  /// "Flest mogleg rader på skjermen, med mindre trykkflater."
+  /// ```
+  String get compact =>
+      """Flest mogleg rader på skjermen, med mindre trykkflater.""";
+}
+
 class DensityNamesSettingsMessagesNn extends DensityNamesSettingsMessages {
   final SettingsMessagesNn _parent;
   const DensityNamesSettingsMessagesNn(this._parent) : super(_parent);
@@ -2014,20 +2609,110 @@ class DensityNamesSettingsMessagesNn extends DensityNamesSettingsMessages {
   String get compact => """Ekstra tett""";
 }
 
+class SwipeActionNamesSettingsMessagesNn
+    extends SwipeActionNamesSettingsMessages {
+  final SettingsMessagesNn _parent;
+  const SwipeActionNamesSettingsMessagesNn(this._parent) : super(_parent);
+
+  /// ```dart
+  /// "Hak av"
+  /// ```
+  String get done => """Hak av""";
+
+  /// ```dart
+  /// "Forny"
+  /// ```
+  String get renew => """Forny""";
+
+  /// ```dart
+  /// "Vis"
+  /// ```
+  String get view => """Vis""";
+
+  /// ```dart
+  /// "Rediger"
+  /// ```
+  String get edit => """Rediger""";
+
+  /// ```dart
+  /// "Flytt"
+  /// ```
+  String get move => """Flytt""";
+
+  /// ```dart
+  /// "Kopier"
+  /// ```
+  String get copy => """Kopier""";
+
+  /// ```dart
+  /// "Arkiver"
+  /// ```
+  String get archive => """Arkiver""";
+
+  /// ```dart
+  /// "Fjern"
+  /// ```
+  String get delete => """Fjern""";
+
+  /// ```dart
+  /// "Ingenting"
+  /// ```
+  String get none => """Ingenting""";
+}
+
+class ListMenuStyleHintsSettingsMessagesNn
+    extends ListMenuStyleHintsSettingsMessages {
+  final SettingsMessagesNn _parent;
+  const ListMenuStyleHintsSettingsMessagesNn(this._parent) : super(_parent);
+
+  /// ```dart
+  /// "Handlingar samla i kort etter kva dei er til."
+  /// ```
+  String get grid => """Handlingar samla i kort etter kva dei er til.""";
+
+  /// ```dart
+  /// "Alle handlingane i éi rulleliste."
+  /// ```
+  String get list => """Alle handlingane i éi rulleliste.""";
+}
+
 class ListMenuStyleNamesSettingsMessagesNn
     extends ListMenuStyleNamesSettingsMessages {
   final SettingsMessagesNn _parent;
   const ListMenuStyleNamesSettingsMessagesNn(this._parent) : super(_parent);
 
   /// ```dart
-  /// "Rutenett"
+  /// "Kort"
   /// ```
-  String get grid => """Rutenett""";
+  String get grid => """Kort""";
 
   /// ```dart
   /// "Liste"
   /// ```
   String get list => """Liste""";
+}
+
+class ItemDescriptionHintsSettingsMessagesNn
+    extends ItemDescriptionHintsSettingsMessages {
+  final SettingsMessagesNn _parent;
+  const ItemDescriptionHintsSettingsMessagesNn(this._parent) : super(_parent);
+
+  /// ```dart
+  /// "Eit lite ikon viser at oppføringa har ei skildring. Opne oppføringa for å lese ho."
+  /// ```
+  String get off =>
+      """Eit lite ikon viser at oppføringa har ei skildring. Opne oppføringa for å lese ho.""";
+
+  /// ```dart
+  /// "Skildringa står under namnet på oppføringa."
+  /// ```
+  String get line => """Skildringa står under namnet på oppføringa.""";
+
+  /// ```dart
+  /// "Skildringa står i notatbrikka saman med detaljane til oppføringa."
+  /// ```
+  String get chip =>
+      """Skildringa står i notatbrikka saman med detaljane til oppføringa.""";
 }
 
 class ItemDescriptionNamesSettingsMessagesNn
@@ -2049,6 +2734,30 @@ class ItemDescriptionNamesSettingsMessagesNn
   /// "I notatmerkelappen"
   /// ```
   String get chip => """I notatmerkelappen""";
+}
+
+class ReuseExistingItemsHintsSettingsMessagesNn
+    extends ReuseExistingItemsHintsSettingsMessages {
+  final SettingsMessagesNn _parent;
+  const ReuseExistingItemsHintsSettingsMessagesNn(this._parent)
+    : super(_parent);
+
+  /// ```dart
+  /// "Spør om du vil bruke oppføringa på nytt eller leggje til ei ny."
+  /// ```
+  String get ask =>
+      """Spør om du vil bruke oppføringa på nytt eller leggje til ei ny.""";
+
+  /// ```dart
+  /// "Brukar oppføringa som alt er i lista, utan å spørje."
+  /// ```
+  String get reuse =>
+      """Brukar oppføringa som alt er i lista, utan å spørje.""";
+
+  /// ```dart
+  /// "Legg alltid til ei ny oppføring."
+  /// ```
+  String get never => """Legg alltid til ei ny oppføring.""";
 }
 
 class ReuseExistingItemsNamesSettingsMessagesNn
@@ -2252,6 +2961,11 @@ class NotificationsMessagesNn extends NotificationsMessages {
   String get justNow => """nett no""";
 
   /// ```dart
+  /// "Varsel avvist"
+  /// ```
+  String get dismissed => """Varsel avvist""";
+
+  /// ```dart
   /// "${count}m sidan"
   /// ```
   String minutesAgo(int count) => """${count}m sidan""";
@@ -2371,9 +3085,9 @@ class StoreOrderCategoriesMessagesNn extends StoreOrderCategoriesMessages {
   const StoreOrderCategoriesMessagesNn(this._parent) : super(_parent);
 
   /// ```dart
-  /// "Rekkjefølgje per butikk"
+  /// "Rekkjefølgje på gangar"
   /// ```
-  String get title => """Rekkjefølgje per butikk""";
+  String get title => """Rekkjefølgje på gangar""";
 
   /// ```dart
   /// "Sorter kategoriane i den rekkjefølgja du går gjennom denne butikken. Handlemodus følgjer denne rekkjefølgja medan du er der."
@@ -2428,6 +3142,16 @@ class CustomFieldsMessagesNn extends CustomFieldsMessages {
   /// "Legg til felt"
   /// ```
   String get addField => """Legg til felt""";
+
+  /// ```dart
+  /// "Nytt felt"
+  /// ```
+  String get addTitle => """Nytt felt""";
+
+  /// ```dart
+  /// "Rediger felt"
+  /// ```
+  String get editTitle => """Rediger felt""";
 
   /// ```dart
   /// "Alle lister"
@@ -2796,6 +3520,17 @@ class StoresMessagesNn extends StoresMessages {
   String get openingHours => """Opningstider""";
 
   /// ```dart
+  /// "Rekkjefølgje på gangar"
+  /// ```
+  String get aisleOrder => """Rekkjefølgje på gangar""";
+
+  /// ```dart
+  /// "Rekkjefølgja du går gjennom gangane i denne butikken i"
+  /// ```
+  String get aisleOrderBody =>
+      """Rekkjefølgja du går gjennom gangane i denne butikken i""";
+
+  /// ```dart
   /// "Legg til opningstider"
   /// ```
   String get addOpeningHours => """Legg til opningstider""";
@@ -2997,6 +3732,7 @@ class ChecklistsMessagesNn extends ChecklistsMessages {
   /// "Skriv for å filtrere…"
   /// ```
   String get searchHint => """Skriv for å filtrere…""";
+  SearchChecklistsMessagesNn get search => SearchChecklistsMessagesNn(this);
   BarcodeChecklistsMessagesNn get barcode => BarcodeChecklistsMessagesNn(this);
 
   /// ```dart
@@ -3340,6 +4076,12 @@ class ChecklistsMessagesNn extends ChecklistsMessages {
   String get permanentlyDeleteList => """Slett permanent""";
 
   /// ```dart
+  /// "Slette ${_plural(count, one: '1 liste', many: '$count lister')} for godt?"
+  /// ```
+  String permanentlyDeleteListsConfirm(int count) =>
+      """Slette ${_plural(count, one: '1 liste', many: '$count lister')} for godt?""";
+
+  /// ```dart
   /// "Liste fjerna"
   /// ```
   String get listRemoved => """Liste fjerna""";
@@ -3660,19 +4402,24 @@ class ChecklistsMessagesNn extends ChecklistsMessages {
   String get swipeArchive => """Arkiver""";
 
   /// ```dart
+  /// "Hak av"
+  /// ```
+  String get swipeCheck => """Hak av""";
+
+  /// ```dart
+  /// "Fjern hak"
+  /// ```
+  String get swipeUncheck => """Fjern hak""";
+
+  /// ```dart
+  /// "Framdriftskortet er gøymt"
+  /// ```
+  String get progressHeroHidden => """Framdriftskortet er gøymt""";
+
+  /// ```dart
   /// "Fleire handlingar"
   /// ```
   String get moreActions => """Fleire handlingar""";
-
-  /// ```dart
-  /// "Listevisning"
-  /// ```
-  String get viewList => """Listevisning""";
-
-  /// ```dart
-  /// "Kortvisning"
-  /// ```
-  String get viewCards => """Kortvisning""";
 
   /// ```dart
   /// "Farge"
@@ -3680,6 +4427,17 @@ class ChecklistsMessagesNn extends ChecklistsMessages {
   String get listColor => """Farge""";
   ListRecurrenceChecklistsMessagesNn get listRecurrence =>
       ListRecurrenceChecklistsMessagesNn(this);
+
+  /// ```dart
+  /// "Listeinnstillingar"
+  /// ```
+  String get listSettingsTitle => """Listeinnstillingar""";
+
+  /// ```dart
+  /// "Innstillingane for denne lista og verdiane nye oppføringar startar med"
+  /// ```
+  String get listSettingsBody =>
+      """Innstillingane for denne lista og verdiane nye oppføringar startar med""";
   ItemDefaultsChecklistsMessagesNn get itemDefaults =>
       ItemDefaultsChecklistsMessagesNn(this);
   ItemTypesChecklistsMessagesNn get itemTypes =>
@@ -3709,6 +4467,94 @@ class ChecklistsMessagesNn extends ChecklistsMessages {
   String get pickListTitle => """Kva liste vil du leggje den til?""";
   MarkdownChecklistsMessagesNn get markdown =>
       MarkdownChecklistsMessagesNn(this);
+}
+
+class SearchChecklistsMessagesNn extends SearchChecklistsMessages {
+  final ChecklistsMessagesNn _parent;
+  const SearchChecklistsMessagesNn(this._parent) : super(_parent);
+
+  /// ```dart
+  /// "Tøm søket"
+  /// ```
+  String get clear => """Tøm søket""";
+
+  /// ```dart
+  /// "Søkjeval"
+  /// ```
+  String get options => """Søkjeval""";
+
+  /// ```dart
+  /// "Ta med arkiverte"
+  /// ```
+  String get includeArchived => """Ta med arkiverte""";
+
+  /// ```dart
+  /// "Søk i alle listene"
+  /// ```
+  String get allLists => """Søk i alle listene""";
+
+  /// ```dart
+  /// "Søk i alle lagerlistene"
+  /// ```
+  String get allInventories => """Søk i alle lagerlistene""";
+
+  /// ```dart
+  /// "Arkivert"
+  /// ```
+  String get archived => """Arkivert""";
+
+  /// ```dart
+  /// "Ingen treff for ${operator}"
+  /// ```
+  String noMatch(String operator) => """Ingen treff for ${operator}""";
+  OperatorsSearchChecklistsMessagesNn get operators =>
+      OperatorsSearchChecklistsMessagesNn(this);
+}
+
+class OperatorsSearchChecklistsMessagesNn
+    extends OperatorsSearchChecklistsMessages {
+  final SearchChecklistsMessagesNn _parent;
+  const OperatorsSearchChecklistsMessagesNn(this._parent) : super(_parent);
+
+  /// ```dart
+  /// "kat"
+  /// ```
+  String get category => """kat""";
+
+  /// ```dart
+  /// "etikett"
+  /// ```
+  String get label => """etikett""";
+
+  /// ```dart
+  /// "butikk"
+  /// ```
+  String get store => """butikk""";
+
+  /// ```dart
+  /// "liste"
+  /// ```
+  String get list => """liste""";
+
+  /// ```dart
+  /// "er"
+  /// ```
+  String get isKeyword => """er""";
+
+  /// ```dart
+  /// "arkivert"
+  /// ```
+  String get archived => """arkivert""";
+
+  /// ```dart
+  /// "ja"
+  /// ```
+  String get yes => """ja""";
+
+  /// ```dart
+  /// "nei"
+  /// ```
+  String get no => """nei""";
 }
 
 class BarcodeChecklistsMessagesNn extends BarcodeChecklistsMessages {
@@ -3770,6 +4616,11 @@ class BarcodeChecklistsMessagesNn extends BarcodeChecklistsMessages {
 class FiltersChecklistsMessagesNn extends FiltersChecklistsMessages {
   final ChecklistsMessagesNn _parent;
   const FiltersChecklistsMessagesNn(this._parent) : super(_parent);
+
+  /// ```dart
+  /// "Tøm filtera"
+  /// ```
+  String get clear => """Tøm filtera""";
 
   /// ```dart
   /// "Lister"
@@ -3997,6 +4848,11 @@ class MenuChecklistsMessagesNn extends MenuChecklistsMessages {
   /// "Sortering og vising"
   /// ```
   String get sortAndView => """Sortering og vising""";
+
+  /// ```dart
+  /// "Fleire visingsinnstillingar…"
+  /// ```
+  String get moreDisplaySettings => """Fleire visingsinnstillingar…""";
 
   /// ```dart
   /// "Administrer"
@@ -4327,6 +5183,11 @@ class ItemFormChecklistsMessagesNn extends ItemFormChecklistsMessages {
   /// "Legg til oppføring"
   /// ```
   String get addTitle => """Legg til oppføring""";
+
+  /// ```dart
+  /// "Legg til detaljar"
+  /// ```
+  String get addDetails => """Legg til detaljar""";
 
   /// ```dart
   /// "Rediger oppføring"
@@ -4858,6 +5719,11 @@ class ItemTypesChecklistsMessagesNn extends ItemTypesChecklistsMessages {
 class ComposeChecklistsMessagesNn extends ComposeChecklistsMessages {
   final ChecklistsMessagesNn _parent;
   const ComposeChecklistsMessagesNn(this._parent) : super(_parent);
+
+  /// ```dart
+  /// "Opne heile skjemaet"
+  /// ```
+  String get expand => """Opne heile skjemaet""";
 
   /// ```dart
   /// "Kategori"
@@ -5999,6 +6865,11 @@ class SettingsStockMessagesNn extends SettingsStockMessages {
   String get action => """Innstillingar for lagerlista""";
 
   /// ```dart
+  /// "Varsel om utløp og påfyllingslista"
+  /// ```
+  String get summary => """Varsel om utløp og påfyllingslista""";
+
+  /// ```dart
   /// "Innstillingar for lagerlista"
   /// ```
   String get title => """Innstillingar for lagerlista""";
@@ -6832,6 +7703,11 @@ class NotesWallMessagesNn extends NotesWallMessages {
   String get viewTrash => """Vis papirkorga""";
 
   /// ```dart
+  /// "Notatinnstillingar"
+  /// ```
+  String get noteSettings => """Notatinnstillingar""";
+
+  /// ```dart
   /// "Gå ut av papirkorga"
   /// ```
   String get exitTrash => """Gå ut av papirkorga""";
@@ -7153,6 +8029,11 @@ class PhotoBoardMessagesNn extends PhotoBoardMessages {
   const PhotoBoardMessagesNn(this._parent) : super(_parent);
 
   /// ```dart
+  /// "Søk overalt"
+  /// ```
+  String get searchEverywhere => """Søk overalt""";
+
+  /// ```dart
   /// "Ingen bilete enno."
   /// ```
   String get noPhotos => """Ingen bilete enno.""";
@@ -7220,6 +8101,11 @@ class PhotoBoardMessagesNn extends PhotoBoardMessages {
   /// "Vis papirkorga"
   /// ```
   String get viewTrash => """Vis papirkorga""";
+
+  /// ```dart
+  /// "Biletinnstillingar"
+  /// ```
+  String get photoSettings => """Biletinnstillingar""";
 
   /// ```dart
   /// "Gå ut av papirkorga"
@@ -7732,6 +8618,11 @@ class ShoppingMessagesNn extends ShoppingMessages {
   String get cancelTrip => """Avbryt handelen""";
 
   /// ```dart
+  /// "Endre rekkjefølgja på gangane"
+  /// ```
+  String get reorderAisles => """Endre rekkjefølgja på gangane""";
+
+  /// ```dart
   /// "Avbryte denne handelen?"
   /// ```
   String get cancelTripTitle => """Avbryte denne handelen?""";
@@ -8070,6 +8961,11 @@ class ShoppingMessagesNn extends ShoppingMessages {
   /// ```
   String get deleteTripBody =>
       """Denne handelen og summane hennar blir fjerna for godt frå handlehistorikken. Dette kan ikkje angrast.""";
+
+  /// ```dart
+  /// "Handletur sletta"
+  /// ```
+  String get tripDeleted => """Handletur sletta""";
 
   /// ```dart
   /// "Klarte ikkje å slette handelen."
@@ -9047,6 +9943,11 @@ class WearMessagesNn extends WearMessages {
   String nSelected(int count) => """$count valde""";
 
   /// ```dart
+  /// "Brikker på denne klokka"
+  /// ```
+  String get chipsTitle => """Brikker på denne klokka""";
+
+  /// ```dart
   /// "Ingen butikkar enno"
   /// ```
   String get noStoresHere => """Ingen butikkar enno""";
@@ -9403,6 +10304,17 @@ class WatchMessagesNn extends WatchMessages {
   /// ```
   String get unpairBody =>
       """Klokka loggar ut og gløymer husstanden din. Du kan setje henne opp att når som helst.""";
+
+  /// ```dart
+  /// "Varedetaljar på klokka"
+  /// ```
+  String get chipsTitle => """Varedetaljar på klokka""";
+
+  /// ```dart
+  /// "Klokka vel sine eigne varedetaljar, under Brikker på denne klokka i innstillingane hennar. Endrar du dei på denne telefonen, blir klokka ståande som ho er."
+  /// ```
+  String get chipsBody =>
+      """Klokka vel sine eigne varedetaljar, under Brikker på denne klokka i innstillingane hennar. Endrar du dei på denne telefonen, blir klokka ståande som ho er.""";
 }
 
 class WatchTipsMessagesNn extends WatchTipsMessages {
@@ -9746,7 +10658,187 @@ class WatchTipsMessagesNn extends WatchTipsMessages {
       """Trykk på ei liste på ruta for å opne appen rett på henne.""";
 }
 
+class TourMessagesNn extends TourMessages {
+  final MessagesNn _parent;
+  const TourMessagesNn(this._parent) : super(_parent);
+
+  /// ```dart
+  /// "Byt liste her"
+  /// ```
+  String get switcherTitle => """Byt liste her""";
+
+  /// ```dart
+  /// "Trykk på namnet til lista for å gå til ei anna liste, eller for å lage ei ny."
+  /// ```
+  String get switcherBody =>
+      """Trykk på namnet til lista for å gå til ei anna liste, eller for å lage ei ny.""";
+
+  /// ```dart
+  /// "Legg til ei oppføring"
+  /// ```
+  String get composeTitle => """Legg til ei oppføring""";
+
+  /// ```dart
+  /// "Skriv noko du treng her og legg det til. Brikkene over set kategori, mengd og meir."
+  /// ```
+  String get composeBody =>
+      """Skriv noko du treng her og legg det til. Brikkene over set kategori, mengd og meir.""";
+
+  /// ```dart
+  /// "Alt i éin meny"
+  /// ```
+  String get menuTitle => """Alt i éin meny""";
+
+  /// ```dart
+  /// "Hald inne på oppføringa for å sjå alt du kan gjere med henne."
+  /// ```
+  String get menuBodyTouch =>
+      """Hald inne på oppføringa for å sjå alt du kan gjere med henne.""";
+
+  /// ```dart
+  /// "Høgreklikk på oppføringa for å sjå alt du kan gjere med henne."
+  /// ```
+  String get menuBodyPointer =>
+      """Høgreklikk på oppføringa for å sjå alt du kan gjere med henne.""";
+
+  /// ```dart
+  /// "Sveip for snarhandlingar"
+  /// ```
+  String get swipeTitle => """Sveip for snarhandlingar""";
+
+  /// ```dart
+  /// "Sveip oppføringa mot høgre for å hake henne av, eller mot venstre for å fjerne eller arkivere henne. Sveip heilt over for å gjere det med ein gong."
+  /// ```
+  String get swipeBody =>
+      """Sveip oppføringa mot høgre for å hake henne av, eller mot venstre for å fjerne eller arkivere henne. Sveip heilt over for å gjere det med ein gong.""";
+
+  /// ```dart
+  /// "Snarhandlingar når du peikar"
+  /// ```
+  String get hoverTitle => """Snarhandlingar når du peikar""";
+
+  /// ```dart
+  /// "Peik på oppføringa, så dukkar snarhandlingane opp i hjørnet hennar."
+  /// ```
+  String get hoverBody =>
+      """Peik på oppføringa, så dukkar snarhandlingane opp i hjørnet hennar.""";
+
+  /// ```dart
+  /// "Menyen til lista"
+  /// ```
+  String get listMenuTitle => """Menyen til lista""";
+
+  /// ```dart
+  /// "Trykk på ⋮ for sortering og vising, å velje oppføringar, innstillingane til lista, og kategoriane, butikkane og etikettane hennar."
+  /// ```
+  String get listMenuBody =>
+      """Trykk på ⋮ for sortering og vising, å velje oppføringar, innstillingane til lista, og kategoriane, butikkane og etikettane hennar.""";
+
+  /// ```dart
+  /// "Tel det du har"
+  /// ```
+  String get stockStepperTitle => """Tel det du har""";
+
+  /// ```dart
+  /// "Trykk på − eller + for å telje ein og ein. Hald inne − når alt er borte, eller hald inne + for å fylle opp att til maks."
+  /// ```
+  String get stockStepperBody =>
+      """Trykk på − eller + for å telje ein og ein. Hald inne − når alt er borte, eller hald inne + for å fylle opp att til maks.""";
+
+  /// ```dart
+  /// "Skriv inn ei mengd"
+  /// ```
+  String get stockAmountTitle => """Skriv inn ei mengd""";
+
+  /// ```dart
+  /// "Hald inne mengda for å skrive ho inn for hand."
+  /// ```
+  String get stockAmountBody =>
+      """Hald inne mengda for å skrive ho inn for hand.""";
+
+  /// ```dart
+  /// "I vogna?"
+  /// ```
+  String get tripCheckTitle => """I vogna?""";
+
+  /// ```dart
+  /// "Sveip oppføringa mot høgre for å hake henne av."
+  /// ```
+  String get tripCheckBodyTouch =>
+      """Sveip oppføringa mot høgre for å hake henne av.""";
+
+  /// ```dart
+  /// "Dra oppføringa mot høgre for å hake henne av."
+  /// ```
+  String get tripCheckBodyPointer =>
+      """Dra oppføringa mot høgre for å hake henne av.""";
+
+  /// ```dart
+  /// "Ikkje denne gongen?"
+  /// ```
+  String get tripDropTitle => """Ikkje denne gongen?""";
+
+  /// ```dart
+  /// "Sveip oppføringa mot venstre for å ta henne ut av denne handleturen. Ho blir verande på lista di."
+  /// ```
+  String get tripDropBodyTouch =>
+      """Sveip oppføringa mot venstre for å ta henne ut av denne handleturen. Ho blir verande på lista di.""";
+
+  /// ```dart
+  /// "Dra oppføringa mot venstre for å ta henne ut av denne handleturen. Ho blir verande på lista di."
+  /// ```
+  String get tripDropBodyPointer =>
+      """Dra oppføringa mot venstre for å ta henne ut av denne handleturen. Ho blir verande på lista di.""";
+
+  /// ```dart
+  /// "Skjønar"
+  /// ```
+  String get gotIt => """Skjønar""";
+
+  /// ```dart
+  /// "Treng du meir enn eit namn?"
+  /// ```
+  String get expandTitle => """Treng du meir enn eit namn?""";
+
+  /// ```dart
+  /// "Utvid leggje til-feltet til det fulle skjemaet for mengd, kategori, notat og meir."
+  /// ```
+  String get expandBody =>
+      """Utvid leggje til-feltet til det fulle skjemaet for mengd, kategori, notat og meir.""";
+
+  /// ```dart
+  /// "Alt for denne lista"
+  /// ```
+  String get gridMenuTitle => """Alt for denne lista""";
+
+  /// ```dart
+  /// "Kvar flis er ei gruppe. Trykk på ho for å sjå kva som er i ho, eller for å gjere det med ein gong."
+  /// ```
+  String get gridMenuBody =>
+      """Kvar flis er ei gruppe. Trykk på ho for å sjå kva som er i ho, eller for å gjere det med ein gong.""";
+
+  /// ```dart
+  /// "Vel"
+  /// ```
+  String get selectionTitle => """Vel""";
+
+  /// ```dart
+  /// "Trykk på oppføringar for å velje eller fjerne dei. Linja nedst verkar på alt som er valt."
+  /// ```
+  String get selectionBodyTouch =>
+      """Trykk på oppføringar for å velje eller fjerne dei. Linja nedst verkar på alt som er valt.""";
+
+  /// ```dart
+  /// "Klikk på oppføringar for å velje eller fjerne dei. Knappane her oppe verkar på alt som er valt."
+  /// ```
+  String get selectionBodyPointer =>
+      """Klikk på oppføringar for å velje eller fjerne dei. Knappane her oppe verkar på alt som er valt.""";
+}
+
 Map<String, String> get messagesNnMap => {
+  """common.scopeFilter""": """Vis""",
+  """common.scopeEverything""": """Alt""",
+  """common.scopeGlobalOnly""": """Berre globale""",
   """common.appTitle""": """Pantry""",
   """common.add""": """Legg til""",
   """common.cancel""": """Avbryt""",
@@ -9762,6 +10854,11 @@ Map<String, String> get messagesNnMap => {
   """common.closeDialog""": """Ferdig""",
   """common.dismiss""": """Lukk""",
   """common.remove""": """Fjern""",
+  """common.noSearchResults""": """Ingenting passar med søket.""",
+  """common.selectAll""": """Vel alle""",
+  """common.clearSelection""": """Fjern utvalet""",
+  """common.select""": """Vel""",
+  """common.search""": """Søk""",
   """common.clear""": """Tøm""",
   """common.more""": """Meir""",
   """common.sort""": """Sorter""",
@@ -9843,12 +10940,7 @@ Fullfør innlogginga i nettlesaren din.""",
   """onboarding.back""": """Tilbake""",
   """onboarding.skip""": """Hopp over""",
   """onboarding.done""": """Kom i gang""",
-  """onboarding.welcomeNewTitle""": """Velkomen til Pantry""",
-  """onboarding.welcomeNewBody""":
-      """Få ein kort introduksjon til korleis Pantry fungerer og korleis du kan få mest mogleg ut av den.""",
   """onboarding.welcomeUpdateTitle""": """Kva er nytt""",
-  """onboarding.welcomeUpdateBody""":
-      """Pantry har fått nokre nye funksjonar sidan du opna den sist. Her er ein kort gjennomgang av kva som er endra.""",
   """onboarding.checklistsRedesignTitle""":
       """Sjekklister har fått ein ny utsjånad""",
   """onboarding.checklistsRedesignBody""":
@@ -9861,15 +10953,19 @@ Fullfør innlogginga i nettlesaren din.""",
   """onboarding.mockListHardware""": """Jernvarebutikk""",
   """onboarding.mockListWeekend""": """Helgetur""",
   """onboarding.newListLabel""": """Ny liste""",
-  """onboarding.swipeActionsTitle""":
-      """Svei på oppføringar for å handsame dei""",
+  """onboarding.swipeActionsTitle""": """Sveip for snarhandlingar""",
   """onboarding.swipeActionsBody""":
-      """Sveip frå høgre til venstre på ei oppføring for å vise hurtighandlingar for redigering, flytting og sletting.""",
+      """Sveip ei oppføring mot høgre for å hake henne av, eller mot venstre for å fjerne eller arkivere henne. Sveip heilt over for å gjere det med ein gong, med Angre rett for handa om det var eit mistak.""",
   """onboarding.swipeActionsHint""": """Sveip mot venstre""",
   """onboarding.swipeActionsHintBack""": """Sveip mot høgre""",
-  """onboarding.quickActionsTitle""": """Hurtighandlingar på kvar oppføring""",
+  """onboarding.quickActionsTitle""": """Snarhandlingar når du peikar""",
   """onboarding.quickActionsBody""":
-      """Kvar oppføring viser handlingsknappar, trykk på ein av dei for å redigere, flytte eller slette ein oppføring utan å opne den.""",
+      """Peik på ei oppføring, så dukkar snarhandlingane opp i hjørnet hennar. Klikk på ei for å fjerne eller arkivere oppføringa utan å opne henne, eller på ⋮ for alt anna.""",
+  """onboarding.contextMenuTitle""": """Alt i éin meny""",
+  """onboarding.contextMenuBody""":
+      """Hald inne på ei oppføring, ei liste, eit notat eller eit bilete for å sjå alt du kan gjere med det. Med mus høgreklikkar du i staden.""",
+  """onboarding.contextMenuHintTouch""": """Hald inne""",
+  """onboarding.contextMenuHintPointer""": """Høgreklikk""",
   """onboarding.addItemsTitle""":
       """Ein raskare måte å leggje til oppføringar""",
   """onboarding.addItemsBody""":
@@ -9890,7 +10986,7 @@ Fullfør innlogginga i nettlesaren din.""",
   """onboarding.widgetListsWidgetEmpty""": """Ferdig""",
   """onboarding.pinnedNotesTitle""": """Hald viktige notat på toppen""",
   """onboarding.pinnedNotesBody""":
-      """Fest eit notat frå overflytsmenyen for å låse det til toppen av notatveggen, sånn at det alltid er synleg.""",
+      """Fest eit notat frå menyen til notatet – hald inne eller høgreklikk – så det blir liggjande øvst på notatveggen, over nyare notat.""",
   """onboarding.mockPinnedNoteTitle""": """Wi-Fi passord""",
   """onboarding.mockPinnedNoteContent""": """Nettverk: Heime
 Passord: pantry""",
@@ -9909,7 +11005,7 @@ Passord: pantry""",
   """onboarding.bulkSelectTitle""":
       """Utfør handlingar på fleire oppføringar om gangen""",
   """onboarding.bulkSelectBody""":
-      """Trykk og hald nede på ei oppføring eller trykk på «Vel oppføringar» i menyen for å flytte, kopiere, endre kategori eller slette alle dei valde på ein gang.""",
+      """Vel «Vel» i menyen til ei oppføring – eller «Vel oppføringar» i listemenyen – for å byrje å velje, og flytt, kopier, set kategori på eller slett alt du valde på ein gong.""",
   """onboarding.barcodeScanTitle""":
       """Skann ein strekkode for å legge til oppføringar""",
   """onboarding.barcodeScanBody""":
@@ -9978,6 +11074,7 @@ Passord: pantry""",
   """onboarding.dev.neverSeen""": """Aldri sett (ny brukar)""",
   """onboarding.dev.forceAllFeatures""": """Tving alle funksjonar på""",
   """onboarding.dev.sendTestNotification""": """Send ein testvarsling""",
+  """onboarding.dev.pretendTouch""": """Lat som det er berøring""",
   """notificationsIntro.title""": """Hald deg oppdatert""",
   """notificationsIntro.body""":
       """Pantry kan varsle deg når nokon legg oppføringar til på lister, lastar opp bilete eller legg igjen notat. Varslingar vert henta frå din Nextcloud-tenar - ingenting blir sendt via Google eller andre tredjepartar.""",
@@ -9993,6 +11090,11 @@ Passord: pantry""",
   """about.title""": """Om""",
   """about.developer""": """Utviklar""",
   """about.documentation""": """Dokumentasjon""",
+  """about.tour""": """Ta omvisinga""",
+  """about.tourConfirmBody""":
+      """Dette tek deg attende til listene dine og startar omvisinga der. Dei andre tipsa, som dei for lager og handleturar, blir viste att når du kjem til dei.""",
+  """about.tourConfirmStart""": """Start omvisinga""",
+  """about.whatsNew""": """Kva er nytt""",
   """about.repository""": """Kjeldekode""",
   """about.nextcloudApp""": """Nextcloud-app""",
   """about.privacyPolicy""": """Personvern""",
@@ -10002,17 +11104,115 @@ Passord: pantry""",
   """about.versionUnknown""": """Ukjend""",
   """about.buyMeACoffee""": """Kjøp ein kaffi""",
   """settings.title""": """Innstillingar""",
+  """settings.searchHint""": """Søk i innstillingane""",
+  """settings.searchEmpty""": """Ingen innstillingar passar til søket.""",
   """settings.generalSection""": """Generelt""",
   """settings.generalSectionBody""": """Språk, tema og fargar""",
   """settings.interfaceSection""": """Brukargrensesnitt""",
   """settings.interfaceSectionBody""":
-      """Navigasjon, lister og handlingar på oppføringar""",
+      """Navigasjon, lister, notat og bilete""",
+  """settings.houseSection""": """Hushald""",
+  """settings.houseSectionBody""":
+      """Namn, tider, papirkorg, kategoriar, butikkar og meir""",
+  """settings.houseCategories""": """Kategoriar""",
+  """settings.houseCategoriesBody""":
+      """Grupper oppføringar og vel rekkjefølgja du handlar i""",
+  """settings.houseLabels""": """Etikettar""",
+  """settings.houseLabelsBody""": """Merk oppføringar på tvers av listene""",
+  """settings.houseCustomFields""": """Eigendefinerte felt""",
+  """settings.houseCustomFieldsBody""":
+      """Ekstra detaljar å halde på oppføringar""",
+  """settings.houseStores""": """Butikkar""",
+  """settings.houseStoresBody""": """Kvar du handlar og kva du kjøper der""",
+  """settings.houseReminders""": """Handlepåminningar""",
+  """settings.houseRemindersBody""":
+      """Kva du skal hugse når ein handletur byrjar""",
+  """settings.houseGeneral""": """Generelt""",
+  """settings.houseAdminOnly""":
+      """Berre administratorane i huset kan endre dette.""",
+  """settings.houseDescriptionTitle""": """Skildring""",
+  """settings.houseNoDescription""": """Inga skildring""",
+  """settings.houseTimes""": """Tider""",
+  """settings.houseTimezone""": """Tidssone""",
+  """settings.houseTimezoneBody""":
+      """Tidene for gjenopning og påminningar, og når kvar dag byrjar, følgjer denne tidssona.""",
+  """settings.houseTimezoneSearch""": """Søk i tidssoner""",
+  """settings.houseRecurrenceTime""": """Gjentakande oppføringar opnar att""",
+  """settings.houseRecurrenceTimeBody""":
+      """Gjentakande oppføringar blir aktuelle att rundt dette klokkeslettet, i tidssona til huset.""",
+  """settings.houseRecurrenceTimeBodyServer""":
+      """Gjentakande oppføringar blir aktuelle att rundt dette klokkeslettet, i tidssona til tenaren.""",
+  """settings.houseFieldReminderTime""": """Datopåminningar""",
+  """settings.houseFieldReminderTimeBody""":
+      """Påminningar for datofelt blir sende rundt dette klokkeslettet, i tidssona til huset.""",
+  """settings.houseFieldReminderTimeBodyServer""":
+      """Påminningar for datofelt blir sende rundt dette klokkeslettet, i tidssona til tenaren.""",
+  """settings.houseTrash""": """Papirkorg""",
+  """settings.houseTrashRetention""": """Ta vare på i papirkorga""",
+  """settings.houseTrashRetentionBody""":
+      """Kor lenge sletta lister, oppføringar, notat og bilete blir verande i papirkorga før dei er borte for godt.""",
+  """settings.houseTrashRetentionForever""": """Til dei blir fjerna""",
+  """settings.houseTrashRetentionLabel""": """Dagar""",
+  """settings.houseTrashRetentionHint""":
+      """Med 0 blir dei verande til du fjernar dei.""",
+  """settings.houseTrashRetentionInvalid""":
+      """Skriv eit heiltal frå 0 til 3650.""",
+  """settings.houseSaveFailed""":
+      """Kunne ikkje lagre innstillingane for huset.""",
   """settings.interfaceNavigationSection""": """Navigasjon""",
   """settings.interfaceListsSection""": """Lister""",
   """settings.interfaceItemActionsSection""": """Handlingar på oppføringar""",
   """settings.interfaceAddingSection""": """Leggja til oppføringar""",
   """settings.interfaceNotesSection""": """Notat""",
-  """settings.interfaceShoppingSection""": """Handel""",
+  """settings.interfacePhotosSection""": """Bilete""",
+  """settings.interfaceNavigationPage""": """Navigasjon og menyar""",
+  """settings.interfaceNavigationPageBody""":
+      """Rekkjefølgja på fanene, knappane nedst og menystil""",
+  """settings.interfaceListsPageBody""":
+      """Rader, trykk, sveip og å leggje til oppføringar""",
+  """settings.interfaceNotesPageBody""":
+      """Rekkjefølgje, trykk og langt trykk""",
+  """settings.interfacePhotosPageBody""": """Trykk og langt trykk""",
+  """settings.interfaceDevicePage""": """Eining""",
+  """settings.interfaceDevicePageBody""": """Halde skjermen på""",
+  """settings.interfaceDisplaySection""": """Vising""",
+  """settings.noteTapAction""": """Trykk på eit notat""",
+  """settings.noteTapActionBody""":
+      """Kva som skjer når du trykkar på eit notat.""",
+  """settings.noteLongPressAction""": """Langt trykk på eit notat""",
+  """settings.noteLongPressActionBody""":
+      """Kva som skjer når du held inne eit notat utan å dra det.""",
+  """settings.photoTapAction""": """Trykk på eit bilete""",
+  """settings.photoTapActionBody""":
+      """Kva som skjer når du trykkar på eit bilete.""",
+  """settings.photoLongPressAction""": """Langt trykk på eit bilete""",
+  """settings.photoLongPressActionBody""":
+      """Kva som skjer når du held inne eit bilete utan å dra det.""",
+  """settings.gestureActionNames.open""": """Opne""",
+  """settings.gestureActionNames.edit""": """Rediger""",
+  """settings.gestureActionNames.menu""": """Vis handlingar""",
+  """settings.gestureActionNames.select""": """Vel""",
+  """settings.gestureActionNames.none""": """Ingenting""",
+  """settings.mainButton""": """Hovudknapp""",
+  """settings.mainButtonBody""": """Den store knappen nedst på skjermen.""",
+  """settings.sideButton""": """Sideknapp""",
+  """settings.sideButtonBody""":
+      """Den vesle knappen over han, innanfor rekkjevidd for tommelen.""",
+  """settings.navButtonNames.search""": """Søk""",
+  """settings.navButtonNames.none""": """Ingenting""",
+  """settings.navButtonNames.addNote""": """Nytt notat""",
+  """settings.navButtonNames.addPhoto""": """Legg til bilete""",
+  """settings.interfaceFiltersSection""": """Filter""",
+  """settings.listFilters""": """Hugs filter""",
+  """settings.listFiltersBody""":
+      """Om sjekklister og lagerlister held på sine eigne filter.""",
+  """settings.listFiltersSeparate""":
+      """Skilde for sjekklister og lagerlister""",
+  """settings.listFiltersSeparateHint""":
+      """Kvar type liste held på filtera du vel på han.""",
+  """settings.listFiltersShared""": """Delte av alle lister""",
+  """settings.listFiltersSharedHint""":
+      """Eit filter du vel, gjeld alle lister.""",
   """settings.defaultItemTapAction""": """Standardhandling for rad""",
   """settings.defaultItemTapActionBody""":
       """Kva som skjer når du trykkar på ei rad.""",
@@ -10024,6 +11224,12 @@ Passord: pantry""",
       """Standardhandling for trykk-og-hald""",
   """settings.defaultItemLongPressActionBody""":
       """Kva som skjer når du trykkar og hald nede på ei rad""",
+  """settings.itemLongPressActionHints.menu""":
+      """Opnar handlingane for oppføringa. Hald inne og dra for å endre rekkjefølgja.""",
+  """settings.itemLongPressActionHints.multiselect""":
+      """Byrjar å velje oppføringar. Hald inne og dra for å endre rekkjefølgja.""",
+  """settings.itemLongPressActionNames.menu""":
+      """Vis handlingar/Endre rekkefylgje""",
   """settings.itemLongPressActionNames.multiselect""":
       """Fleirval/Endre rekkefylgje""",
   """settings.itemLongPressActionNames.done""": """Marker som ferdig""",
@@ -10040,25 +11246,51 @@ Passord: pantry""",
       """Kva kant av lista feltet for å leggja til oppføringar ligg mot""",
   """settings.composeBarPositionNames.bottom""": """Nedst""",
   """settings.composeBarPositionNames.top""": """Øvst""",
+  """settings.itemView""": """Vising av element""",
+  """settings.itemViewBody""":
+      """Vis elementa som rader eller som eit rutenett av kort.""",
+  """settings.itemViewNames.list""": """Liste""",
+  """settings.itemViewNames.cards""": """Kort""",
   """settings.density""": """Listetettleik""",
   """settings.densityBody""":
       """Kor mykje plass kvar oppføring får i listene.""",
+  """settings.densityHints.normal""":
+      """Romslege rader som er lette å trykkje på.""",
+  """settings.densityHints.dense""": """Tettare rader, så fleire får plass.""",
+  """settings.densityHints.compact""":
+      """Flest mogleg rader på skjermen, med mindre trykkflater.""",
   """settings.densityNames.normal""": """Normal""",
   """settings.densityNames.dense""": """Tett""",
   """settings.densityNames.compact""": """Ekstra tett""",
   """settings.swipeActions""": """Sveiphandlingar""",
   """settings.swipeActionsBody""":
-      """Sveip på oppføringar for å vise hurtighandlingar. Når slått av vil desse handlingane bli flytta til ein menyknapp på kvar oppføring.""",
+      """Sveip oppføringar til éi av sidene for å vise hurtighandlingar. Når slått av vil handlingane bli flytta til ein menyknapp på kvar oppføring.""",
+  """settings.swipeChecklistRight""": """Sveip til høgre i ei sjekkliste""",
+  """settings.swipeChecklistLeft""": """Sveip til venstre i ei sjekkliste""",
+  """settings.swipeInventoryRight""": """Sveip til høgre i eit lager""",
+  """settings.swipeInventoryLeft""": """Sveip til venstre i eit lager""",
+  """settings.swipeShoppingRight""": """Sveip til høgre medan du handlar""",
+  """settings.swipeSideBody""": """Eit heilt sveip køyrer det med ein gong.""",
+  """settings.swipeActionNames.done""": """Hak av""",
+  """settings.swipeActionNames.renew""": """Forny""",
+  """settings.swipeActionNames.view""": """Vis""",
+  """settings.swipeActionNames.edit""": """Rediger""",
+  """settings.swipeActionNames.move""": """Flytt""",
+  """settings.swipeActionNames.copy""": """Kopier""",
+  """settings.swipeActionNames.archive""": """Arkiver""",
+  """settings.swipeActionNames.delete""": """Fjern""",
+  """settings.swipeActionNames.none""": """Ingenting""",
   """settings.itemActions""": """Handlingar""",
   """settings.itemActionsBody""":
-      """Vis hurtighandlingar på kvar oppføring. Når slått av vil handlingane bli flytta til ein menyknapp på kvar oppføring.""",
-  """settings.startShoppingButton""": """Knapp for «Start handel»""",
-  """settings.startShoppingButtonBody""":
-      """Vis den flytande «Start handel»-knappen på sjekklistesida. Når slått av blir han flytta til menyen.""",
+      """Vis hurtighandlingar når du peikar på ei oppføring. Når slått av vil handlingane bli flytta til ein menyknapp på kvar oppføring.""",
   """settings.listMenuStyle""": """Stil på listemenyen""",
   """settings.listMenuStyleBody""":
-      """Korleis listemenyen viser handlingane sine: eit rutenett av kategoriar, eller éi liste med alle handlingane.""",
-  """settings.listMenuStyleNames.grid""": """Rutenett""",
+      """Korleis listemenyen viser handlingane sine: kort etter kategori, eller éi liste med alle handlingane.""",
+  """settings.listMenuStyleHints.grid""":
+      """Handlingar samla i kort etter kva dei er til.""",
+  """settings.listMenuStyleHints.list""":
+      """Alle handlingane i éi rulleliste.""",
+  """settings.listMenuStyleNames.grid""": """Kort""",
   """settings.listMenuStyleNames.list""": """Liste""",
   """settings.truncateItemNames""": """Forkort lange oppføringsnamn""",
   """settings.truncateItemNamesBody""":
@@ -10073,6 +11305,12 @@ Passord: pantry""",
   """settings.itemDescription""": """Skildring på oppføringar""",
   """settings.itemDescriptionBody""":
       """Kvar skildringa til ei oppføring blir vist i linja hennar. Ei skildring som er for lang, sluttar med ellipse i begge tilfelle.""",
+  """settings.itemDescriptionHints.off""":
+      """Eit lite ikon viser at oppføringa har ei skildring. Opne oppføringa for å lese ho.""",
+  """settings.itemDescriptionHints.line""":
+      """Skildringa står under namnet på oppføringa.""",
+  """settings.itemDescriptionHints.chip""":
+      """Skildringa står i notatbrikka saman med detaljane til oppføringa.""",
   """settings.itemDescriptionNames.off""": """Berre notatikon""",
   """settings.itemDescriptionNames.line""": """På si eiga linje""",
   """settings.itemDescriptionNames.chip""": """I notatmerkelappen""",
@@ -10080,6 +11318,12 @@ Passord: pantry""",
       """Bruk eksisterande oppføringar på nytt når du leggjer til nye""",
   """settings.reuseExistingItemsBody""":
       """Når du prøver å leggje til ei oppføring som allereie finst, bruk den eksisterande oppføringa på nytt i staden for å lage ei ny oppføring.""",
+  """settings.reuseExistingItemsHints.ask""":
+      """Spør om du vil bruke oppføringa på nytt eller leggje til ei ny.""",
+  """settings.reuseExistingItemsHints.reuse""":
+      """Brukar oppføringa som alt er i lista, utan å spørje.""",
+  """settings.reuseExistingItemsHints.never""":
+      """Legg alltid til ei ny oppføring.""",
   """settings.reuseExistingItemsNames.ask""": """Alltid spør""",
   """settings.reuseExistingItemsNames.reuse""": """Alltid bruk igjen""",
   """settings.reuseExistingItemsNames.never""": """Aldri bruk igjen""",
@@ -10208,6 +11452,7 @@ Passord: pantry""",
   """notifications.failedToLoad""": """Klart ikkje laste varslingar.""",
   """notifications.dismissAll""": """Avvis alle""",
   """notifications.justNow""": """nett no""",
+  """notifications.dismissed""": """Varsel avvist""",
   """categories.manageTitle""": """Behandle kategoriar""",
   """categories.noCategories""": """Ingen kategoriar enno.""",
   """categories.editTitle""": """Rediger kategori""",
@@ -10226,7 +11471,7 @@ Passord: pantry""",
   """categories.sort.nameAZ""": """Namn A-Z""",
   """categories.sort.nameZA""": """Namn Z-A""",
   """categories.sort.custom""": """Sjølvvald""",
-  """categories.storeOrder.title""": """Rekkjefølgje per butikk""",
+  """categories.storeOrder.title""": """Rekkjefølgje på gangar""",
   """categories.storeOrder.hint""":
       """Sorter kategoriane i den rekkjefølgja du går gjennom denne butikken. Handlemodus følgjer denne rekkjefølgja medan du er der.""",
   """categories.storeOrder.store""": """Butikk""",
@@ -10240,6 +11485,8 @@ Passord: pantry""",
   """customFields.empty""":
       """Ingen eigendefinerte felt enno. Legg til eitt for å knyte ekstra informasjon til oppføringar.""",
   """customFields.addField""": """Legg til felt""",
+  """customFields.addTitle""": """Nytt felt""",
+  """customFields.editTitle""": """Rediger felt""",
   """customFields.allLists""": """Alle lister""",
   """customFields.deleteTitle""": """Slett felt""",
   """customFields.deleteConfirm""":
@@ -10311,6 +11558,9 @@ Passord: pantry""",
   """stores.location""": """Stad""",
   """stores.locationHint""": """t.d. Karl Johans gate 22""",
   """stores.openingHours""": """Opningstider""",
+  """stores.aisleOrder""": """Rekkjefølgje på gangar""",
+  """stores.aisleOrderBody""":
+      """Rekkjefølgja du går gjennom gangane i denne butikken i""",
   """stores.addOpeningHours""": """Legg til opningstider""",
   """stores.openingHoursStart""": """Start""",
   """stores.openingHoursEnd""": """Slutt""",
@@ -10349,6 +11599,20 @@ Passord: pantry""",
   """checklists.noSearchResults""":
       """Ingen oppføringar samsvarer med søket.""",
   """checklists.searchHint""": """Skriv for å filtrere…""",
+  """checklists.search.clear""": """Tøm søket""",
+  """checklists.search.options""": """Søkjeval""",
+  """checklists.search.includeArchived""": """Ta med arkiverte""",
+  """checklists.search.allLists""": """Søk i alle listene""",
+  """checklists.search.allInventories""": """Søk i alle lagerlistene""",
+  """checklists.search.archived""": """Arkivert""",
+  """checklists.search.operators.category""": """kat""",
+  """checklists.search.operators.label""": """etikett""",
+  """checklists.search.operators.store""": """butikk""",
+  """checklists.search.operators.list""": """liste""",
+  """checklists.search.operators.isKeyword""": """er""",
+  """checklists.search.operators.archived""": """arkivert""",
+  """checklists.search.operators.yes""": """ja""",
+  """checklists.search.operators.no""": """nei""",
   """checklists.barcode.scan""": """Skann strekkode""",
   """checklists.barcode.scanTitle""": """Skann strekkode""",
   """checklists.barcode.scanInstructions""":
@@ -10365,6 +11629,7 @@ Passord: pantry""",
   """checklists.allListsChip""": """Alle""",
   """checklists.filterByList""": """Filter etter liste""",
   """checklists.filterByCategory""": """Filter etter kategori""",
+  """checklists.filters.clear""": """Tøm filtera""",
   """checklists.filters.lists""": """Lister""",
   """checklists.filters.categories""": """Kategoriar""",
   """checklists.filters.stores""": """Butikkar""",
@@ -10428,6 +11693,7 @@ Passord: pantry""",
   """checklists.tasksSync.relinkFailed""":
       """Klarte ikkje å synkronisere oppføringa til Oppgåver.""",
   """checklists.menu.sortAndView""": """Sortering og vising""",
+  """checklists.menu.moreDisplaySettings""": """Fleire visingsinnstillingar…""",
   """checklists.menu.manage""": """Administrer""",
   """checklists.menu.list""": """Liste""",
   """checklists.menu.shopping""": """Handel""",
@@ -10541,6 +11807,7 @@ Passord: pantry""",
   """checklists.viewItem.relToday""": """i dag""",
   """checklists.viewItem.relYesterday""": """i går""",
   """checklists.itemForm.addTitle""": """Legg til oppføring""",
+  """checklists.itemForm.addDetails""": """Legg til detaljar""",
   """checklists.itemForm.editTitle""": """Rediger oppføring""",
   """checklists.itemForm.name""": """Namn""",
   """checklists.itemForm.description""": """Skildring""",
@@ -10645,9 +11912,10 @@ Passord: pantry""",
   """checklists.swipeCopy""": """Kopier""",
   """checklists.swipeDelete""": """Fjern""",
   """checklists.swipeArchive""": """Arkiver""",
+  """checklists.swipeCheck""": """Hak av""",
+  """checklists.swipeUncheck""": """Fjern hak""",
+  """checklists.progressHeroHidden""": """Framdriftskortet er gøymt""",
   """checklists.moreActions""": """Fleire handlingar""",
-  """checklists.viewList""": """Listevisning""",
-  """checklists.viewCards""": """Kortvisning""",
   """checklists.listColor""": """Farge""",
   """checklists.listRecurrence.label""": """Standard gjentaking""",
   """checklists.listRecurrence.remember""": """Hugs den siste""",
@@ -10662,6 +11930,9 @@ Passord: pantry""",
   """checklists.listRecurrence.recurring""": """Gjentek""",
   """checklists.listRecurrence.recurringHint""":
       """Nye element kjem tilbake basert på tidsplanen nedanfor.""",
+  """checklists.listSettingsTitle""": """Listeinnstillingar""",
+  """checklists.listSettingsBody""":
+      """Innstillingane for denne lista og verdiane nye oppføringar startar med""",
   """checklists.itemDefaults.title""": """Standardverdiar for element""",
   """checklists.itemDefaults.intro""":
       """Nye element på denne lista startar med desse verdiane.""",
@@ -10690,6 +11961,7 @@ Passord: pantry""",
   """checklists.itemTypes.recurringBody""":
       """Kjem tilbake basert på ein tidsplan""",
   """checklists.itemTypes.weekly""": """Kvar veke""",
+  """checklists.compose.expand""": """Opne heile skjemaet""",
   """checklists.compose.chipCategory""": """Kategori""",
   """checklists.compose.chipStore""": """Butikkar""",
   """checklists.compose.chipLabel""": """Etikettar""",
@@ -10901,6 +12173,7 @@ Passord: pantry""",
   """stock.writeRefused""":
       """Klarte ikkje lagre lagerendringa. Lagerlista viser no det tenaren har.""",
   """stock.settings.action""": """Innstillingar for lagerlista""",
+  """stock.settings.summary""": """Varsel om utløp og påfyllingslista""",
   """stock.settings.title""": """Innstillingar for lagerlista""",
   """stock.settings.name""": """Namn""",
   """stock.settings.nameHint""":
@@ -11021,6 +12294,7 @@ Passord: pantry""",
   """notesWall.deleteConfirm""": """Slett dette notatet?""",
   """notesWall.selectNotes""": """Vel notat""",
   """notesWall.viewTrash""": """Vis papirkorga""",
+  """notesWall.noteSettings""": """Notatinnstillingar""",
   """notesWall.exitTrash""": """Gå ut av papirkorga""",
   """notesWall.trashTitle""": """Papirkorg""",
   """notesWall.trashEmpty""": """Papirkorga er tom.""",
@@ -11086,6 +12360,7 @@ Passord: pantry""",
   """notesWall.sort.titleAZ""": """Tittel A-Z""",
   """notesWall.sort.titleZA""": """Tittel Z-A""",
   """notesWall.sort.custom""": """Sjølvvald""",
+  """photoBoard.searchEverywhere""": """Søk overalt""",
   """photoBoard.noPhotos""": """Ingen bilete enno.""",
   """photoBoard.failedToLoad""": """Klarte ikkje laste bilete.""",
   """photoBoard.uploadFailed""": """Klarte ikkje laste opp bilete.""",
@@ -11095,6 +12370,7 @@ Passord: pantry""",
   """photoBoard.deleteConfirm""": """Slett dette biletet?""",
   """photoBoard.selectPhotos""": """Vel bilete""",
   """photoBoard.viewTrash""": """Vis papirkorga""",
+  """photoBoard.photoSettings""": """Biletinnstillingar""",
   """photoBoard.exitTrash""": """Gå ut av papirkorga""",
   """photoBoard.trashTitle""": """Papirkorg""",
   """photoBoard.trashEmpty""": """Papirkorga er tom.""",
@@ -11187,6 +12463,7 @@ Passord: pantry""",
   """shopping.loadItemsFailed""": """Klarte ikkje å laste varene.""",
   """shopping.tripEndedByHousemate""": """Denne handelen er avslutta.""",
   """shopping.cancelTrip""": """Avbryt handelen""",
+  """shopping.reorderAisles""": """Endre rekkjefølgja på gangane""",
   """shopping.cancelTripTitle""": """Avbryte denne handelen?""",
   """shopping.cancelTripBody""":
       """Handelen tek slutt for alle som er med. Ingenting som er kryssa av på denne handelen, blir kryssa av på listene dine, og ingen lager blir endra.""",
@@ -11249,6 +12526,7 @@ Passord: pantry""",
   """shopping.deleteTripTitle""": """Slett handelen""",
   """shopping.deleteTripBody""":
       """Denne handelen og summane hennar blir fjerna for godt frå handlehistorikken. Dette kan ikkje angrast.""",
+  """shopping.tripDeleted""": """Handletur sletta""",
   """shopping.deleteTripFailed""": """Klarte ikkje å slette handelen.""",
   """shopping.cancelledBadge""": """Avbroten""",
   """shopping.undoTrip""": """Angre handelen""",
@@ -11409,6 +12687,7 @@ Passord: pantry""",
   """wear.needsConnection""": """Treng ei tilkopling""",
   """wear.needsWifi""": """Tenaren treng Wi-Fi""",
   """wear.pickAList""": """Vel ei liste først""",
+  """wear.chipsTitle""": """Brikker på denne klokka""",
   """wear.noStoresHere""": """Ingen butikkar enno""",
   """wear.hereNow""": """Her no""",
   """wear.advanceFailed""": """Fekk ikkje gå vidare""",
@@ -11474,6 +12753,9 @@ Passord: pantry""",
   """watch.unpairTitle""": """Kople frå denne klokka?""",
   """watch.unpairBody""":
       """Klokka loggar ut og gløymer husstanden din. Du kan setje henne opp att når som helst.""",
+  """watch.chipsTitle""": """Varedetaljar på klokka""",
+  """watch.chipsBody""":
+      """Klokka vel sine eigne varedetaljar, under Brikker på denne klokka i innstillingane hennar. Endrar du dei på denne telefonen, blir klokka ståande som ho er.""",
   """watchTips.section""": """Tips""",
   """watchTips.sectionBody""":
       """Korte gjennomgangar av korleis klokkeappen fungerer på handleddet.""",
@@ -11575,4 +12857,52 @@ Passord: pantry""",
       """Hald inne, trykk på plussen, og vel Pantry frå lista.""",
   """watchTips.tileStep3""":
       """Trykk på ei liste på ruta for å opne appen rett på henne.""",
+  """tour.switcherTitle""": """Byt liste her""",
+  """tour.switcherBody""":
+      """Trykk på namnet til lista for å gå til ei anna liste, eller for å lage ei ny.""",
+  """tour.composeTitle""": """Legg til ei oppføring""",
+  """tour.composeBody""":
+      """Skriv noko du treng her og legg det til. Brikkene over set kategori, mengd og meir.""",
+  """tour.menuTitle""": """Alt i éin meny""",
+  """tour.menuBodyTouch""":
+      """Hald inne på oppføringa for å sjå alt du kan gjere med henne.""",
+  """tour.menuBodyPointer""":
+      """Høgreklikk på oppføringa for å sjå alt du kan gjere med henne.""",
+  """tour.swipeTitle""": """Sveip for snarhandlingar""",
+  """tour.swipeBody""":
+      """Sveip oppføringa mot høgre for å hake henne av, eller mot venstre for å fjerne eller arkivere henne. Sveip heilt over for å gjere det med ein gong.""",
+  """tour.hoverTitle""": """Snarhandlingar når du peikar""",
+  """tour.hoverBody""":
+      """Peik på oppføringa, så dukkar snarhandlingane opp i hjørnet hennar.""",
+  """tour.listMenuTitle""": """Menyen til lista""",
+  """tour.listMenuBody""":
+      """Trykk på ⋮ for sortering og vising, å velje oppføringar, innstillingane til lista, og kategoriane, butikkane og etikettane hennar.""",
+  """tour.stockStepperTitle""": """Tel det du har""",
+  """tour.stockStepperBody""":
+      """Trykk på − eller + for å telje ein og ein. Hald inne − når alt er borte, eller hald inne + for å fylle opp att til maks.""",
+  """tour.stockAmountTitle""": """Skriv inn ei mengd""",
+  """tour.stockAmountBody""":
+      """Hald inne mengda for å skrive ho inn for hand.""",
+  """tour.tripCheckTitle""": """I vogna?""",
+  """tour.tripCheckBodyTouch""":
+      """Sveip oppføringa mot høgre for å hake henne av.""",
+  """tour.tripCheckBodyPointer""":
+      """Dra oppføringa mot høgre for å hake henne av.""",
+  """tour.tripDropTitle""": """Ikkje denne gongen?""",
+  """tour.tripDropBodyTouch""":
+      """Sveip oppføringa mot venstre for å ta henne ut av denne handleturen. Ho blir verande på lista di.""",
+  """tour.tripDropBodyPointer""":
+      """Dra oppføringa mot venstre for å ta henne ut av denne handleturen. Ho blir verande på lista di.""",
+  """tour.gotIt""": """Skjønar""",
+  """tour.expandTitle""": """Treng du meir enn eit namn?""",
+  """tour.expandBody""":
+      """Utvid leggje til-feltet til det fulle skjemaet for mengd, kategori, notat og meir.""",
+  """tour.gridMenuTitle""": """Alt for denne lista""",
+  """tour.gridMenuBody""":
+      """Kvar flis er ei gruppe. Trykk på ho for å sjå kva som er i ho, eller for å gjere det med ein gong.""",
+  """tour.selectionTitle""": """Vel""",
+  """tour.selectionBodyTouch""":
+      """Trykk på oppføringar for å velje eller fjerne dei. Linja nedst verkar på alt som er valt.""",
+  """tour.selectionBodyPointer""":
+      """Klikk på oppføringar for å velje eller fjerne dei. Knappane her oppe verkar på alt som er valt.""",
 };

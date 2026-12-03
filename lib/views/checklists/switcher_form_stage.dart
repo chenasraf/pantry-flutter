@@ -10,13 +10,13 @@ import 'package:pantry_core/sync/sync_manager.dart';
 import 'package:pantry_core/utils/checklist_icons.dart';
 import 'package:pantry_core/utils/color.dart';
 import 'package:pantry_core/utils/list_kind_strings.dart';
-import 'package:pantry_core/utils/platform_info.dart';
+import 'package:pantry/utils/form_factor.dart';
 import 'package:pantry/theme/app_theme.dart';
 import 'package:pantry/utils/app_toast.dart';
 import 'package:pantry/views/checklists/checklists_controller.dart';
 
 import 'form_components.dart';
-import 'item_defaults_view.dart';
+import 'list_settings_view.dart';
 import 'switcher_widgets.dart';
 import 'template_attachments_field.dart';
 
@@ -325,7 +325,7 @@ class _ListFormStageState extends State<ListFormStage> {
                       ),
                     ),
                     const SizedBox(height: 10),
-                    if (PlatformInfo.isDesktopHost)
+                    if (isWideWindow(context))
                       Wrap(
                         spacing: 8,
                         runSpacing: 8,
@@ -405,14 +405,18 @@ class _ListFormStageState extends State<ListFormStage> {
                               setState(() => _templateIds = ids),
                         ),
                     ],
-                    if (_managesItemDefaults && widget.existing != null) ...[
+                    if (widget.existing case final existing?
+                        when ListSettingsView.hasSettings(
+                          widget.controller,
+                          existing,
+                        )) ...[
                       const SizedBox(height: 16),
                       InkWell(
                         borderRadius: BorderRadius.circular(SurfaceRadius.card),
-                        onTap: () => showItemDefaults(
+                        onTap: () => showListSettings(
                           context,
                           widget.controller,
-                          widget.existing!,
+                          existing,
                         ),
                         child: Ink(
                           padding: const EdgeInsetsDirectional.fromSTEB(
@@ -431,7 +435,7 @@ class _ListFormStageState extends State<ListFormStage> {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(
-                                      m.checklists.itemDefaults.title,
+                                      m.checklists.listSettingsTitle,
                                       style: const TextStyle(
                                         fontSize: 14,
                                         fontWeight: FontWeight.w700,
@@ -439,7 +443,7 @@ class _ListFormStageState extends State<ListFormStage> {
                                     ),
                                     const SizedBox(height: 2),
                                     Text(
-                                      m.checklists.itemDefaults.intro,
+                                      m.checklists.listSettingsBody,
                                       style: TextStyle(
                                         fontSize: 11.5,
                                         color: cs.onSurfaceVariant,

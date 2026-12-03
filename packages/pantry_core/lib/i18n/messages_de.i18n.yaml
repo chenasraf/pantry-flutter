@@ -1,4 +1,7 @@
 common:
+  scopeFilter: "Anzeigen"
+  scopeEverything: "Alles"
+  scopeGlobalOnly: "Nur global"
   appTitle: Pantry
   add: "Hinzufügen"
   cancel: Abbrechen
@@ -14,6 +17,12 @@ common:
   closeDialog: Fertig
   dismiss: Ausblenden
   remove: "Entfernen"
+  noSearchResults: Nichts passt zu deiner Suche.
+  selectAll: Alle auswählen
+  clearSelection: Auswahl aufheben
+  select: Auswählen
+  selected(int count): "${_plural(count, one: '1 ausgewählt', many: '$count ausgewählt')}"
+  search: Suchen
   clear: Leeren
   more: Mehr
   sort: Sortieren
@@ -94,10 +103,7 @@ onboarding:
   skip: Überspringen
   done: Loslegen
   stepLabel(int current, int total): "Schritt ${current} von ${total}"
-  welcomeNewTitle: "Willkommen bei Pantry"
-  welcomeNewBody: "Lass uns kurz durchgehen, wie Pantry funktioniert, damit du das Beste herausholst."
   welcomeUpdateTitle: "Was ist neu"
-  welcomeUpdateBody: "Seit deinem letzten Besuch hat Pantry ein paar neue Tricks gelernt. Hier ein kurzer Überblick."
   checklistsRedesignTitle: "Checklisten im neuen Look"
   checklistsRedesignBody: "Die Checklisten-Seite wurde von Grund auf neu gebaut — übersichtlicheres Layout, schnelleres Hinzufügen und Schnellaktionen für jede Zeile. Die nächsten Seiten zeigen dir, was neu ist."
   checklistSelectorTitle: "Listen oben wechseln"
@@ -108,12 +114,16 @@ onboarding:
   mockListWeekend: "Wochenendtrip"
   mockItemCountSummary(int count): "${count} Einträge"
   newListLabel: "Neue Liste"
-  swipeActionsTitle: "Einträge durch Wischen verwalten"
-  swipeActionsBody: "Wische einen Listeneintrag von rechts nach links, um schnelle Aktionen zum Bearbeiten, Verschieben oder Löschen einzublenden."
+  swipeActionsTitle: "Wischen für schnelle Aktionen"
+  swipeActionsBody: "Wische einen Eintrag nach rechts, um ihn abzuhaken, oder nach links, um ihn zu entfernen oder zu archivieren. Wische ganz durch, um es sofort zu erledigen – mit „Rückgängig“ gleich zur Hand, falls es ein Versehen war."
   swipeActionsHint: "Nach links wischen"
   swipeActionsHintBack: "Nach rechts wischen"
-  quickActionsTitle: "Schnellaktionen für jeden Eintrag"
-  quickActionsBody: "Jeder Eintrag zeigt am Ende Aktions-Buttons – klicke darauf, um den Eintrag zu bearbeiten, zu verschieben oder zu löschen, ohne ihn zu öffnen."
+  quickActionsTitle: "Schnelle Aktionen beim Darüberfahren"
+  quickActionsBody: "Zeige mit der Maus auf einen Eintrag, und seine schnellen Aktionen erscheinen an seiner Ecke. Klicke auf eine, um den Eintrag zu entfernen oder zu archivieren, ohne ihn zu öffnen, oder auf ⋮ für alles andere."
+  contextMenuTitle: "Alles in einem Menü"
+  contextMenuBody: "Halte einen Eintrag, eine Liste, eine Notiz oder ein Foto gedrückt, um alles zu sehen, was du damit tun kannst. Mit der Maus geht das per Rechtsklick."
+  contextMenuHintTouch: "Gedrückt halten"
+  contextMenuHintPointer: "Rechtsklick"
   addItemsTitle: "Einträge schneller hinzufügen"
   addItemsBody: "Tippe auf das Feld unten, um einen neuen Eintrag einzugeben, und versieh ihn dann über die Chips darüber mit Kategorie, Menge, Wiederholung oder Foto."
   mockComposeListName: "Lebensmittel"
@@ -131,7 +141,7 @@ onboarding:
   widgetListsWidgetItemsLeft(int count): "${_plural(count, one: '1 offen', many: '${count} offen')}"
   widgetListsWidgetEmpty: "Alles erledigt"
   pinnedNotesTitle: "Wichtige Notizen oben halten"
-  pinnedNotesBody: "Hefte eine Notiz über das Überlaufmenü an, damit sie oben an deiner Notizwand bleibt — über neueren Notizen sichtbar."
+  pinnedNotesBody: "Hefte eine Notiz über ihr Menü an – halte sie gedrückt oder klicke sie mit rechts –, damit sie oben an deiner Notizwand bleibt, über neueren Notizen."
   mockPinnedNoteTitle: "WLAN-Passwort"
   mockPinnedNoteContent: "Netzwerk: Zuhause\nPasswort: pantry-rocks"
   mockItemName: "Tomaten"
@@ -145,7 +155,7 @@ onboarding:
   bulkAddTitle: "Viele Einträge auf einmal hinzufügen"
   bulkAddBody: "Aktiviere den Mehrfach-Schalter, und das Eingabefeld wird zu einem mehrzeiligen Feld — jede Zeile wird zu einem eigenen Eintrag. Praktisch, wenn du eine Liste einfügst oder einen ganzen Einkauf auf einmal notierst."
   bulkSelectTitle: "Mehrere Einträge auf einmal bearbeiten"
-  bulkSelectBody: "Halte einen Eintrag gedrückt – oder tippe im Menü auf „Auswählen“ – um mehrere zu markieren, und verschiebe, kopiere, kategorisiere oder lösche sie dann alle auf einmal."
+  bulkSelectBody: "Wähle im Menü eines Eintrags „Auswählen“ – oder „Einträge auswählen“ im Listenmenü –, um mit der Auswahl zu beginnen, und verschiebe, kopiere, kategorisiere oder lösche dann alles Ausgewählte auf einmal."
   barcodeScanTitle: "Barcode scannen, um Einträge hinzuzufügen"
   barcodeScanBody: "Tippe in der Eingabeleiste auf die Scan-Schaltfläche und richte die Kamera auf den Barcode eines Produkts. Pantry sucht Name, Kategorie und Foto heraus und füllt sie für dich aus – oder gib die Nummer von Hand ein. Der erste Scan eines Produkts führt die Suche durch; danach ist es für alle in deinem Haushalt sofort da."
   barcodeScanMockName: "Coca-Cola Zero"
@@ -191,7 +201,7 @@ onboarding:
   templateMockSecond: "Mineralwasser"
   smartInputTitle: "Schreib es, wie du es sagst"
   smartInputBody: "Schreib „2 L Milch“, und Pantry trägt die Menge ein und schlägt eine Kategorie vor – nach dem, was dein Haushalt zuvor für diesen Artikel gewählt hat. Was du selbst eingibst oder auswählst, hat immer Vorrang."
-  smartInputHow(String settings, String section, String toggle): "Einen Vorschlag, den du nicht willst, entfernst du mit seinem ✕. Um gar keine Vorschläge mehr zu bekommen, schalte ${toggle} unter ${settings} → ${section} aus."
+  smartInputHow(String settings, String section, String page, String toggle): "Einen Vorschlag, den du nicht willst, entfernst du mit seinem ✕. Um gar keine Vorschläge mehr zu bekommen, schalte ${toggle} unter ${settings} → ${section} → ${page} aus."
   smartInputMockTyped: "2 L Milch"
   smartInputMockName: "Milch"
   smartInputMockAmount: "2 L"
@@ -204,6 +214,7 @@ onboarding:
     neverSeen: "Noch nie gesehen (neuer Benutzer)"
     forceAllFeatures: "Alle Funktionen erzwingen"
     sendTestNotification: "Testbenachrichtigung senden"
+    pretendTouch: "Touch-Bedienung vortäuschen"
 
 notificationsIntro:
   title: Bleib auf dem Laufenden
@@ -221,6 +232,10 @@ about:
   title: "Über"
   developer: Entwickler
   documentation: Dokumentation
+  tour: "Tour starten"
+  tourConfirmBody: "Das bringt dich zurück zu deinen Listen und startet dort die Tour. Die anderen Tipps, etwa für Vorräte und Einkäufe, erscheinen wieder, sobald du darauf stößt."
+  tourConfirmStart: "Tour starten"
+  whatsNew: "Was ist neu"
   repository: Quellcode
   nextcloudApp: Nextcloud-App
   privacyPolicy: "Datenschutzerklärung"
@@ -232,17 +247,93 @@ about:
 
 settings:
   title: App-Einstellungen
+  searchHint: "Einstellungen durchsuchen"
+  searchEmpty: "Keine Einstellung passt zu deiner Suche."
   generalSection: Allgemein
   generalSectionBody: Sprache, Design und Farben
   interfaceSection: Oberfläche
-  interfaceSectionBody: Navigation, Listen und Eintragsaktionen
+  interfaceSectionBody: Navigation, Listen, Notizen und Fotos
+  houseSection: "Haushalt"
+  houseSectionBody: "Name, Zeiten, Papierkorb, Kategorien, Geschäfte und mehr"
+  houseBody(String house): "Gilt für alle in ${house}."
+  houseCategories: "Kategorien"
+  houseCategoriesBody: "Einträge gruppieren und die Einkaufsreihenfolge festlegen"
+  houseLabels: "Etiketten"
+  houseLabelsBody: "Einträge listenübergreifend markieren"
+  houseCustomFields: "Benutzerdefinierte Felder"
+  houseCustomFieldsBody: "Zusätzliche Angaben zu Einträgen"
+  houseStores: "Geschäfte"
+  houseStoresBody: "Wo du einkaufst und was du dort kaufst"
+  houseReminders: "Einkaufserinnerungen"
+  houseRemindersBody: "Woran du beim Start eines Einkaufs denken willst"
+  houseGeneral: "Allgemein"
+  houseAdminOnly: "Nur die Admins des Hauses können das ändern."
+  houseDescriptionTitle: "Beschreibung"
+  houseNoDescription: "Keine Beschreibung"
+  houseTimes: "Zeiten"
+  houseTimezone: "Zeitzone"
+  houseTimezoneBody: "Die Zeiten zum Wiedereröffnen und Erinnern sowie der Tagesbeginn richten sich nach dieser Zeitzone."
+  houseTimezoneSearch: "Zeitzonen durchsuchen"
+  houseRecurrenceTime: "Wiederkehrende Einträge öffnen"
+  houseRecurrenceTimeBody: "Wiederkehrende Einträge werden um diese Zeit wieder fällig, in der Zeitzone des Hauses."
+  houseRecurrenceTimeBodyServer: "Wiederkehrende Einträge werden um diese Zeit wieder fällig, in der Zeitzone des Servers."
+  houseFieldReminderTime: "Datumserinnerungen"
+  houseFieldReminderTimeBody: "Erinnerungen für Datumsfelder werden um diese Zeit verschickt, in der Zeitzone des Hauses."
+  houseFieldReminderTimeBodyServer: "Erinnerungen für Datumsfelder werden um diese Zeit verschickt, in der Zeitzone des Servers."
+  houseTrash: "Papierkorb"
+  houseTrashRetention: "Im Papierkorb behalten"
+  houseTrashRetentionBody: "Wie lange gelöschte Listen, Einträge, Notizen und Fotos im Papierkorb bleiben, bevor sie endgültig weg sind."
+  houseTrashRetentionDays(int count): "${_plural(count, one: '1 Tag', many: '$count Tage')}"
+  houseTrashRetentionForever: "Bis zum Entfernen"
+  houseTrashRetentionLabel: "Tage"
+  houseTrashRetentionHint: "Bei 0 bleiben sie, bis du sie entfernst."
+  houseTrashRetentionInvalid: "Gib eine ganze Zahl von 0 bis 3650 ein."
+  houseSaveFailed: "Die Hauseinstellungen konnten nicht gespeichert werden."
   interfaceNavigationSection: Navigation
   interfaceListsSection: Listen
   interfaceItemActionsSection: Eintragsaktionen
   interfaceAddingSection: Einträge hinzufügen
   interfaceNotesSection: Notizen
+  interfacePhotosSection: Fotos
+  interfaceNavigationPage: Navigation & Menüs
+  interfaceNavigationPageBody: Reihenfolge der Tabs, untere Schaltflächen und Menüstil
+  interfaceListsPageBody: Eintragszeilen, Tippen, Wischen und Hinzufügen
+  interfaceNotesPageBody: Reihenfolge, Tippen und langes Drücken
+  interfacePhotosPageBody: Tippen und langes Drücken
+  interfaceDevicePage: Gerät
+  interfaceDevicePageBody: Bildschirm eingeschaltet lassen
+  interfaceDisplaySection: Darstellung
+  noteTapAction: Tippen auf eine Notiz
+  noteTapActionBody: Was passiert, wenn du eine Notiz antippst.
+  noteLongPressAction: Langes Drücken auf eine Notiz
+  noteLongPressActionBody: Was passiert, wenn du eine Notiz lange drückst, ohne sie zu ziehen.
+  photoTapAction: Tippen auf ein Foto
+  photoTapActionBody: Was passiert, wenn du ein Foto antippst.
+  photoLongPressAction: Langes Drücken auf ein Foto
+  photoLongPressActionBody: Was passiert, wenn du ein Foto lange drückst, ohne es zu ziehen.
+  gestureActionNames:
+    open: Öffnen
+    edit: Bearbeiten
+    menu: Aktionen anzeigen
+    select: Auswählen
+    none: Nichts
+  mainButton: Haupttaste
+  mainButtonBody: Die große Taste unten am Bildschirm.
+  sideButton: Seitentaste
+  sideButtonBody: Die kleine Taste darüber, gut mit dem Daumen erreichbar.
+  navButtonNames:
+    search: Suchen
+    none: Nichts
+    addNote: Neue Notiz
+    addPhoto: Foto hinzufügen
   interfaceBarcodeSection: "Barcode-Scan"
-  interfaceShoppingSection: "Einkaufen"
+  interfaceFiltersSection: "Filter"
+  listFilters: "Filter merken"
+  listFiltersBody: "Ob Checklisten und Bestandslisten ihre eigenen Filter behalten."
+  listFiltersSeparate: "Getrennt für Checklisten und Bestandslisten"
+  listFiltersSeparateHint: "Jede Art von Liste behält die Filter, die du darauf wählst."
+  listFiltersShared: "Für alle Listen gemeinsam"
+  listFiltersSharedHint: "Ein gewählter Filter gilt für jede Liste."
   defaultItemTapAction: Standardaktion beim Tippen
   defaultItemTapActionBody: "Was passiert, wenn du eine Eintragszeile antippst."
   itemTapActionNames:
@@ -252,7 +343,11 @@ settings:
     none: Keine
   defaultItemLongPressAction: Standardaktion beim langen Drücken
   defaultItemLongPressActionBody: "Was passiert, wenn du eine Eintragszeile lange gedrückt hältst."
+  itemLongPressActionHints:
+    menu: "Öffnet die Aktionen des Eintrags. Halten und ziehen zum Umsortieren."
+    multiselect: "Startet die Auswahl von Einträgen. Halten und ziehen zum Umsortieren."
   itemLongPressActionNames:
+    menu: Aktionen anzeigen/Neu anordnen
     multiselect: Mehrfachauswahl/Neu anordnen
     done: Als erledigt markieren
     view: Anzeigen
@@ -268,22 +363,48 @@ settings:
   composeBarPositionNames:
     bottom: Unten
     top: Oben
+  itemView: Ansicht der Einträge
+  itemViewBody: Einträge als Zeilen oder als Raster aus Karten anzeigen.
+  itemViewNames:
+    list: Liste
+    cards: Karten
   density: Listendichte
   densityBody: Wie viel Platz jeder Eintrag in deinen Listen einnimmt.
+  densityHints:
+    normal: "Großzügige Zeilen, leicht anzutippen."
+    dense: "Engere Zeilen, damit mehr auf den Bildschirm passen."
+    compact: "Die meisten Zeilen auf dem Bildschirm, mit kleineren Tippflächen."
   densityNames:
     normal: Normal
     dense: Kompakt
     compact: Sehr kompakt
   swipeActions: Wischgesten
-  swipeActionsBody: Wische Einträge nach links, um Schnellaktionen anzuzeigen. Wenn aus, erscheinen die Aktionen über eine Menütaste an jedem Eintrag.
+  swipeActionsBody: "Wische Einträge in eine der beiden Richtungen, um Schnellaktionen anzuzeigen. Wenn aus, wandern die Aktionen in ein Menü an jedem Eintrag."
+  swipeChecklistRight: "Nach rechts wischen (Checkliste)"
+  swipeChecklistLeft: "Nach links wischen (Checkliste)"
+  swipeInventoryRight: "Nach rechts wischen (Vorrat)"
+  swipeInventoryLeft: "Nach links wischen (Vorrat)"
+  swipeShoppingRight: "Beim Einkaufen nach rechts wischen"
+  swipeSideBody: "Ganz durchgewischt wird es sofort ausgeführt."
+  swipeActionNames:
+    done: "Abhaken"
+    renew: "Erneuern"
+    view: "Anzeigen"
+    edit: "Bearbeiten"
+    move: "Verschieben"
+    copy: "Kopieren"
+    archive: "Archivieren"
+    delete: "Entfernen"
+    none: "Nichts"
   itemActions: Eintragsaktionen
-  itemActionsBody: Schnellaktionen an jedem Eintrag anzeigen. Wenn aus, erscheinen die Aktionen über eine Menütaste an jedem Eintrag.
-  startShoppingButton: „Einkaufen starten“-Schaltfläche
-  startShoppingButtonBody: Die schwebende Schaltfläche „Einkaufen starten“ auf dem Listen-Bildschirm anzeigen. Wenn aus, wandert sie ins Menü.
+  itemActionsBody: "Schnellaktionen anzeigen, wenn du auf einen Eintrag zeigst. Wenn aus, erscheinen die Aktionen über eine Menütaste an jedem Eintrag."
   listMenuStyle: Stil des Listenmenüs
-  listMenuStyleBody: "Wie das Listenmenü seine Aktionen zeigt: als Raster aus Kategorien oder als eine Liste mit allen Aktionen."
+  listMenuStyleBody: "Wie das Listenmenü seine Aktionen zeigt: als Karten nach Kategorie oder als eine Liste mit allen Aktionen."
+  listMenuStyleHints:
+    grid: "Aktionen nach Zweck in Karten gruppiert."
+    list: "Alle Aktionen in einer scrollbaren Liste."
   listMenuStyleNames:
-    grid: Raster
+    grid: Karten
     list: Liste
   truncateItemNames: Lange Eintragsnamen kürzen
   truncateItemNamesBody: Jeden Eintragsnamen einzeilig halten und mit Auslassungspunkten kürzen. Wenn aus, werden lange Namen auf mehrere Zeilen umgebrochen.
@@ -293,12 +414,20 @@ settings:
   keepScreenOnWhileShoppingBody: "Der Bildschirm schaltet sich während eines Einkaufs nicht von selbst aus. Mit der Ein-/Aus-Taste kannst du ihn weiterhin ausschalten."
   itemDescription: Beschreibung bei Einträgen
   itemDescriptionBody: Wo die Beschreibung eines Eintrags in seiner Zeile erscheint. Eine zu lange Beschreibung endet in beiden Fällen mit Auslassungspunkten.
+  itemDescriptionHints:
+    off: "Ein kleines Symbol zeigt, dass ein Eintrag eine Beschreibung hat. Öffne den Eintrag, um sie zu lesen."
+    line: "Die Beschreibung steht unter dem Namen des Eintrags."
+    chip: "Die Beschreibung steht im Notiz-Chip bei den Details des Eintrags."
   itemDescriptionNames:
     off: Nur Notizsymbol
     line: In einer eigenen Zeile
     chip: Im Notiz-Chip
   reuseExistingItems: Vorhandene Einträge beim Hinzufügen wiederverwenden
   reuseExistingItemsBody: "Wenn du einen Eintrag hinzufügst, der bereits in der Liste vorhanden ist, wird dieser Eintrag wiederverwendet."
+  reuseExistingItemsHints:
+    ask: "Fragt, ob der vorhandene Eintrag verwendet oder ein neuer hinzugefügt werden soll."
+    reuse: "Verwendet den vorhandenen Eintrag ohne Nachfrage."
+    never: "Fügt immer einen neuen Eintrag hinzu."
   reuseExistingItemsNames:
     ask: Immer fragen
     reuse: Immer wiederverwenden
@@ -414,6 +543,7 @@ notifications:
   failedToLoad: Benachrichtigungen konnten nicht geladen werden.
   dismissAll: Alle verwerfen
   justNow: gerade eben
+  dismissed: "Benachrichtigung verworfen"
   minutesAgo(int count): "vor ${count} Min."
   hoursAgo(int count): "vor ${count} Std."
   daysAgo(int count): "vor ${count} T."
@@ -438,7 +568,7 @@ categories:
     nameZA: "Name Z–A"
     custom: Benutzerdefiniert
   storeOrder:
-    title: Reihenfolge pro Geschäft
+    title: Gangreihenfolge
     hint: "Ordne die Kategorien so an, wie du dieses Geschäft abläufst. Der Einkaufsmodus folgt dieser Reihenfolge, solange du dort bist."
     store: "Geschäft"
     noStores: "Noch keine Geschäfte. Füge eines hinzu, um ihm eine eigene Reihenfolge zu geben."
@@ -450,6 +580,8 @@ customFields:
   manageTitle: Benutzerdefinierte Felder
   empty: "Noch keine benutzerdefinierten Felder. Füge eines hinzu, um Einträgen zusätzliche Informationen anzuhängen."
   addField: Feld hinzufügen
+  addTitle: "Neues Feld"
+  editTitle: "Feld bearbeiten"
   allLists: Alle Listen
   deleteTitle: Feld löschen
   deleteConfirm: "Dieses Feld löschen? Bereits gesetzte Werte bleiben erhalten, werden aber ausgeblendet."
@@ -523,6 +655,8 @@ stores:
   location: Standort
   locationHint: "z. B. Hauptstraße 12"
   openingHours: Öffnungszeiten
+  aisleOrder: "Gangreihenfolge"
+  aisleOrderBody: "Die Reihenfolge, in der du die Gänge dieses Geschäfts abläufst"
   addOpeningHours: Öffnungszeiten hinzufügen
   openingHoursStart: Von
   openingHoursEnd: Bis
@@ -565,6 +699,23 @@ checklists:
   noItems: Keine Einträge in dieser Liste.
   noSearchResults: Keine Einträge entsprechen Ihrer Suche.
   searchHint: Zum Filtern tippen...
+  search:
+    clear: Suche leeren
+    options: Suchoptionen
+    includeArchived: Archivierte einbeziehen
+    allLists: Alle Listen durchsuchen
+    allInventories: Alle Bestandslisten durchsuchen
+    archived: Archiviert
+    noMatch(String operator): "Kein Treffer für ${operator}"
+    operators:
+      category: kat
+      label: etikett
+      store: laden
+      list: liste
+      isKeyword: ist
+      archived: archiviert
+      "yes": "ja"
+      "no": "nein"
   barcode:
     scan: Barcode scannen
     scanTitle: Barcode scannen
@@ -581,6 +732,7 @@ checklists:
   filterByList: Nach Liste filtern
   filterByCategory: Nach Kategorie filtern
   filters:
+    clear: Filter zurücksetzen
     lists: Listen
     categories: Kategorien
     stores: Geschäfte
@@ -639,6 +791,7 @@ checklists:
     relinkFailed: "Der Eintrag konnte nicht mit Aufgaben synchronisiert werden."
   menu:
     sortAndView: "Sortierung & Ansicht"
+    moreDisplaySettings: "Weitere Anzeigeeinstellungen…"
     manage: Verwalten
     list: Liste
     shopping: Einkaufen
@@ -722,6 +875,7 @@ checklists:
   removeListFailed: "Liste konnte nicht entfernt werden."
   restoreList: "Liste wiederherstellen"
   permanentlyDeleteList: "Endgültig löschen"
+  permanentlyDeleteListsConfirm(int count): "${_plural(count, one: '1 Liste', many: '$count Listen')} endgültig löschen?"
   listRemoved: "Liste entfernt"
   archivedLists: "Archivierte Checklisten"
   archivedListsTitle: "Archivierte Checklisten"
@@ -769,6 +923,7 @@ checklists:
     relYearsAgo(int n): "${_plural(n, one: 'vor 1 Jahr', many: 'vor $n Jahren')}"
   itemForm:
     addTitle: "Eintrag hinzufügen"
+    addDetails: "Details hinzufügen"
     editTitle: Eintrag bearbeiten
     name: Eintragsname
     description: Beschreibung
@@ -873,9 +1028,10 @@ checklists:
   swipeCopy: Kopieren
   swipeDelete: Entfernen
   swipeArchive: Archivieren
+  swipeCheck: "Abhaken"
+  swipeUncheck: "Haken entfernen"
+  progressHeroHidden: "Fortschrittskarte ausgeblendet"
   moreActions: Weitere Aktionen
-  viewList: Listenansicht
-  viewCards: Kartenansicht
   listColor: Farbe
   listRecurrence:
     label: Standard-Wiederholung
@@ -887,6 +1043,8 @@ checklists:
     onceHint: Neue Einträge werden entfernt, sobald sie erledigt wurden.
     recurring: Wiederkehrend
     recurringHint: Neue Einträge kommen nach dem Zeitplan unten zurück.
+  listSettingsTitle: "Listeneinstellungen"
+  listSettingsBody: "Die Einstellungen dieser Liste und die Werte, mit denen neue Einträge beginnen"
   itemDefaults:
     title: Eintragsvorgaben
     intro: Neue Einträge auf dieser Liste starten mit diesen Werten.
@@ -916,6 +1074,7 @@ checklists:
     weekly: Wöchentlich
     everyNWeeks(int n): "Alle $n Wochen"
   compose:
+    expand: "Vollständiges Formular öffnen"
     chipCategory: Kategorie
     chipStore: Geschäfte
     chipLabel: Etiketten
@@ -1134,6 +1293,7 @@ stock:
   writeRefused: Die Bestandsänderung konnte nicht gespeichert werden. Die Bestandsliste zeigt jetzt den Stand des Servers.
   settings:
     action: Bestandslisten-Einstellungen
+    summary: "Ablaufwarnungen und die Nachkauf-Checkliste"
     title: Bestandslisten-Einstellungen
     name: Name
     nameHint: Symbol, Farbe und Teilen funktionieren wie bei Checklisten.
@@ -1297,6 +1457,7 @@ notesWall:
   selectNotes: Notizen auswählen
   selected(int count): "${_plural(count, one: '1 ausgewählt', many: '$count ausgewählt')}"
   viewTrash: "Papierkorb anzeigen"
+  noteSettings: "Notiz-Einstellungen"
   exitTrash: "Papierkorb verlassen"
   trashTitle: Papierkorb
   trashEmpty: "Der Papierkorb ist leer."
@@ -1360,6 +1521,7 @@ notesWall:
     custom: Benutzerdefiniert
 
 photoBoard:
+  searchEverywhere: Überall suchen
   noPhotos: Noch keine Fotos.
   failedToLoad: Fotos konnten nicht geladen werden.
   uploadFailed: Foto konnte nicht hochgeladen werden.
@@ -1373,6 +1535,7 @@ photoBoard:
   selectPhotos: Fotos auswählen
   selected(int count): "${_plural(count, one: '1 ausgewählt', many: '$count ausgewählt')}"
   viewTrash: "Papierkorb anzeigen"
+  photoSettings: "Foto-Einstellungen"
   exitTrash: "Papierkorb verlassen"
   trashTitle: Papierkorb
   trashEmpty: "Der Papierkorb ist leer."
@@ -1473,6 +1636,7 @@ shopping:
   loadItemsFailed: Artikel konnten nicht geladen werden.
   tripEndedByHousemate: Dieser Einkauf ist beendet.
   cancelTrip: Einkauf abbrechen
+  reorderAisles: "Gänge neu ordnen"
   cancelTripTitle: Diesen Einkauf abbrechen?
   cancelTripBody: Der Einkauf endet für alle, die dabei sind. Nichts, was bei diesem Einkauf abgehakt wurde, wird auf euren Listen abgehakt, und kein Vorrat wird geändert.
   keepShopping: Weiter einkaufen
@@ -1539,6 +1703,7 @@ shopping:
   deleteTrip: Einkauf löschen
   deleteTripTitle: Einkauf löschen
   deleteTripBody: Dieser Einkauf und seine Summen werden dauerhaft aus dem Einkaufsverlauf entfernt. Das kann nicht rückgängig gemacht werden.
+  tripDeleted: "Einkauf gelöscht"
   deleteTripFailed: Der Einkauf konnte nicht gelöscht werden.
   cancelledBadge: Abgebrochen
   undoTrip: Einkauf rückgängig machen
@@ -1730,6 +1895,7 @@ wear:
   needsWifi: Server braucht WLAN
   pickAList: Erst eine Liste wählen
   nSelected(int count): "$count ausgewählt"
+  chipsTitle: "Chips auf dieser Uhr"
   noStoresHere: Noch keine Geschäfte
   hereNow: Hier
   nextIs(String store): "Weiter: ${store}"
@@ -1802,6 +1968,8 @@ watch:
   unpairSubtitle: Diese Uhr abmelden und nicht mehr mit ihr synchronisieren
   unpairTitle: Diese Uhr entkoppeln?
   unpairBody: Die Uhr meldet sich ab und vergisst deinen Haushalt. Du kannst sie jederzeit neu einrichten.
+  chipsTitle: "Artikeldetails auf der Uhr"
+  chipsBody: "Die Uhr wählt ihre Artikeldetails selbst, unter Chips auf dieser Uhr in ihren Einstellungen. Änderungen auf diesem Handy lassen die Uhr unverändert."
 
 watchTips:
   section: Tipps
@@ -1871,3 +2039,36 @@ watchTips:
   tileStep1: Wische vom Zifferblatt aus seitwärts, bis du bei den Kacheln bist.
   tileStep2: Halte gedrückt, tippe auf das Plus und wähle Pantry aus der Liste.
   tileStep3: Tippe auf der Kachel auf eine Liste, um die App direkt darauf zu öffnen.
+
+tour:
+  switcherTitle: "Listen hier wechseln"
+  switcherBody: "Tippe auf den Namen der Liste, um zu einer anderen zu wechseln oder eine neue anzulegen."
+  composeTitle: "Einen Eintrag hinzufügen"
+  composeBody: "Tippe hier ein, was du brauchst, und füge es hinzu. Die Chips darüber legen Kategorie, Menge und mehr fest."
+  menuTitle: "Alles in einem Menü"
+  menuBodyTouch: "Halte den Eintrag gedrückt, um alles zu sehen, was du damit tun kannst."
+  menuBodyPointer: "Klicke den Eintrag mit rechts an, um alles zu sehen, was du damit tun kannst."
+  swipeTitle: "Wischen für schnelle Aktionen"
+  swipeBody: "Wische den Eintrag nach rechts, um ihn abzuhaken, oder nach links, um ihn zu entfernen oder zu archivieren. Wische ganz durch, um es sofort zu tun."
+  hoverTitle: "Schnelle Aktionen beim Darüberfahren"
+  hoverBody: "Zeige mit der Maus auf den Eintrag, und seine schnellen Aktionen erscheinen an seiner Ecke."
+  listMenuTitle: "Das Menü deiner Liste"
+  listMenuBody: "Tippe auf ⋮ für Sortierung und Ansicht, Auswahl, die Einstellungen der Liste sowie ihre Kategorien, Geschäfte und Labels."
+  stockStepperTitle: "Zähle, was du hast"
+  stockStepperBody: "Tippe auf − oder +, um einzeln zu zählen. Halte − gedrückt, wenn alles weg ist, oder halte + gedrückt, um bis zum Maximum aufzufüllen."
+  stockAmountTitle: "Menge eintippen"
+  stockAmountBody: "Halte die Menge gedrückt, um sie von Hand einzutippen."
+  tripCheckTitle: "Im Wagen?"
+  tripCheckBodyTouch: "Wische den Eintrag nach rechts, um ihn abzuhaken."
+  tripCheckBodyPointer: "Ziehe den Eintrag nach rechts, um ihn abzuhaken."
+  tripDropTitle: "Diesmal nicht?"
+  tripDropBodyTouch: "Wische den Eintrag nach links, um ihn aus diesem Einkauf zu nehmen. Er bleibt auf deiner Liste."
+  tripDropBodyPointer: "Ziehe den Eintrag nach links, um ihn aus diesem Einkauf zu nehmen. Er bleibt auf deiner Liste."
+  gotIt: "Verstanden"
+  expandTitle: "Mehr als nur ein Name?"
+  expandBody: "Erweitere die Eingabeleiste zum vollen Formular für Menge, Kategorie, Notizen und mehr."
+  gridMenuTitle: "Alles für diese Liste"
+  gridMenuBody: "Jede Kachel ist eine Gruppe. Tippe darauf, um zu sehen, was darin ist, oder um es gleich zu tun."
+  selectionTitle: "Auswählen"
+  selectionBodyTouch: "Tippe auf Einträge, um sie aus- oder abzuwählen. Die Leiste unten wirkt auf alles Ausgewählte."
+  selectionBodyPointer: "Klicke auf Einträge, um sie aus- oder abzuwählen. Die Schaltflächen hier oben wirken auf alles Ausgewählte."

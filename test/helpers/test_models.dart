@@ -103,16 +103,28 @@ House makeHouse({
   String? description = 'A test house',
   String ownerUid = 'alice',
   String role = 'owner',
+  bool isAdmin = false,
+  HousePermissions permissions = HousePermissions.unrestricted,
   int? createdAt,
   int? updatedAt,
+  int? trashRetentionDays,
+  int? recurrenceTime,
+  int? fieldReminderTime,
+  String? timezone,
 }) => House(
   id: id,
   name: name,
   description: description,
   ownerUid: ownerUid,
   role: role,
+  isAdmin: isAdmin,
+  permissions: permissions,
   createdAt: createdAt ?? _now,
   updatedAt: updatedAt ?? _now,
+  trashRetentionDays: trashRetentionDays,
+  recurrenceTime: recurrenceTime,
+  fieldReminderTime: fieldReminderTime,
+  timezone: timezone,
 );
 
 ChecklistList makeChecklistList({

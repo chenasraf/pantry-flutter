@@ -50,11 +50,12 @@ import 'package:pantry_core/sync/sync_drop_notices.dart';
 import 'package:pantry_core/sync/sync_manager.dart';
 import 'package:pantry_core/utils/platform_info.dart';
 import 'utils/app_toast.dart';
+import 'utils/form_factor.dart';
 import 'views/home/home_view.dart';
 import 'views/login/login_view.dart';
 import 'views/notifications_intro/notifications_intro_view.dart';
+import 'views/onboarding/app_tour.dart';
 import 'views/onboarding/onboarding_pages.dart';
-import 'views/onboarding/onboarding_view.dart';
 import 'views/widget/checklist_widget_config_view.dart';
 import 'views/widget/widget_config_view.dart';
 import 'widgets/mac_title_bar.dart';
@@ -151,6 +152,7 @@ void main(List<String> args) async {
   // appear at all, and every desktop wants its frame settled before the first
   // frame is painted into it.
   await WindowService.instance.restore();
+  InputKindService.instance.attach();
   // Install pinned-cert HttpOverrides before any HTTP call fires so user-trusted
   // self-signed certs are accepted from the first request (fetches start below).
   CertTrustService.instance.install();
@@ -407,13 +409,9 @@ class PantryAppState extends State<PantryApp> with WidgetsBindingObserver {
     if (mounted) setState(() {});
   }
 
-  /// Pick the next route for a logged-in user, sequencing onboarding →
-  /// notifications intro → home. Onboarding wins because it can recur on upgrade.
+  /// Pick the next route for a logged-in user: the notifications intro, then
+  /// home. The tour and What's new run over home itself.
   String _nextPostLoginRoute() {
-    final hasUnseenOnboarding = resolveOnboardingPages(
-      PrefsService.instance.lastSeenOnboardingVersion,
-    ).isNotEmpty;
-    if (hasUnseenOnboarding) return '/onboarding';
     if (!PrefsService.instance.notificationsIntroSeen) {
       return '/notifications-intro';
     }
@@ -452,16 +450,6 @@ class PantryAppState extends State<PantryApp> with WidgetsBindingObserver {
     if (mounted) setState(() {});
   }
 
-  void _onOnboardingDone() {
-    if (!PrefsService.instance.notificationsIntroSeen) {
-      rootNavigatorKey.currentState?.pushReplacementNamed(
-        '/notifications-intro',
-      );
-    } else {
-      rootNavigatorKey.currentState?.pushReplacementNamed('/home');
-    }
-  }
-
   void _onIntroDone() {
     rootNavigatorKey.currentState?.pushReplacementNamed('/home');
   }
@@ -472,11 +460,6 @@ class PantryAppState extends State<PantryApp> with WidgetsBindingObserver {
   Widget _resolveLoggedInInitial() {
     final route = _nextPostLoginRoute();
     switch (route) {
-      case '/onboarding':
-        return OnboardingView(
-          appVersion: appVersion,
-          onDone: _onOnboardingDone,
-        );
       case '/notifications-intro':
         return NotificationsIntroView(onDone: _onIntroDone);
       default:
@@ -538,19 +521,26 @@ class PantryAppState extends State<PantryApp> with WidgetsBindingObserver {
                 : child;
             // The title bar is the window's own chrome and stands outside the
             // app: above the toasts, which belong to what the app is doing.
-            return MacTitleBar(
-              // Outermost within the app, so a toast floats over routes, sheets
-              // and dialogs alike. It owns the overlay the toasts are inserted
-              // into, and sets the text direction for everything under it.
-              child: AppToastHost(
-                textDirection: LocaleService.instance.textDirection,
-                child: SessionExpiredBanner(
-                  suppressed: _reauthOpen,
-                  onSignIn: _onReauthRequested,
-                  child: ServerRedirectBanner(
+            return InputKindScope(
+              child: MacTitleBar(
+                // Outermost within the app, so a toast floats over routes,
+                // sheets and dialogs alike. It owns the overlay the toasts are
+                // inserted into, and sets the text direction for everything
+                // under it.
+                child: AppToastHost(
+                  textDirection: LocaleService.instance.textDirection,
+                  child: SessionExpiredBanner(
                     suppressed: _reauthOpen,
                     onSignIn: _onReauthRequested,
-                    child: wrapped,
+                    child: ServerRedirectBanner(
+                      suppressed: _reauthOpen,
+                      onSignIn: _onReauthRequested,
+                      // For tips on what opens in a route of its own, such as
+                      // a menu's sheet or popover. Home and the shopping trip
+                      // hold their own, so a sheet opened during their tours
+                      // lands above the dimming.
+                      child: AppTourScope(child: wrapped),
+                    ),
                   ),
                 ),
               ),
@@ -568,13 +558,6 @@ class PantryAppState extends State<PantryApp> with WidgetsBindingObserver {
               case '/home':
                 return MaterialPageRoute(
                   builder: (_) => HomeView(onLogout: _onLogout),
-                );
-              case '/onboarding':
-                return MaterialPageRoute(
-                  builder: (_) => OnboardingView(
-                    appVersion: appVersion,
-                    onDone: _onOnboardingDone,
-                  ),
                 );
               case '/notifications-intro':
                 return MaterialPageRoute(

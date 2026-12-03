@@ -112,6 +112,10 @@ class HomeNavRail extends StatelessWidget {
   final Map<int, List<NavRailNested>> nested;
   final Widget? leading;
 
+  /// Pinned to the rail's foot, below the destinations however far they
+  /// scroll.
+  final Widget? trailing;
+
   const HomeNavRail({
     super.key,
     required this.extended,
@@ -120,6 +124,7 @@ class HomeNavRail extends StatelessWidget {
     required this.destinations,
     this.nested = const {},
     this.leading,
+    this.trailing,
   });
 
   @override
@@ -132,25 +137,36 @@ class HomeNavRail extends StatelessWidget {
         // The rail is a Row child, which would otherwise leave it hugging its
         // entries and floating in the middle of the window.
         height: double.infinity,
-        child: SingleChildScrollView(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              ?leading,
-              const SizedBox(height: 8),
-              for (var i = 0; i < destinations.length; i++) ...[
-                _RailDestination(
-                  destination: destinations[i],
-                  selected: i == selectedIndex,
-                  extended: extended,
-                  onTap: () => onDestinationSelected(i),
+        child: Column(
+          children: [
+            Expanded(
+              child: SingleChildScrollView(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    ?leading,
+                    const SizedBox(height: 8),
+                    for (var i = 0; i < destinations.length; i++) ...[
+                      _RailDestination(
+                        destination: destinations[i],
+                        selected: i == selectedIndex,
+                        extended: extended,
+                        onTap: () => onDestinationSelected(i),
+                      ),
+                      for (final entry in nested[i] ?? const <NavRailNested>[])
+                        _RailNestedEntry(entry: entry, extended: extended),
+                    ],
+                    const SizedBox(height: 12),
+                  ],
                 ),
-                for (final entry in nested[i] ?? const <NavRailNested>[])
-                  _RailNestedEntry(entry: entry, extended: extended),
-              ],
-              const SizedBox(height: 12),
-            ],
-          ),
+              ),
+            ),
+            if (trailing case final trailing?)
+              Padding(
+                padding: const EdgeInsetsDirectional.fromSTEB(8, 4, 8, 12),
+                child: extended ? trailing : Center(child: trailing),
+              ),
+          ],
         ),
       ),
     );

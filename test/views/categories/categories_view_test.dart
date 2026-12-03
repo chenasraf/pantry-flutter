@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+import 'package:pantry_core/i18n.dart';
 import 'package:pantry_core/models/category.dart';
 import 'package:pantry_core/services/auth_service.dart';
 import 'package:pantry_core/services/server_version_service.dart';
@@ -14,6 +15,7 @@ import 'package:pantry_core/sync/sync_manager.dart';
 import 'package:pantry_core/sync/sync_op.dart';
 import 'package:pantry/views/categories/categories_view.dart';
 import 'package:pantry/views/categories/category_form_view.dart';
+import 'package:pantry/widgets/search_highlight.dart';
 
 /// Opened from a list, the manager shows that list's categories and the
 /// globals — but a reorder still renumbers every category in the house, or the
@@ -170,6 +172,38 @@ void main() {
     });
   });
 
+  testWidgets('the list filter switches scope without leaving the screen', (
+    tester,
+  ) async {
+    await withServer(() async {
+      await pumpManager(tester, listId: groceries);
+      expect(find.text('Screws'), findsNothing);
+
+      await tester.tap(find.widgetWithText(OutlinedButton, 'Groceries'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(m.common.scopeEverything).last);
+      await tester.pumpAndSettle();
+
+      expect(find.byType(CategoriesView), findsOneWidget);
+      for (final name in ['Pantry', 'Misc', 'Dairy', 'Screws']) {
+        expect(find.text(name), findsOneWidget);
+      }
+
+      await tester.tap(
+        find.widgetWithText(OutlinedButton, m.common.scopeEverything),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(m.common.scopeGlobalOnly).last);
+      await tester.pumpAndSettle();
+
+      expect(find.text('Pantry'), findsOneWidget);
+      expect(find.text('Dairy'), findsNothing);
+      expect(find.text('Screws'), findsNothing);
+
+      await quiesce(tester);
+    });
+  });
+
   testWidgets('a reorder in the narrowed view keeps hidden categories', (
     tester,
   ) async {
@@ -213,7 +247,7 @@ void main() {
         matching: find.byType(ListTile),
       ),
     ))
-      ((tile.title as Text).data)!,
+      (tile.title as HighlightedText).text,
   ];
 
   testWidgets('repeated reorders each build on the last', (tester) async {
@@ -268,7 +302,15 @@ void main() {
 
       await tester.tap(find.byType(FloatingActionButton));
       await tester.pumpAndSettle();
-      await tester.enterText(find.byType(TextField).first, 'Bakery');
+      await tester.enterText(
+        find
+            .descendant(
+              of: find.byType(CategoryFormView),
+              matching: find.byType(TextField),
+            )
+            .first,
+        'Bakery',
+      );
       await tester.tap(find.widgetWithText(InkWell, 'Save'));
       await tester.pumpAndSettle();
 

@@ -25,6 +25,7 @@ Future<Set<int>?> pickShoppingItems(
 }) {
   return Navigator.of(context).push<Set<int>>(
     itemModalRoute(
+      context,
       _ShoppingItemPickerView(
         items: items,
         categories: categories,

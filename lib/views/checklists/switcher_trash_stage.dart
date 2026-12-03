@@ -9,6 +9,9 @@ import 'package:pantry_core/utils/list_kind_strings.dart';
 import 'package:pantry/theme/app_theme.dart';
 import 'package:pantry/utils/app_toast.dart';
 import 'package:pantry/views/checklists/checklists_controller.dart';
+import 'package:pantry/views/checklists/swipe_reveal_row.dart';
+import 'package:pantry/widgets/context_menu.dart';
+import 'package:pantry/widgets/selection_bar.dart';
 
 class TrashStage extends StatefulWidget {
   final ChecklistsController controller;
@@ -31,6 +34,7 @@ class TrashStage extends StatefulWidget {
 class _TrashStageState extends State<TrashStage> {
   bool _loading = true;
   String? _error;
+  final Set<int> _selected = {};
 
   @override
   void initState() {
@@ -62,35 +66,45 @@ class _TrashStageState extends State<TrashStage> {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Padding(
-          padding: const EdgeInsetsDirectional.only(bottom: 14),
-          child: Row(
-            children: [
-              IconButton(
-                icon: const Icon(Icons.arrow_back),
-                onPressed: widget.onBack,
-              ),
-              const SizedBox(width: 4),
-              Text(
-                ServerFeature.listKinds
-                    ? widget.kind.strings.trashTitle
-                    : m.checklists.listsTrashTitle,
-                style: TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.w800,
-                  color: cs.onSurface,
+        if (_selected.isNotEmpty)
+          ListSelectionHeader(
+            count: _selected.length,
+            onClose: () => setState(_selected.clear),
+            onSelectAll: () => setState(
+              () => _selected.addAll([for (final l in trashed) l.id]),
+            ),
+            actions: _selectionActions(),
+          )
+        else
+          Padding(
+            padding: const EdgeInsetsDirectional.only(bottom: 14),
+            child: Row(
+              children: [
+                IconButton(
+                  icon: const Icon(Icons.arrow_back),
+                  onPressed: widget.onBack,
                 ),
-              ),
-              const Spacer(),
-              if (trashed.isNotEmpty)
-                TextButton.icon(
-                  onPressed: _confirmEmpty,
-                  icon: const Icon(Icons.delete_forever, size: 16),
-                  label: Text(m.checklists.emptyTrash),
+                const SizedBox(width: 4),
+                Text(
+                  ServerFeature.listKinds
+                      ? widget.kind.strings.trashTitle
+                      : m.checklists.listsTrashTitle,
+                  style: TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.w800,
+                    color: cs.onSurface,
+                  ),
                 ),
-            ],
+                const Spacer(),
+                if (trashed.isNotEmpty)
+                  TextButton.icon(
+                    onPressed: _confirmEmpty,
+                    icon: const Icon(Icons.delete_forever, size: 16),
+                    label: Text(m.checklists.emptyTrash),
+                  ),
+              ],
+            ),
           ),
-        ),
         if (_loading)
           const Padding(
             padding: EdgeInsets.symmetric(vertical: 24),
@@ -130,19 +144,63 @@ class _TrashStageState extends State<TrashStage> {
               separatorBuilder: (_, _) => const SizedBox(height: 8),
               itemBuilder: (_, i) {
                 final list = trashed[i];
-                final canOpen = ServerFeature.checklistTrashOpen;
+                final selecting = _selected.isNotEmpty;
                 return TrashedListTile(
+                  key: ValueKey(list.id),
                   list: list,
-                  // With the open capability a tap browses the list's items and
-                  // restore/permanent move to the trailing menu; without it the
-                  // tap keeps its old actions-only behaviour.
-                  onTap: canOpen
+                  selected: selecting ? _selected.contains(list.id) : null,
+                  // With the open capability a tap browses the list's items;
+                  // without it there's nothing to open, so a tap offers the
+                  // list's menu.
+                  onTap: selecting
+                      ? () => _toggle(list)
+                      : ServerFeature.checklistTrashOpen
                       ? () => _openList(list)
-                      : () => _showActions(list),
-                  onMenu: canOpen ? () => _showActions(list) : null,
+                      : null,
+                  actions: () => [
+                    ContextMenuAction(
+                      icon: Icons.check_circle_outline,
+                      label: m.common.select,
+                      onSelected: () => _toggle(list),
+                    ),
+                    ContextMenuAction(
+                      icon: Icons.restore_from_trash,
+                      label: m.checklists.restoreList,
+                      onSelected: () => _restore([list]),
+                    ),
+                    ContextMenuAction(
+                      icon: Icons.delete_forever,
+                      label: m.checklists.permanentlyDeleteList,
+                      destructive: true,
+                      onSelected: () => _permanentlyDelete([list]),
+                    ),
+                  ],
+                  startActions: [
+                    listSwipeAction(
+                      context,
+                      icon: Icons.restore_from_trash,
+                      label: m.checklists.restoreList,
+                      positive: true,
+                      onPressed: () => _restore([list]),
+                    ),
+                  ],
+                  endActions: [
+                    listSwipeAction(
+                      context,
+                      icon: Icons.delete_forever,
+                      label: m.checklists.permanentlyDeleteList,
+                      positive: false,
+                      onPressed: () => _permanentlyDelete([list]),
+                    ),
+                  ],
                 );
               },
             ),
+          ),
+        if (_selected.isNotEmpty && selectionActionsAtBottom(context))
+          Padding(
+            padding: const EdgeInsets.only(top: 12),
+            child: SelectionBar(actions: _selectionActions()),
           ),
       ],
     );
@@ -153,70 +211,79 @@ class _TrashStageState extends State<TrashStage> {
     await widget.controller.selectList(list);
   }
 
-  Future<void> _showActions(ChecklistList list) async {
-    final action = await showModalBottomSheet<String>(
+  void _toggle(ChecklistList list) => setState(() {
+    if (!_selected.remove(list.id)) _selected.add(list.id);
+  });
+
+  List<ChecklistList> _picked() => [
+    for (final l in widget.controller.trashedLists)
+      if (_selected.contains(l.id)) l,
+  ];
+
+  SelectionActions _selectionActions() => SelectionActions(
+    primary: [
+      SelectionAction(
+        icon: Icons.restore_from_trash,
+        label: m.checklists.restoreList,
+        onTap: () => _restore(_picked()),
+      ),
+      SelectionAction(
+        icon: Icons.delete_forever,
+        label: m.checklists.permanentlyDeleteList,
+        onTap: () => _permanentlyDelete(_picked()),
+      ),
+    ],
+  );
+
+  Future<void> _restore(List<ChecklistList> lists) async {
+    setState(_selected.clear);
+    try {
+      for (final list in lists) {
+        await widget.controller.restoreList(list);
+      }
+    } catch (_) {
+      if (!mounted) return;
+      showAppToast(message: m.checklists.restoreFailed, kind: ToastKind.error);
+    }
+    if (mounted) setState(() {});
+  }
+
+  Future<void> _permanentlyDelete(List<ChecklistList> lists) async {
+    final confirmed = await showDialog<bool>(
       context: context,
-      builder: (ctx) => SafeArea(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            ListTile(
-              leading: const Icon(Icons.restore_from_trash),
-              title: Text(m.checklists.restoreList),
-              onTap: () => Navigator.pop(ctx, 'restore'),
-            ),
-            ListTile(
-              leading: const Icon(Icons.delete_forever),
-              title: Text(m.checklists.permanentlyDeleteList),
-              onTap: () => Navigator.pop(ctx, 'permanent'),
-            ),
-          ],
+      builder: (ctx) => AlertDialog(
+        title: Text(
+          lists.length == 1
+              ? m.checklists.permanentlyDeleteConfirm
+              : m.checklists.permanentlyDeleteListsConfirm(lists.length),
         ),
+        content: Text(m.checklists.permanentlyDeleteConfirmBody),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: Text(m.common.cancel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            child: Text(m.checklists.permanentlyDeleteList),
+          ),
+        ],
       ),
     );
-    if (action == null || !mounted) return;
-    if (action == 'restore') {
-      try {
-        await widget.controller.restoreList(list);
-        if (!mounted) return;
-        setState(() {});
-      } catch (_) {
-        if (!mounted) return;
-        showAppToast(
-          message: m.checklists.restoreFailed,
-          kind: ToastKind.error,
-        );
-      }
-    } else if (action == 'permanent') {
-      final confirmed = await showDialog<bool>(
-        context: context,
-        builder: (ctx) => AlertDialog(
-          title: Text(m.checklists.permanentlyDeleteConfirm),
-          content: Text(m.checklists.permanentlyDeleteConfirmBody),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(ctx, false),
-              child: Text(m.common.cancel),
-            ),
-            FilledButton(
-              onPressed: () => Navigator.pop(ctx, true),
-              child: Text(m.checklists.permanentlyDeleteList),
-            ),
-          ],
-        ),
-      );
-      if (confirmed != true || !mounted) return;
-      try {
+    if (confirmed != true || !mounted) return;
+    setState(_selected.clear);
+    try {
+      for (final list in lists) {
         await widget.controller.permanentlyDeleteList(list);
-        if (mounted) setState(() {});
-      } catch (_) {
-        if (!mounted) return;
-        showAppToast(
-          message: m.checklists.removeListFailed,
-          kind: ToastKind.error,
-        );
       }
+    } catch (_) {
+      if (!mounted) return;
+      showAppToast(
+        message: m.checklists.removeListFailed,
+        kind: ToastKind.error,
+      );
     }
+    if (mounted) setState(() {});
   }
 
   Future<void> _confirmEmpty() async {
@@ -255,25 +322,98 @@ class _TrashStageState extends State<TrashStage> {
   }
 }
 
+/// A swipe action on a trashed or archived list: bringing it back on one
+/// side, deleting it on the other.
+SwipeAction listSwipeAction(
+  BuildContext context, {
+  required IconData icon,
+  required String label,
+  required bool positive,
+  required VoidCallback onPressed,
+}) {
+  final cs = Theme.of(context).colorScheme;
+  final tint = positive
+      ? AppSurfaces.of(context).success
+      : SwipeActionColors.delete;
+  return SwipeAction(
+    icon: icon,
+    label: label,
+    tint: tint,
+    background: Color.alphaBlend(tint.withValues(alpha: 0.18), cs.surface),
+    carriesRow: true,
+    onPressed: onPressed,
+  );
+}
+
+/// The stage header while lists are selected: close, the count, Select all,
+/// and with a pointer the actions themselves. With touch the actions sit in a
+/// [SelectionBar] under the lists instead.
+class ListSelectionHeader extends StatelessWidget {
+  final int count;
+  final VoidCallback onClose;
+  final VoidCallback onSelectAll;
+  final SelectionActions actions;
+
+  const ListSelectionHeader({
+    super.key,
+    required this.count,
+    required this.onClose,
+    required this.onSelectAll,
+    required this.actions,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final parts = SelectionAppBarParts(
+      context: context,
+      countLabel: m.common.selected(count),
+      onClose: onClose,
+      onSelectAll: onSelectAll,
+      onClear: onClose,
+      actions: actions,
+    );
+    return Padding(
+      padding: const EdgeInsetsDirectional.only(bottom: 14),
+      child: Row(
+        children: [
+          parts.leading,
+          const SizedBox(width: 4),
+          Expanded(child: parts.title),
+          ...parts.actions,
+        ],
+      ),
+    );
+  }
+}
+
+/// A trashed or archived list. Swipe, long-press, right-click and its ⋮ reach
+/// the same actions; while lists are being selected, [selected] is set and a
+/// tap picks it.
 class TrashedListTile extends StatelessWidget {
   final ChecklistList list;
-  final VoidCallback onTap;
 
-  /// When set, the tile shows a trailing overflow button that opens the
-  /// restore / permanent-delete (or unarchive) actions, leaving [onTap] free to
-  /// open the list. When null the tile shows a static [glyph] and [onTap]
-  /// carries the actions itself (older servers without `checklist-trash-open`,
-  /// or an archived list a viewer can't recover).
-  final VoidCallback? onMenu;
+  /// Opens the list, or picks it while selecting. Null opens the menu where
+  /// tapped, for a list with nothing to open.
+  final VoidCallback? onTap;
 
-  /// The static trailing glyph shown when [onMenu] is null.
+  /// The list's menu; null when the viewer can do nothing with it, leaving
+  /// [glyph] in place of the ⋮.
+  final List<ContextMenuAction> Function()? actions;
+  final List<SwipeAction> startActions;
+  final List<SwipeAction> endActions;
+
+  /// Whether the list is picked, while selecting; null otherwise.
+  final bool? selected;
   final IconData glyph;
 
   const TrashedListTile({
     super.key,
     required this.list,
     required this.onTap,
-    this.onMenu,
+    this.actions,
+    this.startActions = const [],
+    this.endActions = const [],
+    this.selected,
     this.glyph = Icons.delete_outline,
   });
 
@@ -282,26 +422,60 @@ class TrashedListTile extends StatelessWidget {
     final cs = Theme.of(context).colorScheme;
     final surfaces = AppSurfaces.of(context);
     final tint = parseHexColor(list.color) ?? cs.onSurfaceVariant;
-    return Opacity(
-      opacity: 0.75,
+    final selecting = selected != null;
+    final menu = actions;
+
+    final Widget trailing;
+    if (selecting) {
+      trailing = Padding(
+        padding: const EdgeInsetsDirectional.only(end: 6),
+        child: Icon(
+          selected! ? Icons.check_circle : Icons.radio_button_unchecked,
+          color: selected! ? cs.primary : cs.onSurfaceVariant,
+        ),
+      );
+    } else if (menu != null) {
+      trailing = SizedBox(
+        width: 36,
+        height: 36,
+        child: ContextMenuButton(actions: menu, color: cs.onSurfaceVariant),
+      );
+    } else {
+      trailing = Padding(
+        padding: const EdgeInsetsDirectional.only(end: 9),
+        child: Icon(glyph, color: cs.onSurfaceVariant, size: 18),
+      );
+    }
+
+    Widget tile = Material(
+      color: Colors.transparent,
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(SurfaceRadius.card),
+        onTapUp: onTap == null && menu != null
+            ? (d) => showContextMenu(
+                context,
+                position: d.globalPosition,
+                actions: menu(),
+              )
+            : null,
         child: Container(
-          padding: EdgeInsetsDirectional.only(
+          padding: const EdgeInsetsDirectional.only(
             start: 13,
-            end: onMenu != null ? 4 : 13,
+            end: 4,
             top: 12,
             bottom: 12,
           ),
           decoration: surfaces.row(),
           child: Row(
             children: [
-              Container(
-                width: 42,
-                height: 42,
-                decoration: surfaces.iconTile(tint),
-                child: Icon(checklistIcon(list.icon), color: tint, size: 21),
+              Opacity(
+                opacity: 0.75,
+                child: Container(
+                  width: 42,
+                  height: 42,
+                  decoration: surfaces.iconTile(tint),
+                  child: Icon(checklistIcon(list.icon), color: tint, size: 21),
+                ),
               ),
               const SizedBox(width: 13),
               Expanded(
@@ -310,32 +484,28 @@ class TrashedListTile extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w700,
-                    color: cs.onSurface,
+                    color: cs.onSurface.withValues(alpha: 0.75),
                   ),
                   overflow: TextOverflow.ellipsis,
                 ),
               ),
-              if (onMenu != null)
-                SizedBox(
-                  width: 36,
-                  height: 36,
-                  child: IconButton(
-                    padding: EdgeInsets.zero,
-                    tooltip: m.checklists.restoreList,
-                    icon: Icon(
-                      Icons.more_vert,
-                      size: 20,
-                      color: cs.onSurfaceVariant,
-                    ),
-                    onPressed: onMenu,
-                  ),
-                )
-              else
-                Icon(glyph, color: cs.onSurfaceVariant, size: 18),
+              trailing,
             ],
           ),
         ),
       ),
+    );
+
+    if (selecting || menu == null) return tile;
+    tile = SwipeRevealRow(
+      hoverWithPointer: false,
+      startActions: startActions,
+      endActions: endActions,
+      child: tile,
+    );
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(SurfaceRadius.card),
+      child: ContextMenuArea(actions: menu, child: tile),
     );
   }
 }

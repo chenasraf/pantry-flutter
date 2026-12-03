@@ -24,22 +24,22 @@ import 'package:pantry_core/utils/color.dart';
 import 'package:pantry/theme/app_theme.dart';
 import 'package:pantry/views/checklists/checklist_density.dart';
 import 'package:pantry/views/checklists/checklists_controller.dart';
+import 'package:pantry/widgets/context_menu.dart';
 import 'package:pantry/widgets/description_detail_dialog.dart';
 import 'package:pantry/widgets/item_description.dart';
 import 'package:pantry/widgets/item_thumb.dart';
 import 'package:pantry/widgets/member_avatar.dart';
+import 'package:pantry/widgets/search_highlight.dart';
 import 'inventory_row_parts.dart';
 import 'item_stores_chip.dart';
 import 'restock_markers.dart';
 import 'stock_link_parts.dart';
-import 'swipe_reveal_row.dart';
 
 /// Row layout used when swipe actions are turned off: the item content fills
-/// the row and a trailing overflow menu button exposes the same actions the
-/// swipe gesture would have revealed, with the same icons and colors.
+/// the row and a trailing ⋮ opens the row's menu.
 class ChecklistTileOverflowMenuRow extends StatelessWidget {
   final Widget child;
-  final List<SwipeAction> actions;
+  final List<ContextMenuAction> Function() actions;
   final ChecklistDensity density;
 
   const ChecklistTileOverflowMenuRow({
@@ -51,31 +51,17 @@ class ChecklistTileOverflowMenuRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (actions.isEmpty) return child;
     final cs = Theme.of(context).colorScheme;
     return Material(
       color: cs.surface,
       child: Row(
         children: [
           Expanded(child: child),
-          PopupMenuButton<VoidCallback>(
-            tooltip: m.checklists.moreActions,
-            icon: Icon(Icons.more_vert, color: cs.onSurfaceVariant),
-            iconSize: density.overflowIconSize,
-            onSelected: (onPressed) => onPressed(),
-            itemBuilder: (context) => [
-              for (final a in actions)
-                PopupMenuItem<VoidCallback>(
-                  value: a.onPressed,
-                  child: Row(
-                    children: [
-                      Icon(a.icon, size: 20, color: a.tint),
-                      const SizedBox(width: 12),
-                      Text(a.label),
-                    ],
-                  ),
-                ),
-            ],
+          ContextMenuButton(
+            actions: actions,
+            color: cs.onSurfaceVariant,
+            size: density.overflowIconSize,
+            padding: const EdgeInsets.all(12),
           ),
         ],
       ),
@@ -291,7 +277,7 @@ class ChecklistTileRowContent extends StatelessWidget {
                             if (item.restocks.isNotEmpty)
                               RestocksMarker(sources: item.restocks),
                             Flexible(
-                              child: Text(
+                              child: HighlightedText(
                                 item.name,
                                 style: nameStyle,
                                 maxLines: prefs.truncateItemNames ? 1 : null,

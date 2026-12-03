@@ -10,6 +10,7 @@ import 'package:pantry_core/utils/stock_display.dart';
 import 'package:pantry_core/utils/stock_rules.dart';
 import 'package:pantry_core/widgets/entity_chip.dart';
 import 'package:pantry/theme/app_theme.dart';
+import 'package:pantry/views/onboarding/app_tour.dart';
 import 'package:pantry/widgets/amount_stepper.dart';
 
 import 'stock_link_parts.dart';
@@ -279,17 +280,23 @@ class OnHandStepper extends StatelessWidget {
     final counted = set != null && value != null;
     final canDown = counted && value > 0;
     final canFill = counted && target != null && value != target;
+    void setStock(String value) {
+      set!(value);
+      AppTour.instance.reached(TourStep.stockStepper);
+    }
 
-    return AmountStepper(
+    final stepper = AmountStepper(
       decrease: (
         label: m.stock.decrease,
-        onTap: canDown ? () => set(stepQuantity(onHand, -1)) : null,
-        onLongPress: canDown ? () => set(withNumber(onHand, 0)) : null,
+        onTap: canDown ? () => setStock(stepQuantity(onHand, -1)) : null,
+        onLongPress: canDown ? () => setStock(withNumber(onHand, 0)) : null,
       ),
       increase: (
         label: m.stock.increase,
-        onTap: counted ? () => set(stepQuantity(onHand, 1)) : null,
-        onLongPress: canFill ? () => set(withNumber(onHand, target)) : null,
+        onTap: counted ? () => setStock(stepQuantity(onHand, 1)) : null,
+        onLongPress: canFill
+            ? () => setStock(withNumber(onHand, target))
+            : null,
       ),
       amount: showAmount
           ? OnHandAmount(
@@ -299,6 +306,8 @@ class OnHandStepper extends StatelessWidget {
             )
           : null,
     );
+    if (!counted || !TourRow.of(context)) return stepper;
+    return TourTarget(step: TourStep.stockStepper, child: stepper);
   }
 }
 
@@ -357,10 +366,17 @@ class _OnHandAmountState extends State<OnHandAmount> {
     final value = firstNumber(_text.text);
     setState(() => _editing = false);
     if (value != null) widget.onSetOnHand?.call(onHandWith(widget.item, value));
+    AppTour.instance.reached(TourStep.stockAmount);
   }
 
   @override
   Widget build(BuildContext context) {
+    final content = _buildContent(context);
+    if (widget.onSetOnHand == null || !TourRow.of(context)) return content;
+    return TourTarget(step: TourStep.stockAmount, child: content);
+  }
+
+  Widget _buildContent(BuildContext context) {
     if (_editing) {
       return SizedBox(
         width: 64,

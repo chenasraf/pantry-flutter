@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
 
 import 'package:pantry_core/i18n.dart';
+import 'package:pantry_core/models/house.dart';
 import 'package:pantry_core/models/shopping_reminder.dart';
+import 'package:pantry_core/services/house_service.dart';
 import 'package:pantry_core/services/shopping_service.dart';
 import 'package:pantry_core/utils/text_direction.dart';
 import 'package:pantry/utils/app_toast.dart';
+import 'package:pantry/widgets/readable_width.dart';
 
 /// Full-screen manager for a house's shopping reminders. Three fixed-order
 /// groups by moment (start / between shops / end); each reminder row can be
@@ -181,6 +184,18 @@ class _ShoppingRemindersViewState extends State<ShoppingRemindersView> {
     showAppToast(message: message, kind: ToastKind.error);
   }
 
+  /// Changing reminders takes the house's list editing. A house the app hasn't
+  /// loaded is left to the server to refuse.
+  bool get _canEdit {
+    final houses = HouseService.instance.getCached() ?? const <House>[];
+    for (final house in houses) {
+      if (house.id == widget.houseId) {
+        return house.effectivePermissions.canEditLists;
+      }
+    }
+    return true;
+  }
+
   String _momentLabel(ShoppingReminderMoment moment) => switch (moment) {
     ShoppingReminderMoment.onStart => m.shopping.reminderGroupStart,
     ShoppingReminderMoment.onStoreAdvance => m.shopping.reminderGroupAdvance,
@@ -189,39 +204,44 @@ class _ShoppingRemindersViewState extends State<ShoppingRemindersView> {
 
   @override
   Widget build(BuildContext context) {
+    final canEdit = _canEdit;
     return Scaffold(
       appBar: AppBar(title: Text(m.shopping.remindersTitle)),
-      body: _loading && _reminders.isEmpty
-          ? const Center(child: CircularProgressIndicator())
-          : _error != null && _reminders.isEmpty
-          ? _ErrorRetry(message: _error!, onRetry: _load)
-          : ListView(
-              padding: const EdgeInsets.symmetric(vertical: 8),
-              children: [
-                for (final moment in ShoppingReminderMoment.values)
-                  _MomentGroup(
-                    label: _momentLabel(moment),
-                    reminders: _group(moment),
-                    controllerFor: _controllerFor,
-                    momentLabelFor: _momentLabel,
-                    onReorder: (o, n) => _reorderWithin(moment, o, n),
-                    onToggle: (r, v) => _persistUpdate(r, enabled: v),
-                    onEditText: (r, t) {
-                      if (t.trim().isNotEmpty && t.trim() != r.text) {
-                        _persistUpdate(r, text: t.trim());
-                      }
-                    },
-                    onChangeMoment: (r, mm) => _persistUpdate(r, showOn: mm),
-                    onDelete: _delete,
-                    onAdd: (t) => _add(t, moment),
-                  ),
-              ],
-            ),
+      body: ReadableWidth(
+        child: _loading && _reminders.isEmpty
+            ? const Center(child: CircularProgressIndicator())
+            : _error != null && _reminders.isEmpty
+            ? _ErrorRetry(message: _error!, onRetry: _load)
+            : ListView(
+                padding: const EdgeInsets.symmetric(vertical: 8),
+                children: [
+                  for (final moment in ShoppingReminderMoment.values)
+                    _MomentGroup(
+                      canEdit: canEdit,
+                      label: _momentLabel(moment),
+                      reminders: _group(moment),
+                      controllerFor: _controllerFor,
+                      momentLabelFor: _momentLabel,
+                      onReorder: (o, n) => _reorderWithin(moment, o, n),
+                      onToggle: (r, v) => _persistUpdate(r, enabled: v),
+                      onEditText: (r, t) {
+                        if (t.trim().isNotEmpty && t.trim() != r.text) {
+                          _persistUpdate(r, text: t.trim());
+                        }
+                      },
+                      onChangeMoment: (r, mm) => _persistUpdate(r, showOn: mm),
+                      onDelete: _delete,
+                      onAdd: (t) => _add(t, moment),
+                    ),
+                ],
+              ),
+      ),
     );
   }
 }
 
 class _MomentGroup extends StatefulWidget {
+  final bool canEdit;
   final String label;
   final List<ShoppingReminder> reminders;
   final TextEditingController Function(ShoppingReminder) controllerFor;
@@ -234,6 +254,7 @@ class _MomentGroup extends StatefulWidget {
   final void Function(String) onAdd;
 
   const _MomentGroup({
+    required this.canEdit,
     required this.label,
     required this.reminders,
     required this.controllerFor,
@@ -311,6 +332,7 @@ class _MomentGroupState extends State<_MomentGroup> {
               final r = widget.reminders[index];
               return _ReminderEditRow(
                 key: ValueKey(r.id),
+                canEdit: widget.canEdit,
                 index: index,
                 reminder: r,
                 controller: widget.controllerFor(r),
@@ -322,34 +344,35 @@ class _MomentGroupState extends State<_MomentGroup> {
               );
             },
           ),
-        Padding(
-          padding: const EdgeInsetsDirectional.only(
-            start: 16,
-            end: 8,
-            top: 4,
-            bottom: 8,
-          ),
-          child: Row(
-            children: [
-              Expanded(
-                child: TextField(
-                  controller: _addCtrl,
-                  textDirection: detectTextDirection(_addCtrl.text),
-                  decoration: InputDecoration(
-                    isDense: true,
-                    hintText: m.shopping.addReminderHint,
+        if (widget.canEdit)
+          Padding(
+            padding: const EdgeInsetsDirectional.only(
+              start: 16,
+              end: 8,
+              top: 4,
+              bottom: 8,
+            ),
+            child: Row(
+              children: [
+                Expanded(
+                  child: TextField(
+                    controller: _addCtrl,
+                    textDirection: detectTextDirection(_addCtrl.text),
+                    decoration: InputDecoration(
+                      isDense: true,
+                      hintText: m.shopping.addReminderHint,
+                    ),
+                    onSubmitted: (_) => _submitAdd(),
                   ),
-                  onSubmitted: (_) => _submitAdd(),
                 ),
-              ),
-              const SizedBox(width: 8),
-              FilledButton.tonal(
-                onPressed: _submitAdd,
-                child: Text(m.shopping.add),
-              ),
-            ],
+                const SizedBox(width: 8),
+                FilledButton.tonal(
+                  onPressed: _submitAdd,
+                  child: Text(m.shopping.add),
+                ),
+              ],
+            ),
           ),
-        ),
         const Divider(height: 1),
       ],
     );
@@ -357,6 +380,7 @@ class _MomentGroupState extends State<_MomentGroup> {
 }
 
 class _ReminderEditRow extends StatelessWidget {
+  final bool canEdit;
   final int index;
   final ShoppingReminder reminder;
   final TextEditingController controller;
@@ -368,6 +392,7 @@ class _ReminderEditRow extends StatelessWidget {
 
   const _ReminderEditRow({
     super.key,
+    required this.canEdit,
     required this.index,
     required this.reminder,
     required this.controller,
@@ -384,43 +409,51 @@ class _ReminderEditRow extends StatelessWidget {
       padding: const EdgeInsetsDirectional.only(start: 4, end: 8, top: 2),
       child: Row(
         children: [
-          ReorderableDragStartListener(
-            index: index,
-            child: const Padding(
-              padding: EdgeInsets.all(8),
-              child: Icon(Icons.drag_handle, size: 20),
-            ),
-          ),
-          Switch(value: reminder.enabled, onChanged: onToggle),
+          if (canEdit)
+            ReorderableDragStartListener(
+              index: index,
+              child: const Padding(
+                padding: EdgeInsets.all(8),
+                child: Icon(Icons.drag_handle, size: 20),
+              ),
+            )
+          else
+            const SizedBox(width: 12),
+          Switch(value: reminder.enabled, onChanged: canEdit ? onToggle : null),
           const SizedBox(width: 4),
           Expanded(
             child: TextField(
               controller: controller,
+              readOnly: !canEdit,
               textDirection: detectTextDirection(controller.text),
               style: Theme.of(context).textTheme.bodyMedium,
               decoration: const InputDecoration(
                 isDense: true,
                 border: InputBorder.none,
               ),
-              onTapOutside: (_) => onEditText(controller.text),
-              onEditingComplete: () => onEditText(controller.text),
+              onTapOutside: canEdit ? (_) => onEditText(controller.text) : null,
+              onEditingComplete: canEdit
+                  ? () => onEditText(controller.text)
+                  : null,
             ),
           ),
-          PopupMenuButton<ShoppingReminderMoment>(
-            icon: const Icon(Icons.schedule, size: 20),
-            tooltip: m.shopping.reminderWhen,
-            initialValue: reminder.showOn,
-            onSelected: onChangeMoment,
-            itemBuilder: (context) => [
-              for (final mm in ShoppingReminderMoment.values)
-                PopupMenuItem(value: mm, child: Text(momentLabelFor(mm))),
-            ],
-          ),
-          IconButton(
-            visualDensity: VisualDensity.compact,
-            icon: const Icon(Icons.delete_outline, size: 20),
-            onPressed: onDelete,
-          ),
+          if (canEdit) ...[
+            PopupMenuButton<ShoppingReminderMoment>(
+              icon: const Icon(Icons.schedule, size: 20),
+              tooltip: m.shopping.reminderWhen,
+              initialValue: reminder.showOn,
+              onSelected: onChangeMoment,
+              itemBuilder: (context) => [
+                for (final mm in ShoppingReminderMoment.values)
+                  PopupMenuItem(value: mm, child: Text(momentLabelFor(mm))),
+              ],
+            ),
+            IconButton(
+              visualDensity: VisualDensity.compact,
+              icon: const Icon(Icons.delete_outline, size: 20),
+              onPressed: onDelete,
+            ),
+          ],
         ],
       ),
     );

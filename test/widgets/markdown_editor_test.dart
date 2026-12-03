@@ -592,55 +592,50 @@ void main() {
       return found;
     }
 
-    testWidgets(
-      'the toolbar formats the cell and the edit is saved',
-      (tester) async {
-        String? emitted;
-        await tester.pumpWidget(
-          wrapped(
-            MarkdownEditor(
-              initialValue: source,
-              onChanged: (md) => emitted = md,
-            ),
-          ),
-        );
-        await tester.pumpAndSettle();
-        // Quill's block formats are on offer outside the table.
-        expect(find.byIcon(Icons.format_list_bulleted), findsOneWidget);
+    testWidgets('the toolbar formats the cell and the edit is saved', (
+      tester,
+    ) async {
+      String? emitted;
+      await tester.pumpWidget(
+        wrapped(
+          MarkdownEditor(initialValue: source, onChanged: (md) => emitted = md),
+        ),
+      );
+      await tester.pumpAndSettle();
+      // Quill's block formats are on offer outside the table.
+      expect(find.byIcon(Icons.format_list_bulleted), findsOneWidget);
 
-        final cell = find.widgetWithText(TextField, 'Oat milk');
-        await tester.tap(cell);
-        await tester.pumpAndSettle();
-        // Inside a cell, only the inline formats are.
-        expect(find.byIcon(Icons.format_list_bulleted), findsNothing);
-        expect(find.byIcon(Icons.format_bold), findsOneWidget);
+      final cell = find.widgetWithText(TextField, 'Oat milk');
+      await tester.tap(cell);
+      await tester.pumpAndSettle();
+      // Inside a cell, only the inline formats are.
+      expect(find.byIcon(Icons.format_list_bulleted), findsNothing);
+      expect(find.byIcon(Icons.format_bold), findsOneWidget);
 
-        final controller = tester.widget<TextField>(cell).controller!;
-        controller.selection = const TextSelection(
-          baseOffset: 4,
-          extentOffset: 8,
-        );
-        await tester.tap(
-          find.byIcon(Icons.format_bold),
-          kind: PointerDeviceKind.mouse,
-        );
-        await tester.pumpAndSettle();
-        expect(controller.text, 'Oat **milk**');
-        // On desktop a click outside a field unfocuses it; the toolbar counts as
-        // part of the cell.
-        final field = tester.widget<EditableText>(
-          find.byWidgetPredicate(
-            (w) => w is EditableText && w.controller == controller,
-          ),
-        );
-        expect(field.focusNode.hasFocus, isTrue);
+      final controller = tester.widget<TextField>(cell).controller!;
+      controller.selection = const TextSelection(
+        baseOffset: 4,
+        extentOffset: 8,
+      );
+      await tester.tap(
+        find.byIcon(Icons.format_bold),
+        kind: PointerDeviceKind.mouse,
+      );
+      await tester.pumpAndSettle();
+      expect(controller.text, 'Oat **milk**');
+      // On desktop a click outside a field unfocuses it; the toolbar counts as
+      // part of the cell.
+      final field = tester.widget<EditableText>(
+        find.byWidgetPredicate(
+          (w) => w is EditableText && w.controller == controller,
+        ),
+      );
+      expect(field.focusNode.hasFocus, isTrue);
 
-        await tester.testTextInput.receiveAction(TextInputAction.done);
-        await tester.pumpAndSettle();
-        expect(emitted, contains('| Oat **milk** | **2** |'));
-      },
-      variant: TargetPlatformVariant.desktop(),
-    );
+      await tester.testTextInput.receiveAction(TextInputAction.done);
+      await tester.pumpAndSettle();
+      expect(emitted, contains('| Oat **milk** | **2** |'));
+    }, variant: TargetPlatformVariant.desktop());
 
     testWidgets('markers are hidden until the cell is edited', (tester) async {
       await tester.pumpWidget(

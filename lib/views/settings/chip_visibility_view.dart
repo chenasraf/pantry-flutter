@@ -5,6 +5,7 @@ import 'package:pantry_core/i18n.dart';
 import 'package:pantry_core/models/item_chip.dart';
 import 'package:pantry_core/utils/entity_icons.dart';
 import 'package:pantry_core/services/prefs_service.dart';
+import 'package:pantry/widgets/readable_width.dart';
 
 /// Settings sub-screen letting the user choose which metadata chips appear on
 /// checklist item rows. One switch per [ItemChipKind]; all on by default.
@@ -56,27 +57,29 @@ class ChipVisibilityView extends StatelessWidget {
           ),
         ],
       ),
-      body: ListView(
-        children: [
-          Padding(
-            padding: const EdgeInsetsDirectional.fromSTEB(16, 16, 16, 8),
-            child: Text(
-              m.settings.visibleChipsBody,
-              style: theme.textTheme.bodyMedium?.copyWith(
-                color: theme.colorScheme.onSurfaceVariant,
+      body: ReadableWidth(
+        child: ListView(
+          children: [
+            Padding(
+              padding: const EdgeInsetsDirectional.fromSTEB(16, 16, 16, 8),
+              child: Text(
+                m.settings.visibleChipsBody,
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
               ),
             ),
-          ),
-          for (final kind in ItemChipKind.values)
-            SwitchListTile(
-              secondary: Icon(_icon(kind)),
-              title: Text(_label(kind)),
-              value: prefs.isItemChipVisible(kind.key),
-              onChanged: (value) => context
-                  .read<PrefsService>()
-                  .setItemChipVisible(kind.key, value),
-            ),
-        ],
+            for (final kind in ItemChipKind.values)
+              SwitchListTile(
+                secondary: Icon(_icon(kind)),
+                title: Text(_label(kind)),
+                value: prefs.isItemChipVisible(kind.key),
+                onChanged: (value) => context
+                    .read<PrefsService>()
+                    .setItemChipVisible(kind.key, value),
+              ),
+          ],
+        ),
       ),
     );
   }

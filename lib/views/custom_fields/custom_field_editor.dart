@@ -21,8 +21,9 @@ class CustomFieldEditor extends StatefulWidget {
   /// The field being edited, or `null` when creating a new one.
   final FieldDefinition? initial;
   final void Function(FieldDraft draft) onSubmit;
-  final VoidCallback onCancel;
-  final VoidCallback? onDelete;
+
+  /// Told whether the field can be saved: it has a name and nothing is busy.
+  final ValueChanged<bool>? onCanSaveChanged;
 
   const CustomFieldEditor({
     super.key,
@@ -30,15 +31,14 @@ class CustomFieldEditor extends StatefulWidget {
     required this.lists,
     required this.initial,
     required this.onSubmit,
-    required this.onCancel,
-    this.onDelete,
+    this.onCanSaveChanged,
   });
 
   @override
-  State<CustomFieldEditor> createState() => _CustomFieldEditorState();
+  State<CustomFieldEditor> createState() => CustomFieldEditorState();
 }
 
-class _CustomFieldEditorState extends State<CustomFieldEditor> {
+class CustomFieldEditorState extends State<CustomFieldEditor> {
   static const _leadOptions = [0, 1, 2, 3, 7];
 
   late final TextEditingController _name;
@@ -107,9 +107,15 @@ class _CustomFieldEditorState extends State<CustomFieldEditor> {
           _nameDir = dir;
           _nameBlank = blank;
         });
+        _reportCanSave();
       }
     });
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _reportCanSave();
+    });
   }
+
+  void _reportCanSave() => widget.onCanSaveChanged?.call(!_nameBlank && !_busy);
 
   @override
   void dispose() {
@@ -150,6 +156,7 @@ class _CustomFieldEditorState extends State<CustomFieldEditor> {
     final choice = await _promptRemap(opt);
     if (choice == null || !mounted) return;
     setState(() => _busy = true);
+    _reportCanSave();
     try {
       final updated = await CustomFieldService.instance.deleteFieldOption(
         widget.houseId,
@@ -182,7 +189,10 @@ class _CustomFieldEditorState extends State<CustomFieldEditor> {
         );
       }
     } finally {
-      if (mounted) setState(() => _busy = false);
+      if (mounted) {
+        setState(() => _busy = false);
+        _reportCanSave();
+      }
     }
   }
 
@@ -230,7 +240,9 @@ class _CustomFieldEditorState extends State<CustomFieldEditor> {
     }
   }
 
-  void _submit() {
+  /// Hands the edited field to [CustomFieldEditor.onSubmit], unless it has
+  /// no name.
+  void submit() {
     final name = _name.text.trim();
     if (name.isEmpty) return;
     _syncOptionLabels();
@@ -289,8 +301,6 @@ class _CustomFieldEditorState extends State<CustomFieldEditor> {
         ],
         ..._buildTypeConfig(),
         ..._buildDefaultValue(),
-        const SizedBox(height: 16),
-        _buildActions(),
       ],
     );
   }
@@ -551,32 +561,6 @@ class _CustomFieldEditorState extends State<CustomFieldEditor> {
       case FieldType.date:
         return const [];
     }
-  }
-
-  Widget _buildActions() {
-    return Row(
-      children: [
-        if (_isEditing && widget.onDelete != null)
-          TextButton.icon(
-            onPressed: _busy ? null : widget.onDelete,
-            icon: const Icon(Icons.delete_outline, size: 18),
-            label: Text(m.common.delete),
-            style: TextButton.styleFrom(
-              foregroundColor: Theme.of(context).colorScheme.error,
-            ),
-          )
-        else
-          TextButton(
-            onPressed: _busy ? null : widget.onCancel,
-            child: Text(m.common.cancel),
-          ),
-        const Spacer(),
-        FilledButton(
-          onPressed: _busy || _nameBlank ? null : _submit,
-          child: Text(m.customFields.done),
-        ),
-      ],
-    );
   }
 
   String _leadLabel(int days) => switch (days) {

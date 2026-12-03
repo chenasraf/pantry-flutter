@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
 
 import 'package:pantry_core/i18n.dart';
-import 'package:pantry_core/utils/platform_info.dart';
-
 import '../theme/app_theme.dart';
+import 'form_factor.dart';
 
 /// Width of the desktop item modal — sized to the phone form factor so the
 /// layouts (originally designed for mobile) don't stretch awkwardly across a
@@ -15,13 +14,13 @@ const double _kItemModalMaxWidth = 480;
 /// would overflow.
 const double _kItemModalMaxHeight = 720;
 
-/// Route used for "item view" and "item edit" navigation. On mobile it's a
-/// standard full-screen `MaterialPageRoute`. On desktop it presents the page
-/// as a centered, constrained dialog so the phone-shaped layout doesn't have
-/// to fill the entire window. Use with `Navigator.push` /
+/// Route used for "item view" and "item edit" navigation. A narrow window gets
+/// a standard full-screen `MaterialPageRoute`. A wide one presents the page as
+/// a centered, constrained dialog so the phone-shaped layout doesn't have to
+/// fill the entire window. Use with `Navigator.push` /
 /// `Navigator.pushReplacement` exactly like a MaterialPageRoute.
-Route<T> itemModalRoute<T>(Widget child) {
-  if (!PlatformInfo.isDesktop) {
+Route<T> itemModalRoute<T>(BuildContext context, Widget child) {
+  if (!isWideWindow(context)) {
     return MaterialPageRoute<T>(builder: (_) => child);
   }
   return PageRouteBuilder<T>(
@@ -45,6 +44,16 @@ Route<T> itemModalRoute<T>(Widget child) {
     ),
   );
 }
+
+/// Whether the page at [context] was opened by [itemModalRoute] as a dialog
+/// rather than a full page. A dialog closes with ✕ where a page goes back, and
+/// the route, not the current width, decides which: the window can be resized
+/// after the page opened.
+bool presentedAsDialog(BuildContext context) =>
+    switch (ModalRoute.of(context)) {
+      PageRouteBuilder(fullscreenDialog: true) => true,
+      _ => false,
+    };
 
 /// Centers the child page inside a width/height cap so the desktop dialog
 /// looks like a phone screen floating over the dimmed app. SafeArea keeps the

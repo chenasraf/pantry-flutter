@@ -24,6 +24,7 @@ import 'package:pantry/utils/app_toast.dart';
 import 'package:pantry/views/shopping/shopping_item_picker_view.dart';
 import 'package:pantry/views/shopping/shopping_reminder_block.dart';
 import 'package:pantry/views/shopping/shopping_reminders_view.dart';
+import 'package:pantry/views/shopping/shopping_history_view.dart';
 
 /// The start screen: pick lists to shop, toggle & order the stores you'll
 /// visit, choose whether to include unassigned items, then start. Guards the
@@ -39,10 +40,15 @@ class ShoppingStartView extends StatefulWidget {
   /// null, all lists start selected.
   final int? preselectListId;
 
+  /// Told when a trip is undone from the history opened here, which reopens
+  /// items on lists beyond this screen.
+  final VoidCallback? onTripUndone;
+
   const ShoppingStartView({
     super.key,
     required this.houseId,
     this.preselectListId,
+    this.onTripUndone,
   });
 
   @override
@@ -356,6 +362,21 @@ class _ShoppingStartViewState extends State<ShoppingStartView> {
     await _load();
   }
 
+  Future<void> _openHistory() async {
+    var undone = false;
+    await Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => ShoppingHistoryView(
+          houseId: widget.houseId,
+          onTripUndone: () => undone = true,
+        ),
+      ),
+    );
+    if (!undone || !mounted) return;
+    widget.onTripUndone?.call();
+    await _load();
+  }
+
   Future<void> _openReminders() async {
     await Navigator.of(context).push(
       MaterialPageRoute(
@@ -384,7 +405,16 @@ class _ShoppingStartViewState extends State<ShoppingStartView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text(m.shopping.startTitle)),
+      appBar: AppBar(
+        title: Text(m.shopping.startTitle),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.history),
+            tooltip: m.shopping.historyTitle,
+            onPressed: _openHistory,
+          ),
+        ],
+      ),
       body: _loading
           ? const Center(child: CircularProgressIndicator())
           : _error != null

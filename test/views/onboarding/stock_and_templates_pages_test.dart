@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pantry_core/i18n.dart';
-import 'package:pantry/views/onboarding/onboarding_pages.dart';
 import 'package:pantry/views/onboarding/pages/inventory_page.dart';
 import 'package:pantry/views/onboarding/pages/templates_page.dart';
 
@@ -49,35 +48,4 @@ void main() {
     expect(find.text(ob.templateHow(m.templates.applyToList)), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
-
-  test(
-    'inventories reach new users with the tab, templates upgraders only',
-    () {
-      const upgrader = OnboardingAudience(
-        isNewUser: false,
-        isAndroid: true,
-        isDesktop: false,
-      );
-      const newUser = OnboardingAudience(
-        isNewUser: true,
-        isAndroid: true,
-        isDesktop: false,
-      );
-      const newUserWithInventories = OnboardingAudience(
-        isNewUser: true,
-        isAndroid: true,
-        isDesktop: false,
-        hasInventories: true,
-      );
-      final entries = kAppOnboardingPages['0.38.0']!;
-
-      expect(entries, hasLength(2));
-      final [inventory, templates] = entries;
-      expect(inventory.showWhen!(upgrader), isTrue);
-      expect(inventory.showWhen!(newUserWithInventories), isTrue);
-      expect(inventory.showWhen!(newUser), isFalse);
-      expect(templates.showWhen!(upgrader), isTrue);
-      expect(templates.showWhen!(newUser), isFalse);
-    },
-  );
 }

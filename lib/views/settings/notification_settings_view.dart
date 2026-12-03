@@ -283,54 +283,60 @@ class _NotificationSettingsViewState extends State<NotificationSettingsView> {
     final pushEnabled = prefs.unifiedPushEnabled;
     final push = UnifiedPushService.instance;
 
-    return Scaffold(
+    return settingsScaffold(
+      context,
       appBar: widget.embedded
           ? null
           : AppBar(title: Text(m.settings.notificationsSection)),
       body: SettingsList(
         children: [
-          SwitchListTile(
-            secondary: const Icon(Icons.notifications_outlined),
-            title: Text(m.settings.enableNotifications),
-            subtitle: Text(m.settings.enableNotificationsBody),
-            value: notificationsEnabled,
-            onChanged: _toggleNotifications,
+          SettingsGroup(
+            children: [
+              SwitchSettingTile(
+                icon: Icons.notifications_outlined,
+                title: m.settings.enableNotifications,
+                subtitle: m.settings.enableNotificationsBody,
+                value: notificationsEnabled,
+                onChanged: _toggleNotifications,
+              ),
+              if (UnifiedPushService.isSupported)
+                ChoiceSettingTile<_Delivery>(
+                  icon: Icons.bolt_outlined,
+                  title: m.settings.delivery,
+                  subtitle: _deliveryStatus(push, pushEnabled),
+                  value: pushEnabled
+                      ? _Delivery.unifiedPush
+                      : _Delivery.polling,
+                  options: _Delivery.values,
+                  labelOf: _deliveryLabel,
+                  onChanged: _setDelivery,
+                  enabled: notificationsEnabled,
+                ),
+              if (UnifiedPushService.isSupported)
+                ListTile(
+                  leading: const Icon(Icons.help_outline),
+                  title: Text(m.settings.pushSetup),
+                  subtitle: Text(m.settings.pushSetupSubtitle),
+                  onTap: _showSetupGuide,
+                ),
+              ChoiceSettingTile<int>(
+                icon: Icons.timer_outlined,
+                title: m.settings.pollInterval,
+                value: prefs.pollIntervalMinutes,
+                options: _pollOptions,
+                labelOf: _pollIntervalLabel,
+                onChanged: _setPollInterval,
+                enabled:
+                    notificationsEnabled &&
+                    !(pushEnabled && push.status == UnifiedPushStatus.active),
+              ),
+              if (ServerFeature.inventoryStock && prefs.lastHouseId != null)
+                StockSummaryTile(
+                  key: ValueKey(prefs.lastHouseId),
+                  houseId: prefs.lastHouseId!,
+                ),
+            ],
           ),
-          if (UnifiedPushService.isSupported)
-            DropdownSettingTile<_Delivery>(
-              icon: Icons.bolt_outlined,
-              title: m.settings.delivery,
-              subtitle: _deliveryStatus(push, pushEnabled),
-              value: pushEnabled ? _Delivery.unifiedPush : _Delivery.polling,
-              options: _Delivery.values,
-              labelOf: _deliveryLabel,
-              onChanged: _setDelivery,
-              enabled: notificationsEnabled,
-            ),
-          if (UnifiedPushService.isSupported)
-            ListTile(
-              leading: const Icon(Icons.help_outline),
-              title: Text(m.settings.pushSetup),
-              subtitle: Text(m.settings.pushSetupSubtitle),
-              onTap: _showSetupGuide,
-            ),
-          DropdownSettingTile<int>(
-            icon: Icons.timer_outlined,
-            title: m.settings.pollInterval,
-            subtitle: _pollIntervalLabel(prefs.pollIntervalMinutes),
-            value: prefs.pollIntervalMinutes,
-            options: _pollOptions,
-            labelOf: _pollIntervalLabel,
-            onChanged: _setPollInterval,
-            enabled:
-                notificationsEnabled &&
-                !(pushEnabled && push.status == UnifiedPushStatus.active),
-          ),
-          if (ServerFeature.inventoryStock && prefs.lastHouseId != null)
-            StockSummaryTile(
-              key: ValueKey(prefs.lastHouseId),
-              houseId: prefs.lastHouseId!,
-            ),
         ],
       ),
     );

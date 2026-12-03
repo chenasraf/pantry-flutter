@@ -288,15 +288,19 @@ extension ChecklistsBodyDialogs on ChecklistsBodyController {
     }
   }
 
-  /// Opens the overflow from the button at [context]: the category grid in a
-  /// sheet (a popover on desktop), or the labelled list in a sheet. Groups in
+  /// Opens the overflow from the button at [context], in whichever menu style
+  /// is set: a popover anchored to the button with a pointer or on a wide
+  /// window, a sheet dropping from the top on a narrow touch screen. Groups in
   /// [promoted] are already on the toolbar and left out.
-  Future<void> showOverflowSheet(
+  Future<void> showOverflow(
     BuildContext context, [
     Set<String> promoted = const {},
   ]) async {
     final String? selected;
-    if (_usesGrid) {
+    if (!_usesGrid) {
+      return _showOverflowList(context, () => overflowItems(promoted));
+    }
+    {
       List<OverflowGroup> groups() => [
         for (final g in overflowGroups())
           if (!promoted.contains(g.id)) g,
@@ -308,7 +312,7 @@ extension ChecklistsBodyDialogs on ChecklistsBodyController {
         PrefsService.instance,
       ]);
       void onToggle(String value) => onOverflow(context, value);
-      selected = PlatformInfo.isDesktop
+      selected = usesPointer(context) || isWideWindow(context)
           ? await showOverflowGridPopover(
               context,
               groups: groups,
@@ -321,10 +325,6 @@ extension ChecklistsBodyDialogs on ChecklistsBodyController {
               listenable: listenable,
               onToggle: onToggle,
             );
-    } else {
-      final entries = overflowItems(promoted);
-      if (entries.isEmpty) return;
-      selected = await showOverflowMenuSheet(context, entries);
     }
     if (selected != null && context.mounted) {
       await onOverflow(context, selected);
@@ -354,6 +354,8 @@ extension ChecklistsBodyDialogs on ChecklistsBodyController {
         await domain.setSortBy('custom');
       case 'reset_order':
         await showResetOrderDialog(context);
+      case 'display_settings':
+        await InterfacePageView.open(context, InterfacePage.lists);
       case 'toggle_added_by':
         await domain.setShowAddedBy(!domain.showAddedBy);
       case 'toggle_progress_hero':
@@ -393,14 +395,9 @@ extension ChecklistsBodyDialogs on ChecklistsBodyController {
       case 'apply_template':
         final current = domain.currentList;
         if (current != null) await showApplyTemplate(context, domain, current);
-      case 'inventory_settings':
+      case 'list_settings':
         final current = domain.currentList;
-        if (current != null) {
-          await showInventorySettings(context, domain, current);
-        }
-      case 'item_defaults':
-        final current = domain.currentList;
-        if (current != null) await showItemDefaults(context, domain, current);
+        if (current != null) await showListSettings(context, domain, current);
       case 'tasks_sync':
         final current = domain.currentList;
         if (current != null) {
@@ -421,6 +418,11 @@ extension ChecklistsBodyDialogs on ChecklistsBodyController {
         await devShowOnboarding(context);
       case 'dev_force_all_features':
         await prefs.setDevForceAllFeatures(!prefs.devForceAllFeatures);
+      case 'dev_pretend_touch':
+        final service = InputKindService.instance;
+        service.debugForced = service.debugForced == InputKind.touch
+            ? null
+            : InputKind.touch;
       case 'dev_test_notification':
         await LocalNotificationsService.instance.show(
           id: 999999,
@@ -430,13 +432,12 @@ extension ChecklistsBodyDialogs on ChecklistsBodyController {
     }
   }
 
-  /// Presents the sort choices in a dialog — the mobile overflow menu is too
-  /// long to inline all of them, so it shows a single "Sort: current" row
-  /// that opens this dialog. Applies the choice immediately on selection.
+  /// Opens the sort picker from the button at [context]. In the All lists
+  /// view "custom" is left out: each list has its own custom order, and there
+  /// is none across lists.
   Future<void> showSortDialog(BuildContext context) async {
-    final picked = await showOverflowSortDialog(
+    final picked = await showSortPicker(
       context,
-      title: m.checklists.sortTooltip,
       options: checklistSortOptions(showCustom: !domain.isMetaMode),
       selected: domain.effectiveSortBy,
     );
@@ -498,31 +499,27 @@ extension ChecklistsBodyDialogs on ChecklistsBodyController {
     }
   }
 
-  /// Dev-only flow: pick a "last seen" version to seed prefs with, then push
-  /// the onboarding view. Lets us preview what users with various upgrade
-  /// histories will see without uninstalling the app.
+  /// Dev-only: replays onboarding as someone who saw it last at a picked
+  /// version would get it — the tour for a new user, or What's new from that
+  /// version on — without uninstalling the app.
   Future<void> devShowOnboarding(BuildContext context) async {
     final picked = await showDialog<ChecklistsDevLastSeenChoice>(
       context: context,
-      builder: (ctx) => ChecklistsDevLastSeenPickerDialog(),
+      builder: (ctx) => const ChecklistsDevLastSeenPickerDialog(),
     );
     if (picked == null || !context.mounted) return;
-    // The picked value is the version whose what's-new to preview; seed
-    // last-seen just below it so exactly that version's pages surface. Null is
-    // the "new user" option — preview the full first-run flow.
-    final lastSeen = picked.value == null
-        ? null
-        : onboardingPreviewLastSeen(picked.value!);
-    await PrefsService.instance.setLastSeenOnboardingVersion(lastSeen);
-    if (!context.mounted) return;
-    await Navigator.of(context).push(
-      MaterialPageRoute(
-        builder: (_) => OnboardingView(
-          appVersion: appVersion,
-          onDone: () => Navigator.of(context).pop(),
-        ),
-      ),
+    final version = picked.value;
+    final prefs = PrefsService.instance;
+    if (version == null) {
+      await prefs.setLastSeenOnboardingVersion(null);
+      AppTour.instance.requestAll();
+      return;
+    }
+    await prefs.setLastSeenOnboardingVersion(
+      onboardingPreviewLastSeen(version),
     );
+    if (!context.mounted) return;
+    await showWhatsNewIfPending(context, appVersion: appVersion);
   }
 
   Future<void> copyListLink(BuildContext context) async {

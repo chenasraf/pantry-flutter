@@ -3,10 +3,10 @@ import 'package:flutter/material.dart';
 import 'package:pantry_core/i18n.dart';
 import 'package:pantry_core/models/store.dart';
 import 'package:pantry_core/utils/color.dart';
-import 'package:pantry_core/utils/platform_info.dart';
 import 'package:pantry_core/utils/store_icons.dart';
 import 'package:pantry_core/widgets/entity_chip.dart';
 import 'package:pantry/widgets/store_detail_dialog.dart';
+import 'package:pantry/widgets/adaptive_panel.dart';
 
 /// An item's stores as one chip, so an item sold at several stores doesn't
 /// fill its row: the store itself when there is one, a count otherwise.
@@ -39,48 +39,25 @@ class ItemStoresChip extends StatelessWidget {
   }
 
   Future<void> _showStores(BuildContext context) async {
-    final picked = PlatformInfo.isDesktop
-        ? await showDialog<Store>(
-            context: context,
-            builder: (ctx) => SimpleDialog(
-              title: Text(m.stores.itemStoresTitle),
-              children: [
-                for (final s in stores)
-                  _StoreRow(store: s, onTap: () => Navigator.pop(ctx, s)),
-              ],
+    final picked = await showAdaptivePanel<Store>(
+      context,
+      builder: (ctx) => Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Padding(
+            padding: const EdgeInsetsDirectional.fromSTEB(16, 12, 16, 4),
+            child: Text(
+              m.stores.itemStoresTitle,
+              style: Theme.of(ctx).textTheme.titleSmall,
             ),
-          )
-        : await showModalBottomSheet<Store>(
-            context: context,
-            showDragHandle: true,
-            builder: (ctx) => SafeArea(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Padding(
-                    padding: const EdgeInsetsDirectional.fromSTEB(24, 0, 24, 8),
-                    child: Text(
-                      m.stores.itemStoresTitle,
-                      style: Theme.of(ctx).textTheme.titleMedium,
-                    ),
-                  ),
-                  Flexible(
-                    child: ListView(
-                      shrinkWrap: true,
-                      children: [
-                        for (final s in stores)
-                          _StoreRow(
-                            store: s,
-                            onTap: () => Navigator.pop(ctx, s),
-                          ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          );
+          ),
+          for (final s in stores)
+            _StoreRow(store: s, onTap: () => Navigator.pop(ctx, s)),
+          const SizedBox(height: 8),
+        ],
+      ),
+    );
     if (picked != null && context.mounted) {
       await showStoreDetails(context, picked);
     }

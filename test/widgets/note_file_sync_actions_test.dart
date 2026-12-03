@@ -135,7 +135,9 @@ void main() {
     ) async {
       final holder = ValueNotifier<NavPrimaryAction?>(null);
       await tester.pumpWidget(
-        wrapForTest(NavActionOffer(holder: holder, actions: actions)),
+        wrapForTest(
+          NavActionOffer(holder: holder, tab: 'notes', actions: actions),
+        ),
       );
       await tester.pump();
       return holder.value;

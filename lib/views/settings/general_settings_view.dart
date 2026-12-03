@@ -70,46 +70,49 @@ class _GeneralSettingsViewState extends State<GeneralSettingsView> {
   Widget build(BuildContext context) {
     final prefs = context.watch<PrefsService>();
 
-    return Scaffold(
+    return settingsScaffold(
+      context,
       appBar: widget.embedded
           ? null
           : AppBar(title: Text(m.settings.generalSection)),
       body: SettingsList(
         children: [
-          DropdownSettingTile<String?>(
-            icon: Icons.language,
-            title: m.settings.language,
-            subtitle: _localeLabel(_selectedLocale),
-            value: _selectedLocale,
-            options: [
-              null,
-              for (final locale in supportedLocales) locale.languageCode,
+          SettingsGroup(
+            children: [
+              ChoiceSettingTile<String?>(
+                icon: Icons.language,
+                title: m.settings.language,
+                value: _selectedLocale,
+                options: [
+                  null,
+                  for (final locale in supportedLocales) locale.languageCode,
+                ],
+                labelOf: _localeLabel,
+                onChanged: _setLocale,
+              ),
+              ChoiceSettingTile<String?>(
+                icon: Icons.palette_outlined,
+                title: m.settings.theme,
+                value: _selectedTheme,
+                options: const [null, 'light', 'dark'],
+                labelOf: _themeLabel,
+                onChanged: _setTheme,
+              ),
+              SwitchSettingTile(
+                icon: Icons.color_lens_outlined,
+                title: m.settings.useServerThemeColor,
+                subtitle: m.settings.useServerThemeColorBody,
+                value: prefs.useServerThemeColor,
+                onChanged: _toggleUseServerThemeColor,
+              ),
+              SwitchSettingTile(
+                icon: Icons.sync_outlined,
+                title: m.settings.syncLastHouse,
+                subtitle: m.settings.syncLastHouseBody,
+                value: prefs.syncLastHouse,
+                onChanged: _toggleSyncLastHouse,
+              ),
             ],
-            labelOf: _localeLabel,
-            onChanged: _setLocale,
-          ),
-          DropdownSettingTile<String?>(
-            icon: Icons.palette_outlined,
-            title: m.settings.theme,
-            subtitle: _themeLabel(_selectedTheme),
-            value: _selectedTheme,
-            options: const [null, 'light', 'dark'],
-            labelOf: _themeLabel,
-            onChanged: _setTheme,
-          ),
-          SwitchListTile(
-            secondary: const Icon(Icons.color_lens_outlined),
-            title: Text(m.settings.useServerThemeColor),
-            subtitle: Text(m.settings.useServerThemeColorBody),
-            value: prefs.useServerThemeColor,
-            onChanged: _toggleUseServerThemeColor,
-          ),
-          SwitchListTile(
-            secondary: const Icon(Icons.sync_outlined),
-            title: Text(m.settings.syncLastHouse),
-            subtitle: Text(m.settings.syncLastHouseBody),
-            value: prefs.syncLastHouse,
-            onChanged: _toggleSyncLastHouse,
           ),
         ],
       ),

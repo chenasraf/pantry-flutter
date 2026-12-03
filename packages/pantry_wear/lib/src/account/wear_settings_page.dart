@@ -158,7 +158,7 @@ class _WearSettingsPageState extends State<WearSettingsPage>
     }
     row(
       icon: Icons.more_horiz,
-      label: m.settings.visibleChipsTitle,
+      label: m.wear.chipsTitle,
       value: m.wear.nSelected(visibleChipCount()),
       onTap: () => unawaited(_open(const ChipVisibilityPage())),
     );

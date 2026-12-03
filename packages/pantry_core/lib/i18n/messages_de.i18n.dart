@@ -92,11 +92,27 @@ class MessagesDe extends Messages {
   WearMessagesDe get wear => WearMessagesDe(this);
   WatchMessagesDe get watch => WatchMessagesDe(this);
   WatchTipsMessagesDe get watchTips => WatchTipsMessagesDe(this);
+  TourMessagesDe get tour => TourMessagesDe(this);
 }
 
 class CommonMessagesDe extends CommonMessages {
   final MessagesDe _parent;
   const CommonMessagesDe(this._parent) : super(_parent);
+
+  /// ```dart
+  /// "Anzeigen"
+  /// ```
+  String get scopeFilter => """Anzeigen""";
+
+  /// ```dart
+  /// "Alles"
+  /// ```
+  String get scopeEverything => """Alles""";
+
+  /// ```dart
+  /// "Nur global"
+  /// ```
+  String get scopeGlobalOnly => """Nur global""";
 
   /// ```dart
   /// "Pantry"
@@ -172,6 +188,37 @@ class CommonMessagesDe extends CommonMessages {
   /// "Entfernen"
   /// ```
   String get remove => """Entfernen""";
+
+  /// ```dart
+  /// "Nichts passt zu deiner Suche."
+  /// ```
+  String get noSearchResults => """Nichts passt zu deiner Suche.""";
+
+  /// ```dart
+  /// "Alle auswählen"
+  /// ```
+  String get selectAll => """Alle auswählen""";
+
+  /// ```dart
+  /// "Auswahl aufheben"
+  /// ```
+  String get clearSelection => """Auswahl aufheben""";
+
+  /// ```dart
+  /// "Auswählen"
+  /// ```
+  String get select => """Auswählen""";
+
+  /// ```dart
+  /// "${_plural(count, one: '1 ausgewählt', many: '$count ausgewählt')}"
+  /// ```
+  String selected(int count) =>
+      """${_plural(count, one: '1 ausgewählt', many: '$count ausgewählt')}""";
+
+  /// ```dart
+  /// "Suchen"
+  /// ```
+  String get search => """Suchen""";
 
   /// ```dart
   /// "Leeren"
@@ -573,26 +620,9 @@ class OnboardingMessagesDe extends OnboardingMessages {
       """Schritt ${current} von ${total}""";
 
   /// ```dart
-  /// "Willkommen bei Pantry"
-  /// ```
-  String get welcomeNewTitle => """Willkommen bei Pantry""";
-
-  /// ```dart
-  /// "Lass uns kurz durchgehen, wie Pantry funktioniert, damit du das Beste herausholst."
-  /// ```
-  String get welcomeNewBody =>
-      """Lass uns kurz durchgehen, wie Pantry funktioniert, damit du das Beste herausholst.""";
-
-  /// ```dart
   /// "Was ist neu"
   /// ```
   String get welcomeUpdateTitle => """Was ist neu""";
-
-  /// ```dart
-  /// "Seit deinem letzten Besuch hat Pantry ein paar neue Tricks gelernt. Hier ein kurzer Überblick."
-  /// ```
-  String get welcomeUpdateBody =>
-      """Seit deinem letzten Besuch hat Pantry ein paar neue Tricks gelernt. Hier ein kurzer Überblick.""";
 
   /// ```dart
   /// "Checklisten im neuen Look"
@@ -647,15 +677,15 @@ class OnboardingMessagesDe extends OnboardingMessages {
   String get newListLabel => """Neue Liste""";
 
   /// ```dart
-  /// "Einträge durch Wischen verwalten"
+  /// "Wischen für schnelle Aktionen"
   /// ```
-  String get swipeActionsTitle => """Einträge durch Wischen verwalten""";
+  String get swipeActionsTitle => """Wischen für schnelle Aktionen""";
 
   /// ```dart
-  /// "Wische einen Listeneintrag von rechts nach links, um schnelle Aktionen zum Bearbeiten, Verschieben oder Löschen einzublenden."
+  /// "Wische einen Eintrag nach rechts, um ihn abzuhaken, oder nach links, um ihn zu entfernen oder zu archivieren. Wische ganz durch, um es sofort zu erledigen – mit „Rückgängig“ gleich zur Hand, falls es ein Versehen war."
   /// ```
   String get swipeActionsBody =>
-      """Wische einen Listeneintrag von rechts nach links, um schnelle Aktionen zum Bearbeiten, Verschieben oder Löschen einzublenden.""";
+      """Wische einen Eintrag nach rechts, um ihn abzuhaken, oder nach links, um ihn zu entfernen oder zu archivieren. Wische ganz durch, um es sofort zu erledigen – mit „Rückgängig“ gleich zur Hand, falls es ein Versehen war.""";
 
   /// ```dart
   /// "Nach links wischen"
@@ -668,15 +698,36 @@ class OnboardingMessagesDe extends OnboardingMessages {
   String get swipeActionsHintBack => """Nach rechts wischen""";
 
   /// ```dart
-  /// "Schnellaktionen für jeden Eintrag"
+  /// "Schnelle Aktionen beim Darüberfahren"
   /// ```
-  String get quickActionsTitle => """Schnellaktionen für jeden Eintrag""";
+  String get quickActionsTitle => """Schnelle Aktionen beim Darüberfahren""";
 
   /// ```dart
-  /// "Jeder Eintrag zeigt am Ende Aktions-Buttons – klicke darauf, um den Eintrag zu bearbeiten, zu verschieben oder zu löschen, ohne ihn zu öffnen."
+  /// "Zeige mit der Maus auf einen Eintrag, und seine schnellen Aktionen erscheinen an seiner Ecke. Klicke auf eine, um den Eintrag zu entfernen oder zu archivieren, ohne ihn zu öffnen, oder auf ⋮ für alles andere."
   /// ```
   String get quickActionsBody =>
-      """Jeder Eintrag zeigt am Ende Aktions-Buttons – klicke darauf, um den Eintrag zu bearbeiten, zu verschieben oder zu löschen, ohne ihn zu öffnen.""";
+      """Zeige mit der Maus auf einen Eintrag, und seine schnellen Aktionen erscheinen an seiner Ecke. Klicke auf eine, um den Eintrag zu entfernen oder zu archivieren, ohne ihn zu öffnen, oder auf ⋮ für alles andere.""";
+
+  /// ```dart
+  /// "Alles in einem Menü"
+  /// ```
+  String get contextMenuTitle => """Alles in einem Menü""";
+
+  /// ```dart
+  /// "Halte einen Eintrag, eine Liste, eine Notiz oder ein Foto gedrückt, um alles zu sehen, was du damit tun kannst. Mit der Maus geht das per Rechtsklick."
+  /// ```
+  String get contextMenuBody =>
+      """Halte einen Eintrag, eine Liste, eine Notiz oder ein Foto gedrückt, um alles zu sehen, was du damit tun kannst. Mit der Maus geht das per Rechtsklick.""";
+
+  /// ```dart
+  /// "Gedrückt halten"
+  /// ```
+  String get contextMenuHintTouch => """Gedrückt halten""";
+
+  /// ```dart
+  /// "Rechtsklick"
+  /// ```
+  String get contextMenuHintPointer => """Rechtsklick""";
 
   /// ```dart
   /// "Einträge schneller hinzufügen"
@@ -771,10 +822,10 @@ class OnboardingMessagesDe extends OnboardingMessages {
   String get pinnedNotesTitle => """Wichtige Notizen oben halten""";
 
   /// ```dart
-  /// "Hefte eine Notiz über das Überlaufmenü an, damit sie oben an deiner Notizwand bleibt — über neueren Notizen sichtbar."
+  /// "Hefte eine Notiz über ihr Menü an – halte sie gedrückt oder klicke sie mit rechts –, damit sie oben an deiner Notizwand bleibt, über neueren Notizen."
   /// ```
   String get pinnedNotesBody =>
-      """Hefte eine Notiz über das Überlaufmenü an, damit sie oben an deiner Notizwand bleibt — über neueren Notizen sichtbar.""";
+      """Hefte eine Notiz über ihr Menü an – halte sie gedrückt oder klicke sie mit rechts –, damit sie oben an deiner Notizwand bleibt, über neueren Notizen.""";
 
   /// ```dart
   /// "WLAN-Passwort"
@@ -848,10 +899,10 @@ Passwort: pantry-rocks""";
   String get bulkSelectTitle => """Mehrere Einträge auf einmal bearbeiten""";
 
   /// ```dart
-  /// "Halte einen Eintrag gedrückt – oder tippe im Menü auf „Auswählen“ – um mehrere zu markieren, und verschiebe, kopiere, kategorisiere oder lösche sie dann alle auf einmal."
+  /// "Wähle im Menü eines Eintrags „Auswählen“ – oder „Einträge auswählen“ im Listenmenü –, um mit der Auswahl zu beginnen, und verschiebe, kopiere, kategorisiere oder lösche dann alles Ausgewählte auf einmal."
   /// ```
   String get bulkSelectBody =>
-      """Halte einen Eintrag gedrückt – oder tippe im Menü auf „Auswählen“ – um mehrere zu markieren, und verschiebe, kopiere, kategorisiere oder lösche sie dann alle auf einmal.""";
+      """Wähle im Menü eines Eintrags „Auswählen“ – oder „Einträge auswählen“ im Listenmenü –, um mit der Auswahl zu beginnen, und verschiebe, kopiere, kategorisiere oder lösche dann alles Ausgewählte auf einmal.""";
 
   /// ```dart
   /// "Barcode scannen, um Einträge hinzuzufügen"
@@ -1096,10 +1147,15 @@ Passwort: pantry-rocks""";
       """Schreib „2 L Milch“, und Pantry trägt die Menge ein und schlägt eine Kategorie vor – nach dem, was dein Haushalt zuvor für diesen Artikel gewählt hat. Was du selbst eingibst oder auswählst, hat immer Vorrang.""";
 
   /// ```dart
-  /// "Einen Vorschlag, den du nicht willst, entfernst du mit seinem ✕. Um gar keine Vorschläge mehr zu bekommen, schalte ${toggle} unter ${settings} → ${section} aus."
+  /// "Einen Vorschlag, den du nicht willst, entfernst du mit seinem ✕. Um gar keine Vorschläge mehr zu bekommen, schalte ${toggle} unter ${settings} → ${section} → ${page} aus."
   /// ```
-  String smartInputHow(String settings, String section, String toggle) =>
-      """Einen Vorschlag, den du nicht willst, entfernst du mit seinem ✕. Um gar keine Vorschläge mehr zu bekommen, schalte ${toggle} unter ${settings} → ${section} aus.""";
+  String smartInputHow(
+    String settings,
+    String section,
+    String page,
+    String toggle,
+  ) =>
+      """Einen Vorschlag, den du nicht willst, entfernst du mit seinem ✕. Um gar keine Vorschläge mehr zu bekommen, schalte ${toggle} unter ${settings} → ${section} → ${page} aus.""";
 
   /// ```dart
   /// "2 L Milch"
@@ -1163,6 +1219,11 @@ class DevOnboardingMessagesDe extends DevOnboardingMessages {
   /// "Testbenachrichtigung senden"
   /// ```
   String get sendTestNotification => """Testbenachrichtigung senden""";
+
+  /// ```dart
+  /// "Touch-Bedienung vortäuschen"
+  /// ```
+  String get pretendTouch => """Touch-Bedienung vortäuschen""";
 }
 
 class NotificationsIntroMessagesDe extends NotificationsIntroMessages {
@@ -1242,6 +1303,27 @@ class AboutMessagesDe extends AboutMessages {
   String get documentation => """Dokumentation""";
 
   /// ```dart
+  /// "Tour starten"
+  /// ```
+  String get tour => """Tour starten""";
+
+  /// ```dart
+  /// "Das bringt dich zurück zu deinen Listen und startet dort die Tour. Die anderen Tipps, etwa für Vorräte und Einkäufe, erscheinen wieder, sobald du darauf stößt."
+  /// ```
+  String get tourConfirmBody =>
+      """Das bringt dich zurück zu deinen Listen und startet dort die Tour. Die anderen Tipps, etwa für Vorräte und Einkäufe, erscheinen wieder, sobald du darauf stößt.""";
+
+  /// ```dart
+  /// "Tour starten"
+  /// ```
+  String get tourConfirmStart => """Tour starten""";
+
+  /// ```dart
+  /// "Was ist neu"
+  /// ```
+  String get whatsNew => """Was ist neu""";
+
+  /// ```dart
   /// "Quellcode"
   /// ```
   String get repository => """Quellcode""";
@@ -1292,6 +1374,16 @@ class SettingsMessagesDe extends SettingsMessages {
   String get title => """App-Einstellungen""";
 
   /// ```dart
+  /// "Einstellungen durchsuchen"
+  /// ```
+  String get searchHint => """Einstellungen durchsuchen""";
+
+  /// ```dart
+  /// "Keine Einstellung passt zu deiner Suche."
+  /// ```
+  String get searchEmpty => """Keine Einstellung passt zu deiner Suche.""";
+
+  /// ```dart
   /// "Allgemein"
   /// ```
   String get generalSection => """Allgemein""";
@@ -1307,10 +1399,204 @@ class SettingsMessagesDe extends SettingsMessages {
   String get interfaceSection => """Oberfläche""";
 
   /// ```dart
-  /// "Navigation, Listen und Eintragsaktionen"
+  /// "Navigation, Listen, Notizen und Fotos"
   /// ```
   String get interfaceSectionBody =>
-      """Navigation, Listen und Eintragsaktionen""";
+      """Navigation, Listen, Notizen und Fotos""";
+
+  /// ```dart
+  /// "Haushalt"
+  /// ```
+  String get houseSection => """Haushalt""";
+
+  /// ```dart
+  /// "Name, Zeiten, Papierkorb, Kategorien, Geschäfte und mehr"
+  /// ```
+  String get houseSectionBody =>
+      """Name, Zeiten, Papierkorb, Kategorien, Geschäfte und mehr""";
+
+  /// ```dart
+  /// "Gilt für alle in ${house}."
+  /// ```
+  String houseBody(String house) => """Gilt für alle in ${house}.""";
+
+  /// ```dart
+  /// "Kategorien"
+  /// ```
+  String get houseCategories => """Kategorien""";
+
+  /// ```dart
+  /// "Einträge gruppieren und die Einkaufsreihenfolge festlegen"
+  /// ```
+  String get houseCategoriesBody =>
+      """Einträge gruppieren und die Einkaufsreihenfolge festlegen""";
+
+  /// ```dart
+  /// "Etiketten"
+  /// ```
+  String get houseLabels => """Etiketten""";
+
+  /// ```dart
+  /// "Einträge listenübergreifend markieren"
+  /// ```
+  String get houseLabelsBody => """Einträge listenübergreifend markieren""";
+
+  /// ```dart
+  /// "Benutzerdefinierte Felder"
+  /// ```
+  String get houseCustomFields => """Benutzerdefinierte Felder""";
+
+  /// ```dart
+  /// "Zusätzliche Angaben zu Einträgen"
+  /// ```
+  String get houseCustomFieldsBody => """Zusätzliche Angaben zu Einträgen""";
+
+  /// ```dart
+  /// "Geschäfte"
+  /// ```
+  String get houseStores => """Geschäfte""";
+
+  /// ```dart
+  /// "Wo du einkaufst und was du dort kaufst"
+  /// ```
+  String get houseStoresBody => """Wo du einkaufst und was du dort kaufst""";
+
+  /// ```dart
+  /// "Einkaufserinnerungen"
+  /// ```
+  String get houseReminders => """Einkaufserinnerungen""";
+
+  /// ```dart
+  /// "Woran du beim Start eines Einkaufs denken willst"
+  /// ```
+  String get houseRemindersBody =>
+      """Woran du beim Start eines Einkaufs denken willst""";
+
+  /// ```dart
+  /// "Allgemein"
+  /// ```
+  String get houseGeneral => """Allgemein""";
+
+  /// ```dart
+  /// "Nur die Admins des Hauses können das ändern."
+  /// ```
+  String get houseAdminOnly =>
+      """Nur die Admins des Hauses können das ändern.""";
+
+  /// ```dart
+  /// "Beschreibung"
+  /// ```
+  String get houseDescriptionTitle => """Beschreibung""";
+
+  /// ```dart
+  /// "Keine Beschreibung"
+  /// ```
+  String get houseNoDescription => """Keine Beschreibung""";
+
+  /// ```dart
+  /// "Zeiten"
+  /// ```
+  String get houseTimes => """Zeiten""";
+
+  /// ```dart
+  /// "Zeitzone"
+  /// ```
+  String get houseTimezone => """Zeitzone""";
+
+  /// ```dart
+  /// "Die Zeiten zum Wiedereröffnen und Erinnern sowie der Tagesbeginn richten sich nach dieser Zeitzone."
+  /// ```
+  String get houseTimezoneBody =>
+      """Die Zeiten zum Wiedereröffnen und Erinnern sowie der Tagesbeginn richten sich nach dieser Zeitzone.""";
+
+  /// ```dart
+  /// "Zeitzonen durchsuchen"
+  /// ```
+  String get houseTimezoneSearch => """Zeitzonen durchsuchen""";
+
+  /// ```dart
+  /// "Wiederkehrende Einträge öffnen"
+  /// ```
+  String get houseRecurrenceTime => """Wiederkehrende Einträge öffnen""";
+
+  /// ```dart
+  /// "Wiederkehrende Einträge werden um diese Zeit wieder fällig, in der Zeitzone des Hauses."
+  /// ```
+  String get houseRecurrenceTimeBody =>
+      """Wiederkehrende Einträge werden um diese Zeit wieder fällig, in der Zeitzone des Hauses.""";
+
+  /// ```dart
+  /// "Wiederkehrende Einträge werden um diese Zeit wieder fällig, in der Zeitzone des Servers."
+  /// ```
+  String get houseRecurrenceTimeBodyServer =>
+      """Wiederkehrende Einträge werden um diese Zeit wieder fällig, in der Zeitzone des Servers.""";
+
+  /// ```dart
+  /// "Datumserinnerungen"
+  /// ```
+  String get houseFieldReminderTime => """Datumserinnerungen""";
+
+  /// ```dart
+  /// "Erinnerungen für Datumsfelder werden um diese Zeit verschickt, in der Zeitzone des Hauses."
+  /// ```
+  String get houseFieldReminderTimeBody =>
+      """Erinnerungen für Datumsfelder werden um diese Zeit verschickt, in der Zeitzone des Hauses.""";
+
+  /// ```dart
+  /// "Erinnerungen für Datumsfelder werden um diese Zeit verschickt, in der Zeitzone des Servers."
+  /// ```
+  String get houseFieldReminderTimeBodyServer =>
+      """Erinnerungen für Datumsfelder werden um diese Zeit verschickt, in der Zeitzone des Servers.""";
+
+  /// ```dart
+  /// "Papierkorb"
+  /// ```
+  String get houseTrash => """Papierkorb""";
+
+  /// ```dart
+  /// "Im Papierkorb behalten"
+  /// ```
+  String get houseTrashRetention => """Im Papierkorb behalten""";
+
+  /// ```dart
+  /// "Wie lange gelöschte Listen, Einträge, Notizen und Fotos im Papierkorb bleiben, bevor sie endgültig weg sind."
+  /// ```
+  String get houseTrashRetentionBody =>
+      """Wie lange gelöschte Listen, Einträge, Notizen und Fotos im Papierkorb bleiben, bevor sie endgültig weg sind.""";
+
+  /// ```dart
+  /// "${_plural(count, one: '1 Tag', many: '$count Tage')}"
+  /// ```
+  String houseTrashRetentionDays(int count) =>
+      """${_plural(count, one: '1 Tag', many: '$count Tage')}""";
+
+  /// ```dart
+  /// "Bis zum Entfernen"
+  /// ```
+  String get houseTrashRetentionForever => """Bis zum Entfernen""";
+
+  /// ```dart
+  /// "Tage"
+  /// ```
+  String get houseTrashRetentionLabel => """Tage""";
+
+  /// ```dart
+  /// "Bei 0 bleiben sie, bis du sie entfernst."
+  /// ```
+  String get houseTrashRetentionHint =>
+      """Bei 0 bleiben sie, bis du sie entfernst.""";
+
+  /// ```dart
+  /// "Gib eine ganze Zahl von 0 bis 3650 ein."
+  /// ```
+  String get houseTrashRetentionInvalid =>
+      """Gib eine ganze Zahl von 0 bis 3650 ein.""";
+
+  /// ```dart
+  /// "Die Hauseinstellungen konnten nicht gespeichert werden."
+  /// ```
+  String get houseSaveFailed =>
+      """Die Hauseinstellungen konnten nicht gespeichert werden.""";
 
   /// ```dart
   /// "Navigation"
@@ -1338,14 +1624,165 @@ class SettingsMessagesDe extends SettingsMessages {
   String get interfaceNotesSection => """Notizen""";
 
   /// ```dart
+  /// "Fotos"
+  /// ```
+  String get interfacePhotosSection => """Fotos""";
+
+  /// ```dart
+  /// "Navigation & Menüs"
+  /// ```
+  String get interfaceNavigationPage => """Navigation & Menüs""";
+
+  /// ```dart
+  /// "Reihenfolge der Tabs, untere Schaltflächen und Menüstil"
+  /// ```
+  String get interfaceNavigationPageBody =>
+      """Reihenfolge der Tabs, untere Schaltflächen und Menüstil""";
+
+  /// ```dart
+  /// "Eintragszeilen, Tippen, Wischen und Hinzufügen"
+  /// ```
+  String get interfaceListsPageBody =>
+      """Eintragszeilen, Tippen, Wischen und Hinzufügen""";
+
+  /// ```dart
+  /// "Reihenfolge, Tippen und langes Drücken"
+  /// ```
+  String get interfaceNotesPageBody =>
+      """Reihenfolge, Tippen und langes Drücken""";
+
+  /// ```dart
+  /// "Tippen und langes Drücken"
+  /// ```
+  String get interfacePhotosPageBody => """Tippen und langes Drücken""";
+
+  /// ```dart
+  /// "Gerät"
+  /// ```
+  String get interfaceDevicePage => """Gerät""";
+
+  /// ```dart
+  /// "Bildschirm eingeschaltet lassen"
+  /// ```
+  String get interfaceDevicePageBody => """Bildschirm eingeschaltet lassen""";
+
+  /// ```dart
+  /// "Darstellung"
+  /// ```
+  String get interfaceDisplaySection => """Darstellung""";
+
+  /// ```dart
+  /// "Tippen auf eine Notiz"
+  /// ```
+  String get noteTapAction => """Tippen auf eine Notiz""";
+
+  /// ```dart
+  /// "Was passiert, wenn du eine Notiz antippst."
+  /// ```
+  String get noteTapActionBody =>
+      """Was passiert, wenn du eine Notiz antippst.""";
+
+  /// ```dart
+  /// "Langes Drücken auf eine Notiz"
+  /// ```
+  String get noteLongPressAction => """Langes Drücken auf eine Notiz""";
+
+  /// ```dart
+  /// "Was passiert, wenn du eine Notiz lange drückst, ohne sie zu ziehen."
+  /// ```
+  String get noteLongPressActionBody =>
+      """Was passiert, wenn du eine Notiz lange drückst, ohne sie zu ziehen.""";
+
+  /// ```dart
+  /// "Tippen auf ein Foto"
+  /// ```
+  String get photoTapAction => """Tippen auf ein Foto""";
+
+  /// ```dart
+  /// "Was passiert, wenn du ein Foto antippst."
+  /// ```
+  String get photoTapActionBody =>
+      """Was passiert, wenn du ein Foto antippst.""";
+
+  /// ```dart
+  /// "Langes Drücken auf ein Foto"
+  /// ```
+  String get photoLongPressAction => """Langes Drücken auf ein Foto""";
+
+  /// ```dart
+  /// "Was passiert, wenn du ein Foto lange drückst, ohne es zu ziehen."
+  /// ```
+  String get photoLongPressActionBody =>
+      """Was passiert, wenn du ein Foto lange drückst, ohne es zu ziehen.""";
+  GestureActionNamesSettingsMessagesDe get gestureActionNames =>
+      GestureActionNamesSettingsMessagesDe(this);
+
+  /// ```dart
+  /// "Haupttaste"
+  /// ```
+  String get mainButton => """Haupttaste""";
+
+  /// ```dart
+  /// "Die große Taste unten am Bildschirm."
+  /// ```
+  String get mainButtonBody => """Die große Taste unten am Bildschirm.""";
+
+  /// ```dart
+  /// "Seitentaste"
+  /// ```
+  String get sideButton => """Seitentaste""";
+
+  /// ```dart
+  /// "Die kleine Taste darüber, gut mit dem Daumen erreichbar."
+  /// ```
+  String get sideButtonBody =>
+      """Die kleine Taste darüber, gut mit dem Daumen erreichbar.""";
+  NavButtonNamesSettingsMessagesDe get navButtonNames =>
+      NavButtonNamesSettingsMessagesDe(this);
+
+  /// ```dart
   /// "Barcode-Scan"
   /// ```
   String get interfaceBarcodeSection => """Barcode-Scan""";
 
   /// ```dart
-  /// "Einkaufen"
+  /// "Filter"
   /// ```
-  String get interfaceShoppingSection => """Einkaufen""";
+  String get interfaceFiltersSection => """Filter""";
+
+  /// ```dart
+  /// "Filter merken"
+  /// ```
+  String get listFilters => """Filter merken""";
+
+  /// ```dart
+  /// "Ob Checklisten und Bestandslisten ihre eigenen Filter behalten."
+  /// ```
+  String get listFiltersBody =>
+      """Ob Checklisten und Bestandslisten ihre eigenen Filter behalten.""";
+
+  /// ```dart
+  /// "Getrennt für Checklisten und Bestandslisten"
+  /// ```
+  String get listFiltersSeparate =>
+      """Getrennt für Checklisten und Bestandslisten""";
+
+  /// ```dart
+  /// "Jede Art von Liste behält die Filter, die du darauf wählst."
+  /// ```
+  String get listFiltersSeparateHint =>
+      """Jede Art von Liste behält die Filter, die du darauf wählst.""";
+
+  /// ```dart
+  /// "Für alle Listen gemeinsam"
+  /// ```
+  String get listFiltersShared => """Für alle Listen gemeinsam""";
+
+  /// ```dart
+  /// "Ein gewählter Filter gilt für jede Liste."
+  /// ```
+  String get listFiltersSharedHint =>
+      """Ein gewählter Filter gilt für jede Liste.""";
 
   /// ```dart
   /// "Standardaktion beim Tippen"
@@ -1371,6 +1808,8 @@ class SettingsMessagesDe extends SettingsMessages {
   /// ```
   String get defaultItemLongPressActionBody =>
       """Was passiert, wenn du eine Eintragszeile lange gedrückt hältst.""";
+  ItemLongPressActionHintsSettingsMessagesDe get itemLongPressActionHints =>
+      ItemLongPressActionHintsSettingsMessagesDe(this);
   ItemLongPressActionNamesSettingsMessagesDe get itemLongPressActionNames =>
       ItemLongPressActionNamesSettingsMessagesDe(this);
 
@@ -1401,6 +1840,19 @@ class SettingsMessagesDe extends SettingsMessages {
       ComposeBarPositionNamesSettingsMessagesDe(this);
 
   /// ```dart
+  /// "Ansicht der Einträge"
+  /// ```
+  String get itemView => """Ansicht der Einträge""";
+
+  /// ```dart
+  /// "Einträge als Zeilen oder als Raster aus Karten anzeigen."
+  /// ```
+  String get itemViewBody =>
+      """Einträge als Zeilen oder als Raster aus Karten anzeigen.""";
+  ItemViewNamesSettingsMessagesDe get itemViewNames =>
+      ItemViewNamesSettingsMessagesDe(this);
+
+  /// ```dart
   /// "Listendichte"
   /// ```
   String get density => """Listendichte""";
@@ -1410,6 +1862,8 @@ class SettingsMessagesDe extends SettingsMessages {
   /// ```
   String get densityBody =>
       """Wie viel Platz jeder Eintrag in deinen Listen einnimmt.""";
+  DensityHintsSettingsMessagesDe get densityHints =>
+      DensityHintsSettingsMessagesDe(this);
   DensityNamesSettingsMessagesDe get densityNames =>
       DensityNamesSettingsMessagesDe(this);
 
@@ -1419,10 +1873,43 @@ class SettingsMessagesDe extends SettingsMessages {
   String get swipeActions => """Wischgesten""";
 
   /// ```dart
-  /// "Wische Einträge nach links, um Schnellaktionen anzuzeigen. Wenn aus, erscheinen die Aktionen über eine Menütaste an jedem Eintrag."
+  /// "Wische Einträge in eine der beiden Richtungen, um Schnellaktionen anzuzeigen. Wenn aus, wandern die Aktionen in ein Menü an jedem Eintrag."
   /// ```
   String get swipeActionsBody =>
-      """Wische Einträge nach links, um Schnellaktionen anzuzeigen. Wenn aus, erscheinen die Aktionen über eine Menütaste an jedem Eintrag.""";
+      """Wische Einträge in eine der beiden Richtungen, um Schnellaktionen anzuzeigen. Wenn aus, wandern die Aktionen in ein Menü an jedem Eintrag.""";
+
+  /// ```dart
+  /// "Nach rechts wischen (Checkliste)"
+  /// ```
+  String get swipeChecklistRight => """Nach rechts wischen (Checkliste)""";
+
+  /// ```dart
+  /// "Nach links wischen (Checkliste)"
+  /// ```
+  String get swipeChecklistLeft => """Nach links wischen (Checkliste)""";
+
+  /// ```dart
+  /// "Nach rechts wischen (Vorrat)"
+  /// ```
+  String get swipeInventoryRight => """Nach rechts wischen (Vorrat)""";
+
+  /// ```dart
+  /// "Nach links wischen (Vorrat)"
+  /// ```
+  String get swipeInventoryLeft => """Nach links wischen (Vorrat)""";
+
+  /// ```dart
+  /// "Beim Einkaufen nach rechts wischen"
+  /// ```
+  String get swipeShoppingRight => """Beim Einkaufen nach rechts wischen""";
+
+  /// ```dart
+  /// "Ganz durchgewischt wird es sofort ausgeführt."
+  /// ```
+  String get swipeSideBody =>
+      """Ganz durchgewischt wird es sofort ausgeführt.""";
+  SwipeActionNamesSettingsMessagesDe get swipeActionNames =>
+      SwipeActionNamesSettingsMessagesDe(this);
 
   /// ```dart
   /// "Eintragsaktionen"
@@ -1430,21 +1917,10 @@ class SettingsMessagesDe extends SettingsMessages {
   String get itemActions => """Eintragsaktionen""";
 
   /// ```dart
-  /// "Schnellaktionen an jedem Eintrag anzeigen. Wenn aus, erscheinen die Aktionen über eine Menütaste an jedem Eintrag."
+  /// "Schnellaktionen anzeigen, wenn du auf einen Eintrag zeigst. Wenn aus, erscheinen die Aktionen über eine Menütaste an jedem Eintrag."
   /// ```
   String get itemActionsBody =>
-      """Schnellaktionen an jedem Eintrag anzeigen. Wenn aus, erscheinen die Aktionen über eine Menütaste an jedem Eintrag.""";
-
-  /// ```dart
-  /// "„Einkaufen starten“-Schaltfläche"
-  /// ```
-  String get startShoppingButton => """„Einkaufen starten“-Schaltfläche""";
-
-  /// ```dart
-  /// "Die schwebende Schaltfläche „Einkaufen starten“ auf dem Listen-Bildschirm anzeigen. Wenn aus, wandert sie ins Menü."
-  /// ```
-  String get startShoppingButtonBody =>
-      """Die schwebende Schaltfläche „Einkaufen starten“ auf dem Listen-Bildschirm anzeigen. Wenn aus, wandert sie ins Menü.""";
+      """Schnellaktionen anzeigen, wenn du auf einen Eintrag zeigst. Wenn aus, erscheinen die Aktionen über eine Menütaste an jedem Eintrag.""";
 
   /// ```dart
   /// "Stil des Listenmenüs"
@@ -1452,10 +1928,12 @@ class SettingsMessagesDe extends SettingsMessages {
   String get listMenuStyle => """Stil des Listenmenüs""";
 
   /// ```dart
-  /// "Wie das Listenmenü seine Aktionen zeigt: als Raster aus Kategorien oder als eine Liste mit allen Aktionen."
+  /// "Wie das Listenmenü seine Aktionen zeigt: als Karten nach Kategorie oder als eine Liste mit allen Aktionen."
   /// ```
   String get listMenuStyleBody =>
-      """Wie das Listenmenü seine Aktionen zeigt: als Raster aus Kategorien oder als eine Liste mit allen Aktionen.""";
+      """Wie das Listenmenü seine Aktionen zeigt: als Karten nach Kategorie oder als eine Liste mit allen Aktionen.""";
+  ListMenuStyleHintsSettingsMessagesDe get listMenuStyleHints =>
+      ListMenuStyleHintsSettingsMessagesDe(this);
   ListMenuStyleNamesSettingsMessagesDe get listMenuStyleNames =>
       ListMenuStyleNamesSettingsMessagesDe(this);
 
@@ -1504,6 +1982,8 @@ class SettingsMessagesDe extends SettingsMessages {
   /// ```
   String get itemDescriptionBody =>
       """Wo die Beschreibung eines Eintrags in seiner Zeile erscheint. Eine zu lange Beschreibung endet in beiden Fällen mit Auslassungspunkten.""";
+  ItemDescriptionHintsSettingsMessagesDe get itemDescriptionHints =>
+      ItemDescriptionHintsSettingsMessagesDe(this);
   ItemDescriptionNamesSettingsMessagesDe get itemDescriptionNames =>
       ItemDescriptionNamesSettingsMessagesDe(this);
 
@@ -1518,6 +1998,8 @@ class SettingsMessagesDe extends SettingsMessages {
   /// ```
   String get reuseExistingItemsBody =>
       """Wenn du einen Eintrag hinzufügst, der bereits in der Liste vorhanden ist, wird dieser Eintrag wiederverwendet.""";
+  ReuseExistingItemsHintsSettingsMessagesDe get reuseExistingItemsHints =>
+      ReuseExistingItemsHintsSettingsMessagesDe(this);
   ReuseExistingItemsNamesSettingsMessagesDe get reuseExistingItemsNames =>
       ReuseExistingItemsNamesSettingsMessagesDe(this);
 
@@ -1933,6 +2415,62 @@ class SettingsMessagesDe extends SettingsMessages {
       DiagnosticsSettingsMessagesDe(this);
 }
 
+class GestureActionNamesSettingsMessagesDe
+    extends GestureActionNamesSettingsMessages {
+  final SettingsMessagesDe _parent;
+  const GestureActionNamesSettingsMessagesDe(this._parent) : super(_parent);
+
+  /// ```dart
+  /// "Öffnen"
+  /// ```
+  String get open => """Öffnen""";
+
+  /// ```dart
+  /// "Bearbeiten"
+  /// ```
+  String get edit => """Bearbeiten""";
+
+  /// ```dart
+  /// "Aktionen anzeigen"
+  /// ```
+  String get menu => """Aktionen anzeigen""";
+
+  /// ```dart
+  /// "Auswählen"
+  /// ```
+  String get select => """Auswählen""";
+
+  /// ```dart
+  /// "Nichts"
+  /// ```
+  String get none => """Nichts""";
+}
+
+class NavButtonNamesSettingsMessagesDe extends NavButtonNamesSettingsMessages {
+  final SettingsMessagesDe _parent;
+  const NavButtonNamesSettingsMessagesDe(this._parent) : super(_parent);
+
+  /// ```dart
+  /// "Suchen"
+  /// ```
+  String get search => """Suchen""";
+
+  /// ```dart
+  /// "Nichts"
+  /// ```
+  String get none => """Nichts""";
+
+  /// ```dart
+  /// "Neue Notiz"
+  /// ```
+  String get addNote => """Neue Notiz""";
+
+  /// ```dart
+  /// "Foto hinzufügen"
+  /// ```
+  String get addPhoto => """Foto hinzufügen""";
+}
+
 class ItemTapActionNamesSettingsMessagesDe
     extends ItemTapActionNamesSettingsMessages {
   final SettingsMessagesDe _parent;
@@ -1959,11 +2497,35 @@ class ItemTapActionNamesSettingsMessagesDe
   String get none => """Keine""";
 }
 
+class ItemLongPressActionHintsSettingsMessagesDe
+    extends ItemLongPressActionHintsSettingsMessages {
+  final SettingsMessagesDe _parent;
+  const ItemLongPressActionHintsSettingsMessagesDe(this._parent)
+    : super(_parent);
+
+  /// ```dart
+  /// "Öffnet die Aktionen des Eintrags. Halten und ziehen zum Umsortieren."
+  /// ```
+  String get menu =>
+      """Öffnet die Aktionen des Eintrags. Halten und ziehen zum Umsortieren.""";
+
+  /// ```dart
+  /// "Startet die Auswahl von Einträgen. Halten und ziehen zum Umsortieren."
+  /// ```
+  String get multiselect =>
+      """Startet die Auswahl von Einträgen. Halten und ziehen zum Umsortieren.""";
+}
+
 class ItemLongPressActionNamesSettingsMessagesDe
     extends ItemLongPressActionNamesSettingsMessages {
   final SettingsMessagesDe _parent;
   const ItemLongPressActionNamesSettingsMessagesDe(this._parent)
     : super(_parent);
+
+  /// ```dart
+  /// "Aktionen anzeigen/Neu anordnen"
+  /// ```
+  String get menu => """Aktionen anzeigen/Neu anordnen""";
 
   /// ```dart
   /// "Mehrfachauswahl/Neu anordnen"
@@ -2024,6 +2586,43 @@ class ComposeBarPositionNamesSettingsMessagesDe
   String get top => """Oben""";
 }
 
+class ItemViewNamesSettingsMessagesDe extends ItemViewNamesSettingsMessages {
+  final SettingsMessagesDe _parent;
+  const ItemViewNamesSettingsMessagesDe(this._parent) : super(_parent);
+
+  /// ```dart
+  /// "Liste"
+  /// ```
+  String get list => """Liste""";
+
+  /// ```dart
+  /// "Karten"
+  /// ```
+  String get cards => """Karten""";
+}
+
+class DensityHintsSettingsMessagesDe extends DensityHintsSettingsMessages {
+  final SettingsMessagesDe _parent;
+  const DensityHintsSettingsMessagesDe(this._parent) : super(_parent);
+
+  /// ```dart
+  /// "Großzügige Zeilen, leicht anzutippen."
+  /// ```
+  String get normal => """Großzügige Zeilen, leicht anzutippen.""";
+
+  /// ```dart
+  /// "Engere Zeilen, damit mehr auf den Bildschirm passen."
+  /// ```
+  String get dense =>
+      """Engere Zeilen, damit mehr auf den Bildschirm passen.""";
+
+  /// ```dart
+  /// "Die meisten Zeilen auf dem Bildschirm, mit kleineren Tippflächen."
+  /// ```
+  String get compact =>
+      """Die meisten Zeilen auf dem Bildschirm, mit kleineren Tippflächen.""";
+}
+
 class DensityNamesSettingsMessagesDe extends DensityNamesSettingsMessages {
   final SettingsMessagesDe _parent;
   const DensityNamesSettingsMessagesDe(this._parent) : super(_parent);
@@ -2044,20 +2643,110 @@ class DensityNamesSettingsMessagesDe extends DensityNamesSettingsMessages {
   String get compact => """Sehr kompakt""";
 }
 
+class SwipeActionNamesSettingsMessagesDe
+    extends SwipeActionNamesSettingsMessages {
+  final SettingsMessagesDe _parent;
+  const SwipeActionNamesSettingsMessagesDe(this._parent) : super(_parent);
+
+  /// ```dart
+  /// "Abhaken"
+  /// ```
+  String get done => """Abhaken""";
+
+  /// ```dart
+  /// "Erneuern"
+  /// ```
+  String get renew => """Erneuern""";
+
+  /// ```dart
+  /// "Anzeigen"
+  /// ```
+  String get view => """Anzeigen""";
+
+  /// ```dart
+  /// "Bearbeiten"
+  /// ```
+  String get edit => """Bearbeiten""";
+
+  /// ```dart
+  /// "Verschieben"
+  /// ```
+  String get move => """Verschieben""";
+
+  /// ```dart
+  /// "Kopieren"
+  /// ```
+  String get copy => """Kopieren""";
+
+  /// ```dart
+  /// "Archivieren"
+  /// ```
+  String get archive => """Archivieren""";
+
+  /// ```dart
+  /// "Entfernen"
+  /// ```
+  String get delete => """Entfernen""";
+
+  /// ```dart
+  /// "Nichts"
+  /// ```
+  String get none => """Nichts""";
+}
+
+class ListMenuStyleHintsSettingsMessagesDe
+    extends ListMenuStyleHintsSettingsMessages {
+  final SettingsMessagesDe _parent;
+  const ListMenuStyleHintsSettingsMessagesDe(this._parent) : super(_parent);
+
+  /// ```dart
+  /// "Aktionen nach Zweck in Karten gruppiert."
+  /// ```
+  String get grid => """Aktionen nach Zweck in Karten gruppiert.""";
+
+  /// ```dart
+  /// "Alle Aktionen in einer scrollbaren Liste."
+  /// ```
+  String get list => """Alle Aktionen in einer scrollbaren Liste.""";
+}
+
 class ListMenuStyleNamesSettingsMessagesDe
     extends ListMenuStyleNamesSettingsMessages {
   final SettingsMessagesDe _parent;
   const ListMenuStyleNamesSettingsMessagesDe(this._parent) : super(_parent);
 
   /// ```dart
-  /// "Raster"
+  /// "Karten"
   /// ```
-  String get grid => """Raster""";
+  String get grid => """Karten""";
 
   /// ```dart
   /// "Liste"
   /// ```
   String get list => """Liste""";
+}
+
+class ItemDescriptionHintsSettingsMessagesDe
+    extends ItemDescriptionHintsSettingsMessages {
+  final SettingsMessagesDe _parent;
+  const ItemDescriptionHintsSettingsMessagesDe(this._parent) : super(_parent);
+
+  /// ```dart
+  /// "Ein kleines Symbol zeigt, dass ein Eintrag eine Beschreibung hat. Öffne den Eintrag, um sie zu lesen."
+  /// ```
+  String get off =>
+      """Ein kleines Symbol zeigt, dass ein Eintrag eine Beschreibung hat. Öffne den Eintrag, um sie zu lesen.""";
+
+  /// ```dart
+  /// "Die Beschreibung steht unter dem Namen des Eintrags."
+  /// ```
+  String get line => """Die Beschreibung steht unter dem Namen des Eintrags.""";
+
+  /// ```dart
+  /// "Die Beschreibung steht im Notiz-Chip bei den Details des Eintrags."
+  /// ```
+  String get chip =>
+      """Die Beschreibung steht im Notiz-Chip bei den Details des Eintrags.""";
 }
 
 class ItemDescriptionNamesSettingsMessagesDe
@@ -2079,6 +2768,29 @@ class ItemDescriptionNamesSettingsMessagesDe
   /// "Im Notiz-Chip"
   /// ```
   String get chip => """Im Notiz-Chip""";
+}
+
+class ReuseExistingItemsHintsSettingsMessagesDe
+    extends ReuseExistingItemsHintsSettingsMessages {
+  final SettingsMessagesDe _parent;
+  const ReuseExistingItemsHintsSettingsMessagesDe(this._parent)
+    : super(_parent);
+
+  /// ```dart
+  /// "Fragt, ob der vorhandene Eintrag verwendet oder ein neuer hinzugefügt werden soll."
+  /// ```
+  String get ask =>
+      """Fragt, ob der vorhandene Eintrag verwendet oder ein neuer hinzugefügt werden soll.""";
+
+  /// ```dart
+  /// "Verwendet den vorhandenen Eintrag ohne Nachfrage."
+  /// ```
+  String get reuse => """Verwendet den vorhandenen Eintrag ohne Nachfrage.""";
+
+  /// ```dart
+  /// "Fügt immer einen neuen Eintrag hinzu."
+  /// ```
+  String get never => """Fügt immer einen neuen Eintrag hinzu.""";
 }
 
 class ReuseExistingItemsNamesSettingsMessagesDe
@@ -2283,6 +2995,11 @@ class NotificationsMessagesDe extends NotificationsMessages {
   String get justNow => """gerade eben""";
 
   /// ```dart
+  /// "Benachrichtigung verworfen"
+  /// ```
+  String get dismissed => """Benachrichtigung verworfen""";
+
+  /// ```dart
   /// "vor ${count} Min."
   /// ```
   String minutesAgo(int count) => """vor ${count} Min.""";
@@ -2402,9 +3119,9 @@ class StoreOrderCategoriesMessagesDe extends StoreOrderCategoriesMessages {
   const StoreOrderCategoriesMessagesDe(this._parent) : super(_parent);
 
   /// ```dart
-  /// "Reihenfolge pro Geschäft"
+  /// "Gangreihenfolge"
   /// ```
-  String get title => """Reihenfolge pro Geschäft""";
+  String get title => """Gangreihenfolge""";
 
   /// ```dart
   /// "Ordne die Kategorien so an, wie du dieses Geschäft abläufst. Der Einkaufsmodus folgt dieser Reihenfolge, solange du dort bist."
@@ -2459,6 +3176,16 @@ class CustomFieldsMessagesDe extends CustomFieldsMessages {
   /// "Feld hinzufügen"
   /// ```
   String get addField => """Feld hinzufügen""";
+
+  /// ```dart
+  /// "Neues Feld"
+  /// ```
+  String get addTitle => """Neues Feld""";
+
+  /// ```dart
+  /// "Feld bearbeiten"
+  /// ```
+  String get editTitle => """Feld bearbeiten""";
 
   /// ```dart
   /// "Alle Listen"
@@ -2829,6 +3556,17 @@ class StoresMessagesDe extends StoresMessages {
   String get openingHours => """Öffnungszeiten""";
 
   /// ```dart
+  /// "Gangreihenfolge"
+  /// ```
+  String get aisleOrder => """Gangreihenfolge""";
+
+  /// ```dart
+  /// "Die Reihenfolge, in der du die Gänge dieses Geschäfts abläufst"
+  /// ```
+  String get aisleOrderBody =>
+      """Die Reihenfolge, in der du die Gänge dieses Geschäfts abläufst""";
+
+  /// ```dart
   /// "Öffnungszeiten hinzufügen"
   /// ```
   String get addOpeningHours => """Öffnungszeiten hinzufügen""";
@@ -3030,6 +3768,7 @@ class ChecklistsMessagesDe extends ChecklistsMessages {
   /// "Zum Filtern tippen..."
   /// ```
   String get searchHint => """Zum Filtern tippen...""";
+  SearchChecklistsMessagesDe get search => SearchChecklistsMessagesDe(this);
   BarcodeChecklistsMessagesDe get barcode => BarcodeChecklistsMessagesDe(this);
 
   /// ```dart
@@ -3376,6 +4115,12 @@ class ChecklistsMessagesDe extends ChecklistsMessages {
   String get permanentlyDeleteList => """Endgültig löschen""";
 
   /// ```dart
+  /// "${_plural(count, one: '1 Liste', many: '$count Listen')} endgültig löschen?"
+  /// ```
+  String permanentlyDeleteListsConfirm(int count) =>
+      """${_plural(count, one: '1 Liste', many: '$count Listen')} endgültig löschen?""";
+
+  /// ```dart
   /// "Liste entfernt"
   /// ```
   String get listRemoved => """Liste entfernt""";
@@ -3700,19 +4445,24 @@ class ChecklistsMessagesDe extends ChecklistsMessages {
   String get swipeArchive => """Archivieren""";
 
   /// ```dart
+  /// "Abhaken"
+  /// ```
+  String get swipeCheck => """Abhaken""";
+
+  /// ```dart
+  /// "Haken entfernen"
+  /// ```
+  String get swipeUncheck => """Haken entfernen""";
+
+  /// ```dart
+  /// "Fortschrittskarte ausgeblendet"
+  /// ```
+  String get progressHeroHidden => """Fortschrittskarte ausgeblendet""";
+
+  /// ```dart
   /// "Weitere Aktionen"
   /// ```
   String get moreActions => """Weitere Aktionen""";
-
-  /// ```dart
-  /// "Listenansicht"
-  /// ```
-  String get viewList => """Listenansicht""";
-
-  /// ```dart
-  /// "Kartenansicht"
-  /// ```
-  String get viewCards => """Kartenansicht""";
 
   /// ```dart
   /// "Farbe"
@@ -3720,6 +4470,17 @@ class ChecklistsMessagesDe extends ChecklistsMessages {
   String get listColor => """Farbe""";
   ListRecurrenceChecklistsMessagesDe get listRecurrence =>
       ListRecurrenceChecklistsMessagesDe(this);
+
+  /// ```dart
+  /// "Listeneinstellungen"
+  /// ```
+  String get listSettingsTitle => """Listeneinstellungen""";
+
+  /// ```dart
+  /// "Die Einstellungen dieser Liste und die Werte, mit denen neue Einträge beginnen"
+  /// ```
+  String get listSettingsBody =>
+      """Die Einstellungen dieser Liste und die Werte, mit denen neue Einträge beginnen""";
   ItemDefaultsChecklistsMessagesDe get itemDefaults =>
       ItemDefaultsChecklistsMessagesDe(this);
   ItemTypesChecklistsMessagesDe get itemTypes =>
@@ -3749,6 +4510,94 @@ class ChecklistsMessagesDe extends ChecklistsMessages {
   String get pickListTitle => """Zu welcher Liste hinzufügen?""";
   MarkdownChecklistsMessagesDe get markdown =>
       MarkdownChecklistsMessagesDe(this);
+}
+
+class SearchChecklistsMessagesDe extends SearchChecklistsMessages {
+  final ChecklistsMessagesDe _parent;
+  const SearchChecklistsMessagesDe(this._parent) : super(_parent);
+
+  /// ```dart
+  /// "Suche leeren"
+  /// ```
+  String get clear => """Suche leeren""";
+
+  /// ```dart
+  /// "Suchoptionen"
+  /// ```
+  String get options => """Suchoptionen""";
+
+  /// ```dart
+  /// "Archivierte einbeziehen"
+  /// ```
+  String get includeArchived => """Archivierte einbeziehen""";
+
+  /// ```dart
+  /// "Alle Listen durchsuchen"
+  /// ```
+  String get allLists => """Alle Listen durchsuchen""";
+
+  /// ```dart
+  /// "Alle Bestandslisten durchsuchen"
+  /// ```
+  String get allInventories => """Alle Bestandslisten durchsuchen""";
+
+  /// ```dart
+  /// "Archiviert"
+  /// ```
+  String get archived => """Archiviert""";
+
+  /// ```dart
+  /// "Kein Treffer für ${operator}"
+  /// ```
+  String noMatch(String operator) => """Kein Treffer für ${operator}""";
+  OperatorsSearchChecklistsMessagesDe get operators =>
+      OperatorsSearchChecklistsMessagesDe(this);
+}
+
+class OperatorsSearchChecklistsMessagesDe
+    extends OperatorsSearchChecklistsMessages {
+  final SearchChecklistsMessagesDe _parent;
+  const OperatorsSearchChecklistsMessagesDe(this._parent) : super(_parent);
+
+  /// ```dart
+  /// "kat"
+  /// ```
+  String get category => """kat""";
+
+  /// ```dart
+  /// "etikett"
+  /// ```
+  String get label => """etikett""";
+
+  /// ```dart
+  /// "laden"
+  /// ```
+  String get store => """laden""";
+
+  /// ```dart
+  /// "liste"
+  /// ```
+  String get list => """liste""";
+
+  /// ```dart
+  /// "ist"
+  /// ```
+  String get isKeyword => """ist""";
+
+  /// ```dart
+  /// "archiviert"
+  /// ```
+  String get archived => """archiviert""";
+
+  /// ```dart
+  /// "ja"
+  /// ```
+  String get yes => """ja""";
+
+  /// ```dart
+  /// "nein"
+  /// ```
+  String get no => """nein""";
 }
 
 class BarcodeChecklistsMessagesDe extends BarcodeChecklistsMessages {
@@ -3813,6 +4662,11 @@ class BarcodeChecklistsMessagesDe extends BarcodeChecklistsMessages {
 class FiltersChecklistsMessagesDe extends FiltersChecklistsMessages {
   final ChecklistsMessagesDe _parent;
   const FiltersChecklistsMessagesDe(this._parent) : super(_parent);
+
+  /// ```dart
+  /// "Filter zurücksetzen"
+  /// ```
+  String get clear => """Filter zurücksetzen""";
 
   /// ```dart
   /// "Listen"
@@ -4041,6 +4895,11 @@ class MenuChecklistsMessagesDe extends MenuChecklistsMessages {
   /// "Sortierung & Ansicht"
   /// ```
   String get sortAndView => """Sortierung & Ansicht""";
+
+  /// ```dart
+  /// "Weitere Anzeigeeinstellungen…"
+  /// ```
+  String get moreDisplaySettings => """Weitere Anzeigeeinstellungen…""";
 
   /// ```dart
   /// "Verwalten"
@@ -4372,6 +5231,11 @@ class ItemFormChecklistsMessagesDe extends ItemFormChecklistsMessages {
   /// "Eintrag hinzufügen"
   /// ```
   String get addTitle => """Eintrag hinzufügen""";
+
+  /// ```dart
+  /// "Details hinzufügen"
+  /// ```
+  String get addDetails => """Details hinzufügen""";
 
   /// ```dart
   /// "Eintrag bearbeiten"
@@ -4902,6 +5766,11 @@ class ItemTypesChecklistsMessagesDe extends ItemTypesChecklistsMessages {
 class ComposeChecklistsMessagesDe extends ComposeChecklistsMessages {
   final ChecklistsMessagesDe _parent;
   const ComposeChecklistsMessagesDe(this._parent) : super(_parent);
+
+  /// ```dart
+  /// "Vollständiges Formular öffnen"
+  /// ```
+  String get expand => """Vollständiges Formular öffnen""";
 
   /// ```dart
   /// "Kategorie"
@@ -6058,6 +6927,11 @@ class SettingsStockMessagesDe extends SettingsStockMessages {
   String get action => """Bestandslisten-Einstellungen""";
 
   /// ```dart
+  /// "Ablaufwarnungen und die Nachkauf-Checkliste"
+  /// ```
+  String get summary => """Ablaufwarnungen und die Nachkauf-Checkliste""";
+
+  /// ```dart
   /// "Bestandslisten-Einstellungen"
   /// ```
   String get title => """Bestandslisten-Einstellungen""";
@@ -6892,6 +7766,11 @@ class NotesWallMessagesDe extends NotesWallMessages {
   String get viewTrash => """Papierkorb anzeigen""";
 
   /// ```dart
+  /// "Notiz-Einstellungen"
+  /// ```
+  String get noteSettings => """Notiz-Einstellungen""";
+
+  /// ```dart
   /// "Papierkorb verlassen"
   /// ```
   String get exitTrash => """Papierkorb verlassen""";
@@ -7217,6 +8096,11 @@ class PhotoBoardMessagesDe extends PhotoBoardMessages {
   const PhotoBoardMessagesDe(this._parent) : super(_parent);
 
   /// ```dart
+  /// "Überall suchen"
+  /// ```
+  String get searchEverywhere => """Überall suchen""";
+
+  /// ```dart
   /// "Noch keine Fotos."
   /// ```
   String get noPhotos => """Noch keine Fotos.""";
@@ -7285,6 +8169,11 @@ class PhotoBoardMessagesDe extends PhotoBoardMessages {
   /// "Papierkorb anzeigen"
   /// ```
   String get viewTrash => """Papierkorb anzeigen""";
+
+  /// ```dart
+  /// "Foto-Einstellungen"
+  /// ```
+  String get photoSettings => """Foto-Einstellungen""";
 
   /// ```dart
   /// "Papierkorb verlassen"
@@ -7803,6 +8692,11 @@ class ShoppingMessagesDe extends ShoppingMessages {
   String get cancelTrip => """Einkauf abbrechen""";
 
   /// ```dart
+  /// "Gänge neu ordnen"
+  /// ```
+  String get reorderAisles => """Gänge neu ordnen""";
+
+  /// ```dart
   /// "Diesen Einkauf abbrechen?"
   /// ```
   String get cancelTripTitle => """Diesen Einkauf abbrechen?""";
@@ -8146,6 +9040,11 @@ class ShoppingMessagesDe extends ShoppingMessages {
   /// ```
   String get deleteTripBody =>
       """Dieser Einkauf und seine Summen werden dauerhaft aus dem Einkaufsverlauf entfernt. Das kann nicht rückgängig gemacht werden.""";
+
+  /// ```dart
+  /// "Einkauf gelöscht"
+  /// ```
+  String get tripDeleted => """Einkauf gelöscht""";
 
   /// ```dart
   /// "Der Einkauf konnte nicht gelöscht werden."
@@ -9129,6 +10028,11 @@ class WearMessagesDe extends WearMessages {
   String nSelected(int count) => """$count ausgewählt""";
 
   /// ```dart
+  /// "Chips auf dieser Uhr"
+  /// ```
+  String get chipsTitle => """Chips auf dieser Uhr""";
+
+  /// ```dart
   /// "Noch keine Geschäfte"
   /// ```
   String get noStoresHere => """Noch keine Geschäfte""";
@@ -9485,6 +10389,17 @@ class WatchMessagesDe extends WatchMessages {
   /// ```
   String get unpairBody =>
       """Die Uhr meldet sich ab und vergisst deinen Haushalt. Du kannst sie jederzeit neu einrichten.""";
+
+  /// ```dart
+  /// "Artikeldetails auf der Uhr"
+  /// ```
+  String get chipsTitle => """Artikeldetails auf der Uhr""";
+
+  /// ```dart
+  /// "Die Uhr wählt ihre Artikeldetails selbst, unter Chips auf dieser Uhr in ihren Einstellungen. Änderungen auf diesem Handy lassen die Uhr unverändert."
+  /// ```
+  String get chipsBody =>
+      """Die Uhr wählt ihre Artikeldetails selbst, unter Chips auf dieser Uhr in ihren Einstellungen. Änderungen auf diesem Handy lassen die Uhr unverändert.""";
 }
 
 class WatchTipsMessagesDe extends WatchTipsMessages {
@@ -9830,7 +10745,187 @@ class WatchTipsMessagesDe extends WatchTipsMessages {
       """Tippe auf der Kachel auf eine Liste, um die App direkt darauf zu öffnen.""";
 }
 
+class TourMessagesDe extends TourMessages {
+  final MessagesDe _parent;
+  const TourMessagesDe(this._parent) : super(_parent);
+
+  /// ```dart
+  /// "Listen hier wechseln"
+  /// ```
+  String get switcherTitle => """Listen hier wechseln""";
+
+  /// ```dart
+  /// "Tippe auf den Namen der Liste, um zu einer anderen zu wechseln oder eine neue anzulegen."
+  /// ```
+  String get switcherBody =>
+      """Tippe auf den Namen der Liste, um zu einer anderen zu wechseln oder eine neue anzulegen.""";
+
+  /// ```dart
+  /// "Einen Eintrag hinzufügen"
+  /// ```
+  String get composeTitle => """Einen Eintrag hinzufügen""";
+
+  /// ```dart
+  /// "Tippe hier ein, was du brauchst, und füge es hinzu. Die Chips darüber legen Kategorie, Menge und mehr fest."
+  /// ```
+  String get composeBody =>
+      """Tippe hier ein, was du brauchst, und füge es hinzu. Die Chips darüber legen Kategorie, Menge und mehr fest.""";
+
+  /// ```dart
+  /// "Alles in einem Menü"
+  /// ```
+  String get menuTitle => """Alles in einem Menü""";
+
+  /// ```dart
+  /// "Halte den Eintrag gedrückt, um alles zu sehen, was du damit tun kannst."
+  /// ```
+  String get menuBodyTouch =>
+      """Halte den Eintrag gedrückt, um alles zu sehen, was du damit tun kannst.""";
+
+  /// ```dart
+  /// "Klicke den Eintrag mit rechts an, um alles zu sehen, was du damit tun kannst."
+  /// ```
+  String get menuBodyPointer =>
+      """Klicke den Eintrag mit rechts an, um alles zu sehen, was du damit tun kannst.""";
+
+  /// ```dart
+  /// "Wischen für schnelle Aktionen"
+  /// ```
+  String get swipeTitle => """Wischen für schnelle Aktionen""";
+
+  /// ```dart
+  /// "Wische den Eintrag nach rechts, um ihn abzuhaken, oder nach links, um ihn zu entfernen oder zu archivieren. Wische ganz durch, um es sofort zu tun."
+  /// ```
+  String get swipeBody =>
+      """Wische den Eintrag nach rechts, um ihn abzuhaken, oder nach links, um ihn zu entfernen oder zu archivieren. Wische ganz durch, um es sofort zu tun.""";
+
+  /// ```dart
+  /// "Schnelle Aktionen beim Darüberfahren"
+  /// ```
+  String get hoverTitle => """Schnelle Aktionen beim Darüberfahren""";
+
+  /// ```dart
+  /// "Zeige mit der Maus auf den Eintrag, und seine schnellen Aktionen erscheinen an seiner Ecke."
+  /// ```
+  String get hoverBody =>
+      """Zeige mit der Maus auf den Eintrag, und seine schnellen Aktionen erscheinen an seiner Ecke.""";
+
+  /// ```dart
+  /// "Das Menü deiner Liste"
+  /// ```
+  String get listMenuTitle => """Das Menü deiner Liste""";
+
+  /// ```dart
+  /// "Tippe auf ⋮ für Sortierung und Ansicht, Auswahl, die Einstellungen der Liste sowie ihre Kategorien, Geschäfte und Labels."
+  /// ```
+  String get listMenuBody =>
+      """Tippe auf ⋮ für Sortierung und Ansicht, Auswahl, die Einstellungen der Liste sowie ihre Kategorien, Geschäfte und Labels.""";
+
+  /// ```dart
+  /// "Zähle, was du hast"
+  /// ```
+  String get stockStepperTitle => """Zähle, was du hast""";
+
+  /// ```dart
+  /// "Tippe auf − oder +, um einzeln zu zählen. Halte − gedrückt, wenn alles weg ist, oder halte + gedrückt, um bis zum Maximum aufzufüllen."
+  /// ```
+  String get stockStepperBody =>
+      """Tippe auf − oder +, um einzeln zu zählen. Halte − gedrückt, wenn alles weg ist, oder halte + gedrückt, um bis zum Maximum aufzufüllen.""";
+
+  /// ```dart
+  /// "Menge eintippen"
+  /// ```
+  String get stockAmountTitle => """Menge eintippen""";
+
+  /// ```dart
+  /// "Halte die Menge gedrückt, um sie von Hand einzutippen."
+  /// ```
+  String get stockAmountBody =>
+      """Halte die Menge gedrückt, um sie von Hand einzutippen.""";
+
+  /// ```dart
+  /// "Im Wagen?"
+  /// ```
+  String get tripCheckTitle => """Im Wagen?""";
+
+  /// ```dart
+  /// "Wische den Eintrag nach rechts, um ihn abzuhaken."
+  /// ```
+  String get tripCheckBodyTouch =>
+      """Wische den Eintrag nach rechts, um ihn abzuhaken.""";
+
+  /// ```dart
+  /// "Ziehe den Eintrag nach rechts, um ihn abzuhaken."
+  /// ```
+  String get tripCheckBodyPointer =>
+      """Ziehe den Eintrag nach rechts, um ihn abzuhaken.""";
+
+  /// ```dart
+  /// "Diesmal nicht?"
+  /// ```
+  String get tripDropTitle => """Diesmal nicht?""";
+
+  /// ```dart
+  /// "Wische den Eintrag nach links, um ihn aus diesem Einkauf zu nehmen. Er bleibt auf deiner Liste."
+  /// ```
+  String get tripDropBodyTouch =>
+      """Wische den Eintrag nach links, um ihn aus diesem Einkauf zu nehmen. Er bleibt auf deiner Liste.""";
+
+  /// ```dart
+  /// "Ziehe den Eintrag nach links, um ihn aus diesem Einkauf zu nehmen. Er bleibt auf deiner Liste."
+  /// ```
+  String get tripDropBodyPointer =>
+      """Ziehe den Eintrag nach links, um ihn aus diesem Einkauf zu nehmen. Er bleibt auf deiner Liste.""";
+
+  /// ```dart
+  /// "Verstanden"
+  /// ```
+  String get gotIt => """Verstanden""";
+
+  /// ```dart
+  /// "Mehr als nur ein Name?"
+  /// ```
+  String get expandTitle => """Mehr als nur ein Name?""";
+
+  /// ```dart
+  /// "Erweitere die Eingabeleiste zum vollen Formular für Menge, Kategorie, Notizen und mehr."
+  /// ```
+  String get expandBody =>
+      """Erweitere die Eingabeleiste zum vollen Formular für Menge, Kategorie, Notizen und mehr.""";
+
+  /// ```dart
+  /// "Alles für diese Liste"
+  /// ```
+  String get gridMenuTitle => """Alles für diese Liste""";
+
+  /// ```dart
+  /// "Jede Kachel ist eine Gruppe. Tippe darauf, um zu sehen, was darin ist, oder um es gleich zu tun."
+  /// ```
+  String get gridMenuBody =>
+      """Jede Kachel ist eine Gruppe. Tippe darauf, um zu sehen, was darin ist, oder um es gleich zu tun.""";
+
+  /// ```dart
+  /// "Auswählen"
+  /// ```
+  String get selectionTitle => """Auswählen""";
+
+  /// ```dart
+  /// "Tippe auf Einträge, um sie aus- oder abzuwählen. Die Leiste unten wirkt auf alles Ausgewählte."
+  /// ```
+  String get selectionBodyTouch =>
+      """Tippe auf Einträge, um sie aus- oder abzuwählen. Die Leiste unten wirkt auf alles Ausgewählte.""";
+
+  /// ```dart
+  /// "Klicke auf Einträge, um sie aus- oder abzuwählen. Die Schaltflächen hier oben wirken auf alles Ausgewählte."
+  /// ```
+  String get selectionBodyPointer =>
+      """Klicke auf Einträge, um sie aus- oder abzuwählen. Die Schaltflächen hier oben wirken auf alles Ausgewählte.""";
+}
+
 Map<String, String> get messagesDeMap => {
+  """common.scopeFilter""": """Anzeigen""",
+  """common.scopeEverything""": """Alles""",
+  """common.scopeGlobalOnly""": """Nur global""",
   """common.appTitle""": """Pantry""",
   """common.add""": """Hinzufügen""",
   """common.cancel""": """Abbrechen""",
@@ -9846,6 +10941,11 @@ Map<String, String> get messagesDeMap => {
   """common.closeDialog""": """Fertig""",
   """common.dismiss""": """Ausblenden""",
   """common.remove""": """Entfernen""",
+  """common.noSearchResults""": """Nichts passt zu deiner Suche.""",
+  """common.selectAll""": """Alle auswählen""",
+  """common.clearSelection""": """Auswahl aufheben""",
+  """common.select""": """Auswählen""",
+  """common.search""": """Suchen""",
   """common.clear""": """Leeren""",
   """common.more""": """Mehr""",
   """common.sort""": """Sortieren""",
@@ -9931,12 +11031,7 @@ Bitte melde dich in deinem Browser an.""",
   """onboarding.back""": """Zurück""",
   """onboarding.skip""": """Überspringen""",
   """onboarding.done""": """Loslegen""",
-  """onboarding.welcomeNewTitle""": """Willkommen bei Pantry""",
-  """onboarding.welcomeNewBody""":
-      """Lass uns kurz durchgehen, wie Pantry funktioniert, damit du das Beste herausholst.""",
   """onboarding.welcomeUpdateTitle""": """Was ist neu""",
-  """onboarding.welcomeUpdateBody""":
-      """Seit deinem letzten Besuch hat Pantry ein paar neue Tricks gelernt. Hier ein kurzer Überblick.""",
   """onboarding.checklistsRedesignTitle""": """Checklisten im neuen Look""",
   """onboarding.checklistsRedesignBody""":
       """Die Checklisten-Seite wurde von Grund auf neu gebaut — übersichtlicheres Layout, schnelleres Hinzufügen und Schnellaktionen für jede Zeile. Die nächsten Seiten zeigen dir, was neu ist.""",
@@ -9948,14 +11043,20 @@ Bitte melde dich in deinem Browser an.""",
   """onboarding.mockListHardware""": """Baumarkt""",
   """onboarding.mockListWeekend""": """Wochenendtrip""",
   """onboarding.newListLabel""": """Neue Liste""",
-  """onboarding.swipeActionsTitle""": """Einträge durch Wischen verwalten""",
+  """onboarding.swipeActionsTitle""": """Wischen für schnelle Aktionen""",
   """onboarding.swipeActionsBody""":
-      """Wische einen Listeneintrag von rechts nach links, um schnelle Aktionen zum Bearbeiten, Verschieben oder Löschen einzublenden.""",
+      """Wische einen Eintrag nach rechts, um ihn abzuhaken, oder nach links, um ihn zu entfernen oder zu archivieren. Wische ganz durch, um es sofort zu erledigen – mit „Rückgängig“ gleich zur Hand, falls es ein Versehen war.""",
   """onboarding.swipeActionsHint""": """Nach links wischen""",
   """onboarding.swipeActionsHintBack""": """Nach rechts wischen""",
-  """onboarding.quickActionsTitle""": """Schnellaktionen für jeden Eintrag""",
+  """onboarding.quickActionsTitle""":
+      """Schnelle Aktionen beim Darüberfahren""",
   """onboarding.quickActionsBody""":
-      """Jeder Eintrag zeigt am Ende Aktions-Buttons – klicke darauf, um den Eintrag zu bearbeiten, zu verschieben oder zu löschen, ohne ihn zu öffnen.""",
+      """Zeige mit der Maus auf einen Eintrag, und seine schnellen Aktionen erscheinen an seiner Ecke. Klicke auf eine, um den Eintrag zu entfernen oder zu archivieren, ohne ihn zu öffnen, oder auf ⋮ für alles andere.""",
+  """onboarding.contextMenuTitle""": """Alles in einem Menü""",
+  """onboarding.contextMenuBody""":
+      """Halte einen Eintrag, eine Liste, eine Notiz oder ein Foto gedrückt, um alles zu sehen, was du damit tun kannst. Mit der Maus geht das per Rechtsklick.""",
+  """onboarding.contextMenuHintTouch""": """Gedrückt halten""",
+  """onboarding.contextMenuHintPointer""": """Rechtsklick""",
   """onboarding.addItemsTitle""": """Einträge schneller hinzufügen""",
   """onboarding.addItemsBody""":
       """Tippe auf das Feld unten, um einen neuen Eintrag einzugeben, und versieh ihn dann über die Chips darüber mit Kategorie, Menge, Wiederholung oder Foto.""",
@@ -9975,7 +11076,7 @@ Bitte melde dich in deinem Browser an.""",
   """onboarding.widgetListsWidgetEmpty""": """Alles erledigt""",
   """onboarding.pinnedNotesTitle""": """Wichtige Notizen oben halten""",
   """onboarding.pinnedNotesBody""":
-      """Hefte eine Notiz über das Überlaufmenü an, damit sie oben an deiner Notizwand bleibt — über neueren Notizen sichtbar.""",
+      """Hefte eine Notiz über ihr Menü an – halte sie gedrückt oder klicke sie mit rechts –, damit sie oben an deiner Notizwand bleibt, über neueren Notizen.""",
   """onboarding.mockPinnedNoteTitle""": """WLAN-Passwort""",
   """onboarding.mockPinnedNoteContent""": """Netzwerk: Zuhause
 Passwort: pantry-rocks""",
@@ -9994,7 +11095,7 @@ Passwort: pantry-rocks""",
   """onboarding.bulkSelectTitle""":
       """Mehrere Einträge auf einmal bearbeiten""",
   """onboarding.bulkSelectBody""":
-      """Halte einen Eintrag gedrückt – oder tippe im Menü auf „Auswählen“ – um mehrere zu markieren, und verschiebe, kopiere, kategorisiere oder lösche sie dann alle auf einmal.""",
+      """Wähle im Menü eines Eintrags „Auswählen“ – oder „Einträge auswählen“ im Listenmenü –, um mit der Auswahl zu beginnen, und verschiebe, kopiere, kategorisiere oder lösche dann alles Ausgewählte auf einmal.""",
   """onboarding.barcodeScanTitle""":
       """Barcode scannen, um Einträge hinzuzufügen""",
   """onboarding.barcodeScanBody""":
@@ -10063,6 +11164,7 @@ Passwort: pantry-rocks""",
   """onboarding.dev.neverSeen""": """Noch nie gesehen (neuer Benutzer)""",
   """onboarding.dev.forceAllFeatures""": """Alle Funktionen erzwingen""",
   """onboarding.dev.sendTestNotification""": """Testbenachrichtigung senden""",
+  """onboarding.dev.pretendTouch""": """Touch-Bedienung vortäuschen""",
   """notificationsIntro.title""": """Bleib auf dem Laufenden""",
   """notificationsIntro.body""":
       """Pantry kann dich benachrichtigen, wenn Haushaltsmitglieder Einträge zu Listen hinzufügen, Fotos hochladen oder Notizen hinterlassen. Benachrichtigungen werden direkt von deinem Nextcloud-Server abgerufen — nichts geht über Google oder Drittanbieter.""",
@@ -10080,6 +11182,11 @@ Passwort: pantry-rocks""",
   """about.title""": """Über""",
   """about.developer""": """Entwickler""",
   """about.documentation""": """Dokumentation""",
+  """about.tour""": """Tour starten""",
+  """about.tourConfirmBody""":
+      """Das bringt dich zurück zu deinen Listen und startet dort die Tour. Die anderen Tipps, etwa für Vorräte und Einkäufe, erscheinen wieder, sobald du darauf stößt.""",
+  """about.tourConfirmStart""": """Tour starten""",
+  """about.whatsNew""": """Was ist neu""",
   """about.repository""": """Quellcode""",
   """about.nextcloudApp""": """Nextcloud-App""",
   """about.privacyPolicy""": """Datenschutzerklärung""",
@@ -10089,18 +11196,115 @@ Passwort: pantry-rocks""",
   """about.versionUnknown""": """Unbekannt""",
   """about.buyMeACoffee""": """Spendier mir einen Kaffee""",
   """settings.title""": """App-Einstellungen""",
+  """settings.searchHint""": """Einstellungen durchsuchen""",
+  """settings.searchEmpty""": """Keine Einstellung passt zu deiner Suche.""",
   """settings.generalSection""": """Allgemein""",
   """settings.generalSectionBody""": """Sprache, Design und Farben""",
   """settings.interfaceSection""": """Oberfläche""",
   """settings.interfaceSectionBody""":
-      """Navigation, Listen und Eintragsaktionen""",
+      """Navigation, Listen, Notizen und Fotos""",
+  """settings.houseSection""": """Haushalt""",
+  """settings.houseSectionBody""":
+      """Name, Zeiten, Papierkorb, Kategorien, Geschäfte und mehr""",
+  """settings.houseCategories""": """Kategorien""",
+  """settings.houseCategoriesBody""":
+      """Einträge gruppieren und die Einkaufsreihenfolge festlegen""",
+  """settings.houseLabels""": """Etiketten""",
+  """settings.houseLabelsBody""": """Einträge listenübergreifend markieren""",
+  """settings.houseCustomFields""": """Benutzerdefinierte Felder""",
+  """settings.houseCustomFieldsBody""": """Zusätzliche Angaben zu Einträgen""",
+  """settings.houseStores""": """Geschäfte""",
+  """settings.houseStoresBody""": """Wo du einkaufst und was du dort kaufst""",
+  """settings.houseReminders""": """Einkaufserinnerungen""",
+  """settings.houseRemindersBody""":
+      """Woran du beim Start eines Einkaufs denken willst""",
+  """settings.houseGeneral""": """Allgemein""",
+  """settings.houseAdminOnly""":
+      """Nur die Admins des Hauses können das ändern.""",
+  """settings.houseDescriptionTitle""": """Beschreibung""",
+  """settings.houseNoDescription""": """Keine Beschreibung""",
+  """settings.houseTimes""": """Zeiten""",
+  """settings.houseTimezone""": """Zeitzone""",
+  """settings.houseTimezoneBody""":
+      """Die Zeiten zum Wiedereröffnen und Erinnern sowie der Tagesbeginn richten sich nach dieser Zeitzone.""",
+  """settings.houseTimezoneSearch""": """Zeitzonen durchsuchen""",
+  """settings.houseRecurrenceTime""": """Wiederkehrende Einträge öffnen""",
+  """settings.houseRecurrenceTimeBody""":
+      """Wiederkehrende Einträge werden um diese Zeit wieder fällig, in der Zeitzone des Hauses.""",
+  """settings.houseRecurrenceTimeBodyServer""":
+      """Wiederkehrende Einträge werden um diese Zeit wieder fällig, in der Zeitzone des Servers.""",
+  """settings.houseFieldReminderTime""": """Datumserinnerungen""",
+  """settings.houseFieldReminderTimeBody""":
+      """Erinnerungen für Datumsfelder werden um diese Zeit verschickt, in der Zeitzone des Hauses.""",
+  """settings.houseFieldReminderTimeBodyServer""":
+      """Erinnerungen für Datumsfelder werden um diese Zeit verschickt, in der Zeitzone des Servers.""",
+  """settings.houseTrash""": """Papierkorb""",
+  """settings.houseTrashRetention""": """Im Papierkorb behalten""",
+  """settings.houseTrashRetentionBody""":
+      """Wie lange gelöschte Listen, Einträge, Notizen und Fotos im Papierkorb bleiben, bevor sie endgültig weg sind.""",
+  """settings.houseTrashRetentionForever""": """Bis zum Entfernen""",
+  """settings.houseTrashRetentionLabel""": """Tage""",
+  """settings.houseTrashRetentionHint""":
+      """Bei 0 bleiben sie, bis du sie entfernst.""",
+  """settings.houseTrashRetentionInvalid""":
+      """Gib eine ganze Zahl von 0 bis 3650 ein.""",
+  """settings.houseSaveFailed""":
+      """Die Hauseinstellungen konnten nicht gespeichert werden.""",
   """settings.interfaceNavigationSection""": """Navigation""",
   """settings.interfaceListsSection""": """Listen""",
   """settings.interfaceItemActionsSection""": """Eintragsaktionen""",
   """settings.interfaceAddingSection""": """Einträge hinzufügen""",
   """settings.interfaceNotesSection""": """Notizen""",
+  """settings.interfacePhotosSection""": """Fotos""",
+  """settings.interfaceNavigationPage""": """Navigation & Menüs""",
+  """settings.interfaceNavigationPageBody""":
+      """Reihenfolge der Tabs, untere Schaltflächen und Menüstil""",
+  """settings.interfaceListsPageBody""":
+      """Eintragszeilen, Tippen, Wischen und Hinzufügen""",
+  """settings.interfaceNotesPageBody""":
+      """Reihenfolge, Tippen und langes Drücken""",
+  """settings.interfacePhotosPageBody""": """Tippen und langes Drücken""",
+  """settings.interfaceDevicePage""": """Gerät""",
+  """settings.interfaceDevicePageBody""": """Bildschirm eingeschaltet lassen""",
+  """settings.interfaceDisplaySection""": """Darstellung""",
+  """settings.noteTapAction""": """Tippen auf eine Notiz""",
+  """settings.noteTapActionBody""":
+      """Was passiert, wenn du eine Notiz antippst.""",
+  """settings.noteLongPressAction""": """Langes Drücken auf eine Notiz""",
+  """settings.noteLongPressActionBody""":
+      """Was passiert, wenn du eine Notiz lange drückst, ohne sie zu ziehen.""",
+  """settings.photoTapAction""": """Tippen auf ein Foto""",
+  """settings.photoTapActionBody""":
+      """Was passiert, wenn du ein Foto antippst.""",
+  """settings.photoLongPressAction""": """Langes Drücken auf ein Foto""",
+  """settings.photoLongPressActionBody""":
+      """Was passiert, wenn du ein Foto lange drückst, ohne es zu ziehen.""",
+  """settings.gestureActionNames.open""": """Öffnen""",
+  """settings.gestureActionNames.edit""": """Bearbeiten""",
+  """settings.gestureActionNames.menu""": """Aktionen anzeigen""",
+  """settings.gestureActionNames.select""": """Auswählen""",
+  """settings.gestureActionNames.none""": """Nichts""",
+  """settings.mainButton""": """Haupttaste""",
+  """settings.mainButtonBody""": """Die große Taste unten am Bildschirm.""",
+  """settings.sideButton""": """Seitentaste""",
+  """settings.sideButtonBody""":
+      """Die kleine Taste darüber, gut mit dem Daumen erreichbar.""",
+  """settings.navButtonNames.search""": """Suchen""",
+  """settings.navButtonNames.none""": """Nichts""",
+  """settings.navButtonNames.addNote""": """Neue Notiz""",
+  """settings.navButtonNames.addPhoto""": """Foto hinzufügen""",
   """settings.interfaceBarcodeSection""": """Barcode-Scan""",
-  """settings.interfaceShoppingSection""": """Einkaufen""",
+  """settings.interfaceFiltersSection""": """Filter""",
+  """settings.listFilters""": """Filter merken""",
+  """settings.listFiltersBody""":
+      """Ob Checklisten und Bestandslisten ihre eigenen Filter behalten.""",
+  """settings.listFiltersSeparate""":
+      """Getrennt für Checklisten und Bestandslisten""",
+  """settings.listFiltersSeparateHint""":
+      """Jede Art von Liste behält die Filter, die du darauf wählst.""",
+  """settings.listFiltersShared""": """Für alle Listen gemeinsam""",
+  """settings.listFiltersSharedHint""":
+      """Ein gewählter Filter gilt für jede Liste.""",
   """settings.defaultItemTapAction""": """Standardaktion beim Tippen""",
   """settings.defaultItemTapActionBody""":
       """Was passiert, wenn du eine Eintragszeile antippst.""",
@@ -10112,6 +11316,12 @@ Passwort: pantry-rocks""",
       """Standardaktion beim langen Drücken""",
   """settings.defaultItemLongPressActionBody""":
       """Was passiert, wenn du eine Eintragszeile lange gedrückt hältst.""",
+  """settings.itemLongPressActionHints.menu""":
+      """Öffnet die Aktionen des Eintrags. Halten und ziehen zum Umsortieren.""",
+  """settings.itemLongPressActionHints.multiselect""":
+      """Startet die Auswahl von Einträgen. Halten und ziehen zum Umsortieren.""",
+  """settings.itemLongPressActionNames.menu""":
+      """Aktionen anzeigen/Neu anordnen""",
   """settings.itemLongPressActionNames.multiselect""":
       """Mehrfachauswahl/Neu anordnen""",
   """settings.itemLongPressActionNames.done""": """Als erledigt markieren""",
@@ -10128,25 +11338,53 @@ Passwort: pantry-rocks""",
       """An welcher Kante der Liste die Leiste zum Hinzufügen von Einträgen sitzt.""",
   """settings.composeBarPositionNames.bottom""": """Unten""",
   """settings.composeBarPositionNames.top""": """Oben""",
+  """settings.itemView""": """Ansicht der Einträge""",
+  """settings.itemViewBody""":
+      """Einträge als Zeilen oder als Raster aus Karten anzeigen.""",
+  """settings.itemViewNames.list""": """Liste""",
+  """settings.itemViewNames.cards""": """Karten""",
   """settings.density""": """Listendichte""",
   """settings.densityBody""":
       """Wie viel Platz jeder Eintrag in deinen Listen einnimmt.""",
+  """settings.densityHints.normal""":
+      """Großzügige Zeilen, leicht anzutippen.""",
+  """settings.densityHints.dense""":
+      """Engere Zeilen, damit mehr auf den Bildschirm passen.""",
+  """settings.densityHints.compact""":
+      """Die meisten Zeilen auf dem Bildschirm, mit kleineren Tippflächen.""",
   """settings.densityNames.normal""": """Normal""",
   """settings.densityNames.dense""": """Kompakt""",
   """settings.densityNames.compact""": """Sehr kompakt""",
   """settings.swipeActions""": """Wischgesten""",
   """settings.swipeActionsBody""":
-      """Wische Einträge nach links, um Schnellaktionen anzuzeigen. Wenn aus, erscheinen die Aktionen über eine Menütaste an jedem Eintrag.""",
+      """Wische Einträge in eine der beiden Richtungen, um Schnellaktionen anzuzeigen. Wenn aus, wandern die Aktionen in ein Menü an jedem Eintrag.""",
+  """settings.swipeChecklistRight""": """Nach rechts wischen (Checkliste)""",
+  """settings.swipeChecklistLeft""": """Nach links wischen (Checkliste)""",
+  """settings.swipeInventoryRight""": """Nach rechts wischen (Vorrat)""",
+  """settings.swipeInventoryLeft""": """Nach links wischen (Vorrat)""",
+  """settings.swipeShoppingRight""": """Beim Einkaufen nach rechts wischen""",
+  """settings.swipeSideBody""":
+      """Ganz durchgewischt wird es sofort ausgeführt.""",
+  """settings.swipeActionNames.done""": """Abhaken""",
+  """settings.swipeActionNames.renew""": """Erneuern""",
+  """settings.swipeActionNames.view""": """Anzeigen""",
+  """settings.swipeActionNames.edit""": """Bearbeiten""",
+  """settings.swipeActionNames.move""": """Verschieben""",
+  """settings.swipeActionNames.copy""": """Kopieren""",
+  """settings.swipeActionNames.archive""": """Archivieren""",
+  """settings.swipeActionNames.delete""": """Entfernen""",
+  """settings.swipeActionNames.none""": """Nichts""",
   """settings.itemActions""": """Eintragsaktionen""",
   """settings.itemActionsBody""":
-      """Schnellaktionen an jedem Eintrag anzeigen. Wenn aus, erscheinen die Aktionen über eine Menütaste an jedem Eintrag.""",
-  """settings.startShoppingButton""": """„Einkaufen starten“-Schaltfläche""",
-  """settings.startShoppingButtonBody""":
-      """Die schwebende Schaltfläche „Einkaufen starten“ auf dem Listen-Bildschirm anzeigen. Wenn aus, wandert sie ins Menü.""",
+      """Schnellaktionen anzeigen, wenn du auf einen Eintrag zeigst. Wenn aus, erscheinen die Aktionen über eine Menütaste an jedem Eintrag.""",
   """settings.listMenuStyle""": """Stil des Listenmenüs""",
   """settings.listMenuStyleBody""":
-      """Wie das Listenmenü seine Aktionen zeigt: als Raster aus Kategorien oder als eine Liste mit allen Aktionen.""",
-  """settings.listMenuStyleNames.grid""": """Raster""",
+      """Wie das Listenmenü seine Aktionen zeigt: als Karten nach Kategorie oder als eine Liste mit allen Aktionen.""",
+  """settings.listMenuStyleHints.grid""":
+      """Aktionen nach Zweck in Karten gruppiert.""",
+  """settings.listMenuStyleHints.list""":
+      """Alle Aktionen in einer scrollbaren Liste.""",
+  """settings.listMenuStyleNames.grid""": """Karten""",
   """settings.listMenuStyleNames.list""": """Liste""",
   """settings.truncateItemNames""": """Lange Eintragsnamen kürzen""",
   """settings.truncateItemNamesBody""":
@@ -10162,6 +11400,12 @@ Passwort: pantry-rocks""",
   """settings.itemDescription""": """Beschreibung bei Einträgen""",
   """settings.itemDescriptionBody""":
       """Wo die Beschreibung eines Eintrags in seiner Zeile erscheint. Eine zu lange Beschreibung endet in beiden Fällen mit Auslassungspunkten.""",
+  """settings.itemDescriptionHints.off""":
+      """Ein kleines Symbol zeigt, dass ein Eintrag eine Beschreibung hat. Öffne den Eintrag, um sie zu lesen.""",
+  """settings.itemDescriptionHints.line""":
+      """Die Beschreibung steht unter dem Namen des Eintrags.""",
+  """settings.itemDescriptionHints.chip""":
+      """Die Beschreibung steht im Notiz-Chip bei den Details des Eintrags.""",
   """settings.itemDescriptionNames.off""": """Nur Notizsymbol""",
   """settings.itemDescriptionNames.line""": """In einer eigenen Zeile""",
   """settings.itemDescriptionNames.chip""": """Im Notiz-Chip""",
@@ -10169,6 +11413,12 @@ Passwort: pantry-rocks""",
       """Vorhandene Einträge beim Hinzufügen wiederverwenden""",
   """settings.reuseExistingItemsBody""":
       """Wenn du einen Eintrag hinzufügst, der bereits in der Liste vorhanden ist, wird dieser Eintrag wiederverwendet.""",
+  """settings.reuseExistingItemsHints.ask""":
+      """Fragt, ob der vorhandene Eintrag verwendet oder ein neuer hinzugefügt werden soll.""",
+  """settings.reuseExistingItemsHints.reuse""":
+      """Verwendet den vorhandenen Eintrag ohne Nachfrage.""",
+  """settings.reuseExistingItemsHints.never""":
+      """Fügt immer einen neuen Eintrag hinzu.""",
   """settings.reuseExistingItemsNames.ask""": """Immer fragen""",
   """settings.reuseExistingItemsNames.reuse""": """Immer wiederverwenden""",
   """settings.reuseExistingItemsNames.never""": """Nie wiederverwenden""",
@@ -10309,6 +11559,7 @@ Passwort: pantry-rocks""",
       """Benachrichtigungen konnten nicht geladen werden.""",
   """notifications.dismissAll""": """Alle verwerfen""",
   """notifications.justNow""": """gerade eben""",
+  """notifications.dismissed""": """Benachrichtigung verworfen""",
   """categories.manageTitle""": """Kategorien verwalten""",
   """categories.noCategories""": """Noch keine Kategorien.""",
   """categories.editTitle""": """Kategorie bearbeiten""",
@@ -10328,7 +11579,7 @@ Passwort: pantry-rocks""",
   """categories.sort.nameAZ""": """Name A–Z""",
   """categories.sort.nameZA""": """Name Z–A""",
   """categories.sort.custom""": """Benutzerdefiniert""",
-  """categories.storeOrder.title""": """Reihenfolge pro Geschäft""",
+  """categories.storeOrder.title""": """Gangreihenfolge""",
   """categories.storeOrder.hint""":
       """Ordne die Kategorien so an, wie du dieses Geschäft abläufst. Der Einkaufsmodus folgt dieser Reihenfolge, solange du dort bist.""",
   """categories.storeOrder.store""": """Geschäft""",
@@ -10343,6 +11594,8 @@ Passwort: pantry-rocks""",
   """customFields.empty""":
       """Noch keine benutzerdefinierten Felder. Füge eines hinzu, um Einträgen zusätzliche Informationen anzuhängen.""",
   """customFields.addField""": """Feld hinzufügen""",
+  """customFields.addTitle""": """Neues Feld""",
+  """customFields.editTitle""": """Feld bearbeiten""",
   """customFields.allLists""": """Alle Listen""",
   """customFields.deleteTitle""": """Feld löschen""",
   """customFields.deleteConfirm""":
@@ -10417,6 +11670,9 @@ Passwort: pantry-rocks""",
   """stores.location""": """Standort""",
   """stores.locationHint""": """z. B. Hauptstraße 12""",
   """stores.openingHours""": """Öffnungszeiten""",
+  """stores.aisleOrder""": """Gangreihenfolge""",
+  """stores.aisleOrderBody""":
+      """Die Reihenfolge, in der du die Gänge dieses Geschäfts abläufst""",
   """stores.addOpeningHours""": """Öffnungszeiten hinzufügen""",
   """stores.openingHoursStart""": """Von""",
   """stores.openingHoursEnd""": """Bis""",
@@ -10455,6 +11711,20 @@ Passwort: pantry-rocks""",
   """checklists.noSearchResults""":
       """Keine Einträge entsprechen Ihrer Suche.""",
   """checklists.searchHint""": """Zum Filtern tippen...""",
+  """checklists.search.clear""": """Suche leeren""",
+  """checklists.search.options""": """Suchoptionen""",
+  """checklists.search.includeArchived""": """Archivierte einbeziehen""",
+  """checklists.search.allLists""": """Alle Listen durchsuchen""",
+  """checklists.search.allInventories""": """Alle Bestandslisten durchsuchen""",
+  """checklists.search.archived""": """Archiviert""",
+  """checklists.search.operators.category""": """kat""",
+  """checklists.search.operators.label""": """etikett""",
+  """checklists.search.operators.store""": """laden""",
+  """checklists.search.operators.list""": """liste""",
+  """checklists.search.operators.isKeyword""": """ist""",
+  """checklists.search.operators.archived""": """archiviert""",
+  """checklists.search.operators.yes""": """ja""",
+  """checklists.search.operators.no""": """nein""",
   """checklists.barcode.scan""": """Barcode scannen""",
   """checklists.barcode.scanTitle""": """Barcode scannen""",
   """checklists.barcode.scanInstructions""":
@@ -10471,6 +11741,7 @@ Passwort: pantry-rocks""",
   """checklists.allListsChip""": """Alle""",
   """checklists.filterByList""": """Nach Liste filtern""",
   """checklists.filterByCategory""": """Nach Kategorie filtern""",
+  """checklists.filters.clear""": """Filter zurücksetzen""",
   """checklists.filters.lists""": """Listen""",
   """checklists.filters.categories""": """Kategorien""",
   """checklists.filters.stores""": """Geschäfte""",
@@ -10536,6 +11807,8 @@ Passwort: pantry-rocks""",
   """checklists.tasksSync.relinkFailed""":
       """Der Eintrag konnte nicht mit Aufgaben synchronisiert werden.""",
   """checklists.menu.sortAndView""": """Sortierung & Ansicht""",
+  """checklists.menu.moreDisplaySettings""":
+      """Weitere Anzeigeeinstellungen…""",
   """checklists.menu.manage""": """Verwalten""",
   """checklists.menu.list""": """Liste""",
   """checklists.menu.shopping""": """Einkaufen""",
@@ -10661,6 +11934,7 @@ Passwort: pantry-rocks""",
   """checklists.viewItem.relToday""": """heute""",
   """checklists.viewItem.relYesterday""": """gestern""",
   """checklists.itemForm.addTitle""": """Eintrag hinzufügen""",
+  """checklists.itemForm.addDetails""": """Details hinzufügen""",
   """checklists.itemForm.editTitle""": """Eintrag bearbeiten""",
   """checklists.itemForm.name""": """Eintragsname""",
   """checklists.itemForm.description""": """Beschreibung""",
@@ -10768,9 +12042,10 @@ Passwort: pantry-rocks""",
   """checklists.swipeCopy""": """Kopieren""",
   """checklists.swipeDelete""": """Entfernen""",
   """checklists.swipeArchive""": """Archivieren""",
+  """checklists.swipeCheck""": """Abhaken""",
+  """checklists.swipeUncheck""": """Haken entfernen""",
+  """checklists.progressHeroHidden""": """Fortschrittskarte ausgeblendet""",
   """checklists.moreActions""": """Weitere Aktionen""",
-  """checklists.viewList""": """Listenansicht""",
-  """checklists.viewCards""": """Kartenansicht""",
   """checklists.listColor""": """Farbe""",
   """checklists.listRecurrence.label""": """Standard-Wiederholung""",
   """checklists.listRecurrence.remember""": """Letzte merken""",
@@ -10785,6 +12060,9 @@ Passwort: pantry-rocks""",
   """checklists.listRecurrence.recurring""": """Wiederkehrend""",
   """checklists.listRecurrence.recurringHint""":
       """Neue Einträge kommen nach dem Zeitplan unten zurück.""",
+  """checklists.listSettingsTitle""": """Listeneinstellungen""",
+  """checklists.listSettingsBody""":
+      """Die Einstellungen dieser Liste und die Werte, mit denen neue Einträge beginnen""",
   """checklists.itemDefaults.title""": """Eintragsvorgaben""",
   """checklists.itemDefaults.intro""":
       """Neue Einträge auf dieser Liste starten mit diesen Werten.""",
@@ -10814,6 +12092,7 @@ Passwort: pantry-rocks""",
   """checklists.itemTypes.recurring""": """Wiederkehrend""",
   """checklists.itemTypes.recurringBody""": """Kommt nach Zeitplan zurück""",
   """checklists.itemTypes.weekly""": """Wöchentlich""",
+  """checklists.compose.expand""": """Vollständiges Formular öffnen""",
   """checklists.compose.chipCategory""": """Kategorie""",
   """checklists.compose.chipStore""": """Geschäfte""",
   """checklists.compose.chipLabel""": """Etiketten""",
@@ -11030,6 +12309,8 @@ Passwort: pantry-rocks""",
   """stock.writeRefused""":
       """Die Bestandsänderung konnte nicht gespeichert werden. Die Bestandsliste zeigt jetzt den Stand des Servers.""",
   """stock.settings.action""": """Bestandslisten-Einstellungen""",
+  """stock.settings.summary""":
+      """Ablaufwarnungen und die Nachkauf-Checkliste""",
   """stock.settings.title""": """Bestandslisten-Einstellungen""",
   """stock.settings.name""": """Name""",
   """stock.settings.nameHint""":
@@ -11151,6 +12432,7 @@ Passwort: pantry-rocks""",
   """notesWall.deleteConfirm""": """Diese Notiz löschen?""",
   """notesWall.selectNotes""": """Notizen auswählen""",
   """notesWall.viewTrash""": """Papierkorb anzeigen""",
+  """notesWall.noteSettings""": """Notiz-Einstellungen""",
   """notesWall.exitTrash""": """Papierkorb verlassen""",
   """notesWall.trashTitle""": """Papierkorb""",
   """notesWall.trashEmpty""": """Der Papierkorb ist leer.""",
@@ -11223,6 +12505,7 @@ Passwort: pantry-rocks""",
   """notesWall.sort.titleAZ""": """Titel A–Z""",
   """notesWall.sort.titleZA""": """Titel Z–A""",
   """notesWall.sort.custom""": """Benutzerdefiniert""",
+  """photoBoard.searchEverywhere""": """Überall suchen""",
   """photoBoard.noPhotos""": """Noch keine Fotos.""",
   """photoBoard.failedToLoad""": """Fotos konnten nicht geladen werden.""",
   """photoBoard.uploadFailed""": """Foto konnte nicht hochgeladen werden.""",
@@ -11233,6 +12516,7 @@ Passwort: pantry-rocks""",
   """photoBoard.deleteConfirm""": """Dieses Foto löschen?""",
   """photoBoard.selectPhotos""": """Fotos auswählen""",
   """photoBoard.viewTrash""": """Papierkorb anzeigen""",
+  """photoBoard.photoSettings""": """Foto-Einstellungen""",
   """photoBoard.exitTrash""": """Papierkorb verlassen""",
   """photoBoard.trashTitle""": """Papierkorb""",
   """photoBoard.trashEmpty""": """Der Papierkorb ist leer.""",
@@ -11333,6 +12617,7 @@ Passwort: pantry-rocks""",
   """shopping.loadItemsFailed""": """Artikel konnten nicht geladen werden.""",
   """shopping.tripEndedByHousemate""": """Dieser Einkauf ist beendet.""",
   """shopping.cancelTrip""": """Einkauf abbrechen""",
+  """shopping.reorderAisles""": """Gänge neu ordnen""",
   """shopping.cancelTripTitle""": """Diesen Einkauf abbrechen?""",
   """shopping.cancelTripBody""":
       """Der Einkauf endet für alle, die dabei sind. Nichts, was bei diesem Einkauf abgehakt wurde, wird auf euren Listen abgehakt, und kein Vorrat wird geändert.""",
@@ -11399,6 +12684,7 @@ Passwort: pantry-rocks""",
   """shopping.deleteTripTitle""": """Einkauf löschen""",
   """shopping.deleteTripBody""":
       """Dieser Einkauf und seine Summen werden dauerhaft aus dem Einkaufsverlauf entfernt. Das kann nicht rückgängig gemacht werden.""",
+  """shopping.tripDeleted""": """Einkauf gelöscht""",
   """shopping.deleteTripFailed""":
       """Der Einkauf konnte nicht gelöscht werden.""",
   """shopping.cancelledBadge""": """Abgebrochen""",
@@ -11564,6 +12850,7 @@ Passwort: pantry-rocks""",
   """wear.needsConnection""": """Braucht eine Verbindung""",
   """wear.needsWifi""": """Server braucht WLAN""",
   """wear.pickAList""": """Erst eine Liste wählen""",
+  """wear.chipsTitle""": """Chips auf dieser Uhr""",
   """wear.noStoresHere""": """Noch keine Geschäfte""",
   """wear.hereNow""": """Hier""",
   """wear.advanceFailed""": """Weitergehen ging nicht""",
@@ -11630,6 +12917,9 @@ Passwort: pantry-rocks""",
   """watch.unpairTitle""": """Diese Uhr entkoppeln?""",
   """watch.unpairBody""":
       """Die Uhr meldet sich ab und vergisst deinen Haushalt. Du kannst sie jederzeit neu einrichten.""",
+  """watch.chipsTitle""": """Artikeldetails auf der Uhr""",
+  """watch.chipsBody""":
+      """Die Uhr wählt ihre Artikeldetails selbst, unter Chips auf dieser Uhr in ihren Einstellungen. Änderungen auf diesem Handy lassen die Uhr unverändert.""",
   """watchTips.section""": """Tipps""",
   """watchTips.sectionBody""":
       """Kurze Anleitungen dazu, wie die Uhren-App am Handgelenk funktioniert.""",
@@ -11734,4 +13024,52 @@ Passwort: pantry-rocks""",
       """Halte gedrückt, tippe auf das Plus und wähle Pantry aus der Liste.""",
   """watchTips.tileStep3""":
       """Tippe auf der Kachel auf eine Liste, um die App direkt darauf zu öffnen.""",
+  """tour.switcherTitle""": """Listen hier wechseln""",
+  """tour.switcherBody""":
+      """Tippe auf den Namen der Liste, um zu einer anderen zu wechseln oder eine neue anzulegen.""",
+  """tour.composeTitle""": """Einen Eintrag hinzufügen""",
+  """tour.composeBody""":
+      """Tippe hier ein, was du brauchst, und füge es hinzu. Die Chips darüber legen Kategorie, Menge und mehr fest.""",
+  """tour.menuTitle""": """Alles in einem Menü""",
+  """tour.menuBodyTouch""":
+      """Halte den Eintrag gedrückt, um alles zu sehen, was du damit tun kannst.""",
+  """tour.menuBodyPointer""":
+      """Klicke den Eintrag mit rechts an, um alles zu sehen, was du damit tun kannst.""",
+  """tour.swipeTitle""": """Wischen für schnelle Aktionen""",
+  """tour.swipeBody""":
+      """Wische den Eintrag nach rechts, um ihn abzuhaken, oder nach links, um ihn zu entfernen oder zu archivieren. Wische ganz durch, um es sofort zu tun.""",
+  """tour.hoverTitle""": """Schnelle Aktionen beim Darüberfahren""",
+  """tour.hoverBody""":
+      """Zeige mit der Maus auf den Eintrag, und seine schnellen Aktionen erscheinen an seiner Ecke.""",
+  """tour.listMenuTitle""": """Das Menü deiner Liste""",
+  """tour.listMenuBody""":
+      """Tippe auf ⋮ für Sortierung und Ansicht, Auswahl, die Einstellungen der Liste sowie ihre Kategorien, Geschäfte und Labels.""",
+  """tour.stockStepperTitle""": """Zähle, was du hast""",
+  """tour.stockStepperBody""":
+      """Tippe auf − oder +, um einzeln zu zählen. Halte − gedrückt, wenn alles weg ist, oder halte + gedrückt, um bis zum Maximum aufzufüllen.""",
+  """tour.stockAmountTitle""": """Menge eintippen""",
+  """tour.stockAmountBody""":
+      """Halte die Menge gedrückt, um sie von Hand einzutippen.""",
+  """tour.tripCheckTitle""": """Im Wagen?""",
+  """tour.tripCheckBodyTouch""":
+      """Wische den Eintrag nach rechts, um ihn abzuhaken.""",
+  """tour.tripCheckBodyPointer""":
+      """Ziehe den Eintrag nach rechts, um ihn abzuhaken.""",
+  """tour.tripDropTitle""": """Diesmal nicht?""",
+  """tour.tripDropBodyTouch""":
+      """Wische den Eintrag nach links, um ihn aus diesem Einkauf zu nehmen. Er bleibt auf deiner Liste.""",
+  """tour.tripDropBodyPointer""":
+      """Ziehe den Eintrag nach links, um ihn aus diesem Einkauf zu nehmen. Er bleibt auf deiner Liste.""",
+  """tour.gotIt""": """Verstanden""",
+  """tour.expandTitle""": """Mehr als nur ein Name?""",
+  """tour.expandBody""":
+      """Erweitere die Eingabeleiste zum vollen Formular für Menge, Kategorie, Notizen und mehr.""",
+  """tour.gridMenuTitle""": """Alles für diese Liste""",
+  """tour.gridMenuBody""":
+      """Jede Kachel ist eine Gruppe. Tippe darauf, um zu sehen, was darin ist, oder um es gleich zu tun.""",
+  """tour.selectionTitle""": """Auswählen""",
+  """tour.selectionBodyTouch""":
+      """Tippe auf Einträge, um sie aus- oder abzuwählen. Die Leiste unten wirkt auf alles Ausgewählte.""",
+  """tour.selectionBodyPointer""":
+      """Klicke auf Einträge, um sie aus- oder abzuwählen. Die Schaltflächen hier oben wirken auf alles Ausgewählte.""",
 };

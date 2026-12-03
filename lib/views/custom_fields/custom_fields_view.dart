@@ -11,11 +11,17 @@ import 'package:pantry_core/sync/sync_manager.dart';
 import 'package:pantry_core/sync/sync_op.dart';
 import 'package:pantry_core/utils/field_type_icons.dart';
 import 'package:pantry_core/utils/list_kind_strings.dart';
-import 'package:pantry_core/utils/platform_info.dart';
+import 'package:pantry/utils/form_factor.dart';
 import 'package:pantry_core/utils/text_direction.dart';
 import 'package:pantry/theme/app_theme.dart';
 import 'package:pantry/views/custom_fields/custom_field_drafts.dart';
-import 'package:pantry/views/custom_fields/custom_field_editor.dart';
+import 'package:pantry/views/custom_fields/custom_field_form_view.dart';
+import 'package:pantry/widgets/catalog_form.dart';
+import 'package:pantry/widgets/search_field.dart';
+import 'package:pantry/widgets/search_highlight.dart';
+import 'package:pantry/widgets/list_scope_filter.dart';
+import 'package:pantry_core/utils/search_match.dart';
+import 'package:pantry/widgets/refresh_shortcuts.dart';
 
 /// The unified custom-fields manager: field definitions grouped by scope,
 /// each editable inline (accordion). Reachable from a list's manage menu,
@@ -23,7 +29,11 @@ import 'package:pantry/views/custom_fields/custom_field_editor.dart';
 class CustomFieldsView extends StatefulWidget {
   final int houseId;
 
-  const CustomFieldsView({super.key, required this.houseId});
+  /// The list the screen was opened from, which the list filter starts on.
+  /// `null` starts it on every field in the house.
+  final int? listId;
+
+  const CustomFieldsView({super.key, required this.houseId, this.listId});
 
   @override
   State<CustomFieldsView> createState() => _CustomFieldsViewState();
@@ -37,21 +47,14 @@ class _CustomFieldsViewState extends State<CustomFieldsView> {
   bool _isLoading = true;
   String? _error;
 
-  /// The id of the field whose editor is expanded, or `null` when none is.
-  int? _expandedId;
-
-  /// Whether the new-field editor is open at the bottom of the list.
-  bool _creating = false;
-
-  /// One [ExpansibleController] per field, so opening one row can collapse
-  /// the previously open one (single-open accordion).
-  final Map<int, ExpansibleController> _controllers = {};
-
   StreamSubscription<SyncOpApplied>? _appliedSub;
 
-  /// Fields can be dragged to reorder only while nothing is being edited — the
-  /// row header doubles as the expand toggle, and an expanded editor is tall.
-  bool get _canReorder => _expandedId == null && !_creating;
+  /// A search hides fields, and the order of the hidden ones can't be shown.
+  /// The list filter hides whole groups, so the ones on show still reorder.
+  bool get _canReorder => _search.isEmpty;
+
+  SearchQuery _search = SearchQuery('');
+  late ListScope _scope = ListScope.openedFrom(widget.listId);
 
   @override
   void initState() {
@@ -136,14 +139,16 @@ class _CustomFieldsViewState extends State<CustomFieldsView> {
   /// Partition [_fields] into scope groups: the house-wide ("All lists")
   /// section first, then one section per list that has fields, in the lists'
   /// display order. Fields scoped to a list that isn't loaded still get a
-  /// best-effort section so they stay reachable.
-  List<FieldGroup> _buildGroups() {
+  /// best-effort section so they stay reachable. [from] narrows it to some of
+  /// the fields, such as a search's matches.
+  List<FieldGroup> _buildGroups([List<FieldDefinition>? from]) {
+    final source = from ?? _fields;
     final globals = [
-      for (final f in _fields)
+      for (final f in source)
         if (f.listId == null) f,
     ];
     final byList = <int, List<FieldDefinition>>{};
-    for (final f in _fields) {
+    for (final f in source) {
       final lid = f.listId;
       if (lid != null) byList.putIfAbsent(lid, () => []).add(f);
     }
@@ -182,41 +187,30 @@ class _CustomFieldsViewState extends State<CustomFieldsView> {
     return groups;
   }
 
-  ExpansibleController _controllerFor(int id) =>
-      _controllers.putIfAbsent(id, ExpansibleController.new);
-
-  /// Close whatever editor is open — the expanded row (collapsing its tile) or
-  /// the new-field editor.
-  void _closeEditor() {
-    final open = _expandedId;
-    setState(() {
-      _expandedId = null;
-      _creating = false;
-    });
-    if (open != null) _controllers[open]?.collapse();
+  Future<void> _create() async {
+    final result = await openCatalogForm<CustomFieldFormResult>(
+      context,
+      CustomFieldFormView(houseId: widget.houseId, lists: _lists),
+    );
+    if (result case CustomFieldSaved(:final draft)) _submitCreate(draft);
   }
 
-  /// Enforce single-open: expanding a row collapses the previously open one.
-  void _onExpansionChanged(FieldDefinition field, bool expanded) {
-    if (expanded) {
-      final previous = _expandedId;
-      setState(() {
-        _expandedId = field.id;
-        _creating = false;
-      });
-      if (previous != null && previous != field.id) {
-        _controllers[previous]?.collapse();
-      }
-    } else if (_expandedId == field.id) {
-      setState(() => _expandedId = null);
+  Future<void> _edit(FieldDefinition field) async {
+    final result = await openCatalogForm<CustomFieldFormResult>(
+      context,
+      CustomFieldFormView(
+        houseId: widget.houseId,
+        lists: _lists,
+        initial: field,
+      ),
+    );
+    switch (result) {
+      case CustomFieldSaved(:final draft):
+        _submitEdit(field, draft);
+      case CustomFieldDeleted():
+        await _confirmDelete(field);
+      case null:
     }
-  }
-
-  void _startCreate() {
-    setState(() {
-      _expandedId = null;
-      _creating = true;
-    });
   }
 
   /// Reorder within one scope group. The drag can't move a field across scopes
@@ -271,7 +265,6 @@ class _CustomFieldsViewState extends State<CustomFieldsView> {
     );
     setState(() {
       _fields = CustomFieldService.sortFields([..._fields, field]);
-      _creating = false;
     });
   }
 
@@ -300,9 +293,7 @@ class _CustomFieldsViewState extends State<CustomFieldsView> {
       final idx = _fields.indexWhere((f) => f.id == existing.id);
       if (idx != -1) _fields[idx] = field;
       _fields = CustomFieldService.sortFields(_fields);
-      _expandedId = null;
     });
-    _controllers[existing.id]?.collapse();
   }
 
   Future<void> _confirmDelete(FieldDefinition field) async {
@@ -340,7 +331,6 @@ class _CustomFieldsViewState extends State<CustomFieldsView> {
     );
     setState(() {
       _fields = _fields.where((f) => f.id != field.id).toList();
-      if (_expandedId == field.id) _expandedId = null;
     });
   }
 
@@ -445,48 +435,73 @@ class _CustomFieldsViewState extends State<CustomFieldsView> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(m.customFields.manageTitle),
-        actions: [
-          if (PlatformInfo.isDesktop)
-            IconButton(
-              icon: const Icon(Icons.refresh),
-              tooltip: m.common.refresh,
-              onPressed: _load,
-            ),
-        ],
-      ),
-      body: _isLoading && _fields.isEmpty
-          ? const Center(child: CircularProgressIndicator())
-          : _error != null
-          ? Center(
-              child: Padding(
-                padding: const EdgeInsets.all(32),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text(_error!, textAlign: TextAlign.center),
-                    const SizedBox(height: 16),
-                    FilledButton(onPressed: _load, child: Text(m.common.retry)),
-                  ],
-                ),
+    return RefreshShortcuts(
+      onRefresh: _load,
+      child: Scaffold(
+        appBar: AppBar(
+          title: Text(m.customFields.manageTitle),
+          actions: [
+            if (usesPointer(context))
+              IconButton(
+                icon: const Icon(Icons.refresh),
+                tooltip: m.common.refresh,
+                onPressed: _load,
               ),
-            )
-          : RefreshIndicator(onRefresh: _load, child: _buildList(theme)),
+          ],
+        ),
+        body: SearchableBody(
+          query: _search,
+          onSearch: (q) => setState(() => _search = q),
+          trailing: _lists.isEmpty
+              ? null
+              : ListScopeButton(
+                  lists: _lists,
+                  value: _scope,
+                  onChanged: (scope) => setState(() => _scope = scope),
+                ),
+          child: _isLoading && _fields.isEmpty
+              ? const Center(child: CircularProgressIndicator())
+              : _error != null
+              ? Center(
+                  child: Padding(
+                    padding: const EdgeInsets.all(32),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(_error!, textAlign: TextAlign.center),
+                        const SizedBox(height: 16),
+                        FilledButton(
+                          onPressed: _load,
+                          child: Text(m.common.retry),
+                        ),
+                      ],
+                    ),
+                  ),
+                )
+              : RefreshIndicator(onRefresh: _load, child: _buildList(theme)),
+        ),
+        floatingActionButton: FloatingActionButton(
+          tooltip: m.customFields.addField,
+          onPressed: _create,
+          child: const Icon(Icons.add),
+        ),
+      ),
     );
   }
 
   Widget _buildList(ThemeData theme) {
-    final groups = _buildGroups();
+    final groups = _buildGroups([
+      for (final f in _fields)
+        if (_scope.shows(f.listId) && _search.matches([f.name])) f,
+    ]);
     return ListView(
-      padding: const EdgeInsets.only(bottom: 32),
+      padding: const EdgeInsets.only(bottom: 96),
       children: [
-        if (groups.isEmpty && !_creating)
+        if (groups.isEmpty)
           Padding(
             padding: const EdgeInsets.all(24),
             child: Text(
-              m.customFields.empty,
+              _fields.isEmpty ? m.customFields.empty : m.common.noSearchResults,
               textAlign: TextAlign.center,
               style: TextStyle(color: theme.colorScheme.onSurfaceVariant),
             ),
@@ -507,36 +522,6 @@ class _CustomFieldsViewState extends State<CustomFieldsView> {
             ),
           ),
         ],
-        if (_creating)
-          Padding(
-            padding: const EdgeInsetsDirectional.fromSTEB(12, 8, 12, 8),
-            child: Card(
-              margin: EdgeInsets.zero,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(SurfaceRadius.card),
-                side: BorderSide(color: theme.colorScheme.primary),
-              ),
-              child: Padding(
-                padding: const EdgeInsets.all(12),
-                child: CustomFieldEditor(
-                  key: const ValueKey('cf-new'),
-                  houseId: widget.houseId,
-                  lists: _lists,
-                  initial: null,
-                  onSubmit: (draft) => _submitCreate(draft),
-                  onCancel: _closeEditor,
-                ),
-              ),
-            ),
-          ),
-        Padding(
-          padding: const EdgeInsetsDirectional.fromSTEB(12, 8, 12, 8),
-          child: OutlinedButton.icon(
-            onPressed: (_creating || _expandedId != null) ? null : _startCreate,
-            icon: const Icon(Icons.add),
-            label: Text(m.customFields.addField),
-          ),
-        ),
       ],
     );
   }
@@ -553,7 +538,7 @@ class _CustomFieldsViewState extends State<CustomFieldsView> {
     ),
   );
 
-  /// A single field as a Material [ExpansionTile] wrapped in a bordered card.
+  /// A single field in a bordered card; tapping it opens the field's form.
   /// [dragIndex] is the field's position within its scope group; the drag
   /// handle shows only when it's provided (i.e. reordering is enabled).
   Widget _buildFieldTile(
@@ -562,7 +547,6 @@ class _CustomFieldsViewState extends State<CustomFieldsView> {
     int? dragIndex,
   }) {
     final cs = theme.colorScheme;
-    final expanded = _expandedId == field.id;
     final showBell = field.type == FieldType.date && field.notifyDefault;
     return Padding(
       key: ValueKey(field.id),
@@ -572,19 +556,14 @@ class _CustomFieldsViewState extends State<CustomFieldsView> {
         clipBehavior: Clip.antiAlias,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(SurfaceRadius.card),
-          side: BorderSide(color: expanded ? cs.primary : cs.outlineVariant),
+          side: BorderSide(color: cs.outlineVariant),
         ),
-        child: ExpansionTile(
-          controller: _controllerFor(field.id),
-          initiallyExpanded: expanded,
-          shape: const Border(),
-          collapsedShape: const Border(),
-          tilePadding: EdgeInsetsDirectional.only(
+        child: ListTile(
+          contentPadding: EdgeInsetsDirectional.only(
             start: dragIndex != null ? 6 : 14,
             end: 10,
           ),
-          childrenPadding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
-          onExpansionChanged: (e) => _onExpansionChanged(field, e),
+          onTap: () => _edit(field),
           leading: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -601,7 +580,7 @@ class _CustomFieldsViewState extends State<CustomFieldsView> {
           title: Row(
             children: [
               Expanded(
-                child: Text(
+                child: HighlightedText(
                   field.name,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
@@ -623,17 +602,7 @@ class _CustomFieldsViewState extends State<CustomFieldsView> {
               ],
             ],
           ),
-          children: [
-            CustomFieldEditor(
-              key: ValueKey('cf-edit-${field.id}'),
-              houseId: widget.houseId,
-              lists: _lists,
-              initial: field,
-              onSubmit: (draft) => _submitEdit(field, draft),
-              onCancel: _closeEditor,
-              onDelete: () => _confirmDelete(field),
-            ),
-          ],
+          trailing: Icon(Icons.chevron_right, color: cs.onSurfaceVariant),
         ),
       ),
     );

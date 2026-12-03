@@ -9,11 +9,8 @@ import 'package:pantry_core/models/label.dart' as models;
 import 'package:pantry_core/models/checklist.dart';
 import 'package:pantry_core/models/file_attach.dart';
 import 'package:pantry_core/models/item_lifecycle.dart';
-import 'package:pantry_core/utils/category_icons.dart';
 import 'package:pantry_core/utils/platform_info.dart';
 import 'package:pantry_core/utils/checklist_icons.dart';
-import 'package:pantry_core/utils/store_icons.dart';
-import 'package:pantry_core/utils/label_icons.dart';
 import 'package:pantry_core/utils/color.dart';
 import 'package:pantry_core/widgets/avif_image.dart';
 import 'package:pantry/theme/app_theme.dart';
@@ -22,6 +19,8 @@ import 'form_components.dart';
 import 'item_draft.dart';
 import 'item_form_image.dart';
 import 'price_input.dart';
+import 'package:pantry/views/checklists/item_form_pickers.dart';
+import 'package:pantry/views/checklists/item_form_fields.dart';
 
 class _TrayShell extends StatelessWidget {
   final String label;
@@ -150,44 +149,15 @@ class CategoryTray extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
     return _TrayShell(
       label: m.checklists.compose.chipCategory,
-      child: Wrap(
-        spacing: 8,
-        runSpacing: 8,
-        children: [
-          CategorySwatch(
-            label: m.checklists.compose.none,
-            color: cs.onSurfaceVariant,
-            selected: selectedId == null,
-            onTap: () => onSelected(null),
-          ),
-          for (final c in categories)
-            CategorySwatch(
-              icon: categoryIcon(c.icon),
-              label: c.name,
-              color: _parseColor(c.color) ?? cs.primary,
-              selected: selectedId == c.id,
-              onTap: () => onSelected(c.id),
-            ),
-          if (onRequestCreate != null)
-            NewCategoryChipButton(
-              color: cs.primary,
-              label: m.checklists.itemForm.createCategory,
-              onTap: () => onRequestCreate!(),
-            ),
-        ],
+      child: CategoryChoices(
+        categories: categories,
+        selectedId: selectedId,
+        onSelect: onSelected,
+        onCreate: onRequestCreate,
       ),
     );
-  }
-
-  static Color? _parseColor(String hex) {
-    if (hex.isEmpty) return null;
-    hex = hex.replaceFirst('#', '');
-    if (hex.length == 6) hex = 'FF$hex';
-    final value = int.tryParse(hex, radix: 16);
-    return value != null ? Color(value) : null;
   }
 }
 
@@ -209,28 +179,13 @@ class StoreTray extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
     return _TrayShell(
       label: m.checklists.compose.chipStore,
-      child: Wrap(
-        spacing: 8,
-        runSpacing: 8,
-        children: [
-          for (final s in stores)
-            CategorySwatch(
-              icon: storeIcon(s.icon),
-              label: s.name,
-              color: parseHexColor(s.color) ?? cs.primary,
-              selected: selectedIds.contains(s.id),
-              onTap: () => onToggle(s.id),
-            ),
-          if (onRequestCreate != null)
-            NewCategoryChipButton(
-              color: cs.primary,
-              label: m.checklists.itemForm.createStore,
-              onTap: () => onRequestCreate!(),
-            ),
-        ],
+      child: StoreChoices(
+        stores: stores,
+        selectedIds: selectedIds,
+        onToggle: onToggle,
+        onCreate: onRequestCreate,
       ),
     );
   }
@@ -255,28 +210,13 @@ class LabelTray extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
     return _TrayShell(
       label: m.checklists.compose.chipLabel,
-      child: Wrap(
-        spacing: 8,
-        runSpacing: 8,
-        children: [
-          for (final l in labels)
-            CategorySwatch(
-              icon: labelIcon(l.icon),
-              label: l.name,
-              color: parseHexColor(l.color) ?? cs.primary,
-              selected: selectedIds.contains(l.id),
-              onTap: () => onToggle(l.id),
-            ),
-          if (onRequestCreate != null)
-            NewCategoryChipButton(
-              color: cs.primary,
-              label: m.checklists.itemForm.createLabel,
-              onTap: () => onRequestCreate!(),
-            ),
-        ],
+      child: LabelChoices(
+        labels: labels,
+        selectedIds: selectedIds,
+        onToggle: onToggle,
+        onCreate: onRequestCreate,
       ),
     );
   }
@@ -298,78 +238,13 @@ class QuantityTray extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
     return _TrayShell(
       label: m.checklists.compose.chipQuantity,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              FormStepperButton(icon: Icons.remove, onTap: onMinus),
-              const SizedBox(width: 10),
-              Expanded(
-                child: TextField(
-                  controller: controller,
-                  onChanged: onChanged,
-                  textCapitalization: TextCapitalization.none,
-                  decoration: InputDecoration(
-                    hintText: m.checklists.compose.qtyHint,
-                    isDense: true,
-                    contentPadding: const EdgeInsets.symmetric(
-                      horizontal: 12,
-                      vertical: 10,
-                    ),
-                    // Trailing clear button — appears only when there's a
-                    // value, and also clears the parent's draft via
-                    // onChanged('') so the chip label resets to "Quantity".
-                    suffixIcon: ListenableBuilder(
-                      listenable: controller,
-                      builder: (_, _) {
-                        if (controller.text.isEmpty) {
-                          return const SizedBox.shrink();
-                        }
-                        return IconButton(
-                          icon: const Icon(Icons.close, size: 18),
-                          tooltip: m.common.delete,
-                          splashRadius: 18,
-                          padding: EdgeInsets.zero,
-                          constraints: const BoxConstraints(
-                            minWidth: 32,
-                            minHeight: 32,
-                          ),
-                          onPressed: () {
-                            controller.clear();
-                            onChanged('');
-                          },
-                        );
-                      },
-                    ),
-                    suffixIconConstraints: const BoxConstraints(
-                      minWidth: 32,
-                      minHeight: 32,
-                    ),
-                  ),
-                  style: const TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-              ),
-              const SizedBox(width: 10),
-              FormStepperButton(icon: Icons.add, accent: true, onTap: onPlus),
-            ],
-          ),
-          const SizedBox(height: 10),
-          Text(
-            m.checklists.compose.qtyStepperHelp,
-            style: TextStyle(
-              fontSize: 12,
-              color: cs.onSurfaceVariant,
-              fontWeight: FontWeight.w500,
-            ),
-          ),
-        ],
+      child: QuantityStepper(
+        controller: controller,
+        onChanged: onChanged,
+        onMinus: onMinus,
+        onPlus: onPlus,
       ),
     );
   }
@@ -441,31 +316,11 @@ class TypeTray extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final t = m.checklists.itemTypes;
     return _TrayShell(
-      label: t.label,
+      label: m.checklists.itemTypes.label,
       child: Column(
         children: [
-          LifecycleRow(
-            label: t.staple,
-            body: t.stapleBody,
-            selected: draft.lifecycle == ItemLifecycle.staple,
-            onTap: () => _set(ItemLifecycle.staple),
-          ),
-          const SizedBox(height: 7),
-          LifecycleRow(
-            label: t.onceTime,
-            body: t.onceTimeBody,
-            selected: draft.lifecycle == ItemLifecycle.once,
-            onTap: () => _set(ItemLifecycle.once),
-          ),
-          const SizedBox(height: 7),
-          LifecycleRow(
-            label: t.recurring,
-            body: t.recurringBody,
-            selected: draft.lifecycle == ItemLifecycle.recurring,
-            onTap: () => _set(ItemLifecycle.recurring),
-          ),
+          LifecyclePicker(value: draft.lifecycle, onChanged: _set),
           if (draft.lifecycle == ItemLifecycle.recurring) ...[
             const SizedBox(height: 12),
             RecurrenceInline(state: draft.recurrence, onChanged: onChanged),
@@ -482,7 +337,9 @@ class ImageTray extends StatelessWidget {
   final VoidCallback onPick;
   final VoidCallback? onTakePhoto;
   final VoidCallback? onFromNextcloud;
-  final VoidCallback onReplace;
+
+  /// Given the Replace button's context, so the sources open from it.
+  final ValueChanged<BuildContext> onReplace;
   final VoidCallback onRemove;
 
   const ImageTray({
@@ -561,10 +418,12 @@ class ImageTray extends StatelessWidget {
                   child: Wrap(
                     spacing: 8,
                     children: [
-                      OutlinedButton.icon(
-                        onPressed: onReplace,
-                        icon: const Icon(Icons.swap_horiz, size: 16),
-                        label: Text(m.checklists.itemForm.replaceImage),
+                      Builder(
+                        builder: (button) => OutlinedButton.icon(
+                          onPressed: () => onReplace(button),
+                          icon: const Icon(Icons.swap_horiz, size: 16),
+                          label: Text(m.checklists.itemForm.replaceImage),
+                        ),
                       ),
                       OutlinedButton.icon(
                         onPressed: onRemove,

@@ -53,6 +53,19 @@ class StockDraft {
     );
   }
 
+  /// An independent copy, for a form that may be cancelled.
+  StockDraft copy() => StockDraft._(
+    template: template,
+    mode: mode,
+    level: level,
+    quantity: quantity,
+    target: target,
+    reorderPoint: reorderPoint,
+    expiryMode: expiryMode,
+    expiresAt: expiresAt,
+    shelfLifeDays: shelfLifeDays,
+  )..conversionNote = conversionNote;
+
   /// Start a new inventory item on a list's item defaults.
   void applyStart(ItemStartValues start) {
     if (template) return;

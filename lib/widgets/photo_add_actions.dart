@@ -17,6 +17,7 @@ import 'package:pantry/widgets/nav_action_offer.dart';
 class PhotoAddActions extends StatefulWidget {
   final PhotoBoardController controller;
   final ValueNotifier<NavPrimaryAction?>? holder;
+  final ValueNotifier<NavPrimaryAction?>? sideHolder;
 
   /// False in the trash view, where there is nothing to add to.
   final bool enabled;
@@ -25,6 +26,7 @@ class PhotoAddActions extends StatefulWidget {
     super.key,
     required this.controller,
     required this.holder,
+    this.sideHolder,
     this.enabled = true,
   });
 
@@ -149,6 +151,16 @@ class _PhotoAddActionsState extends State<PhotoAddActions> {
           onTap: _createFolderDialog,
         ),
     ];
-    return NavActionOffer(holder: widget.holder, actions: actions);
+    // The overflow offers these when neither bottom button holds them.
+    widget.controller.addActions = actions;
+    final controller = widget.controller;
+    return NavActionOffer(
+      holder: widget.holder,
+      sideHolder: widget.sideHolder,
+      tab: 'photos',
+      onSearch: widget.enabled ? controller.openBottomSearch : null,
+      searchActive: controller.search.isNotEmpty,
+      actions: actions,
+    );
   }
 }

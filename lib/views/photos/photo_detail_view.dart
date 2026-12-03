@@ -3,7 +3,7 @@ import 'package:flutter/services.dart';
 
 import 'package:pantry_core/models/photo.dart';
 import 'package:pantry_core/services/photo_service.dart';
-import 'package:pantry_core/utils/platform_info.dart';
+import 'package:pantry/utils/form_factor.dart';
 import 'package:pantry/views/photos/photo_board_controller.dart';
 import 'package:pantry_core/widgets/avif_image.dart';
 
@@ -169,13 +169,13 @@ class _PhotoDetailViewState extends State<PhotoDetailView> {
                 );
               },
             ),
-            if (PlatformInfo.isDesktopHost && canSwipe && hasPrev)
+            if (usesPointer(context) && canSwipe && hasPrev)
               _NavButton(
                 alignment: AlignmentDirectional.centerStart,
                 icon: Icons.chevron_left,
                 onPressed: () => _goTo(_currentIndex - 1),
               ),
-            if (PlatformInfo.isDesktopHost && canSwipe && hasNext)
+            if (usesPointer(context) && canSwipe && hasNext)
               _NavButton(
                 alignment: AlignmentDirectional.centerEnd,
                 icon: Icons.chevron_right,

@@ -6,6 +6,13 @@ import 'package:pantry_core/utils/color.dart';
 import 'package:pantry_core/utils/entity_icons.dart';
 import 'package:provider/provider.dart';
 
+import 'package:pantry/main.dart' show appVersion;
+import 'package:pantry/views/onboarding/app_tour.dart';
+import 'package:pantry/views/onboarding/onboarding_pages.dart'
+    show onboardingMarkSeenVersion;
+import 'package:pantry/views/onboarding/onboarding_view.dart'
+    show showWhatsNewIfPending;
+
 import 'package:pantry_core/i18n.dart';
 import 'package:pantry_core/models/checklist.dart';
 import 'package:pantry_core/models/house.dart';
@@ -24,9 +31,11 @@ import 'package:pantry_core/services/prefs_service.dart';
 import 'package:pantry/services/share_intent_service.dart';
 import 'package:pantry/services/unified_push_service.dart';
 import 'package:pantry/services/widget_link_service.dart';
-import 'package:pantry_core/utils/platform_info.dart';
+import 'package:pantry/utils/form_factor.dart';
+import 'package:pantry/utils/item_modal_route.dart';
 import 'package:pantry/views/checklists/checklists_view.dart';
 import 'package:pantry/views/home/home_app_bar_spec.dart';
+import 'package:pantry/widgets/refresh_shortcuts.dart';
 import 'package:pantry/views/notes/notes_wall_view.dart';
 import 'package:pantry/views/notifications/notifications_controller.dart';
 import 'package:pantry/views/notifications/notifications_view.dart';
@@ -37,7 +46,6 @@ import 'package:pantry/views/share/share_router_view.dart';
 import 'package:pantry/widgets/create_house_dialog.dart';
 import 'package:pantry/widgets/no_access_view.dart';
 import 'package:pantry/widgets/no_houses_view.dart';
-import 'package:pantry/widgets/notifications_bell.dart';
 import 'package:pantry/widgets/server_app_missing_view.dart';
 import 'package:pantry/widgets/user_menu_button.dart';
 import 'home_floating_nav.dart';
@@ -72,7 +80,22 @@ class _HomeViewState extends State<HomeView> {
   Widget build(BuildContext context) {
     return ChangeNotifierProvider.value(
       value: _controller,
-      child: _HomeViewBody(onLogout: widget.onLogout),
+      child: AppTourScope(
+        onEnded: _onTourEnded,
+        child: _HomeViewBody(onLogout: widget.onLogout),
+      ),
+    );
+  }
+
+  /// The list tour counts as seen however it ended, so a skip isn't asked
+  /// again. A replay leaves an earlier record alone, which may still owe
+  /// What's new.
+  void _onTourEnded(Tour tour) {
+    if (tour != Tour.list) return;
+    final prefs = PrefsService.instance;
+    if (prefs.lastSeenOnboardingVersion != null) return;
+    unawaited(
+      prefs.setLastSeenOnboardingVersion(onboardingMarkSeenVersion(appVersion)),
     );
   }
 }
@@ -116,6 +139,10 @@ class _HomeViewBodyState extends State<_HomeViewBody>
   final Map<NavSection, ValueNotifier<NavPrimaryAction?>> _tabActions = {
     for (final s in NavSection.values) s: ValueNotifier(null),
   };
+  // What each section offers the side button stacked above the trailing one.
+  final Map<NavSection, ValueNotifier<NavPrimaryAction?>> _tabSideActions = {
+    for (final s in NavSection.values) s: ValueNotifier(null),
+  };
   final Map<NavSection, ValueNotifier<NavEdgeClaim>> _tabEdgeClaim = {
     for (final s in NavSection.values) s: ValueNotifier(NavEdgeClaim.none),
   };
@@ -152,6 +179,12 @@ class _HomeViewBodyState extends State<_HomeViewBody>
       _consumePendingNoteLink();
       _consumePendingWatchSetup();
       WidgetLinkService.instance.checkOnResume();
+      if (!mounted) return;
+      if (PrefsService.instance.lastSeenOnboardingVersion == null) {
+        AppTour.instance.requestAll();
+      } else {
+        unawaited(showWhatsNewIfPending(context, appVersion: appVersion));
+      }
     });
 
     // Listen for deep links and share intents that arrive while the home
@@ -516,50 +549,66 @@ class _HomeViewBodyState extends State<_HomeViewBody>
   }) {
     return ValueListenableBuilder<NavPrimaryAction?>(
       valueListenable: _tabActions[section]!,
-      builder: (context, action, _) => ValueListenableBuilder<NavEdgeClaim>(
-        valueListenable: _tabEdgeClaim[section]!,
-        builder: (context, claim, _) {
-          final drawsBar = destinations.length > 1 || action != null;
-          final visible = drawsBar && claim != NavEdgeClaim.whole;
-          final shareRow = visible && wide && claim == NavEdgeClaim.shared;
-          final mq = MediaQuery.of(context);
-          return Stack(
-            children: [
-              Positioned.fill(
-                child: MediaQuery(
-                  data: mq.copyWith(
-                    padding: mq.padding.copyWith(
-                      bottom:
-                          mq.padding.bottom +
-                          (visible && !shareRow ? kFloatingNavReserve : 0),
-                    ),
-                  ),
-                  child: ValueListenableBuilder<double>(
-                    valueListenable: _navFootprint,
-                    builder: (context, footprint, child) => FloatingNavEdge(
-                      end: shareRow ? footprint : 0,
-                      child: child!,
-                    ),
-                    child: child,
-                  ),
-                ),
-              ),
-              if (drawsBar)
+      builder: (context, action, _) => ValueListenableBuilder<NavPrimaryAction?>(
+        valueListenable: _tabSideActions[section]!,
+        builder: (context, side, _) => ValueListenableBuilder<NavEdgeClaim>(
+          valueListenable: _tabEdgeClaim[section]!,
+          builder: (context, claim, _) {
+            final drawsBar =
+                destinations.length > 1 || action != null || side != null;
+            final visible = drawsBar && claim != NavEdgeClaim.whole;
+            final shareRow = visible && wide && claim == NavEdgeClaim.shared;
+            // Above the full bar, the side button sits at the end of a resting
+            // bar's row, which stops short of it.
+            final sideBeside =
+                visible &&
+                !shareRow &&
+                side != null &&
+                claim == NavEdgeClaim.shared;
+            final mq = MediaQuery.of(context);
+            return Stack(
+              children: [
                 Positioned.fill(
-                  child: HomeFloatingNav(
-                    pageController: _pageController,
-                    jump: _navJump,
-                    currentIndex: tabIndex,
-                    onTap: _goToTab,
-                    destinations: destinations,
-                    action: action,
-                    visible: visible,
-                    footprintHolder: _navFootprint,
+                  child: MediaQuery(
+                    data: mq.copyWith(
+                      padding: mq.padding.copyWith(
+                        bottom:
+                            mq.padding.bottom +
+                            (visible && !shareRow ? kFloatingNavReserve : 0),
+                      ),
+                    ),
+                    child: ValueListenableBuilder<double>(
+                      valueListenable: _navFootprint,
+                      builder: (context, footprint, child) => FloatingNavEdge(
+                        end: shareRow
+                            ? footprint
+                            : sideBeside
+                            ? kNavSideButtonFootprint
+                            : 0,
+                        child: child!,
+                      ),
+                      child: child,
+                    ),
                   ),
                 ),
-            ],
-          );
-        },
+                if (drawsBar)
+                  Positioned.fill(
+                    child: HomeFloatingNav(
+                      pageController: _pageController,
+                      jump: _navJump,
+                      currentIndex: tabIndex,
+                      onTap: _goToTab,
+                      destinations: destinations,
+                      action: action,
+                      sideAction: side,
+                      visible: visible,
+                      footprintHolder: _navFootprint,
+                    ),
+                  ),
+              ],
+            );
+          },
+        ),
       ),
     );
   }
@@ -663,28 +712,29 @@ class _HomeViewBodyState extends State<_HomeViewBody>
       value: permissions,
       child: LayoutBuilder(
         builder: (context, constraints) {
-          final notificationsBell = NotificationsBell(
-            controller: _notificationsController,
-            onTap: () {
-              Navigator.of(context).push(
-                MaterialPageRoute(
-                  builder: (_) =>
-                      NotificationsView(controller: _notificationsController),
-                ),
-              );
-            },
-          );
-          final userMenuButton = UserMenuButton(
+          UserMenuButton userMenu({bool showName = false}) => UserMenuButton(
             houses: controller.houses,
             currentHouse: controller.currentHouse,
             onHouseSelected: controller.selectHouse,
             onCreateHouse: () => showCreateHouseDialog(context, controller),
             onOpenSettings: () {
-              Navigator.of(
-                context,
-              ).push(MaterialPageRoute(builder: (_) => const SettingsView()));
+              Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (_) => SettingsView(house: controller.currentHouse),
+                ),
+              );
             },
             onLogout: widget.onLogout,
+            notifications: _notificationsController,
+            onOpenNotifications: () {
+              Navigator.of(context).push(
+                itemModalRoute(
+                  context,
+                  NotificationsView(controller: _notificationsController),
+                ),
+              );
+            },
+            showName: showName,
           );
 
           // The current house grants no viewable sections at all: show an
@@ -694,17 +744,19 @@ class _HomeViewBodyState extends State<_HomeViewBody>
             return Scaffold(
               appBar: AppBar(
                 title: Text(controller.currentHouse?.name ?? m.common.appTitle),
-                actions: [notificationsBell, userMenuButton],
+                actions: [userMenu()],
               ),
               body: const NoAccessView(),
             );
           }
 
-          final useRail = constraints.maxWidth >= 720;
+          final useRail = isWideWidth(constraints.maxWidth);
           final extendedRail = constraints.maxWidth >= 1100;
           // With a single visible section there's nothing to switch between,
           // so drop the rail / bottom bar and give the tab the full space.
           final showNav = order.length > 1;
+          // With the side rail, the profile sits at its foot instead.
+          final railHoldsUser = useRail && showNav;
           final tabIndex = _tabIndex.clamp(0, order.length - 1);
           final body = _buildBody(controller, useRail: useRail, order: order);
 
@@ -723,9 +775,12 @@ class _HomeViewBodyState extends State<_HomeViewBody>
                   leadingWidth: spec?.leadingWidth,
                   title: spec?.title ?? Text(_sectionTitle(currentSection)),
                   titleSpacing: spec?.titleSpacing,
+                  // Apple platforms center the title once fewer than two
+                  // actions are left, as on a wide window without the avatar.
+                  centerTitle: false,
                   actions: [
                     ...?spec?.actions,
-                    if (PlatformInfo.isDesktop && (spec?.hostRefresh ?? true))
+                    if (usesPointer(context) && (spec?.hostRefresh ?? true))
                       ValueListenableBuilder<Future<void> Function()?>(
                         valueListenable: _tabRefreshers[currentSection]!,
                         builder: (_, refresh, _) => IconButton(
@@ -734,80 +789,91 @@ class _HomeViewBodyState extends State<_HomeViewBody>
                           onPressed: refresh,
                         ),
                       ),
-                    notificationsBell,
-                    userMenuButton,
+                    if (!railHoldsUser) userMenu(),
                   ],
                 );
               },
             ),
           );
 
+          void refreshTab() => _tabRefreshers[currentSection]!.value?.call();
+
           if (useRail) {
-            return Scaffold(
-              body: SafeArea(
-                child: Row(
-                  children: [
-                    if (showNav) ...[
-                      ListenableBuilder(
-                        listenable: Listenable.merge(_navLists.values),
-                        builder: (context, _) => HomeNavRail(
-                          extended: extendedRail,
-                          selectedIndex: tabIndex,
-                          onDestinationSelected: _goToTab,
-                          destinations: [
-                            for (final s in order)
-                              (icon: _sectionIcon(s), label: _sectionTitle(s)),
-                          ],
-                          nested: {
-                            for (final MapEntry(key: section, value: lists)
-                                in _navLists.entries)
-                              if (order.indexOf(section) case final index
-                                  when index >= 0)
-                                index: _railLists(
-                                  lists.value,
-                                  index: index,
-                                  active: currentSection == section,
+            return RefreshShortcuts(
+              onRefresh: refreshTab,
+              child: Scaffold(
+                body: SafeArea(
+                  child: Row(
+                    children: [
+                      if (showNav) ...[
+                        ListenableBuilder(
+                          listenable: Listenable.merge(_navLists.values),
+                          builder: (context, _) => HomeNavRail(
+                            extended: extendedRail,
+                            trailing: userMenu(showName: extendedRail),
+                            selectedIndex: tabIndex,
+                            onDestinationSelected: _goToTab,
+                            destinations: [
+                              for (final s in order)
+                                (
+                                  icon: _sectionIcon(s),
+                                  label: _sectionTitle(s),
                                 ),
-                          },
+                            ],
+                            nested: {
+                              for (final MapEntry(key: section, value: lists)
+                                  in _navLists.entries)
+                                if (order.indexOf(section) case final index
+                                    when index >= 0)
+                                  index: _railLists(
+                                    lists.value,
+                                    index: index,
+                                    active: currentSection == section,
+                                  ),
+                            },
+                          ),
                         ),
-                      ),
-                      const VerticalDivider(width: 1, thickness: 1),
-                    ],
-                    Expanded(
-                      child: Column(
-                        children: [
-                          appBar,
-                          Expanded(
-                            child: _withFloatingNav(
-                              section: currentSection,
-                              destinations: const [],
-                              tabIndex: tabIndex,
-                              wide: true,
-                              child: Padding(
-                                padding: EdgeInsetsDirectional.only(
-                                  start: isListTab ? 0 : 16,
+                        const VerticalDivider(width: 1, thickness: 1),
+                      ],
+                      Expanded(
+                        child: Column(
+                          children: [
+                            appBar,
+                            Expanded(
+                              child: _withFloatingNav(
+                                section: currentSection,
+                                destinations: const [],
+                                tabIndex: tabIndex,
+                                wide: true,
+                                child: Padding(
+                                  padding: EdgeInsetsDirectional.only(
+                                    start: isListTab ? 0 : 16,
+                                  ),
+                                  child: body,
                                 ),
-                                child: body,
                               ),
                             ),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
             );
           }
 
-          return Scaffold(
-            appBar: appBar,
-            body: _withFloatingNav(
-              section: currentSection,
-              destinations: showNav ? destinations : const [],
-              tabIndex: tabIndex,
-              wide: false,
-              child: body,
+          return RefreshShortcuts(
+            onRefresh: refreshTab,
+            child: Scaffold(
+              appBar: appBar,
+              body: _withFloatingNav(
+                section: currentSection,
+                destinations: showNav ? destinations : const [],
+                tabIndex: tabIndex,
+                wide: false,
+                child: body,
+              ),
             ),
           );
         },
@@ -860,6 +926,7 @@ class _HomeViewBodyState extends State<_HomeViewBody>
         appBarSpecHolder: _tabAppBarSpecs[NavSection.checklists]!,
         scrollController: _tabScrollers[NavSection.checklists]!,
         navActionHolder: _tabActions[NavSection.checklists]!,
+        sideActionHolder: _tabSideActions[NavSection.checklists]!,
         edgeClaimHolder: _tabEdgeClaim[NavSection.checklists]!,
         navListsHolder: _navLists[NavSection.checklists]!,
         // Inventories open in their own tab while it is shown.
@@ -875,6 +942,7 @@ class _HomeViewBodyState extends State<_HomeViewBody>
         appBarSpecHolder: _tabAppBarSpecs[NavSection.inventories]!,
         scrollController: _tabScrollers[NavSection.inventories]!,
         navActionHolder: _tabActions[NavSection.inventories]!,
+        sideActionHolder: _tabSideActions[NavSection.inventories]!,
         edgeClaimHolder: _tabEdgeClaim[NavSection.inventories]!,
         navListsHolder: _navLists[NavSection.inventories]!,
       ),
@@ -885,6 +953,8 @@ class _HomeViewBodyState extends State<_HomeViewBody>
         appBarSpecHolder: _tabAppBarSpecs[NavSection.photoBoard]!,
         scrollController: _tabScrollers[NavSection.photoBoard]!,
         navActionHolder: _tabActions[NavSection.photoBoard]!,
+        sideActionHolder: _tabSideActions[NavSection.photoBoard]!,
+        edgeClaimHolder: _tabEdgeClaim[NavSection.photoBoard]!,
       ),
       NavSection.notesWall => NotesWallView(
         key: ValueKey('notes-$houseId'),
@@ -893,10 +963,15 @@ class _HomeViewBodyState extends State<_HomeViewBody>
         appBarSpecHolder: _tabAppBarSpecs[NavSection.notesWall]!,
         scrollController: _tabScrollers[NavSection.notesWall]!,
         navActionHolder: _tabActions[NavSection.notesWall]!,
+        sideActionHolder: _tabSideActions[NavSection.notesWall]!,
+        edgeClaimHolder: _tabEdgeClaim[NavSection.notesWall]!,
       ),
     };
-    final pages = [for (final s in order) pageFor(s)];
-    final tabIndex = _tabIndex.clamp(0, pages.length - 1);
+    final tabIndex = _tabIndex.clamp(0, order.length - 1);
+    final pages = [
+      for (final (i, s) in order.indexed)
+        TourActiveScope(active: i == tabIndex, child: pageFor(s)),
+    ];
     if (useRail) {
       return IndexedStack(index: tabIndex, children: pages);
     }

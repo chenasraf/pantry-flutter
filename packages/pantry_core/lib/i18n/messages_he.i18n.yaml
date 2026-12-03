@@ -1,4 +1,7 @@
 common:
+  scopeFilter: "הצגה"
+  scopeEverything: "הכול"
+  scopeGlobalOnly: "גלובליים בלבד"
   appTitle: Pantry
   add: הוספה
   cancel: ביטול
@@ -14,6 +17,12 @@ common:
   closeDialog: סיום
   dismiss: סגור
   remove: הסר
+  noSearchResults: אין תוצאות לחיפוש.
+  selectAll: בחר הכל
+  clearSelection: נקה בחירה
+  select: בחירה
+  selected(int count): "${_plural(count, one: 'נבחר 1', many: 'נבחרו $count')}"
+  search: חיפוש
   clear: נקה
   more: עוד
   sort: מיון
@@ -94,10 +103,7 @@ onboarding:
   skip: דלג
   done: בואו נתחיל
   stepLabel(int current, int total): "שלב ${current} מתוך ${total}"
-  welcomeNewTitle: "ברוכים הבאים ל-Pantry"
-  welcomeNewBody: "בוא נעבור סיור קצר על איך Pantry עובד כדי שתפיק ממנו את המקסימום."
   welcomeUpdateTitle: "מה חדש"
-  welcomeUpdateBody: "מאז הפעם האחרונה שפתחת את Pantry נוספו כמה דברים חדשים. הנה סקירה קצרה של מה שהשתנה."
   checklistsRedesignTitle: "הרשימות בעיצוב חדש"
   checklistsRedesignBody: "עמוד הרשימות נבנה מחדש מהיסוד — מבנה נקי יותר, דרך מהירה להוסיף פריטים ופעולות מהירות על כל שורה. הדפים הבאים יסבירו מה חדש."
   checklistSelectorTitle: "החלף רשימות מלמעלה"
@@ -108,12 +114,16 @@ onboarding:
   mockListWeekend: "טיול סוף שבוע"
   mockItemCountSummary(int count): "${count} פריטים"
   newListLabel: "רשימה חדשה"
-  swipeActionsTitle: "החלק פריטים כדי לנהל אותם"
-  swipeActionsBody: "החלק פריט ברשימה משמאל לימין כדי לחשוף פעולות מהירות לעריכה, העברה או מחיקה."
+  swipeActionsTitle: "החלקה לפעולות מהירות"
+  swipeActionsBody: "החלק פריט שמאלה כדי לסמן אותו, או ימינה כדי להסיר אותו או להעביר אותו לארכיון. החלקה עד הסוף מבצעת את הפעולה מיד, ו״ביטול״ זמין אם זו הייתה טעות."
   swipeActionsHint: "החלק ימינה"
   swipeActionsHintBack: "החלק שמאלה"
-  quickActionsTitle: "פעולות מהירות לכל פריט"
-  quickActionsBody: "לכל פריט יש כפתורי פעולה בקצה — לחץ עליהם כדי לערוך, להעביר או למחוק את הפריט בלי לפתוח אותו."
+  quickActionsTitle: "פעולות מהירות במעבר עכבר"
+  quickActionsBody: "הצבע על פריט והפעולות המהירות שלו יופיעו בפינה שלו. לחץ על אחת כדי להסיר את הפריט או להעביר אותו לארכיון בלי לפתוח אותו, או על ⋮ לכל השאר."
+  contextMenuTitle: "הכול בתפריט אחד"
+  contextMenuBody: "לחיצה ארוכה על פריט, רשימה, הערה או תמונה מציגה את כל מה שאפשר לעשות איתם. עם עכבר, לחץ לחיצה ימנית."
+  contextMenuHintTouch: "לחיצה ארוכה"
+  contextMenuHintPointer: "לחיצה ימנית"
   addItemsTitle: "דרך מהירה יותר להוסיף פריטים"
   addItemsBody: "הקש על השדה בתחתית כדי להקליד פריט חדש, ואז סמן אותו עם קטגוריה, כמות, חזרתיות או תמונה באמצעות הצ'יפים שמעליו."
   mockComposeListName: "מצרכים"
@@ -131,7 +141,7 @@ onboarding:
   widgetListsWidgetItemsLeft(int count): "${_plural(count, one: 'פריט אחד נותר', many: '${count} נותרו')}"
   widgetListsWidgetEmpty: "הכל בוצע"
   pinnedNotesTitle: "השאר הערות חשובות בראש הקיר"
-  pinnedNotesBody: "הצמד הערה מתפריט שלוש הנקודות שלה כדי שתישאר בראש קיר ההערות, מעל הערות חדשות יותר."
+  pinnedNotesBody: "הצמד הערה מהתפריט שלה — בלחיצה ארוכה או בלחיצה ימנית — כדי שתישאר בראש קיר ההערות, מעל הערות חדשות יותר."
   mockPinnedNoteTitle: "סיסמת Wi-Fi"
   mockPinnedNoteContent: "רשת: בית\nסיסמה: pantry-rocks"
   mockItemName: "עגבניות"
@@ -145,7 +155,7 @@ onboarding:
   bulkAddTitle: "הוספת פריטים רבים בבת אחת"
   bulkAddBody: "הפעל את מתג מרובה והשדה הופך לתיבת קלט רב-שורתית — כל שורה הופכת לפריט נפרד. נוח כשמדביקים רשימה או רושמים קנייה שלמה בבת אחת."
   bulkSelectTitle: "בצע פעולה על כמה פריטים בבת אחת"
-  bulkSelectBody: "לחיצה ארוכה על פריט — או הקשה על ״בחירה״ בתפריט — כדי להתחיל לבחור, ואז להעביר, להעתיק, להגדיר קטגוריה או למחוק את כל מה שבחרת בבת אחת."
+  bulkSelectBody: "בחר ״בחירה״ בתפריט של פריט — או ״בחירת פריטים״ בתפריט הרשימה — כדי להתחיל לבחור, ואז העבר, העתק, קבע קטגוריה או מחק את כל מה שבחרת בבת אחת."
   barcodeScanTitle: "סרוק ברקוד כדי להוסיף פריטים"
   barcodeScanBody: "הקש על כפתור הסריקה בשורת ההוספה וכוון את המצלמה אל הברקוד של מוצר. Pantry מאתר את השם, הקטגוריה והתמונה וממלא אותם עבורך — או הקלד את המספר ידנית. הסריקה הראשונה של מוצר מבצעת את החיפוש; לאחר מכן זה מיידי עבור כל בני הבית."
   barcodeScanMockName: "Coca-Cola Zero"
@@ -191,7 +201,7 @@ onboarding:
   templateMockSecond: "חלה"
   smartInputTitle: "כתבו כמו שאתם אומרים"
   smartInputBody: 'כתבו "2 ליטר חלב" ו־Pantry ימלא את הכמות ויציע קטגוריה לפי מה שבני הבית בחרו בעבר לפריט הזה. מה שאתם מקלידים או בוחרים בעצמכם תמיד קובע.'
-  smartInputHow(String settings, String section, String toggle): "הסירו הצעה שאינכם רוצים עם ה־✕ שלה. כדי להפסיק את ההצעות לגמרי, כבו את ${toggle} ב־${settings} ← ${section}."
+  smartInputHow(String settings, String section, String page, String toggle): "הסירו הצעה שאינכם רוצים עם ה־✕ שלה. כדי להפסיק את ההצעות לגמרי, כבו את ${toggle} ב־${settings} ← ${section} ← ${page}."
   smartInputMockTyped: "2 ליטר חלב"
   smartInputMockName: "חלב"
   smartInputMockAmount: "2 ליטר"
@@ -204,6 +214,7 @@ onboarding:
     neverSeen: "מעולם לא נצפה (משתמש חדש)"
     forceAllFeatures: "הפעל את כל התכונות"
     sendTestNotification: "שלח התראת בדיקה"
+    pretendTouch: "הדמיית מגע"
 
 notificationsIntro:
   title: הישאר מעודכן
@@ -221,6 +232,10 @@ about:
   title: אודות
   developer: מפתח
   documentation: תיעוד
+  tour: "סיור היכרות"
+  tourConfirmBody: "פעולה זו מחזירה אותך לרשימות שלך ומתחילה שם את הסיור. שאר הטיפים, כמו אלה למלאים ולקניות, יוצגו שוב כשתגיע אליהם."
+  tourConfirmStart: "התחלת הסיור"
+  whatsNew: "מה חדש"
   repository: קוד מקור
   nextcloudApp: אפליקציית Nextcloud
   privacyPolicy: מדיניות פרטיות
@@ -232,17 +247,93 @@ about:
 
 settings:
   title: הגדרות האפליקציה
+  searchHint: "חיפוש בהגדרות"
+  searchEmpty: "אין הגדרות שמתאימות לחיפוש."
   generalSection: כללי
   generalSectionBody: שפה, ערכת נושא וצבעים
   interfaceSection: ממשק
-  interfaceSectionBody: ניווט, רשימות ופעולות על פריטים
+  interfaceSectionBody: ניווט, רשימות, פתקים ותמונות
+  houseSection: "בית"
+  houseSectionBody: "שם, שעות, סל מחזור, קטגוריות, חנויות ועוד"
+  houseBody(String house): "משותף לכל מי שב־${house}."
+  houseCategories: "קטגוריות"
+  houseCategoriesBody: "קיבוץ פריטים וקביעת סדר הקנייה"
+  houseLabels: "תוויות"
+  houseLabelsBody: "סימון פריטים בכל הרשימות"
+  houseCustomFields: "שדות מותאמים אישית"
+  houseCustomFieldsBody: "פרטים נוספים לשמור על פריטים"
+  houseStores: "חנויות"
+  houseStoresBody: "איפה קונים ומה קונים שם"
+  houseReminders: "תזכורות קנייה"
+  houseRemindersBody: "מה לזכור כשמתחילים קנייה"
+  houseGeneral: "כללי"
+  houseAdminOnly: "רק מנהלי הבית יכולים לשנות את אלה."
+  houseDescriptionTitle: "תיאור"
+  houseNoDescription: "אין תיאור"
+  houseTimes: "שעות"
+  houseTimezone: "אזור זמן"
+  houseTimezoneBody: "שעות הפתיחה מחדש והתזכורות, ותחילת כל יום, נקבעות לפי אזור הזמן הזה."
+  houseTimezoneSearch: "חיפוש אזורי זמן"
+  houseRecurrenceTime: "פריטים חוזרים נפתחים מחדש"
+  houseRecurrenceTimeBody: "פריטים חוזרים חוזרים להיות פתוחים בסביבות השעה הזו, לפי אזור הזמן של הבית."
+  houseRecurrenceTimeBodyServer: "פריטים חוזרים חוזרים להיות פתוחים בסביבות השעה הזו, לפי אזור הזמן של השרת."
+  houseFieldReminderTime: "תזכורות תאריך"
+  houseFieldReminderTimeBody: "תזכורות לשדות תאריך נשלחות בסביבות השעה הזו, לפי אזור הזמן של הבית."
+  houseFieldReminderTimeBodyServer: "תזכורות לשדות תאריך נשלחות בסביבות השעה הזו, לפי אזור הזמן של השרת."
+  houseTrash: "סל המחזור"
+  houseTrashRetention: "שמירה בסל המחזור"
+  houseTrashRetentionBody: "כמה זמן רשימות, פריטים, הערות ותמונות שנמחקו נשארים בסל המחזור לפני שהם נמחקים לצמיתות."
+  houseTrashRetentionDays(int count): "${_plural(count, one: 'יום אחד', many: '$count ימים')}"
+  houseTrashRetentionForever: "עד שיוסרו"
+  houseTrashRetentionLabel: "ימים"
+  houseTrashRetentionHint: "עם 0 הם נשארים עד שתסיר אותם."
+  houseTrashRetentionInvalid: "יש להזין מספר שלם בין 0 ל-3650."
+  houseSaveFailed: "לא ניתן היה לשמור את הגדרות הבית."
   interfaceNavigationSection: ניווט
   interfaceListsSection: רשימות
   interfaceItemActionsSection: פעולות על פריטים
   interfaceAddingSection: הוספת פריטים
   interfaceNotesSection: פתקים
+  interfacePhotosSection: תמונות
+  interfaceNavigationPage: ניווט ותפריטים
+  interfaceNavigationPageBody: סדר הלשוניות, הכפתורים התחתונים וסגנון התפריט
+  interfaceListsPageBody: שורות פריטים, לחיצה, החלקה והוספת פריטים
+  interfaceNotesPageBody: סדר, לחיצה ולחיצה ארוכה
+  interfacePhotosPageBody: לחיצה ולחיצה ארוכה
+  interfaceDevicePage: מכשיר
+  interfaceDevicePageBody: השארת המסך דולק
+  interfaceDisplaySection: תצוגה
+  noteTapAction: לחיצה על פתק
+  noteTapActionBody: מה קורה כשלוחצים על פתק.
+  noteLongPressAction: לחיצה ארוכה על פתק
+  noteLongPressActionBody: מה קורה כשלוחצים לחיצה ארוכה על פתק בלי לגרור אותו.
+  photoTapAction: לחיצה על תמונה
+  photoTapActionBody: מה קורה כשלוחצים על תמונה.
+  photoLongPressAction: לחיצה ארוכה על תמונה
+  photoLongPressActionBody: מה קורה כשלוחצים לחיצה ארוכה על תמונה בלי לגרור אותה.
+  gestureActionNames:
+    open: פתיחה
+    edit: עריכה
+    menu: הצגת פעולות
+    select: בחירה
+    none: כלום
+  mainButton: כפתור ראשי
+  mainButtonBody: הכפתור הגדול בתחתית המסך.
+  sideButton: כפתור צדדי
+  sideButtonBody: הכפתור הקטן שמעליו, בהישג האגודל.
+  navButtonNames:
+    search: חיפוש
+    none: כלום
+    addNote: פתק חדש
+    addPhoto: הוספת תמונה
   interfaceBarcodeSection: "סריקת ברקוד"
-  interfaceShoppingSection: "קניות"
+  interfaceFiltersSection: "סינון"
+  listFilters: "זכירת מסננים"
+  listFiltersBody: "האם לרשימות ולרשימות המלאי יש מסננים משלהם."
+  listFiltersSeparate: "נפרדים לרשימות ולרשימות מלאי"
+  listFiltersSeparateHint: "כל סוג רשימה שומר את המסננים שבחרתם בו."
+  listFiltersShared: "משותפים לכל הרשימות"
+  listFiltersSharedHint: "מסנן שבוחרים חל על כל הרשימות."
   defaultItemTapAction: פעולת ברירת מחדל בלחיצה
   defaultItemTapActionBody: מה קורה כאשר לוחצים על שורת פריט.
   itemTapActionNames:
@@ -252,7 +343,11 @@ settings:
     none: ללא
   defaultItemLongPressAction: פעולת ברירת מחדל בלחיצה ארוכה
   defaultItemLongPressActionBody: מה קורה כאשר לוחצים לחיצה ארוכה על שורת פריט.
+  itemLongPressActionHints:
+    menu: "פותח את הפעולות של הפריט. החזיקו וגררו כדי לשנות את הסדר."
+    multiselect: "מתחיל בחירה של פריטים. החזיקו וגררו כדי לשנות את הסדר."
   itemLongPressActionNames:
+    menu: הצגת פעולות/סידור מחדש
     multiselect: בחירה מרובה/סידור מחדש
     done: סמן כהושלם
     view: צפייה
@@ -268,22 +363,48 @@ settings:
   composeBarPositionNames:
     bottom: למטה
     top: למעלה
+  itemView: תצוגת פריטים
+  itemViewBody: הצג את הפריטים בשורות או ברשת של כרטיסים.
+  itemViewNames:
+    list: רשימה
+    cards: כרטיסים
   density: צפיפות הרשימה
   densityBody: כמה מקום כל פריט תופס ברשימות שלך.
+  densityHints:
+    normal: "שורות מרווחות שקל ללחוץ עליהן."
+    dense: "שורות צפופות יותר, כך שיותר נכנסות למסך."
+    compact: "הכי הרבה שורות על המסך, עם אזורי לחיצה קטנים יותר."
   densityNames:
     normal: רגילה
     dense: צפופה
     compact: צפופה מאוד
   swipeActions: פעולות החלקה
-  swipeActionsBody: החליקו פריטים כדי לחשוף פעולות מהירות. כשמכובה, הפעולות עוברות לכפתור תפריט בכל פריט.
+  swipeActionsBody: "החליקו פריט לאחד הצדדים כדי לראות פעולות מהירות. כשכבוי, הפעולות עוברות לכפתור תפריט בכל פריט."
+  swipeChecklistRight: "החלקה שמאלה על פריט ברשימה"
+  swipeChecklistLeft: "החלקה ימינה על פריט ברשימה"
+  swipeInventoryRight: "החלקה שמאלה על פריט במלאי"
+  swipeInventoryLeft: "החלקה ימינה על פריט במלאי"
+  swipeShoppingRight: "החלקה שמאלה בזמן קנייה"
+  swipeSideBody: "החלקה עד הסוף מפעילה את הפעולה מיד."
+  swipeActionNames:
+    done: "סימון"
+    renew: "חידוש"
+    view: "צפייה"
+    edit: "עריכה"
+    move: "העברה"
+    copy: "העתקה"
+    archive: "העברה לארכיון"
+    delete: "הסרה"
+    none: "כלום"
   itemActions: פעולות פריט
-  itemActionsBody: הצגת פעולות מהירות בכל פריט. כשמכובה, הפעולות עוברות לכפתור תפריט בכל פריט.
-  startShoppingButton: כפתור «התחלת קניות»
-  startShoppingButtonBody: הצגת הכפתור הצף «התחלת קניות» במסך הרשימות. כשמכובה, הוא עובר לתפריט.
+  itemActionsBody: "הצגת פעולות מהירות כשמצביעים על פריט. כשמכובה, הפעולות עוברות לכפתור תפריט בכל פריט."
   listMenuStyle: סגנון תפריט הרשימה
-  listMenuStyleBody: "איך תפריט הרשימה מציג את הפעולות שלו: רשת של קטגוריות, או רשימה אחת עם כל הפעולות."
+  listMenuStyleBody: "איך תפריט הרשימה מציג את הפעולות שלו: כרטיסים לפי קטגוריה, או רשימה אחת עם כל הפעולות."
+  listMenuStyleHints:
+    grid: "פעולות מקובצות לכרטיסים לפי מטרתן."
+    list: "כל הפעולות ברשימה נגללת אחת."
   listMenuStyleNames:
-    grid: רשת
+    grid: כרטיסים
     list: רשימה
   truncateItemNames: קיצור שמות פריטים ארוכים
   truncateItemNamesBody: שמירת כל שם פריט בשורה אחת, המסתיימת בשלוש נקודות. כשמכובה, שמות ארוכים נשברים לכמה שורות.
@@ -293,12 +414,20 @@ settings:
   keepScreenOnWhileShoppingBody: "המסך לא ייכבה מעצמו במהלך קנייה. כפתור ההפעלה עדיין מכבה אותו."
   itemDescription: תיאור על פריטים
   itemDescriptionBody: היכן מוצג התיאור של פריט בשורה שלו. תיאור ארוך מדי מסתיים בשלוש נקודות בשני המקרים.
+  itemDescriptionHints:
+    off: "סמל קטן מראה שלפריט יש תיאור. פתחו את הפריט כדי לקרוא אותו."
+    line: "התיאור מופיע מתחת לשם הפריט."
+    chip: "התיאור מופיע בתוך שבב ההערה, בין פרטי הפריט."
   itemDescriptionNames:
     off: סמל פתק בלבד
     line: בשורה נפרדת
     chip: בתגית הפתק
   reuseExistingItems: שימוש חוזר בפריטים קיימים בעת הוספה
   reuseExistingItemsBody: "כשמנסים להוסיף פריט שכבר קיים ברשימה, השתמש בפריט הקיים."
+  reuseExistingItemsHints:
+    ask: "שואל אם להשתמש בפריט הקיים או להוסיף חדש."
+    reuse: "משתמש בפריט שכבר ברשימה בלי לשאול."
+    never: "תמיד מוסיף פריט חדש."
   reuseExistingItemsNames:
     ask: תמיד לשאול
     reuse: תמיד להשתמש מחדש
@@ -414,6 +543,7 @@ notifications:
   failedToLoad: טעינת ההתראות נכשלה.
   dismissAll: סגור הכל
   justNow: הרגע
+  dismissed: "ההתראה נדחתה"
   minutesAgo(int count): "לפני ${count} ד׳"
   hoursAgo(int count): "לפני ${count} שע׳"
   daysAgo(int count): "לפני ${count} י׳"
@@ -438,7 +568,7 @@ categories:
     nameZA: "שם ת'–א'"
     custom: מותאם אישית
   storeOrder:
-    title: סדר לפי חנות
+    title: סדר המעברים
     hint: "סדרו את הקטגוריות לפי הסדר שבו אתם עוברים בחנות הזו. מצב קניות יעקוב אחרי הסדר הזה בזמן שאתם שם."
     store: חנות
     noStores: "אין עדיין חנויות. הוסיפו חנות כדי לתת לה סדר משלה."
@@ -450,6 +580,8 @@ customFields:
   manageTitle: שדות מותאמים אישית
   empty: "אין עדיין שדות מותאמים אישית. הוסיפו אחד כדי לצרף מידע נוסף לפריטים."
   addField: הוספת שדה
+  addTitle: "שדה חדש"
+  editTitle: "עריכת שדה"
   allLists: כל הרשימות
   deleteTitle: מחיקת שדה
   deleteConfirm: "למחוק את השדה? ערכים שכבר הוגדרו על פריטים נשמרים אך מוסתרים."
@@ -523,6 +655,8 @@ stores:
   location: מיקום
   locationHint: "לדוגמה: רחוב הרצל 12"
   openingHours: שעות פתיחה
+  aisleOrder: "סדר המעברים"
+  aisleOrderBody: "הסדר שבו עוברים בין המעברים בחנות הזו"
   addOpeningHours: הוספת שעות פתיחה
   openingHoursStart: התחלה
   openingHoursEnd: סיום
@@ -565,6 +699,23 @@ checklists:
   noItems: אין פריטים ברשימה.
   noSearchResults: אין פריטים תואמים לחיפוש.
   searchHint: הקלד לסינון...
+  search:
+    clear: נקה חיפוש
+    options: אפשרויות חיפוש
+    includeArchived: כלול פריטים מהארכיון
+    allLists: חפש בכל הרשימות
+    allInventories: חפש בכל רשימות המלאי
+    archived: בארכיון
+    noMatch(String operator): "אין התאמה עבור ${operator}"
+    operators:
+      category: קטגוריה
+      label: תווית
+      store: חנות
+      list: רשימה
+      isKeyword: מצב
+      archived: בארכיון
+      "yes": "כן"
+      "no": "לא"
   barcode:
     scan: סרוק ברקוד
     scanTitle: סריקת ברקוד
@@ -581,6 +732,7 @@ checklists:
   filterByList: סינון לפי רשימה
   filterByCategory: סינון לפי קטגוריה
   filters:
+    clear: נקה מסננים
     lists: רשימות
     categories: קטגוריות
     stores: חנויות
@@ -639,6 +791,7 @@ checklists:
     relinkFailed: "לא ניתן לסנכרן את הפריט למשימות."
   menu:
     sortAndView: מיון ותצוגה
+    moreDisplaySettings: "הגדרות תצוגה נוספות…"
     manage: ניהול
     list: רשימה
     shopping: קניות
@@ -722,6 +875,7 @@ checklists:
   removeListFailed: הסרת הרשימה נכשלה.
   restoreList: שחזר רשימה
   permanentlyDeleteList: מחק לצמיתות
+  permanentlyDeleteListsConfirm(int count): "למחוק לצמיתות ${_plural(count, one: 'רשימה אחת', many: '$count רשימות')}?"
   listRemoved: הרשימה הוסרה
   archivedLists: רשימות בארכיון
   archivedListsTitle: רשימות בארכיון
@@ -769,6 +923,7 @@ checklists:
     relYearsAgo(int n): "${_plural(n, one: 'לפני שנה', many: 'לפני $n שנים')}"
   itemForm:
     addTitle: הוסף פריט
+    addDetails: "הוספת פרטים"
     editTitle: ערוך פריט
     name: שם הפריט
     description: תיאור
@@ -873,9 +1028,10 @@ checklists:
   swipeCopy: העתקה
   swipeDelete: הסר
   swipeArchive: העבר לארכיון
+  swipeCheck: "סימון"
+  swipeUncheck: "ביטול סימון"
+  progressHeroHidden: "כרטיס ההתקדמות הוסתר"
   moreActions: פעולות נוספות
-  viewList: תצוגת רשימה
-  viewCards: תצוגת כרטיסים
   listColor: צבע
   listRecurrence:
     label: חזרתיות ברירת מחדל
@@ -887,6 +1043,8 @@ checklists:
     onceHint: פריטים חדשים מוסרים מהרשימה ברגע שמסמנים אותם כבוצעו.
     recurring: חוזר
     recurringHint: פריטים חדשים חוזרים לפי לוח הזמנים שלמטה.
+  listSettingsTitle: "הגדרות הרשימה"
+  listSettingsBody: "ההגדרות של הרשימה הזו והערכים שאיתם פריטים חדשים מתחילים"
   itemDefaults:
     title: ברירות מחדל לפריטים
     intro: פריטים חדשים ברשימה הזו מתחילים עם הערכים האלה.
@@ -916,6 +1074,7 @@ checklists:
     weekly: שבועי
     everyNWeeks(int n): "כל $n שבועות"
   compose:
+    expand: "פתיחת הטופס המלא"
     chipCategory: קטגוריה
     chipStore: חנויות
     chipLabel: תוויות
@@ -1134,6 +1293,7 @@ stock:
   writeRefused: לא ניתן היה לשמור את שינוי המלאי. רשימת המלאי מציגה כעת את מה שיש בשרת.
   settings:
     action: הגדרות רשימת המלאי
+    summary: "התראות תפוגה ורשימת ההשלמה"
     title: הגדרות רשימת המלאי
     name: שם
     nameHint: סמל, צבע ושיתוף פועלים כמו ברשימות סימון.
@@ -1297,6 +1457,7 @@ notesWall:
   selectNotes: בחירת הערות
   selected(int count): "${_plural(count, one: 'הערה אחת נבחרה', many: '$count נבחרו')}"
   viewTrash: הצג סל מיחזור
+  noteSettings: "הגדרות פתקים"
   exitTrash: צא מסל המיחזור
   trashTitle: סל מיחזור
   trashEmpty: סל המיחזור ריק.
@@ -1360,6 +1521,7 @@ notesWall:
     custom: מותאם אישית
 
 photoBoard:
+  searchEverywhere: חפש בכל מקום
   noPhotos: אין תמונות עדיין.
   failedToLoad: טעינת התמונות נכשלה.
   uploadFailed: העלאת התמונה נכשלה.
@@ -1373,6 +1535,7 @@ photoBoard:
   selectPhotos: בחירת תמונות
   selected(int count): "${_plural(count, one: 'תמונה אחת נבחרה', many: '$count נבחרו')}"
   viewTrash: הצג סל מיחזור
+  photoSettings: "הגדרות תמונות"
   exitTrash: צא מסל המיחזור
   trashTitle: סל מיחזור
   trashEmpty: סל המיחזור ריק.
@@ -1473,6 +1636,7 @@ shopping:
   loadItemsFailed: טעינת הפריטים נכשלה.
   tripEndedByHousemate: הקנייה הזאת הסתיימה.
   cancelTrip: ביטול קנייה
+  reorderAisles: "סידור המעברים מחדש"
   cancelTripTitle: לבטל את הקנייה הזאת?
   cancelTripBody: הקנייה תסתיים עבור כל מי שמשתתף בה. שום דבר שסומן בקנייה הזאת לא יסומן ברשימות שלך, והמלאי לא ישתנה.
   keepShopping: להמשיך בקנייה
@@ -1539,6 +1703,7 @@ shopping:
   deleteTrip: מחיקת קנייה
   deleteTripTitle: מחיקת קנייה
   deleteTripBody: הקנייה והסכומים שלה יוסרו לצמיתות מהיסטוריית הקניות. לא ניתן לבטל פעולה זו.
+  tripDeleted: "הקנייה נמחקה"
   deleteTripFailed: מחיקת הקנייה נכשלה.
   cancelledBadge: בוטלה
   undoTrip: החזרת הקנייה לאחור
@@ -1730,6 +1895,7 @@ wear:
   needsWifi: השרת צריך Wi-Fi
   pickAList: בחר קודם רשימה
   nSelected(int count): "$count נבחרו"
+  chipsTitle: "צ׳יפים בשעון הזה"
   noStoresHere: אין עדיין חנויות
   hereNow: כאן עכשיו
   nextIs(String store): "הבא: ${store}"
@@ -1802,6 +1968,8 @@ watch:
   unpairSubtitle: ניתוק השעון הזה והפסקת הסנכרון אליו
   unpairTitle: לנתק את השעון הזה?
   unpairBody: השעון יתנתק וישכח את הבית שלך. אפשר להגדיר אותו מחדש בכל עת.
+  chipsTitle: "פרטי פריט בשעון"
+  chipsBody: "השעון בוחר בעצמו אילו פרטי פריט להציג, תחת צ׳יפים בשעון הזה בהגדרות שלו. שינוי שלהם בטלפון הזה לא משנה את השעון."
 
 watchTips:
   section: טיפים
@@ -1871,3 +2039,36 @@ watchTips:
   tileStep1: מלוח השעון, החלק לצדדים עד שתגיע לאריחים.
   tileStep2: לחץ לחיצה ארוכה, הקש על הפלוס, ובחר את Pantry מהרשימה.
   tileStep3: הקש על רשימה באריח כדי לפתוח את האפליקציה ישירות עליה.
+
+tour:
+  switcherTitle: "החלפת רשימות כאן"
+  switcherBody: "הקש על שם הרשימה כדי לעבור לרשימה אחרת או ליצור רשימה חדשה."
+  composeTitle: "הוספת פריט"
+  composeBody: "הקלד כאן משהו שצריך והוסף אותו. הצ׳יפים שמעליו קובעים קטגוריה, כמות ועוד."
+  menuTitle: "הכול בתפריט אחד"
+  menuBodyTouch: "לחיצה ארוכה על הפריט מציגה את כל מה שאפשר לעשות איתו."
+  menuBodyPointer: "לחיצה ימנית על הפריט מציגה את כל מה שאפשר לעשות איתו."
+  swipeTitle: "החלקה לפעולות מהירות"
+  swipeBody: "החלק את הפריט שמאלה כדי לסמן אותו, או ימינה כדי להסיר אותו או להעביר אותו לארכיון. החלקה עד הסוף מבצעת את הפעולה מיד."
+  hoverTitle: "פעולות מהירות במעבר עכבר"
+  hoverBody: "הצבע על הפריט והפעולות המהירות שלו יופיעו בפינה שלו."
+  listMenuTitle: "התפריט של הרשימה"
+  listMenuBody: "הקש על ⋮ למיון ולתצוגה, לבחירת פריטים, להגדרות הרשימה, ולקטגוריות, החנויות והתוויות שלה."
+  stockStepperTitle: "ספירת מה שיש"
+  stockStepperBody: "הקש על − או + כדי לספור אחד-אחד. החזק את − כשהכול נגמר, או החזק את + כדי למלא בחזרה עד המקסימום."
+  stockAmountTitle: "הקלדת כמות"
+  stockAmountBody: "החזק את הכמות כדי להקליד אותה ידנית."
+  tripCheckTitle: "כבר בעגלה?"
+  tripCheckBodyTouch: "החלק את הפריט שמאלה כדי לסמן אותו."
+  tripCheckBodyPointer: "גרור את הפריט שמאלה כדי לסמן אותו."
+  tripDropTitle: "לא הפעם?"
+  tripDropBodyTouch: "החלק את הפריט ימינה כדי להוציא אותו מהקנייה הזו. הוא נשאר ברשימה שלך."
+  tripDropBodyPointer: "גרור את הפריט ימינה כדי להוציא אותו מהקנייה הזו. הוא נשאר ברשימה שלך."
+  gotIt: "הבנתי"
+  expandTitle: "צריך יותר משם?"
+  expandBody: "הרחב את שורת ההוספה לטופס המלא, לכמות, לקטגוריה, להערות ועוד."
+  gridMenuTitle: "הכול לרשימה הזו"
+  gridMenuBody: "כל אריח הוא קבוצה. הקש עליו כדי לראות מה יש בו, או כדי לבצע אותו מיד."
+  selectionTitle: "בחירה"
+  selectionBodyTouch: "הקש על פריטים כדי לבחור אותם או לבטל את בחירתם. הסרגל למטה פועל על כל מה שנבחר."
+  selectionBodyPointer: "לחץ על פריטים כדי לבחור אותם או לבטל את בחירתם. הכפתורים כאן למעלה פועלים על כל מה שנבחר."

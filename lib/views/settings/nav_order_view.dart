@@ -10,6 +10,7 @@ import 'package:pantry_core/services/server_version_service.dart';
 import 'package:pantry_core/utils/list_kind_strings.dart';
 import 'package:pantry/views/checklists/switcher_widgets.dart'
     show listKindIcon;
+import 'package:pantry/widgets/readable_width.dart';
 
 class NavOrderView extends StatefulWidget {
   const NavOrderView({super.key});
@@ -85,66 +86,70 @@ class _NavOrderViewState extends State<NavOrderView> {
           ),
         ],
       ),
-      body: Column(
-        children: [
-          Padding(
-            padding: const EdgeInsetsDirectional.fromSTEB(16, 16, 16, 8),
-            child: Text(
-              m.settings.navOrderBody,
-              style: theme.textTheme.bodyMedium?.copyWith(
-                color: theme.colorScheme.onSurfaceVariant,
+      body: ReadableWidth(
+        child: Column(
+          children: [
+            Padding(
+              padding: const EdgeInsetsDirectional.fromSTEB(16, 16, 16, 8),
+              child: Text(
+                m.settings.navOrderBody,
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
               ),
             ),
-          ),
-          Expanded(
-            child: ReorderableListView.builder(
-              padding: const EdgeInsets.symmetric(vertical: 8),
-              itemCount: _order.length,
-              onReorderItem: _onReorder,
-              itemBuilder: (context, i) {
-                final s = _order[i];
-                final enabled = prefs.isNavSectionEnabled(s);
-                final isDefault = s == firstEnabled;
-                // Keep at least one section visible: block turning off the
-                // last enabled one.
-                final canDisable = !enabled || enabledCount > 1;
-                return ListTile(
-                  key: ValueKey(s.id),
-                  leading: Icon(
-                    _icon(s),
-                    color: enabled ? null : theme.disabledColor,
-                  ),
-                  title: Text(
-                    _label(s),
-                    style: enabled
-                        ? null
-                        : TextStyle(color: theme.disabledColor),
-                  ),
-                  subtitle: isDefault
-                      ? Text(
-                          m.settings.navOrderDefaultHint,
-                          style: TextStyle(color: theme.colorScheme.primary),
-                        )
-                      : null,
-                  trailing: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Switch(
-                        value: enabled,
-                        onChanged: canDisable ? (v) => _setEnabled(s, v) : null,
-                      ),
-                      const SizedBox(width: 8),
-                      ReorderableDragStartListener(
-                        index: i,
-                        child: const Icon(Icons.drag_handle),
-                      ),
-                    ],
-                  ),
-                );
-              },
+            Expanded(
+              child: ReorderableListView.builder(
+                padding: const EdgeInsets.symmetric(vertical: 8),
+                itemCount: _order.length,
+                onReorderItem: _onReorder,
+                itemBuilder: (context, i) {
+                  final s = _order[i];
+                  final enabled = prefs.isNavSectionEnabled(s);
+                  final isDefault = s == firstEnabled;
+                  // Keep at least one section visible: block turning off the
+                  // last enabled one.
+                  final canDisable = !enabled || enabledCount > 1;
+                  return ListTile(
+                    key: ValueKey(s.id),
+                    leading: Icon(
+                      _icon(s),
+                      color: enabled ? null : theme.disabledColor,
+                    ),
+                    title: Text(
+                      _label(s),
+                      style: enabled
+                          ? null
+                          : TextStyle(color: theme.disabledColor),
+                    ),
+                    subtitle: isDefault
+                        ? Text(
+                            m.settings.navOrderDefaultHint,
+                            style: TextStyle(color: theme.colorScheme.primary),
+                          )
+                        : null,
+                    trailing: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Switch(
+                          value: enabled,
+                          onChanged: canDisable
+                              ? (v) => _setEnabled(s, v)
+                              : null,
+                        ),
+                        const SizedBox(width: 8),
+                        ReorderableDragStartListener(
+                          index: i,
+                          child: const Icon(Icons.drag_handle),
+                        ),
+                      ],
+                    ),
+                  );
+                },
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

@@ -7,10 +7,16 @@ import 'package:pantry_core/services/store_service.dart';
 import 'package:pantry_core/sync/sync_ids.dart';
 import 'package:pantry_core/sync/sync_manager.dart';
 import 'package:pantry_core/sync/sync_op.dart';
-import 'package:pantry_core/utils/platform_info.dart';
+import 'package:pantry_core/utils/search_match.dart';
+import 'package:pantry/utils/form_factor.dart';
 import 'package:pantry_core/utils/store_icons.dart';
-import 'package:pantry/widgets/create_store_dialog.dart';
+import 'package:pantry/views/stores/store_form_view.dart';
+import 'package:pantry/widgets/catalog_form.dart';
+import 'package:pantry/widgets/search_field.dart';
+import 'package:pantry/widgets/search_highlight.dart';
 import 'package:pantry/widgets/store_detail_dialog.dart';
+import 'package:pantry/widgets/sort_picker.dart';
+import 'package:pantry/widgets/refresh_shortcuts.dart';
 
 class StoresView extends StatefulWidget {
   final int houseId;
@@ -29,6 +35,15 @@ class _StoresViewState extends State<StoresView> {
 
   List<Store> _stores = [];
   String _sort = 'name_asc';
+  SearchQuery _search = SearchQuery('');
+
+  List<Store> get _shownStores => [
+    for (final st in _stores)
+      if (_search.matches([st.name])) st,
+  ];
+
+  /// Dragging renumbers the whole set, which a filtered list doesn't show.
+  bool get _reorderable => _sort == 'custom' && _search.isEmpty;
   bool _isLoading = true;
   String? _error;
 
@@ -108,9 +123,9 @@ class _StoresViewState extends State<StoresView> {
   }
 
   Future<void> _create() async {
-    final created = await showDialog<Store>(
-      context: context,
-      builder: (_) => CreateStoreDialog(houseId: widget.houseId),
+    final created = await openCatalogForm<Store>(
+      context,
+      StoreFormView(houseId: widget.houseId),
     );
     if (created != null) {
       setState(() {
@@ -120,10 +135,9 @@ class _StoresViewState extends State<StoresView> {
   }
 
   Future<void> _edit(Store store) async {
-    final updated = await showDialog<Store>(
-      context: context,
-      builder: (_) =>
-          CreateStoreDialog(houseId: widget.houseId, existing: store),
+    final updated = await openCatalogForm<Store>(
+      context,
+      StoreFormView(houseId: widget.houseId, existing: store),
     );
     _applyUpdated(updated);
   }
@@ -201,81 +215,76 @@ class _StoresViewState extends State<StoresView> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
 
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(m.stores.manageTitle),
-        actions: [
-          PopupMenuButton<String>(
-            icon: const Icon(Icons.sort),
-            tooltip: '',
-            onSelected: _setSort,
-            itemBuilder: (context) => [
-              for (final key in _sortKeys)
-                PopupMenuItem<String>(
-                  value: key,
-                  child: Row(
-                    children: [
-                      Icon(
-                        key == _sort
-                            ? Icons.radio_button_checked
-                            : Icons.radio_button_unchecked,
-                        size: 20,
-                        color: key == _sort ? theme.colorScheme.primary : null,
-                      ),
-                      const SizedBox(width: 12),
-                      Text(_sortLabel(key)),
-                    ],
-                  ),
-                ),
-            ],
-          ),
-          if (PlatformInfo.isDesktop)
-            IconButton(
-              icon: const Icon(Icons.refresh),
-              tooltip: m.common.refresh,
-              onPressed: _load,
+    return RefreshShortcuts(
+      onRefresh: _load,
+      child: Scaffold(
+        appBar: AppBar(
+          title: Text(m.stores.manageTitle),
+          actions: [
+            SortButton(
+              options: [
+                for (final key in _sortKeys) (key: key, label: _sortLabel(key)),
+              ],
+              selected: _sort,
+              onSorted: _setSort,
             ),
-        ],
-      ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: _create,
-        child: const Icon(Icons.add),
-      ),
-      body: _isLoading
-          ? const Center(child: CircularProgressIndicator())
-          : _error != null
-          ? Center(
-              child: Padding(
-                padding: const EdgeInsets.all(32),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text(_error!, textAlign: TextAlign.center),
-                    const SizedBox(height: 16),
-                    FilledButton(onPressed: _load, child: Text(m.common.retry)),
-                  ],
-                ),
+            if (usesPointer(context))
+              IconButton(
+                icon: const Icon(Icons.refresh),
+                tooltip: m.common.refresh,
+                onPressed: _load,
               ),
-            )
-          : _stores.isEmpty
-          ? Center(child: Text(m.stores.noStores))
-          : RefreshIndicator(
-              onRefresh: _load,
-              child: _sort == 'custom'
-                  ? ReorderableListView.builder(
-                      padding: const EdgeInsets.only(bottom: 96),
-                      itemCount: _stores.length,
-                      onReorderItem: _reorder,
-                      itemBuilder: (context, index) =>
-                          _buildTile(theme, _stores[index]),
-                    )
-                  : ListView.builder(
-                      padding: const EdgeInsets.only(bottom: 96),
-                      itemCount: _stores.length,
-                      itemBuilder: (context, index) =>
-                          _buildTile(theme, _stores[index]),
+          ],
+        ),
+        floatingActionButton: FloatingActionButton(
+          onPressed: _create,
+          child: const Icon(Icons.add),
+        ),
+        body: SearchableBody(
+          query: _search,
+          onSearch: (q) => setState(() => _search = q),
+          child: _isLoading
+              ? const Center(child: CircularProgressIndicator())
+              : _error != null
+              ? Center(
+                  child: Padding(
+                    padding: const EdgeInsets.all(32),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(_error!, textAlign: TextAlign.center),
+                        const SizedBox(height: 16),
+                        FilledButton(
+                          onPressed: _load,
+                          child: Text(m.common.retry),
+                        ),
+                      ],
                     ),
-            ),
+                  ),
+                )
+              : _stores.isEmpty
+              ? Center(child: Text(m.stores.noStores))
+              : _shownStores.isEmpty
+              ? Center(child: Text(m.common.noSearchResults))
+              : RefreshIndicator(
+                  onRefresh: _load,
+                  child: _reorderable
+                      ? ReorderableListView.builder(
+                          padding: const EdgeInsets.only(bottom: 96),
+                          itemCount: _stores.length,
+                          onReorderItem: _reorder,
+                          itemBuilder: (context, index) =>
+                              _buildTile(theme, _stores[index]),
+                        )
+                      : ListView.builder(
+                          padding: const EdgeInsets.only(bottom: 96),
+                          itemCount: _shownStores.length,
+                          itemBuilder: (context, index) =>
+                              _buildTile(theme, _shownStores[index]),
+                        ),
+                ),
+        ),
+      ),
     );
   }
 
@@ -287,7 +296,7 @@ class _StoresViewState extends State<StoresView> {
         backgroundColor: color.withAlpha(40),
         child: Icon(storeIcon(store.icon), color: color),
       ),
-      title: Text(store.name),
+      title: HighlightedText(store.name),
       trailing: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -299,7 +308,7 @@ class _StoresViewState extends State<StoresView> {
             icon: const Icon(Icons.delete, size: 20),
             onPressed: () => _delete(store),
           ),
-          if (_sort == 'custom')
+          if (_reorderable)
             ReorderableDragStartListener(
               index: _stores.indexOf(store),
               child: Icon(

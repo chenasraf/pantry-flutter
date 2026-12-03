@@ -5,7 +5,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import 'package:pantry_core/i18n.dart';
-import 'package:pantry/main.dart' show appVersion;
 import 'package:pantry_core/models/category.dart' as models;
 import 'package:pantry_core/models/store.dart' as models;
 import 'package:pantry_core/models/label.dart' as models;
@@ -28,31 +27,42 @@ import 'package:pantry_core/utils/list_kind_strings.dart';
 import 'package:pantry/utils/app_toast.dart';
 import 'package:pantry/utils/item_modal_route.dart';
 import 'package:pantry_core/utils/price.dart';
+import 'package:pantry_core/utils/search_match.dart';
+import 'package:pantry_core/utils/search_operators.dart';
 import 'package:pantry_core/utils/platform_info.dart';
+import 'package:pantry/utils/form_factor.dart';
 import 'package:pantry_core/utils/text_direction.dart';
 import 'package:pantry/theme/app_theme.dart';
 import 'package:pantry/views/categories/categories_view.dart';
 import 'package:pantry/views/categories/category_form_view.dart';
 import 'package:pantry/views/custom_fields/custom_fields_view.dart';
 import 'package:pantry/views/labels/labels_view.dart';
-import 'package:pantry/views/onboarding/onboarding_pages.dart';
-import 'package:pantry/views/onboarding/onboarding_view.dart';
 import 'package:pantry/views/shopping/shopping_history_view.dart';
 import 'package:pantry/views/shopping/shopping_session_view.dart';
 import 'package:pantry/views/shopping/shopping_start_view.dart';
 import 'package:pantry/views/stores/stores_view.dart';
 import 'package:pantry/widgets/auto_refresh.dart';
-import 'package:pantry/widgets/create_label_dialog.dart';
-import 'package:pantry/widgets/create_store_dialog.dart';
+import 'package:pantry/views/labels/label_form_view.dart';
+import 'package:pantry/widgets/catalog_form.dart';
+import 'package:pantry/views/stores/store_form_view.dart';
+import 'package:pantry/main.dart' show appVersion;
+import 'package:pantry/views/onboarding/onboarding_pages.dart';
+import 'package:pantry/views/onboarding/app_tour.dart';
+import 'package:pantry/views/onboarding/onboarding_view.dart';
 import 'apply_template_view.dart';
+import 'checklists_dev_dialogs.dart';
 import 'checklist_switcher_sheet.dart';
 import 'checklists_controller.dart';
-import 'checklists_dev_dialogs.dart';
-import 'item_defaults_view.dart';
-import 'inventory_settings_view.dart';
+import 'list_filter_store.dart';
+import 'checklists_selection_bar.dart';
+import 'list_settings_view.dart';
 import 'package:pantry/widgets/overflow_grid.dart';
 import 'package:pantry/widgets/overflow_menu.dart';
+import 'package:pantry/widgets/sort_picker.dart';
+import 'package:pantry/widgets/selection_bar.dart';
 import 'package:pantry/views/home/home_app_bar_spec.dart';
+import 'package:pantry/views/home/nav_slots.dart';
+import 'package:pantry/views/settings/interface_settings_view.dart';
 import 'item_compose_bar.dart';
 import 'markdown_export_dialog.dart';
 import 'markdown_import_dialog.dart';
@@ -77,30 +87,102 @@ class ChecklistsBodyController extends ChangeNotifier
     required this.domain,
     required this.scrollController,
     required this.appBarSpecHolder,
-  });
+  }) {
+    ListFilterStore.instance
+      ..useHouse(domain.houseId)
+      ..watch(this, () {
+        if (!_disposed) notifyListeners();
+      });
+  }
 
   final ChecklistsController domain;
   final ScrollController? scrollController;
   final ValueNotifier<HomeAppBarSpec?>? appBarSpecHolder;
 
-  bool searchOpen = false;
   bool composeActive = false;
+
+  /// Ids of the items on screen after search and filters, which Select all
+  /// selects. Set by the view as it builds.
+  List<int> visibleItemIds = const [];
   final searchCtrl = TextEditingController();
+  final searchFocus = FocusNode();
+
+  /// The search as typed, parsed once per change rather than once per item.
+  SearchQuery search = SearchQuery('');
+
+  /// Whether a search also looks through the archive. Only meaningful while
+  /// there is a query, and turned off again when the search is cleared.
+  bool searchIncludesArchived = false;
+
+  /// Archived items of the lists in view, fetched while
+  /// [searchIncludesArchived] is on. Null until they arrive.
+  List<ListItem>? archivedForSearch;
+
+  /// Whether search sits in a bottom button rather than the top bar. Set by
+  /// the view as it builds, from the settings and the input type.
+  bool searchAtBottom = false;
+
+  /// Whether the bottom search bar is open, in place of the add-item bar.
+  bool bottomSearchOpen = false;
+
+  void openBottomSearch() {
+    bottomSearchOpen = true;
+    _safeNotify();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!_disposed) searchFocus.requestFocus();
+    });
+  }
+
+  /// Closes the bottom search bar. What was typed and the chips stay applied,
+  /// and the button that opened it shows a dot while they do.
+  void closeBottomSearch() {
+    searchFocus.unfocus();
+    bottomSearchOpen = false;
+    _safeNotify();
+  }
+
+  /// False while the search and filter bar is scrolled out of view. It comes
+  /// back on any upward scroll, and stays put while a search is in progress.
+  bool filterBarShown = true;
+
+  /// How much further than the screen a list has to scroll before scrolling
+  /// it down hides the bar: more than the bar's own height, with room to spare.
+  static const _filterBarHideRoom = 160.0;
+
+  /// Kept on screen while a search is in progress, and always with a pointer:
+  /// there it is the only place search lives, and a wheel or trackpad has no
+  /// thumb's reach to make room for.
+  bool get filterBarPinned =>
+      InputKindService.instance.isPointer ||
+      searchFocus.hasFocus ||
+      searchCtrl.text.trim().isNotEmpty;
   final composeKey = GlobalKey<ItemComposeBarState>();
   // Anchors the desktop switcher popup under the AppBar title row so it
   // reads as a dropdown rather than a centered modal.
   final switcherAnchorKey = GlobalKey();
-  final Set<int> selectedCategoryIds = {};
-  bool noCategorySelected = false;
-  final Set<int> selectedStoreIds = {};
-  bool noStoreSelected = false;
-  final Set<int> selectedLabelIds = {};
-  bool noLabelSelected = false;
-  PriceFilter priceFilter = PriceFilter.empty;
+
+  /// The item filters for the kind of list on screen, kept in
+  /// [ListFilterStore] so they follow the list-filters setting across tabs.
+  ListFilters get _filters => ListFilterStore.instance.filtersFor(domain.kind);
+
+  Set<int> get selectedCategoryIds => _filters.categoryIds;
+  bool get noCategorySelected => _filters.noCategory;
+  set noCategorySelected(bool value) => _filters.noCategory = value;
+  Set<int> get selectedStoreIds => _filters.storeIds;
+  bool get noStoreSelected => _filters.noStore;
+  set noStoreSelected(bool value) => _filters.noStore = value;
+  Set<int> get selectedLabelIds => _filters.labelIds;
+  bool get noLabelSelected => _filters.noLabel;
+  set noLabelSelected(bool value) => _filters.noLabel = value;
+  PriceFilter get priceFilter => _filters.price;
+  set priceFilter(PriceFilter value) => _filters.price = value;
 
   /// The inventory Stock facet. Neither or both selected shows every item.
-  bool stockNeedsRestockSelected = false;
-  bool stockInStockSelected = false;
+  bool get stockNeedsRestockSelected => _filters.stockNeedsRestock;
+  set stockNeedsRestockSelected(bool value) =>
+      _filters.stockNeedsRestock = value;
+  bool get stockInStockSelected => _filters.stockInStock;
+  set stockInStockSelected(bool value) => _filters.stockInStock = value;
 
   bool get stockFilterActive =>
       stockNeedsRestockSelected != stockInStockSelected;
@@ -131,8 +213,6 @@ class ChecklistsBodyController extends ChangeNotifier
 
   final String? currentUserId = AuthService.instance.credentials?.loginName;
 
-  String get query => searchCtrl.text.trim().toLowerCase();
-
   /// Scroll offset captured the moment a text search begins. Filtering shrinks
   /// the list (and thus `maxScrollExtent`), which clamps the offset near the
   /// top; restoring this on clear/close returns the user to where they were
@@ -142,6 +222,7 @@ class ChecklistsBodyController extends ChangeNotifier
   bool _disposed = false;
 
   void attach() {
+    searchFocus.addListener(_safeNotify);
     WidgetsBinding.instance.addObserver(this);
     WidgetsBinding.instance.addPostFrameCallback(
       (_) => refreshShoppingSession(),
@@ -152,14 +233,19 @@ class ChecklistsBodyController extends ChangeNotifier
   @override
   void dispose() {
     _disposed = true;
+    ListFilterStore.instance.unwatch(this);
     _stopShoppingPoll();
     WidgetsBinding.instance.removeObserver(this);
     searchCtrl.dispose();
+    searchFocus.dispose();
     super.dispose();
   }
 
   void _safeNotify() {
-    if (!_disposed) notifyListeners();
+    if (_disposed) return;
+    notifyListeners();
+    // A filter picked here may be one another tab shares.
+    ListFilterStore.instance.changed(this);
   }
 
   /// A housemate's trip only ever surfaces through a presence read, so the
@@ -202,20 +288,158 @@ class ChecklistsBodyController extends ChangeNotifier
 
   // --- Filter / search / compose mutators -----------------------------------
 
-  void toggleSearch() {
-    searchOpen = !searchOpen;
-    if (!searchOpen) {
-      searchCtrl.clear();
-      selectedCategoryIds.clear();
-      noCategorySelected = false;
-      selectedStoreIds.clear();
-      noStoreSelected = false;
-      selectedLabelIds.clear();
-      noLabelSelected = false;
-      // Clearing the controller doesn't fire onChanged, so return the
-      // list to its pre-search position here.
-      restorePreSearchOffset();
+  /// Empties the search text. The filter chips stay as they are: they are
+  /// cleared from their own menus.
+  void clearSearch() {
+    searchCtrl.clear();
+    search = SearchQuery('');
+    unresolvedOperators = const [];
+    searchIncludesArchived = false;
+    archivedForSearch = null;
+    // Clearing the controller doesn't fire onChanged, so return the list to
+    // its pre-search position here.
+    restorePreSearchOffset();
+    _safeNotify();
+  }
+
+  void setSearchIncludesArchived(bool include) {
+    searchIncludesArchived = include;
+    archivedForSearch = null;
+    _safeNotify();
+    if (include) unawaited(_loadArchivedForSearch());
+  }
+
+  Future<void> _loadArchivedForSearch() async {
+    final list = domain.currentList;
+    if (list == null) return;
+    final listIds = isAllListsId(list.id)
+        ? [for (final l in domain.listsOfKind(list.kind)) l.id]
+        : [list.id];
+    final fetched = <ListItem>[];
+    for (final id in listIds) {
+      try {
+        fetched.addAll(
+          await ChecklistService.instance.getArchivedItems(domain.houseId, id),
+        );
+      } catch (e) {
+        debugPrint('[ChecklistsBody] Archive search skipped list $id: $e');
+      }
     }
+    // The search may have moved on while the archive loaded.
+    if (_disposed || !searchIncludesArchived || domain.currentList != list) {
+      return;
+    }
+    archivedForSearch = fetched;
+    _safeNotify();
+  }
+
+  /// The search's archived matches, under the same filters as the live items.
+  List<ListItem> archivedMatches(Set<int> selectedListIds) {
+    final archived = archivedForSearch;
+    if (!searchIncludesArchived || search.isEmpty || archived == null) {
+      return const [];
+    }
+    return applyFilters(archived, selectedListIds);
+  }
+
+  /// Opens the section's All view with the same search and filters, for a
+  /// search that came up short in one list.
+  void searchAllLists() {
+    final list = domain.currentList;
+    if (list == null || !domain.hasAllView(list.kind)) return;
+    domain.selectList(allListsSentinel(domain.houseId, kind: list.kind));
+    if (searchIncludesArchived) {
+      archivedForSearch = null;
+      unawaited(_loadArchivedForSearch());
+    }
+  }
+
+  /// Opens the archive of the list [item] was archived from, where it can be
+  /// unarchived or deleted. The search carries over and finds it there.
+  Future<void> openArchivedMatch(ListItem item) async {
+    final list = domain.lists.where((l) => l.id == item.listId).firstOrNull;
+    if (list == null) return;
+    searchIncludesArchived = false;
+    archivedForSearch = null;
+    if (domain.currentList?.id != list.id) await domain.selectList(list);
+    await domain.setArchiveMode(true);
+  }
+
+  bool get canSearchAllLists {
+    final list = domain.currentList;
+    return list != null &&
+        !isAllListsId(list.id) &&
+        !domain.isSoftView &&
+        domain.hasAllView(list.kind);
+  }
+
+  /// Hides the filter bar as the list scrolls down and brings it back as soon
+  /// as it scrolls up, so browsing gets the whole screen without search ever
+  /// being more than a flick away.
+  bool onListScroll(ScrollUpdateNotification n) {
+    if (n.depth != 0 || n.metrics.axis != Axis.vertical) return false;
+    // Dragging the results puts the keyboard away; the bar stays open.
+    if (bottomSearchOpen && n.dragDetails != null) searchFocus.unfocus();
+    final delta = n.scrollDelta ?? 0;
+    final bool shown;
+    if (n.metrics.pixels <= n.metrics.minScrollExtent) {
+      shown = true;
+    } else if (n.metrics.pixels >= n.metrics.maxScrollExtent) {
+      // At the end, an overscroll bouncing back, or the list settling after
+      // the bar's own height came or went, moves upward without the user
+      // asking for the bar; acting on it would show and hide it in a loop.
+      return false;
+    } else if (delta > 2) {
+      // A list only a little longer than the screen would fit once the bar
+      // went, snap back to the top and bring it back, over and over.
+      if (n.metrics.maxScrollExtent - n.metrics.minScrollExtent <
+          _filterBarHideRoom) {
+        return false;
+      }
+      shown = filterBarPinned;
+    } else if (delta < -2) {
+      shown = true;
+    } else {
+      return false;
+    }
+    if (shown != filterBarShown) {
+      filterBarShown = shown;
+      _safeNotify();
+    }
+    return false;
+  }
+
+  /// Whether any filter narrows the list, with [selectedListIds] the All lists
+  /// view's list filter. The search text isn't a filter: it has its own ✕.
+  bool filtersActive(Set<int> selectedListIds) =>
+      selectedCategoryIds.isNotEmpty ||
+      noCategorySelected ||
+      selectedStoreIds.isNotEmpty ||
+      noStoreSelected ||
+      selectedLabelIds.isNotEmpty ||
+      noLabelSelected ||
+      priceFilter.isActive ||
+      (domain.isInventoryKind && stockFilterActive) ||
+      selectedListIds.isNotEmpty ||
+      fieldFilters.isNotEmpty;
+
+  /// Turns every filter off at once, leaving the search text. [listIdsInView]
+  /// scopes the list filter, which is saved per section, to this one.
+  void clearFilters(Set<int> listIdsInView) {
+    selectedCategoryIds.clear();
+    noCategorySelected = false;
+    selectedStoreIds.clear();
+    noStoreSelected = false;
+    selectedLabelIds.clear();
+    noLabelSelected = false;
+    priceFilter = PriceFilter.empty;
+    stockNeedsRestockSelected = false;
+    stockInStockSelected = false;
+    fieldFilters.clear();
+    final prefs = PrefsService.instance;
+    prefs.setChecklistListFilter(
+      prefs.checklistListFilter.difference(listIdsInView),
+    );
     _safeNotify();
   }
 
@@ -312,7 +536,16 @@ class ChecklistsBodyController extends ChangeNotifier
   /// React to search text changes: capture the pre-filter scroll anchor on the
   /// first keystroke, or restore it once the query is cleared back to empty.
   void handleSearchChanged() {
-    if (searchCtrl.text.trim().isEmpty) {
+    final ops = operators;
+    // Last to first, so taking one out leaves the others' offsets intact.
+    for (final token in ops.settled(searchCtrl.text).reversed) {
+      final resolved = ops.resolve(token);
+      if (resolved == null) continue;
+      _removeToken(token, trailingSpace: true);
+      applyOperatorFilter(resolved);
+    }
+    _parseSearch();
+    if (search.isEmpty) {
       restorePreSearchOffset();
     } else if (preSearchOffset == null) {
       // First keystroke — the list hasn't rebuilt yet, so the controller still
@@ -321,6 +554,114 @@ class ChecklistsBodyController extends ChangeNotifier
       if (ctrl != null && ctrl.hasClients) preSearchOffset = ctrl.offset;
     }
     _safeNotify();
+  }
+
+  /// Reads the search text into [search] and [unresolvedOperators]. The
+  /// operator still being typed is left out of both, so the list doesn't empty
+  /// out under "label:urg" before it has had a chance to resolve.
+  void _parseSearch() {
+    final text = searchCtrl.text;
+    final ops = operators;
+    final typing = ops.trailing(text);
+    final settled = typing == null ? text : text.substring(0, typing.start);
+    search = SearchQuery(settled);
+    unresolvedOperators = [
+      for (final word in settled.split(' '))
+        if (word.contains(':') &&
+            ops.isOperator(word.substring(0, word.indexOf(':'))))
+          word,
+    ];
+  }
+
+  /// Takes [token] out of the search text, along with the space that ended
+  /// it, leaving the caret where the token was.
+  void _removeToken(OperatorToken token, {bool trailingSpace = false}) {
+    final text = searchCtrl.text;
+    final end = trailingSpace ? token.end + 1 : token.end;
+    final next = text.replaceRange(token.start, end.clamp(0, text.length), '');
+    searchCtrl.value = TextEditingValue(
+      text: next,
+      selection: TextSelection.collapsed(offset: token.start),
+    );
+  }
+
+  /// Names the search operators resolve against: what the filter menus offer
+  /// for the items in view, and the section's lists. Set by the view as it
+  /// builds, since that is where the filter menus' contents are worked out.
+  SearchCatalog operatorCatalog = const SearchCatalog();
+
+  SearchOperators get operators => SearchOperators(
+    OperatorKeywords(
+      kinds: {
+        OperatorKind.category: [m.checklists.search.operators.category, 'cat'],
+        OperatorKind.label: [m.checklists.search.operators.label, 'label'],
+        OperatorKind.store: [m.checklists.search.operators.store, 'store'],
+        OperatorKind.list: [m.checklists.search.operators.list, 'list'],
+        OperatorKind.archived: [m.checklists.search.operators.isKeyword, 'is'],
+      },
+      archived: [m.checklists.search.operators.archived, 'archived'],
+      yes: [m.checklists.search.operators.yes, 'yes'],
+      no: [m.checklists.search.operators.no, 'no'],
+    ),
+    operatorCatalog,
+  );
+
+  /// Operators typed in full that matched nothing, as typed, for the empty
+  /// state to name.
+  List<String> unresolvedOperators = const [];
+
+  /// Custom-field filters, which only search creates: the fields have no
+  /// filter menu of their own.
+  List<FieldFilter> get fieldFilters => _filters.fields;
+
+  void removeFieldFilter(FieldFilter filter) {
+    fieldFilters.remove(filter);
+    _safeNotify();
+  }
+
+  /// Ways to complete the operator at the end of [text].
+  List<OperatorSuggestion> operatorSuggestions(String text) {
+    final ops = operators;
+    final token = ops.trailing(text);
+    return token == null ? const [] : ops.suggest(token).take(8).toList();
+  }
+
+  /// The search text once [suggestion] has replaced the operator it completes.
+  String textAfterPicking(OperatorSuggestion suggestion) {
+    final text = searchCtrl.text;
+    final token = operators.trailing(text);
+    return token == null ? text : text.replaceRange(token.start, token.end, '');
+  }
+
+  void pickOperatorSuggestion(OperatorSuggestion suggestion) {
+    applyOperatorFilter(suggestion.filter);
+    _parseSearch();
+    _safeNotify();
+  }
+
+  /// Turns an operator into the filter state it names, the same state as
+  /// picking that entry from its menu.
+  void applyOperatorFilter(OperatorFilter filter) {
+    switch (filter) {
+      case EntryFilter(kind: OperatorKind.category, :final id):
+        selectedCategoryIds.add(id);
+      case EntryFilter(kind: OperatorKind.label, :final id):
+        selectedLabelIds.add(id);
+      case EntryFilter(kind: OperatorKind.store, :final id):
+        selectedStoreIds.add(id);
+      case EntryFilter(kind: OperatorKind.list, :final id):
+        final prefs = PrefsService.instance;
+        prefs.setChecklistListFilter({...prefs.checklistListFilter, id});
+        // A list filter only exists in the All view, so asking for one widens
+        // the search to it.
+        if (canSearchAllLists) searchAllLists();
+      case EntryFilter():
+        break;
+      case ArchivedFilter():
+        if (!searchIncludesArchived) setSearchIncludesArchived(true);
+      case FieldFilter():
+        if (!fieldFilters.contains(filter)) fieldFilters.add(filter);
+    }
   }
 
   /// Jump back to the captured pre-search offset once the full list has been
@@ -524,7 +865,8 @@ class ChecklistsBodyController extends ChangeNotifier
         !labelFilterActive &&
         !priceFilterActive &&
         selectedListIds.isEmpty &&
-        query.isEmpty) {
+        fieldFilters.isEmpty &&
+        search.isEmpty) {
       return items;
     }
     return items.where((item) {
@@ -559,11 +901,8 @@ class ChecklistsBodyController extends ChangeNotifier
       if (selectedListIds.isNotEmpty) {
         if (!selectedListIds.contains(item.listId)) return false;
       }
-      if (query.isNotEmpty) {
-        final n = item.name.toLowerCase().contains(query);
-        final d = item.description?.toLowerCase().contains(query) ?? false;
-        if (!n && !d) return false;
-      }
+      if (!fieldFilters.every((f) => f.matches(item))) return false;
+      if (!search.matches([item.name, item.description])) return false;
       return true;
     }).toList();
   }

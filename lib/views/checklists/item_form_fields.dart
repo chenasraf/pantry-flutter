@@ -186,44 +186,107 @@ class QuantityField extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 9),
-          Row(
-            children: [
-              FormStepperButton(icon: Icons.remove, onTap: onMinus),
-              const SizedBox(width: 10),
-              Expanded(
-                child: TextField(
-                  controller: controller,
-                  focusNode: focusNode,
-                  textAlign: TextAlign.center,
-                  decoration: InputDecoration(
-                    hintText: m.checklists.compose.qtyHint,
-                    isDense: true,
-                    contentPadding: const EdgeInsets.symmetric(
-                      horizontal: 12,
-                      vertical: 9,
-                    ),
-                  ),
-                  style: const TextStyle(
-                    fontSize: 15,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-              ),
-              const SizedBox(width: 10),
-              FormStepperButton(icon: Icons.add, accent: true, onTap: onPlus),
-            ],
-          ),
-          const SizedBox(height: 10),
-          Text(
-            m.checklists.compose.qtyStepperHelp,
-            style: TextStyle(
-              fontSize: 12,
-              color: cs.onSurfaceVariant,
-              fontWeight: FontWeight.w500,
-            ),
+          QuantityStepper(
+            controller: controller,
+            focusNode: focusNode,
+            onMinus: onMinus,
+            onPlus: onPlus,
           ),
         ],
       ),
+    );
+  }
+}
+
+/// The amount with − and + either side, a ✕ that clears it, and a line on
+/// what the buttons do: the add bar's quantity tray and the item form both
+/// use it.
+class QuantityStepper extends StatelessWidget {
+  final TextEditingController controller;
+  final FocusNode? focusNode;
+
+  /// Told of every change, typed or cleared.
+  final ValueChanged<String>? onChanged;
+  final VoidCallback onMinus;
+  final VoidCallback onPlus;
+
+  const QuantityStepper({
+    super.key,
+    required this.controller,
+    required this.onMinus,
+    required this.onPlus,
+    this.focusNode,
+    this.onChanged,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            FormStepperButton(icon: Icons.remove, onTap: onMinus),
+            const SizedBox(width: 10),
+            Expanded(
+              child: TextField(
+                controller: controller,
+                focusNode: focusNode,
+                onChanged: onChanged,
+                textAlign: TextAlign.center,
+                textCapitalization: TextCapitalization.none,
+                decoration: InputDecoration(
+                  hintText: m.checklists.compose.qtyHint,
+                  isDense: true,
+                  contentPadding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 10,
+                  ),
+                  suffixIcon: ListenableBuilder(
+                    listenable: controller,
+                    builder: (_, _) => controller.text.isEmpty
+                        ? const SizedBox.shrink()
+                        : IconButton(
+                            icon: const Icon(Icons.close, size: 18),
+                            tooltip: m.common.clear,
+                            splashRadius: 18,
+                            padding: EdgeInsets.zero,
+                            constraints: const BoxConstraints(
+                              minWidth: 32,
+                              minHeight: 32,
+                            ),
+                            onPressed: () {
+                              controller.clear();
+                              onChanged?.call('');
+                            },
+                          ),
+                  ),
+                  suffixIconConstraints: const BoxConstraints(
+                    minWidth: 32,
+                    minHeight: 32,
+                  ),
+                ),
+                style: const TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ),
+            const SizedBox(width: 10),
+            FormStepperButton(icon: Icons.add, accent: true, onTap: onPlus),
+          ],
+        ),
+        const SizedBox(height: 10),
+        Text(
+          m.checklists.compose.qtyStepperHelp,
+          style: TextStyle(
+            fontSize: 12,
+            color: cs.onSurfaceVariant,
+            fontWeight: FontWeight.w500,
+          ),
+        ),
+      ],
     );
   }
 }

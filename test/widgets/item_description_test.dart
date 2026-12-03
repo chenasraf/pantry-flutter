@@ -303,11 +303,11 @@ void main() {
       );
       expect(tooltip.message, _long);
       // Hover only: a long press on a touch screen still belongs to the row,
-      // where it starts a selection.
+      // where it opens the row's menu.
       expect(tooltip.triggerMode, TooltipTriggerMode.manual);
     });
 
-    testWidgets('and a long press over it still starts a selection', (
+    testWidgets('and a long press over it still opens the row\'s menu', (
       tester,
     ) async {
       await PrefsService.instance.setItemDescriptionDisplay('chip');
@@ -330,7 +330,7 @@ void main() {
                   category: null,
                   houseId: 1,
                   isCardsView: false,
-                  onLongPressSelect: (_) => selected++,
+                  onSelect: (_) => selected++,
                   onToggle: (_) {},
                   onView: (_) {},
                 ),
@@ -341,6 +341,8 @@ void main() {
       );
 
       await tester.longPress(find.byType(ItemDescriptionChip));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(m.common.select));
       await tester.pumpAndSettle();
 
       expect(selected, 1);

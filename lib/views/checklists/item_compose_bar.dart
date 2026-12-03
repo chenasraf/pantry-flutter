@@ -27,6 +27,8 @@ import 'package:pantry/utils/apple_host_info.dart';
 import 'package:pantry/views/checklists/barcode_scan_view.dart';
 import 'package:pantry/views/custom_fields/item_custom_fields_editor.dart';
 import 'package:pantry/views/notes/nextcloud_file_picker.dart';
+import 'package:pantry/views/onboarding/app_tour.dart';
+import 'package:pantry/widgets/bottom_edge_switcher.dart';
 import 'package:pantry_core/models/item_lifecycle.dart';
 import 'package:pantry_core/models/list_kind.dart';
 import 'package:pantry_core/models/list_recurrence.dart';
@@ -93,6 +95,10 @@ class ItemComposeBar extends StatefulWidget {
   /// default seeding.
   final List<FieldDefinition> customFieldDefs;
   final Future<bool> Function(ComposeSubmission submission) onSubmit;
+
+  /// Opens the full item form on the draft, resolving to whether it was
+  /// saved. Null hides the expand button.
+  final Future<bool> Function(ExpandedDraft draft)? onExpand;
   final bool initiallyFocused;
   final bool dimmedListBackground;
 
@@ -226,6 +232,7 @@ class ItemComposeBar extends StatefulWidget {
     this.labels = const [],
     this.customFieldDefs = const [],
     required this.onSubmit,
+    this.onExpand,
     this.initiallyFocused = false,
     this.dimmedListBackground = false,
     this.priceEnabled = false,
@@ -734,9 +741,9 @@ class ItemComposeBarState extends State<ItemComposeBar> {
     // mounts, so there's nothing to sync here.
   }
 
-  Future<void> _replaceImage() async {
+  Future<void> _replaceImage(BuildContext anchor) async {
     final source = await chooseImageSource(
-      context,
+      anchor,
       cameraSupported: _cameraSupported,
     );
     switch (source) {
@@ -967,6 +974,38 @@ class ItemComposeBarState extends State<ItemComposeBar> {
               _submissionFor(typed, _drops, lineTyped: false),
           ];
     if (submissions.isEmpty) return;
+    await _submitAll(submissions);
+  }
+
+  /// Opens the full form on the draft. Saved, the form has written it back
+  /// into the draft, already read from the typed text, so it is added as it
+  /// stands rather than read a second time.
+  Future<void> _expand() async {
+    final open = widget.onExpand;
+    if (open == null || _submitting || _multiple || !_hasTarget) return;
+    final typed = _nameCtrl.text.trim();
+    final guess = typed.isEmpty ? null : _guessFor(typed, _drops);
+    final saved = await open(
+      ExpandedDraft(
+        draft: _draft,
+        name: guess?.name ?? '',
+        quantity: guess == null
+            ? null
+            : _quantityGuess(guess, lineTyped: false),
+        categoryId: guess == null ? null : _categoryGuess(guess),
+        customFields: _effectiveCustomFields,
+        listId: _targetListId,
+      ),
+    );
+    if (!mounted || !saved) return;
+    setState(() {
+      _customFieldsEdited = true;
+      _qtyCtrl.text = _draft.quantity;
+    });
+    await _submitAll([_buildSubmission(_draft.name)]);
+  }
+
+  Future<void> _submitAll(List<ComposeSubmission> submissions) async {
     setState(() => _submitting = true);
     bool allOk = true;
     for (final submission in submissions) {
@@ -1269,58 +1308,70 @@ class ItemComposeBarState extends State<ItemComposeBar> {
                   : Border(top: border),
             ),
             padding: const EdgeInsets.fromLTRB(14, 10, 14, 12),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                if (!widget.onTop) ...expansion,
-                _Bar(
-                  focusNode: _focusNode,
-                  nameController: _nameCtrl,
-                  active: _active,
-                  placeholder: widget._allListsMode
-                      ? m.checklists.addToAnyList
-                      : m.checklists.addToList(widget.listName),
-                  onCancel: _cancel,
-                  onSubmit: _submit,
-                  submitting: _submitting,
-                  submitEnabled: _hasTarget && (!_multiple || _hasContent),
-                  onActivate: _activate,
-                  multiple: _multiple,
-                  onScan: _multiple ? null : _scanBarcode,
-                  targetListLeading: widget._allListsMode
-                      ? BarTargetChip(
-                          list: widget.targetLists
-                              ?.cast<ChecklistList?>()
-                              .firstWhere(
-                                (l) => l!.id == widget.selectedTargetListId,
-                                orElse: () => null,
-                              ),
-                          highlighted: _openTray == Tray.targetList,
-                          onTap: () {
-                            if (!_active) _activate();
-                            _toggleTray(Tray.targetList);
-                          },
-                        )
-                      : null,
-                ),
-                // Caption for the input, so it stays under the field either way.
-                if (_active && _multiple) ...[
-                  const SizedBox(height: 6),
-                  Padding(
-                    padding: const EdgeInsetsDirectional.only(start: 4),
-                    child: Text(
-                      m.checklists.compose.multipleHint,
-                      style: TextStyle(
-                        fontSize: 12,
-                        color: cs.onSurfaceVariant,
-                        fontWeight: FontWeight.w500,
+            // The trays grow out of the bar and fold back into it, from the
+            // edge it is anchored to.
+            child: AnimatedSize(
+              duration: bottomEdgeMotion(context),
+              curve: Curves.easeOutCubic,
+              alignment: widget.onTop
+                  ? Alignment.topCenter
+                  : Alignment.bottomCenter,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  if (!widget.onTop) ...expansion,
+                  _Bar(
+                    focusNode: _focusNode,
+                    nameController: _nameCtrl,
+                    active: _active,
+                    placeholder: widget._allListsMode
+                        ? m.checklists.addToAnyList
+                        : m.checklists.addToList(widget.listName),
+                    onCancel: _cancel,
+                    onSubmit: _submit,
+                    submitting: _submitting,
+                    submitEnabled: _hasTarget && (!_multiple || _hasContent),
+                    onActivate: _activate,
+                    multiple: _multiple,
+                    onScan: _multiple ? null : _scanBarcode,
+                    onExpand: _multiple || widget.onExpand == null
+                        ? null
+                        : _expand,
+                    targetListLeading: widget._allListsMode
+                        ? BarTargetChip(
+                            list: widget.targetLists
+                                ?.cast<ChecklistList?>()
+                                .firstWhere(
+                                  (l) => l!.id == widget.selectedTargetListId,
+                                  orElse: () => null,
+                                ),
+                            highlighted: _openTray == Tray.targetList,
+                            onTap: () {
+                              if (!_active) _activate();
+                              _toggleTray(Tray.targetList);
+                            },
+                          )
+                        : null,
+                  ),
+                  // Caption for the input, so it stays under the field either way.
+                  if (_active && _multiple) ...[
+                    const SizedBox(height: 6),
+                    Padding(
+                      padding: const EdgeInsetsDirectional.only(start: 4),
+                      child: Text(
+                        m.checklists.compose.multipleHint,
+                        style: TextStyle(
+                          fontSize: 12,
+                          color: cs.onSurfaceVariant,
+                          fontWeight: FontWeight.w500,
+                        ),
                       ),
                     ),
-                  ),
+                  ],
+                  if (widget.onTop) ...expansion.reversed,
                 ],
-                if (widget.onTop) ...expansion.reversed,
-              ],
+              ),
             ),
           ),
         ),
@@ -1345,6 +1396,9 @@ class _Bar extends StatelessWidget {
   /// button (e.g. in multi-add mode, where a scan can't map to one item).
   final VoidCallback? onScan;
 
+  /// Opens the full item form on the draft. Null hides the button.
+  final VoidCallback? onExpand;
+
   /// In All-lists mode the host passes a target-list chip here that replaces
   /// the resting "+" icon on the leading edge of the input. Tapping it opens
   /// the target-list picker tray. Outside All-lists mode this is null and
@@ -1362,6 +1416,7 @@ class _Bar extends StatelessWidget {
     required this.submitting,
     required this.multiple,
     this.onScan,
+    this.onExpand,
     this.submitEnabled = true,
     this.targetListLeading,
   });
@@ -1439,6 +1494,20 @@ class _Bar extends StatelessWidget {
                     : m.checklists.barcode.manualTitle,
                 color: cs.primary,
                 onTap: onScan!,
+              ),
+            ),
+          if (active && onExpand != null)
+            Padding(
+              padding: EdgeInsetsDirectional.only(top: multiple ? 4 : 0),
+              child: TourTarget(
+                step: TourStep.composeExpand,
+                completesOnTap: true,
+                child: _BarIconAction(
+                  icon: Icons.open_in_full,
+                  tooltip: m.checklists.compose.expand,
+                  color: cs.primary,
+                  onTap: onExpand!,
+                ),
               ),
             ),
           if (active)

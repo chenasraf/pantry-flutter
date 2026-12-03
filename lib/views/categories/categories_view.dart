@@ -13,16 +13,21 @@ import 'package:pantry_core/sync/sync_op.dart';
 import 'package:pantry_core/utils/category_icons.dart';
 import 'package:pantry_core/utils/list_kind_strings.dart';
 import 'package:pantry/utils/item_modal_route.dart';
-import 'package:pantry_core/utils/platform_info.dart';
+import 'package:pantry_core/utils/search_match.dart';
+import 'package:pantry/utils/form_factor.dart';
 import 'package:pantry/views/categories/category_form_view.dart';
-import 'package:pantry/views/categories/store_category_order_view.dart';
+import 'package:pantry/widgets/search_field.dart';
+import 'package:pantry/widgets/search_highlight.dart';
 import 'package:pantry/widgets/sync_status.dart';
+import 'package:pantry/widgets/sort_picker.dart';
+import 'package:pantry/widgets/list_scope_filter.dart';
+import 'package:pantry/widgets/refresh_shortcuts.dart';
 
 class CategoriesView extends StatefulWidget {
   final int houseId;
 
-  /// The list the manager was opened from; narrows the view to that list's
-  /// categories plus the globals. `null` shows every category in the house.
+  /// The list the manager was opened from, which the list filter starts on.
+  /// `null` starts it on every category in the house.
   final int? listId;
 
   const CategoriesView({super.key, required this.houseId, this.listId});
@@ -44,16 +49,26 @@ class _CategoriesViewState extends State<CategoriesView> {
   List<ChecklistList> _lists = [];
   bool get _scopingEnabled => ServerFeature.categoryLists;
 
+  late ListScope _scope = ListScope.openedFrom(widget.listId);
+
   /// [_categories] stays the full house set because reordering renumbers every
   /// category; narrowing it would drop the hidden ones from the persisted order.
-  List<Category> get _visibleCategories =>
-      (!_scopingEnabled || widget.listId == null)
+  List<Category> get _visibleCategories => !_scopingEnabled
       ? _categories
       : [
           for (final c in _categories)
-            if (c.listId == null || c.listId == widget.listId) c,
+            if (_scope.shows(c.listId)) c,
         ];
   String _sort = 'custom';
+  SearchQuery _search = SearchQuery('');
+
+  List<Category> get _shownCategories => [
+    for (final c in _visibleCategories)
+      if (_search.matches([c.name])) c,
+  ];
+
+  /// Dragging renumbers the whole set, which a filtered list doesn't show.
+  bool get _reorderable => _sort == 'custom' && _search.isEmpty;
   bool _isLoading = true;
   String? _error;
 
@@ -264,18 +279,11 @@ class _CategoriesViewState extends State<CategoriesView> {
     return groups;
   }
 
-  Future<void> _openStoreOrder() async {
-    await Navigator.of(context).push(
-      MaterialPageRoute(
-        builder: (_) => StoreCategoryOrderView(houseId: widget.houseId),
-      ),
-    );
-  }
-
   Future<void> _create() async {
     final created = await Navigator.of(context).push<Category>(
       itemModalRoute(
-        CategoryFormView(houseId: widget.houseId, defaultListId: widget.listId),
+        context,
+        CategoryFormView(houseId: widget.houseId, defaultListId: _scope.listId),
       ),
     );
     if (created != null) {
@@ -291,6 +299,7 @@ class _CategoriesViewState extends State<CategoriesView> {
   Future<void> _edit(Category category) async {
     final updated = await Navigator.of(context).push<Category>(
       itemModalRoute(
+        context,
         CategoryFormView(houseId: widget.houseId, existing: category),
       ),
     );
@@ -362,84 +371,80 @@ class _CategoriesViewState extends State<CategoriesView> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
 
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(m.categories.manageTitle),
-        actions: [
-          const SyncActivityIndicator(),
-          PopupMenuButton<String>(
-            icon: const Icon(Icons.sort),
-            tooltip: '',
-            onSelected: _setSort,
-            itemBuilder: (context) => [
-              for (final key in _sortKeys)
-                PopupMenuItem<String>(
-                  value: key,
-                  child: Row(
-                    children: [
-                      Icon(
-                        key == _sort
-                            ? Icons.radio_button_checked
-                            : Icons.radio_button_unchecked,
-                        size: 20,
-                        color: key == _sort ? theme.colorScheme.primary : null,
-                      ),
-                      const SizedBox(width: 12),
-                      Text(_sortLabel(key)),
-                    ],
-                  ),
-                ),
-            ],
-          ),
-          if (ServerFeature.storeCategoryOrder)
-            IconButton(
-              icon: const Icon(Icons.storefront),
-              tooltip: m.categories.storeOrder.title,
-              onPressed: _openStoreOrder,
+    return RefreshShortcuts(
+      onRefresh: _load,
+      child: Scaffold(
+        appBar: AppBar(
+          title: Text(m.categories.manageTitle),
+          actions: [
+            const SyncActivityIndicator(),
+            SortButton(
+              options: [
+                for (final key in _sortKeys) (key: key, label: _sortLabel(key)),
+              ],
+              selected: _sort,
+              onSorted: _setSort,
             ),
-          if (PlatformInfo.isDesktop)
-            IconButton(
-              icon: const Icon(Icons.refresh),
-              tooltip: m.common.refresh,
-              onPressed: _load,
-            ),
-        ],
-      ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: _create,
-        child: const Icon(Icons.add),
-      ),
-      body: _isLoading
-          ? const Center(child: CircularProgressIndicator())
-          : _error != null
-          ? Center(
-              child: Padding(
-                padding: const EdgeInsets.all(32),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text(_error!, textAlign: TextAlign.center),
-                    const SizedBox(height: 16),
-                    FilledButton(onPressed: _load, child: Text(m.common.retry)),
-                  ],
-                ),
+            if (usesPointer(context))
+              IconButton(
+                icon: const Icon(Icons.refresh),
+                tooltip: m.common.refresh,
+                onPressed: _load,
               ),
-            )
-          : _visibleCategories.isEmpty
-          ? Center(child: Text(m.categories.noCategories))
-          : RefreshIndicator(
-              onRefresh: _load,
-              child: _scopingEnabled
-                  ? _buildGroupedList(theme)
-                  : _buildFlatList(theme),
-            ),
+          ],
+        ),
+        floatingActionButton: FloatingActionButton(
+          onPressed: _create,
+          child: const Icon(Icons.add),
+        ),
+        body: SearchableBody(
+          query: _search,
+          onSearch: (q) => setState(() => _search = q),
+          trailing: _scopingEnabled && _lists.isNotEmpty
+              ? ListScopeButton(
+                  lists: _lists,
+                  value: _scope,
+                  onChanged: (scope) => setState(() => _scope = scope),
+                )
+              : null,
+          child: _isLoading
+              ? const Center(child: CircularProgressIndicator())
+              : _error != null
+              ? Center(
+                  child: Padding(
+                    padding: const EdgeInsets.all(32),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(_error!, textAlign: TextAlign.center),
+                        const SizedBox(height: 16),
+                        FilledButton(
+                          onPressed: _load,
+                          child: Text(m.common.retry),
+                        ),
+                      ],
+                    ),
+                  ),
+                )
+              : _visibleCategories.isEmpty
+              ? Center(child: Text(m.categories.noCategories))
+              : _shownCategories.isEmpty
+              ? Center(child: Text(m.common.noSearchResults))
+              : RefreshIndicator(
+                  onRefresh: _load,
+                  child: _scopingEnabled
+                      ? _buildGroupedList(theme)
+                      : _buildFlatList(theme),
+                ),
+        ),
+      ),
     );
   }
 
   /// Flat, ungrouped list — used on servers without `category-lists`, where
   /// every category is global.
   Widget _buildFlatList(ThemeData theme) {
-    if (_sort == 'custom') {
+    if (_reorderable) {
       return ReorderableListView.builder(
         padding: const EdgeInsets.only(bottom: 96),
         itemCount: _categories.length,
@@ -448,10 +453,11 @@ class _CategoriesViewState extends State<CategoriesView> {
             _buildTile(theme, _categories[index], dragIndex: index),
       );
     }
+    final shown = _shownCategories;
     return ListView.builder(
       padding: const EdgeInsets.only(bottom: 96),
-      itemCount: _categories.length,
-      itemBuilder: (context, index) => _buildTile(theme, _categories[index]),
+      itemCount: shown.length,
+      itemBuilder: (context, index) => _buildTile(theme, shown[index]),
     );
   }
 
@@ -459,13 +465,13 @@ class _CategoriesViewState extends State<CategoriesView> {
   /// has categories. In custom sort each group is its own reorderable, so drags
   /// stay within a scope.
   Widget _buildGroupedList(ThemeData theme) {
-    final groups = _buildGroups(_visibleCategories);
+    final groups = _buildGroups(_shownCategories);
     return ListView(
       padding: const EdgeInsets.only(bottom: 96),
       children: [
         for (final group in groups) ...[
           _buildSectionHeader(theme, group.title),
-          if (_sort == 'custom')
+          if (_reorderable)
             ReorderableListView.builder(
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
@@ -506,7 +512,7 @@ class _CategoriesViewState extends State<CategoriesView> {
         backgroundColor: color.withAlpha(40),
         child: Icon(categoryIcon(cat.icon), color: color),
       ),
-      title: Text(cat.name),
+      title: HighlightedText(cat.name),
       trailing: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -518,7 +524,7 @@ class _CategoriesViewState extends State<CategoriesView> {
             icon: const Icon(Icons.delete, size: 20),
             onPressed: () => _delete(cat),
           ),
-          if (_sort == 'custom' && dragIndex != null)
+          if (_reorderable && dragIndex != null)
             ReorderableDragStartListener(
               index: dragIndex,
               child: Icon(

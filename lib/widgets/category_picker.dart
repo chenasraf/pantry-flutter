@@ -103,6 +103,7 @@ class CategoryPicker extends StatelessWidget {
     Navigator.of(context)
         .push<Category>(
           itemModalRoute(
+            context,
             CategoryFormView(houseId: houseId, defaultListId: listId),
           ),
         )

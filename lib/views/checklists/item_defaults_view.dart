@@ -9,7 +9,7 @@ import 'package:pantry_core/models/item_lifecycle.dart';
 import 'package:pantry_core/models/item_start_values.dart';
 import 'package:pantry_core/models/stock.dart';
 import 'package:pantry_core/services/server_version_service.dart';
-import 'package:pantry_core/utils/platform_info.dart';
+import 'package:pantry/utils/form_factor.dart';
 import 'package:pantry_core/utils/quantity.dart';
 import 'package:pantry_core/utils/text_direction.dart';
 import 'package:pantry/theme/app_theme.dart';
@@ -20,15 +20,15 @@ import 'item_compose_trays.dart';
 import 'item_defaults_draft.dart';
 import 'item_draft.dart';
 
-/// Open the item defaults of [list]: a dialog on desktop, a full screen on a
-/// phone.
+/// Open the item defaults of [list]: a dialog on a wide window, a full screen
+/// on a narrow one.
 Future<void> showItemDefaults(
   BuildContext context,
   ChecklistsController controller,
   ChecklistList list,
 ) {
   final view = ItemDefaultsView(controller: controller, list: list);
-  if (PlatformInfo.isDesktopHost) {
+  if (isWideWindow(context)) {
     return showDialog<void>(
       context: context,
       builder: (_) => Dialog(

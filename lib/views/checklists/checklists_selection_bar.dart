@@ -4,163 +4,119 @@ import 'package:pantry_core/i18n.dart';
 import 'package:pantry_core/models/checklist.dart';
 import 'package:pantry_core/utils/entity_icons.dart';
 import 'package:pantry/utils/app_toast.dart';
-import 'package:pantry/theme/app_theme.dart';
+import 'package:pantry/widgets/selection_bar.dart';
 import 'checklists_controller.dart';
 import 'item_picker_dialogs.dart';
 
-/// Bottom bar shown while items are multi-selected. Surfaces the four group
-/// actions, each enabled per the controller's permission/writability gating,
-/// and drives the batch endpoints with a target/category picker + result
-/// toast (including the skipped count).
-class SelectionActionBar extends StatelessWidget {
+/// The batch actions on multi-selected items, each enabled per the
+/// controller's permission/writability gating, driving the batch endpoints
+/// with a target/category picker and a result toast (including the skipped
+/// count). [SelectionBar] and the selection AppBar lay them out.
+class ChecklistSelection {
   final ChecklistsController controller;
 
-  const SelectionActionBar({super.key, required this.controller});
+  const ChecklistSelection(this.controller);
 
-  @override
-  Widget build(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
-    return Material(
-      elevation: 8,
-      color: cs.surfaceContainerHigh,
-      child: SafeArea(
-        top: false,
-        child: Padding(
-          padding: const EdgeInsetsDirectional.symmetric(
-            horizontal: 4,
-            vertical: 4,
-          ),
-          // Trash offers restore + permanent delete; archive offers unarchive +
-          // permanent delete; the active view offers the full
-          // move/copy/category/archive/delete set.
-          child: controller.isTrashMode
-              ? Row(
-                  children: [
-                    _action(
-                      context,
-                      icon: Icons.restore_from_trash,
-                      label: m.checklists.restoreItem,
-                      enabled: controller.canBatchRestore,
-                      onTap: () => _restore(context),
-                    ),
-                    _action(
-                      context,
-                      icon: Icons.delete_forever,
-                      label: m.checklists.batch.delete,
-                      enabled: controller.canBatchDelete,
-                      onTap: () => _delete(context, permanent: true),
-                    ),
-                  ],
-                )
-              : controller.isArchiveMode
-              ? Row(
-                  children: [
-                    _action(
-                      context,
-                      icon: Icons.unarchive_outlined,
-                      label: m.checklists.batch.unarchive,
-                      enabled: controller.canBatchArchive,
-                      onTap: () => _unarchive(context),
-                    ),
-                    _action(
-                      context,
-                      icon: Icons.delete_forever,
-                      label: m.checklists.batch.delete,
-                      enabled: controller.canBatchDelete,
-                      onTap: () => _delete(context, permanent: true),
-                    ),
-                  ],
-                )
-              : Row(
-                  children: [
-                    _action(
-                      context,
-                      icon: Icons.drive_file_move_outlined,
-                      label: m.checklists.batch.move,
-                      enabled: controller.canBatchMove,
-                      onTap: () => _move(context),
-                    ),
-                    _action(
-                      context,
-                      icon: Icons.copy_outlined,
-                      label: m.checklists.batch.copy,
-                      enabled: controller.canBatchCopy,
-                      onTap: () => _copy(context),
-                    ),
-                    _action(
-                      context,
-                      icon: EntityIcons.category,
-                      label: m.checklists.batch.category,
-                      enabled: controller.canBatchCategory,
-                      onTap: () => _category(context),
-                    ),
-                    if (controller.hasStoresFeature)
-                      _action(
-                        context,
-                        icon: EntityIcons.store,
-                        label: m.checklists.batch.stores,
-                        enabled: controller.canBatchStores,
-                        onTap: () => _stores(context),
-                      ),
-                    if (controller.hasLabelsFeature)
-                      _action(
-                        context,
-                        icon: EntityIcons.label,
-                        label: m.checklists.batch.labels,
-                        enabled: controller.canBatchLabels,
-                        onTap: () => _labels(context),
-                      ),
-                    _action(
-                      context,
-                      icon: Icons.archive_outlined,
-                      label: m.checklists.batch.archive,
-                      enabled: controller.canBatchArchive,
-                      onTap: () => _archive(context),
-                    ),
-                    _action(
-                      context,
-                      icon: Icons.delete_outline,
-                      label: m.checklists.batch.delete,
-                      enabled: controller.canBatchDelete,
-                      onTap: () => _delete(context),
-                    ),
-                  ],
-                ),
-        ),
-      ),
+  /// Trash offers restore + permanent delete and archive offers unarchive +
+  /// permanent delete. The active view puts the tidying actions on the bar
+  /// and moving and copying behind its ⋮.
+  SelectionActions actions(BuildContext context) {
+    SelectionAction action(
+      IconData icon,
+      String label,
+      bool enabled,
+      VoidCallback onTap,
+    ) => SelectionAction(
+      icon: icon,
+      label: label,
+      onTap: enabled ? onTap : null,
     );
-  }
 
-  Widget _action(
-    BuildContext context, {
-    required IconData icon,
-    required String label,
-    required bool enabled,
-    required VoidCallback onTap,
-  }) {
-    final cs = Theme.of(context).colorScheme;
-    final color = enabled ? cs.onSurface : cs.onSurface.withValues(alpha: 0.38);
-    return Expanded(
-      child: InkWell(
-        onTap: enabled ? onTap : null,
-        borderRadius: BorderRadius.circular(SurfaceRadius.card),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 8),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(icon, color: color, size: 22),
-              const SizedBox(height: 4),
-              Text(
-                label,
-                style: TextStyle(fontSize: 12, color: color),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-              ),
-            ],
+    if (controller.isTrashMode) {
+      return SelectionActions(
+        primary: [
+          action(
+            Icons.restore_from_trash,
+            m.checklists.restoreItem,
+            controller.canBatchRestore,
+            () => _restore(context),
           ),
+          action(
+            Icons.delete_forever,
+            m.checklists.batch.delete,
+            controller.canBatchDelete,
+            () => _delete(context, permanent: true),
+          ),
+        ],
+      );
+    }
+    if (controller.isArchiveMode) {
+      return SelectionActions(
+        primary: [
+          action(
+            Icons.unarchive_outlined,
+            m.checklists.batch.unarchive,
+            controller.canBatchArchive,
+            () => _unarchive(context),
+          ),
+          action(
+            Icons.delete_forever,
+            m.checklists.batch.delete,
+            controller.canBatchDelete,
+            () => _delete(context, permanent: true),
+          ),
+        ],
+      );
+    }
+    return SelectionActions(
+      primary: [
+        action(
+          EntityIcons.category,
+          m.checklists.batch.category,
+          controller.canBatchCategory,
+          () => _category(context),
         ),
-      ),
+        if (controller.hasLabelsFeature)
+          action(
+            EntityIcons.label,
+            m.checklists.batch.labels,
+            controller.canBatchLabels,
+            () => _labels(context),
+          ),
+        action(
+          Icons.archive_outlined,
+          m.checklists.batch.archive,
+          controller.canBatchArchive,
+          () => _archive(context),
+        ),
+        action(
+          Icons.delete_outline,
+          m.checklists.batch.delete,
+          controller.canBatchDelete,
+          () => _delete(context),
+        ),
+      ],
+      more: [
+        action(
+          Icons.drive_file_move_outlined,
+          m.checklists.batch.move,
+          controller.canBatchMove,
+          () => _move(context),
+        ),
+        action(
+          Icons.copy_outlined,
+          m.checklists.batch.copy,
+          controller.canBatchCopy,
+          () => _copy(context),
+        ),
+        if (controller.hasStoresFeature)
+          action(
+            EntityIcons.store,
+            m.checklists.batch.stores,
+            controller.canBatchStores,
+            () => _stores(context),
+          ),
+      ],
     );
   }
 

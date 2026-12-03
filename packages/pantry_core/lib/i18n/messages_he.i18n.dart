@@ -92,11 +92,27 @@ class MessagesHe extends Messages {
   WearMessagesHe get wear => WearMessagesHe(this);
   WatchMessagesHe get watch => WatchMessagesHe(this);
   WatchTipsMessagesHe get watchTips => WatchTipsMessagesHe(this);
+  TourMessagesHe get tour => TourMessagesHe(this);
 }
 
 class CommonMessagesHe extends CommonMessages {
   final MessagesHe _parent;
   const CommonMessagesHe(this._parent) : super(_parent);
+
+  /// ```dart
+  /// "הצגה"
+  /// ```
+  String get scopeFilter => """הצגה""";
+
+  /// ```dart
+  /// "הכול"
+  /// ```
+  String get scopeEverything => """הכול""";
+
+  /// ```dart
+  /// "גלובליים בלבד"
+  /// ```
+  String get scopeGlobalOnly => """גלובליים בלבד""";
 
   /// ```dart
   /// "Pantry"
@@ -172,6 +188,37 @@ class CommonMessagesHe extends CommonMessages {
   /// "הסר"
   /// ```
   String get remove => """הסר""";
+
+  /// ```dart
+  /// "אין תוצאות לחיפוש."
+  /// ```
+  String get noSearchResults => """אין תוצאות לחיפוש.""";
+
+  /// ```dart
+  /// "בחר הכל"
+  /// ```
+  String get selectAll => """בחר הכל""";
+
+  /// ```dart
+  /// "נקה בחירה"
+  /// ```
+  String get clearSelection => """נקה בחירה""";
+
+  /// ```dart
+  /// "בחירה"
+  /// ```
+  String get select => """בחירה""";
+
+  /// ```dart
+  /// "${_plural(count, one: 'נבחר 1', many: 'נבחרו $count')}"
+  /// ```
+  String selected(int count) =>
+      """${_plural(count, one: 'נבחר 1', many: 'נבחרו $count')}""";
+
+  /// ```dart
+  /// "חיפוש"
+  /// ```
+  String get search => """חיפוש""";
 
   /// ```dart
   /// "נקה"
@@ -568,26 +615,9 @@ class OnboardingMessagesHe extends OnboardingMessages {
       """שלב ${current} מתוך ${total}""";
 
   /// ```dart
-  /// "ברוכים הבאים ל-Pantry"
-  /// ```
-  String get welcomeNewTitle => """ברוכים הבאים ל-Pantry""";
-
-  /// ```dart
-  /// "בוא נעבור סיור קצר על איך Pantry עובד כדי שתפיק ממנו את המקסימום."
-  /// ```
-  String get welcomeNewBody =>
-      """בוא נעבור סיור קצר על איך Pantry עובד כדי שתפיק ממנו את המקסימום.""";
-
-  /// ```dart
   /// "מה חדש"
   /// ```
   String get welcomeUpdateTitle => """מה חדש""";
-
-  /// ```dart
-  /// "מאז הפעם האחרונה שפתחת את Pantry נוספו כמה דברים חדשים. הנה סקירה קצרה של מה שהשתנה."
-  /// ```
-  String get welcomeUpdateBody =>
-      """מאז הפעם האחרונה שפתחת את Pantry נוספו כמה דברים חדשים. הנה סקירה קצרה של מה שהשתנה.""";
 
   /// ```dart
   /// "הרשימות בעיצוב חדש"
@@ -642,15 +672,15 @@ class OnboardingMessagesHe extends OnboardingMessages {
   String get newListLabel => """רשימה חדשה""";
 
   /// ```dart
-  /// "החלק פריטים כדי לנהל אותם"
+  /// "החלקה לפעולות מהירות"
   /// ```
-  String get swipeActionsTitle => """החלק פריטים כדי לנהל אותם""";
+  String get swipeActionsTitle => """החלקה לפעולות מהירות""";
 
   /// ```dart
-  /// "החלק פריט ברשימה משמאל לימין כדי לחשוף פעולות מהירות לעריכה, העברה או מחיקה."
+  /// "החלק פריט שמאלה כדי לסמן אותו, או ימינה כדי להסיר אותו או להעביר אותו לארכיון. החלקה עד הסוף מבצעת את הפעולה מיד, ו״ביטול״ זמין אם זו הייתה טעות."
   /// ```
   String get swipeActionsBody =>
-      """החלק פריט ברשימה משמאל לימין כדי לחשוף פעולות מהירות לעריכה, העברה או מחיקה.""";
+      """החלק פריט שמאלה כדי לסמן אותו, או ימינה כדי להסיר אותו או להעביר אותו לארכיון. החלקה עד הסוף מבצעת את הפעולה מיד, ו״ביטול״ זמין אם זו הייתה טעות.""";
 
   /// ```dart
   /// "החלק ימינה"
@@ -663,15 +693,36 @@ class OnboardingMessagesHe extends OnboardingMessages {
   String get swipeActionsHintBack => """החלק שמאלה""";
 
   /// ```dart
-  /// "פעולות מהירות לכל פריט"
+  /// "פעולות מהירות במעבר עכבר"
   /// ```
-  String get quickActionsTitle => """פעולות מהירות לכל פריט""";
+  String get quickActionsTitle => """פעולות מהירות במעבר עכבר""";
 
   /// ```dart
-  /// "לכל פריט יש כפתורי פעולה בקצה — לחץ עליהם כדי לערוך, להעביר או למחוק את הפריט בלי לפתוח אותו."
+  /// "הצבע על פריט והפעולות המהירות שלו יופיעו בפינה שלו. לחץ על אחת כדי להסיר את הפריט או להעביר אותו לארכיון בלי לפתוח אותו, או על ⋮ לכל השאר."
   /// ```
   String get quickActionsBody =>
-      """לכל פריט יש כפתורי פעולה בקצה — לחץ עליהם כדי לערוך, להעביר או למחוק את הפריט בלי לפתוח אותו.""";
+      """הצבע על פריט והפעולות המהירות שלו יופיעו בפינה שלו. לחץ על אחת כדי להסיר את הפריט או להעביר אותו לארכיון בלי לפתוח אותו, או על ⋮ לכל השאר.""";
+
+  /// ```dart
+  /// "הכול בתפריט אחד"
+  /// ```
+  String get contextMenuTitle => """הכול בתפריט אחד""";
+
+  /// ```dart
+  /// "לחיצה ארוכה על פריט, רשימה, הערה או תמונה מציגה את כל מה שאפשר לעשות איתם. עם עכבר, לחץ לחיצה ימנית."
+  /// ```
+  String get contextMenuBody =>
+      """לחיצה ארוכה על פריט, רשימה, הערה או תמונה מציגה את כל מה שאפשר לעשות איתם. עם עכבר, לחץ לחיצה ימנית.""";
+
+  /// ```dart
+  /// "לחיצה ארוכה"
+  /// ```
+  String get contextMenuHintTouch => """לחיצה ארוכה""";
+
+  /// ```dart
+  /// "לחיצה ימנית"
+  /// ```
+  String get contextMenuHintPointer => """לחיצה ימנית""";
 
   /// ```dart
   /// "דרך מהירה יותר להוסיף פריטים"
@@ -766,10 +817,10 @@ class OnboardingMessagesHe extends OnboardingMessages {
   String get pinnedNotesTitle => """השאר הערות חשובות בראש הקיר""";
 
   /// ```dart
-  /// "הצמד הערה מתפריט שלוש הנקודות שלה כדי שתישאר בראש קיר ההערות, מעל הערות חדשות יותר."
+  /// "הצמד הערה מהתפריט שלה — בלחיצה ארוכה או בלחיצה ימנית — כדי שתישאר בראש קיר ההערות, מעל הערות חדשות יותר."
   /// ```
   String get pinnedNotesBody =>
-      """הצמד הערה מתפריט שלוש הנקודות שלה כדי שתישאר בראש קיר ההערות, מעל הערות חדשות יותר.""";
+      """הצמד הערה מהתפריט שלה — בלחיצה ארוכה או בלחיצה ימנית — כדי שתישאר בראש קיר ההערות, מעל הערות חדשות יותר.""";
 
   /// ```dart
   /// "סיסמת Wi-Fi"
@@ -843,10 +894,10 @@ class OnboardingMessagesHe extends OnboardingMessages {
   String get bulkSelectTitle => """בצע פעולה על כמה פריטים בבת אחת""";
 
   /// ```dart
-  /// "לחיצה ארוכה על פריט — או הקשה על ״בחירה״ בתפריט — כדי להתחיל לבחור, ואז להעביר, להעתיק, להגדיר קטגוריה או למחוק את כל מה שבחרת בבת אחת."
+  /// "בחר ״בחירה״ בתפריט של פריט — או ״בחירת פריטים״ בתפריט הרשימה — כדי להתחיל לבחור, ואז העבר, העתק, קבע קטגוריה או מחק את כל מה שבחרת בבת אחת."
   /// ```
   String get bulkSelectBody =>
-      """לחיצה ארוכה על פריט — או הקשה על ״בחירה״ בתפריט — כדי להתחיל לבחור, ואז להעביר, להעתיק, להגדיר קטגוריה או למחוק את כל מה שבחרת בבת אחת.""";
+      """בחר ״בחירה״ בתפריט של פריט — או ״בחירת פריטים״ בתפריט הרשימה — כדי להתחיל לבחור, ואז העבר, העתק, קבע קטגוריה או מחק את כל מה שבחרת בבת אחת.""";
 
   /// ```dart
   /// "סרוק ברקוד כדי להוסיף פריטים"
@@ -1090,10 +1141,15 @@ class OnboardingMessagesHe extends OnboardingMessages {
       """כתבו "2 ליטר חלב" ו־Pantry ימלא את הכמות ויציע קטגוריה לפי מה שבני הבית בחרו בעבר לפריט הזה. מה שאתם מקלידים או בוחרים בעצמכם תמיד קובע.""";
 
   /// ```dart
-  /// "הסירו הצעה שאינכם רוצים עם ה־✕ שלה. כדי להפסיק את ההצעות לגמרי, כבו את ${toggle} ב־${settings} ← ${section}."
+  /// "הסירו הצעה שאינכם רוצים עם ה־✕ שלה. כדי להפסיק את ההצעות לגמרי, כבו את ${toggle} ב־${settings} ← ${section} ← ${page}."
   /// ```
-  String smartInputHow(String settings, String section, String toggle) =>
-      """הסירו הצעה שאינכם רוצים עם ה־✕ שלה. כדי להפסיק את ההצעות לגמרי, כבו את ${toggle} ב־${settings} ← ${section}.""";
+  String smartInputHow(
+    String settings,
+    String section,
+    String page,
+    String toggle,
+  ) =>
+      """הסירו הצעה שאינכם רוצים עם ה־✕ שלה. כדי להפסיק את ההצעות לגמרי, כבו את ${toggle} ב־${settings} ← ${section} ← ${page}.""";
 
   /// ```dart
   /// "2 ליטר חלב"
@@ -1157,6 +1213,11 @@ class DevOnboardingMessagesHe extends DevOnboardingMessages {
   /// "שלח התראת בדיקה"
   /// ```
   String get sendTestNotification => """שלח התראת בדיקה""";
+
+  /// ```dart
+  /// "הדמיית מגע"
+  /// ```
+  String get pretendTouch => """הדמיית מגע""";
 }
 
 class NotificationsIntroMessagesHe extends NotificationsIntroMessages {
@@ -1236,6 +1297,27 @@ class AboutMessagesHe extends AboutMessages {
   String get documentation => """תיעוד""";
 
   /// ```dart
+  /// "סיור היכרות"
+  /// ```
+  String get tour => """סיור היכרות""";
+
+  /// ```dart
+  /// "פעולה זו מחזירה אותך לרשימות שלך ומתחילה שם את הסיור. שאר הטיפים, כמו אלה למלאים ולקניות, יוצגו שוב כשתגיע אליהם."
+  /// ```
+  String get tourConfirmBody =>
+      """פעולה זו מחזירה אותך לרשימות שלך ומתחילה שם את הסיור. שאר הטיפים, כמו אלה למלאים ולקניות, יוצגו שוב כשתגיע אליהם.""";
+
+  /// ```dart
+  /// "התחלת הסיור"
+  /// ```
+  String get tourConfirmStart => """התחלת הסיור""";
+
+  /// ```dart
+  /// "מה חדש"
+  /// ```
+  String get whatsNew => """מה חדש""";
+
+  /// ```dart
   /// "קוד מקור"
   /// ```
   String get repository => """קוד מקור""";
@@ -1286,6 +1368,16 @@ class SettingsMessagesHe extends SettingsMessages {
   String get title => """הגדרות האפליקציה""";
 
   /// ```dart
+  /// "חיפוש בהגדרות"
+  /// ```
+  String get searchHint => """חיפוש בהגדרות""";
+
+  /// ```dart
+  /// "אין הגדרות שמתאימות לחיפוש."
+  /// ```
+  String get searchEmpty => """אין הגדרות שמתאימות לחיפוש.""";
+
+  /// ```dart
   /// "כללי"
   /// ```
   String get generalSection => """כללי""";
@@ -1301,9 +1393,198 @@ class SettingsMessagesHe extends SettingsMessages {
   String get interfaceSection => """ממשק""";
 
   /// ```dart
-  /// "ניווט, רשימות ופעולות על פריטים"
+  /// "ניווט, רשימות, פתקים ותמונות"
   /// ```
-  String get interfaceSectionBody => """ניווט, רשימות ופעולות על פריטים""";
+  String get interfaceSectionBody => """ניווט, רשימות, פתקים ותמונות""";
+
+  /// ```dart
+  /// "בית"
+  /// ```
+  String get houseSection => """בית""";
+
+  /// ```dart
+  /// "שם, שעות, סל מחזור, קטגוריות, חנויות ועוד"
+  /// ```
+  String get houseSectionBody =>
+      """שם, שעות, סל מחזור, קטגוריות, חנויות ועוד""";
+
+  /// ```dart
+  /// "משותף לכל מי שב־${house}."
+  /// ```
+  String houseBody(String house) => """משותף לכל מי שב־${house}.""";
+
+  /// ```dart
+  /// "קטגוריות"
+  /// ```
+  String get houseCategories => """קטגוריות""";
+
+  /// ```dart
+  /// "קיבוץ פריטים וקביעת סדר הקנייה"
+  /// ```
+  String get houseCategoriesBody => """קיבוץ פריטים וקביעת סדר הקנייה""";
+
+  /// ```dart
+  /// "תוויות"
+  /// ```
+  String get houseLabels => """תוויות""";
+
+  /// ```dart
+  /// "סימון פריטים בכל הרשימות"
+  /// ```
+  String get houseLabelsBody => """סימון פריטים בכל הרשימות""";
+
+  /// ```dart
+  /// "שדות מותאמים אישית"
+  /// ```
+  String get houseCustomFields => """שדות מותאמים אישית""";
+
+  /// ```dart
+  /// "פרטים נוספים לשמור על פריטים"
+  /// ```
+  String get houseCustomFieldsBody => """פרטים נוספים לשמור על פריטים""";
+
+  /// ```dart
+  /// "חנויות"
+  /// ```
+  String get houseStores => """חנויות""";
+
+  /// ```dart
+  /// "איפה קונים ומה קונים שם"
+  /// ```
+  String get houseStoresBody => """איפה קונים ומה קונים שם""";
+
+  /// ```dart
+  /// "תזכורות קנייה"
+  /// ```
+  String get houseReminders => """תזכורות קנייה""";
+
+  /// ```dart
+  /// "מה לזכור כשמתחילים קנייה"
+  /// ```
+  String get houseRemindersBody => """מה לזכור כשמתחילים קנייה""";
+
+  /// ```dart
+  /// "כללי"
+  /// ```
+  String get houseGeneral => """כללי""";
+
+  /// ```dart
+  /// "רק מנהלי הבית יכולים לשנות את אלה."
+  /// ```
+  String get houseAdminOnly => """רק מנהלי הבית יכולים לשנות את אלה.""";
+
+  /// ```dart
+  /// "תיאור"
+  /// ```
+  String get houseDescriptionTitle => """תיאור""";
+
+  /// ```dart
+  /// "אין תיאור"
+  /// ```
+  String get houseNoDescription => """אין תיאור""";
+
+  /// ```dart
+  /// "שעות"
+  /// ```
+  String get houseTimes => """שעות""";
+
+  /// ```dart
+  /// "אזור זמן"
+  /// ```
+  String get houseTimezone => """אזור זמן""";
+
+  /// ```dart
+  /// "שעות הפתיחה מחדש והתזכורות, ותחילת כל יום, נקבעות לפי אזור הזמן הזה."
+  /// ```
+  String get houseTimezoneBody =>
+      """שעות הפתיחה מחדש והתזכורות, ותחילת כל יום, נקבעות לפי אזור הזמן הזה.""";
+
+  /// ```dart
+  /// "חיפוש אזורי זמן"
+  /// ```
+  String get houseTimezoneSearch => """חיפוש אזורי זמן""";
+
+  /// ```dart
+  /// "פריטים חוזרים נפתחים מחדש"
+  /// ```
+  String get houseRecurrenceTime => """פריטים חוזרים נפתחים מחדש""";
+
+  /// ```dart
+  /// "פריטים חוזרים חוזרים להיות פתוחים בסביבות השעה הזו, לפי אזור הזמן של הבית."
+  /// ```
+  String get houseRecurrenceTimeBody =>
+      """פריטים חוזרים חוזרים להיות פתוחים בסביבות השעה הזו, לפי אזור הזמן של הבית.""";
+
+  /// ```dart
+  /// "פריטים חוזרים חוזרים להיות פתוחים בסביבות השעה הזו, לפי אזור הזמן של השרת."
+  /// ```
+  String get houseRecurrenceTimeBodyServer =>
+      """פריטים חוזרים חוזרים להיות פתוחים בסביבות השעה הזו, לפי אזור הזמן של השרת.""";
+
+  /// ```dart
+  /// "תזכורות תאריך"
+  /// ```
+  String get houseFieldReminderTime => """תזכורות תאריך""";
+
+  /// ```dart
+  /// "תזכורות לשדות תאריך נשלחות בסביבות השעה הזו, לפי אזור הזמן של הבית."
+  /// ```
+  String get houseFieldReminderTimeBody =>
+      """תזכורות לשדות תאריך נשלחות בסביבות השעה הזו, לפי אזור הזמן של הבית.""";
+
+  /// ```dart
+  /// "תזכורות לשדות תאריך נשלחות בסביבות השעה הזו, לפי אזור הזמן של השרת."
+  /// ```
+  String get houseFieldReminderTimeBodyServer =>
+      """תזכורות לשדות תאריך נשלחות בסביבות השעה הזו, לפי אזור הזמן של השרת.""";
+
+  /// ```dart
+  /// "סל המחזור"
+  /// ```
+  String get houseTrash => """סל המחזור""";
+
+  /// ```dart
+  /// "שמירה בסל המחזור"
+  /// ```
+  String get houseTrashRetention => """שמירה בסל המחזור""";
+
+  /// ```dart
+  /// "כמה זמן רשימות, פריטים, הערות ותמונות שנמחקו נשארים בסל המחזור לפני שהם נמחקים לצמיתות."
+  /// ```
+  String get houseTrashRetentionBody =>
+      """כמה זמן רשימות, פריטים, הערות ותמונות שנמחקו נשארים בסל המחזור לפני שהם נמחקים לצמיתות.""";
+
+  /// ```dart
+  /// "${_plural(count, one: 'יום אחד', many: '$count ימים')}"
+  /// ```
+  String houseTrashRetentionDays(int count) =>
+      """${_plural(count, one: 'יום אחד', many: '$count ימים')}""";
+
+  /// ```dart
+  /// "עד שיוסרו"
+  /// ```
+  String get houseTrashRetentionForever => """עד שיוסרו""";
+
+  /// ```dart
+  /// "ימים"
+  /// ```
+  String get houseTrashRetentionLabel => """ימים""";
+
+  /// ```dart
+  /// "עם 0 הם נשארים עד שתסיר אותם."
+  /// ```
+  String get houseTrashRetentionHint => """עם 0 הם נשארים עד שתסיר אותם.""";
+
+  /// ```dart
+  /// "יש להזין מספר שלם בין 0 ל-3650."
+  /// ```
+  String get houseTrashRetentionInvalid =>
+      """יש להזין מספר שלם בין 0 ל-3650.""";
+
+  /// ```dart
+  /// "לא ניתן היה לשמור את הגדרות הבית."
+  /// ```
+  String get houseSaveFailed => """לא ניתן היה לשמור את הגדרות הבית.""";
 
   /// ```dart
   /// "ניווט"
@@ -1331,14 +1612,159 @@ class SettingsMessagesHe extends SettingsMessages {
   String get interfaceNotesSection => """פתקים""";
 
   /// ```dart
+  /// "תמונות"
+  /// ```
+  String get interfacePhotosSection => """תמונות""";
+
+  /// ```dart
+  /// "ניווט ותפריטים"
+  /// ```
+  String get interfaceNavigationPage => """ניווט ותפריטים""";
+
+  /// ```dart
+  /// "סדר הלשוניות, הכפתורים התחתונים וסגנון התפריט"
+  /// ```
+  String get interfaceNavigationPageBody =>
+      """סדר הלשוניות, הכפתורים התחתונים וסגנון התפריט""";
+
+  /// ```dart
+  /// "שורות פריטים, לחיצה, החלקה והוספת פריטים"
+  /// ```
+  String get interfaceListsPageBody =>
+      """שורות פריטים, לחיצה, החלקה והוספת פריטים""";
+
+  /// ```dart
+  /// "סדר, לחיצה ולחיצה ארוכה"
+  /// ```
+  String get interfaceNotesPageBody => """סדר, לחיצה ולחיצה ארוכה""";
+
+  /// ```dart
+  /// "לחיצה ולחיצה ארוכה"
+  /// ```
+  String get interfacePhotosPageBody => """לחיצה ולחיצה ארוכה""";
+
+  /// ```dart
+  /// "מכשיר"
+  /// ```
+  String get interfaceDevicePage => """מכשיר""";
+
+  /// ```dart
+  /// "השארת המסך דולק"
+  /// ```
+  String get interfaceDevicePageBody => """השארת המסך דולק""";
+
+  /// ```dart
+  /// "תצוגה"
+  /// ```
+  String get interfaceDisplaySection => """תצוגה""";
+
+  /// ```dart
+  /// "לחיצה על פתק"
+  /// ```
+  String get noteTapAction => """לחיצה על פתק""";
+
+  /// ```dart
+  /// "מה קורה כשלוחצים על פתק."
+  /// ```
+  String get noteTapActionBody => """מה קורה כשלוחצים על פתק.""";
+
+  /// ```dart
+  /// "לחיצה ארוכה על פתק"
+  /// ```
+  String get noteLongPressAction => """לחיצה ארוכה על פתק""";
+
+  /// ```dart
+  /// "מה קורה כשלוחצים לחיצה ארוכה על פתק בלי לגרור אותו."
+  /// ```
+  String get noteLongPressActionBody =>
+      """מה קורה כשלוחצים לחיצה ארוכה על פתק בלי לגרור אותו.""";
+
+  /// ```dart
+  /// "לחיצה על תמונה"
+  /// ```
+  String get photoTapAction => """לחיצה על תמונה""";
+
+  /// ```dart
+  /// "מה קורה כשלוחצים על תמונה."
+  /// ```
+  String get photoTapActionBody => """מה קורה כשלוחצים על תמונה.""";
+
+  /// ```dart
+  /// "לחיצה ארוכה על תמונה"
+  /// ```
+  String get photoLongPressAction => """לחיצה ארוכה על תמונה""";
+
+  /// ```dart
+  /// "מה קורה כשלוחצים לחיצה ארוכה על תמונה בלי לגרור אותה."
+  /// ```
+  String get photoLongPressActionBody =>
+      """מה קורה כשלוחצים לחיצה ארוכה על תמונה בלי לגרור אותה.""";
+  GestureActionNamesSettingsMessagesHe get gestureActionNames =>
+      GestureActionNamesSettingsMessagesHe(this);
+
+  /// ```dart
+  /// "כפתור ראשי"
+  /// ```
+  String get mainButton => """כפתור ראשי""";
+
+  /// ```dart
+  /// "הכפתור הגדול בתחתית המסך."
+  /// ```
+  String get mainButtonBody => """הכפתור הגדול בתחתית המסך.""";
+
+  /// ```dart
+  /// "כפתור צדדי"
+  /// ```
+  String get sideButton => """כפתור צדדי""";
+
+  /// ```dart
+  /// "הכפתור הקטן שמעליו, בהישג האגודל."
+  /// ```
+  String get sideButtonBody => """הכפתור הקטן שמעליו, בהישג האגודל.""";
+  NavButtonNamesSettingsMessagesHe get navButtonNames =>
+      NavButtonNamesSettingsMessagesHe(this);
+
+  /// ```dart
   /// "סריקת ברקוד"
   /// ```
   String get interfaceBarcodeSection => """סריקת ברקוד""";
 
   /// ```dart
-  /// "קניות"
+  /// "סינון"
   /// ```
-  String get interfaceShoppingSection => """קניות""";
+  String get interfaceFiltersSection => """סינון""";
+
+  /// ```dart
+  /// "זכירת מסננים"
+  /// ```
+  String get listFilters => """זכירת מסננים""";
+
+  /// ```dart
+  /// "האם לרשימות ולרשימות המלאי יש מסננים משלהם."
+  /// ```
+  String get listFiltersBody =>
+      """האם לרשימות ולרשימות המלאי יש מסננים משלהם.""";
+
+  /// ```dart
+  /// "נפרדים לרשימות ולרשימות מלאי"
+  /// ```
+  String get listFiltersSeparate => """נפרדים לרשימות ולרשימות מלאי""";
+
+  /// ```dart
+  /// "כל סוג רשימה שומר את המסננים שבחרתם בו."
+  /// ```
+  String get listFiltersSeparateHint =>
+      """כל סוג רשימה שומר את המסננים שבחרתם בו.""";
+
+  /// ```dart
+  /// "משותפים לכל הרשימות"
+  /// ```
+  String get listFiltersShared => """משותפים לכל הרשימות""";
+
+  /// ```dart
+  /// "מסנן שבוחרים חל על כל הרשימות."
+  /// ```
+  String get listFiltersSharedHint => """מסנן שבוחרים חל על כל הרשימות.""";
 
   /// ```dart
   /// "פעולת ברירת מחדל בלחיצה"
@@ -1363,6 +1789,8 @@ class SettingsMessagesHe extends SettingsMessages {
   /// ```
   String get defaultItemLongPressActionBody =>
       """מה קורה כאשר לוחצים לחיצה ארוכה על שורת פריט.""";
+  ItemLongPressActionHintsSettingsMessagesHe get itemLongPressActionHints =>
+      ItemLongPressActionHintsSettingsMessagesHe(this);
   ItemLongPressActionNamesSettingsMessagesHe get itemLongPressActionNames =>
       ItemLongPressActionNamesSettingsMessagesHe(this);
 
@@ -1392,6 +1820,18 @@ class SettingsMessagesHe extends SettingsMessages {
       ComposeBarPositionNamesSettingsMessagesHe(this);
 
   /// ```dart
+  /// "תצוגת פריטים"
+  /// ```
+  String get itemView => """תצוגת פריטים""";
+
+  /// ```dart
+  /// "הצג את הפריטים בשורות או ברשת של כרטיסים."
+  /// ```
+  String get itemViewBody => """הצג את הפריטים בשורות או ברשת של כרטיסים.""";
+  ItemViewNamesSettingsMessagesHe get itemViewNames =>
+      ItemViewNamesSettingsMessagesHe(this);
+
+  /// ```dart
   /// "צפיפות הרשימה"
   /// ```
   String get density => """צפיפות הרשימה""";
@@ -1400,6 +1840,8 @@ class SettingsMessagesHe extends SettingsMessages {
   /// "כמה מקום כל פריט תופס ברשימות שלך."
   /// ```
   String get densityBody => """כמה מקום כל פריט תופס ברשימות שלך.""";
+  DensityHintsSettingsMessagesHe get densityHints =>
+      DensityHintsSettingsMessagesHe(this);
   DensityNamesSettingsMessagesHe get densityNames =>
       DensityNamesSettingsMessagesHe(this);
 
@@ -1409,10 +1851,42 @@ class SettingsMessagesHe extends SettingsMessages {
   String get swipeActions => """פעולות החלקה""";
 
   /// ```dart
-  /// "החליקו פריטים כדי לחשוף פעולות מהירות. כשמכובה, הפעולות עוברות לכפתור תפריט בכל פריט."
+  /// "החליקו פריט לאחד הצדדים כדי לראות פעולות מהירות. כשכבוי, הפעולות עוברות לכפתור תפריט בכל פריט."
   /// ```
   String get swipeActionsBody =>
-      """החליקו פריטים כדי לחשוף פעולות מהירות. כשמכובה, הפעולות עוברות לכפתור תפריט בכל פריט.""";
+      """החליקו פריט לאחד הצדדים כדי לראות פעולות מהירות. כשכבוי, הפעולות עוברות לכפתור תפריט בכל פריט.""";
+
+  /// ```dart
+  /// "החלקה שמאלה על פריט ברשימה"
+  /// ```
+  String get swipeChecklistRight => """החלקה שמאלה על פריט ברשימה""";
+
+  /// ```dart
+  /// "החלקה ימינה על פריט ברשימה"
+  /// ```
+  String get swipeChecklistLeft => """החלקה ימינה על פריט ברשימה""";
+
+  /// ```dart
+  /// "החלקה שמאלה על פריט במלאי"
+  /// ```
+  String get swipeInventoryRight => """החלקה שמאלה על פריט במלאי""";
+
+  /// ```dart
+  /// "החלקה ימינה על פריט במלאי"
+  /// ```
+  String get swipeInventoryLeft => """החלקה ימינה על פריט במלאי""";
+
+  /// ```dart
+  /// "החלקה שמאלה בזמן קנייה"
+  /// ```
+  String get swipeShoppingRight => """החלקה שמאלה בזמן קנייה""";
+
+  /// ```dart
+  /// "החלקה עד הסוף מפעילה את הפעולה מיד."
+  /// ```
+  String get swipeSideBody => """החלקה עד הסוף מפעילה את הפעולה מיד.""";
+  SwipeActionNamesSettingsMessagesHe get swipeActionNames =>
+      SwipeActionNamesSettingsMessagesHe(this);
 
   /// ```dart
   /// "פעולות פריט"
@@ -1420,21 +1894,10 @@ class SettingsMessagesHe extends SettingsMessages {
   String get itemActions => """פעולות פריט""";
 
   /// ```dart
-  /// "הצגת פעולות מהירות בכל פריט. כשמכובה, הפעולות עוברות לכפתור תפריט בכל פריט."
+  /// "הצגת פעולות מהירות כשמצביעים על פריט. כשמכובה, הפעולות עוברות לכפתור תפריט בכל פריט."
   /// ```
   String get itemActionsBody =>
-      """הצגת פעולות מהירות בכל פריט. כשמכובה, הפעולות עוברות לכפתור תפריט בכל פריט.""";
-
-  /// ```dart
-  /// "כפתור «התחלת קניות»"
-  /// ```
-  String get startShoppingButton => """כפתור «התחלת קניות»""";
-
-  /// ```dart
-  /// "הצגת הכפתור הצף «התחלת קניות» במסך הרשימות. כשמכובה, הוא עובר לתפריט."
-  /// ```
-  String get startShoppingButtonBody =>
-      """הצגת הכפתור הצף «התחלת קניות» במסך הרשימות. כשמכובה, הוא עובר לתפריט.""";
+      """הצגת פעולות מהירות כשמצביעים על פריט. כשמכובה, הפעולות עוברות לכפתור תפריט בכל פריט.""";
 
   /// ```dart
   /// "סגנון תפריט הרשימה"
@@ -1442,10 +1905,12 @@ class SettingsMessagesHe extends SettingsMessages {
   String get listMenuStyle => """סגנון תפריט הרשימה""";
 
   /// ```dart
-  /// "איך תפריט הרשימה מציג את הפעולות שלו: רשת של קטגוריות, או רשימה אחת עם כל הפעולות."
+  /// "איך תפריט הרשימה מציג את הפעולות שלו: כרטיסים לפי קטגוריה, או רשימה אחת עם כל הפעולות."
   /// ```
   String get listMenuStyleBody =>
-      """איך תפריט הרשימה מציג את הפעולות שלו: רשת של קטגוריות, או רשימה אחת עם כל הפעולות.""";
+      """איך תפריט הרשימה מציג את הפעולות שלו: כרטיסים לפי קטגוריה, או רשימה אחת עם כל הפעולות.""";
+  ListMenuStyleHintsSettingsMessagesHe get listMenuStyleHints =>
+      ListMenuStyleHintsSettingsMessagesHe(this);
   ListMenuStyleNamesSettingsMessagesHe get listMenuStyleNames =>
       ListMenuStyleNamesSettingsMessagesHe(this);
 
@@ -1492,6 +1957,8 @@ class SettingsMessagesHe extends SettingsMessages {
   /// ```
   String get itemDescriptionBody =>
       """היכן מוצג התיאור של פריט בשורה שלו. תיאור ארוך מדי מסתיים בשלוש נקודות בשני המקרים.""";
+  ItemDescriptionHintsSettingsMessagesHe get itemDescriptionHints =>
+      ItemDescriptionHintsSettingsMessagesHe(this);
   ItemDescriptionNamesSettingsMessagesHe get itemDescriptionNames =>
       ItemDescriptionNamesSettingsMessagesHe(this);
 
@@ -1505,6 +1972,8 @@ class SettingsMessagesHe extends SettingsMessages {
   /// ```
   String get reuseExistingItemsBody =>
       """כשמנסים להוסיף פריט שכבר קיים ברשימה, השתמש בפריט הקיים.""";
+  ReuseExistingItemsHintsSettingsMessagesHe get reuseExistingItemsHints =>
+      ReuseExistingItemsHintsSettingsMessagesHe(this);
   ReuseExistingItemsNamesSettingsMessagesHe get reuseExistingItemsNames =>
       ReuseExistingItemsNamesSettingsMessagesHe(this);
 
@@ -1917,6 +2386,62 @@ class SettingsMessagesHe extends SettingsMessages {
       DiagnosticsSettingsMessagesHe(this);
 }
 
+class GestureActionNamesSettingsMessagesHe
+    extends GestureActionNamesSettingsMessages {
+  final SettingsMessagesHe _parent;
+  const GestureActionNamesSettingsMessagesHe(this._parent) : super(_parent);
+
+  /// ```dart
+  /// "פתיחה"
+  /// ```
+  String get open => """פתיחה""";
+
+  /// ```dart
+  /// "עריכה"
+  /// ```
+  String get edit => """עריכה""";
+
+  /// ```dart
+  /// "הצגת פעולות"
+  /// ```
+  String get menu => """הצגת פעולות""";
+
+  /// ```dart
+  /// "בחירה"
+  /// ```
+  String get select => """בחירה""";
+
+  /// ```dart
+  /// "כלום"
+  /// ```
+  String get none => """כלום""";
+}
+
+class NavButtonNamesSettingsMessagesHe extends NavButtonNamesSettingsMessages {
+  final SettingsMessagesHe _parent;
+  const NavButtonNamesSettingsMessagesHe(this._parent) : super(_parent);
+
+  /// ```dart
+  /// "חיפוש"
+  /// ```
+  String get search => """חיפוש""";
+
+  /// ```dart
+  /// "כלום"
+  /// ```
+  String get none => """כלום""";
+
+  /// ```dart
+  /// "פתק חדש"
+  /// ```
+  String get addNote => """פתק חדש""";
+
+  /// ```dart
+  /// "הוספת תמונה"
+  /// ```
+  String get addPhoto => """הוספת תמונה""";
+}
+
 class ItemTapActionNamesSettingsMessagesHe
     extends ItemTapActionNamesSettingsMessages {
   final SettingsMessagesHe _parent;
@@ -1943,11 +2468,35 @@ class ItemTapActionNamesSettingsMessagesHe
   String get none => """ללא""";
 }
 
+class ItemLongPressActionHintsSettingsMessagesHe
+    extends ItemLongPressActionHintsSettingsMessages {
+  final SettingsMessagesHe _parent;
+  const ItemLongPressActionHintsSettingsMessagesHe(this._parent)
+    : super(_parent);
+
+  /// ```dart
+  /// "פותח את הפעולות של הפריט. החזיקו וגררו כדי לשנות את הסדר."
+  /// ```
+  String get menu =>
+      """פותח את הפעולות של הפריט. החזיקו וגררו כדי לשנות את הסדר.""";
+
+  /// ```dart
+  /// "מתחיל בחירה של פריטים. החזיקו וגררו כדי לשנות את הסדר."
+  /// ```
+  String get multiselect =>
+      """מתחיל בחירה של פריטים. החזיקו וגררו כדי לשנות את הסדר.""";
+}
+
 class ItemLongPressActionNamesSettingsMessagesHe
     extends ItemLongPressActionNamesSettingsMessages {
   final SettingsMessagesHe _parent;
   const ItemLongPressActionNamesSettingsMessagesHe(this._parent)
     : super(_parent);
+
+  /// ```dart
+  /// "הצגת פעולות/סידור מחדש"
+  /// ```
+  String get menu => """הצגת פעולות/סידור מחדש""";
 
   /// ```dart
   /// "בחירה מרובה/סידור מחדש"
@@ -2008,6 +2557,42 @@ class ComposeBarPositionNamesSettingsMessagesHe
   String get top => """למעלה""";
 }
 
+class ItemViewNamesSettingsMessagesHe extends ItemViewNamesSettingsMessages {
+  final SettingsMessagesHe _parent;
+  const ItemViewNamesSettingsMessagesHe(this._parent) : super(_parent);
+
+  /// ```dart
+  /// "רשימה"
+  /// ```
+  String get list => """רשימה""";
+
+  /// ```dart
+  /// "כרטיסים"
+  /// ```
+  String get cards => """כרטיסים""";
+}
+
+class DensityHintsSettingsMessagesHe extends DensityHintsSettingsMessages {
+  final SettingsMessagesHe _parent;
+  const DensityHintsSettingsMessagesHe(this._parent) : super(_parent);
+
+  /// ```dart
+  /// "שורות מרווחות שקל ללחוץ עליהן."
+  /// ```
+  String get normal => """שורות מרווחות שקל ללחוץ עליהן.""";
+
+  /// ```dart
+  /// "שורות צפופות יותר, כך שיותר נכנסות למסך."
+  /// ```
+  String get dense => """שורות צפופות יותר, כך שיותר נכנסות למסך.""";
+
+  /// ```dart
+  /// "הכי הרבה שורות על המסך, עם אזורי לחיצה קטנים יותר."
+  /// ```
+  String get compact =>
+      """הכי הרבה שורות על המסך, עם אזורי לחיצה קטנים יותר.""";
+}
+
 class DensityNamesSettingsMessagesHe extends DensityNamesSettingsMessages {
   final SettingsMessagesHe _parent;
   const DensityNamesSettingsMessagesHe(this._parent) : super(_parent);
@@ -2028,20 +2613,109 @@ class DensityNamesSettingsMessagesHe extends DensityNamesSettingsMessages {
   String get compact => """צפופה מאוד""";
 }
 
+class SwipeActionNamesSettingsMessagesHe
+    extends SwipeActionNamesSettingsMessages {
+  final SettingsMessagesHe _parent;
+  const SwipeActionNamesSettingsMessagesHe(this._parent) : super(_parent);
+
+  /// ```dart
+  /// "סימון"
+  /// ```
+  String get done => """סימון""";
+
+  /// ```dart
+  /// "חידוש"
+  /// ```
+  String get renew => """חידוש""";
+
+  /// ```dart
+  /// "צפייה"
+  /// ```
+  String get view => """צפייה""";
+
+  /// ```dart
+  /// "עריכה"
+  /// ```
+  String get edit => """עריכה""";
+
+  /// ```dart
+  /// "העברה"
+  /// ```
+  String get move => """העברה""";
+
+  /// ```dart
+  /// "העתקה"
+  /// ```
+  String get copy => """העתקה""";
+
+  /// ```dart
+  /// "העברה לארכיון"
+  /// ```
+  String get archive => """העברה לארכיון""";
+
+  /// ```dart
+  /// "הסרה"
+  /// ```
+  String get delete => """הסרה""";
+
+  /// ```dart
+  /// "כלום"
+  /// ```
+  String get none => """כלום""";
+}
+
+class ListMenuStyleHintsSettingsMessagesHe
+    extends ListMenuStyleHintsSettingsMessages {
+  final SettingsMessagesHe _parent;
+  const ListMenuStyleHintsSettingsMessagesHe(this._parent) : super(_parent);
+
+  /// ```dart
+  /// "פעולות מקובצות לכרטיסים לפי מטרתן."
+  /// ```
+  String get grid => """פעולות מקובצות לכרטיסים לפי מטרתן.""";
+
+  /// ```dart
+  /// "כל הפעולות ברשימה נגללת אחת."
+  /// ```
+  String get list => """כל הפעולות ברשימה נגללת אחת.""";
+}
+
 class ListMenuStyleNamesSettingsMessagesHe
     extends ListMenuStyleNamesSettingsMessages {
   final SettingsMessagesHe _parent;
   const ListMenuStyleNamesSettingsMessagesHe(this._parent) : super(_parent);
 
   /// ```dart
-  /// "רשת"
+  /// "כרטיסים"
   /// ```
-  String get grid => """רשת""";
+  String get grid => """כרטיסים""";
 
   /// ```dart
   /// "רשימה"
   /// ```
   String get list => """רשימה""";
+}
+
+class ItemDescriptionHintsSettingsMessagesHe
+    extends ItemDescriptionHintsSettingsMessages {
+  final SettingsMessagesHe _parent;
+  const ItemDescriptionHintsSettingsMessagesHe(this._parent) : super(_parent);
+
+  /// ```dart
+  /// "סמל קטן מראה שלפריט יש תיאור. פתחו את הפריט כדי לקרוא אותו."
+  /// ```
+  String get off =>
+      """סמל קטן מראה שלפריט יש תיאור. פתחו את הפריט כדי לקרוא אותו.""";
+
+  /// ```dart
+  /// "התיאור מופיע מתחת לשם הפריט."
+  /// ```
+  String get line => """התיאור מופיע מתחת לשם הפריט.""";
+
+  /// ```dart
+  /// "התיאור מופיע בתוך שבב ההערה, בין פרטי הפריט."
+  /// ```
+  String get chip => """התיאור מופיע בתוך שבב ההערה, בין פרטי הפריט.""";
 }
 
 class ItemDescriptionNamesSettingsMessagesHe
@@ -2063,6 +2737,28 @@ class ItemDescriptionNamesSettingsMessagesHe
   /// "בתגית הפתק"
   /// ```
   String get chip => """בתגית הפתק""";
+}
+
+class ReuseExistingItemsHintsSettingsMessagesHe
+    extends ReuseExistingItemsHintsSettingsMessages {
+  final SettingsMessagesHe _parent;
+  const ReuseExistingItemsHintsSettingsMessagesHe(this._parent)
+    : super(_parent);
+
+  /// ```dart
+  /// "שואל אם להשתמש בפריט הקיים או להוסיף חדש."
+  /// ```
+  String get ask => """שואל אם להשתמש בפריט הקיים או להוסיף חדש.""";
+
+  /// ```dart
+  /// "משתמש בפריט שכבר ברשימה בלי לשאול."
+  /// ```
+  String get reuse => """משתמש בפריט שכבר ברשימה בלי לשאול.""";
+
+  /// ```dart
+  /// "תמיד מוסיף פריט חדש."
+  /// ```
+  String get never => """תמיד מוסיף פריט חדש.""";
 }
 
 class ReuseExistingItemsNamesSettingsMessagesHe
@@ -2265,6 +2961,11 @@ class NotificationsMessagesHe extends NotificationsMessages {
   String get justNow => """הרגע""";
 
   /// ```dart
+  /// "ההתראה נדחתה"
+  /// ```
+  String get dismissed => """ההתראה נדחתה""";
+
+  /// ```dart
   /// "לפני ${count} ד׳"
   /// ```
   String minutesAgo(int count) => """לפני ${count} ד׳""";
@@ -2384,9 +3085,9 @@ class StoreOrderCategoriesMessagesHe extends StoreOrderCategoriesMessages {
   const StoreOrderCategoriesMessagesHe(this._parent) : super(_parent);
 
   /// ```dart
-  /// "סדר לפי חנות"
+  /// "סדר המעברים"
   /// ```
-  String get title => """סדר לפי חנות""";
+  String get title => """סדר המעברים""";
 
   /// ```dart
   /// "סדרו את הקטגוריות לפי הסדר שבו אתם עוברים בחנות הזו. מצב קניות יעקוב אחרי הסדר הזה בזמן שאתם שם."
@@ -2440,6 +3141,16 @@ class CustomFieldsMessagesHe extends CustomFieldsMessages {
   /// "הוספת שדה"
   /// ```
   String get addField => """הוספת שדה""";
+
+  /// ```dart
+  /// "שדה חדש"
+  /// ```
+  String get addTitle => """שדה חדש""";
+
+  /// ```dart
+  /// "עריכת שדה"
+  /// ```
+  String get editTitle => """עריכת שדה""";
 
   /// ```dart
   /// "כל הרשימות"
@@ -2807,6 +3518,16 @@ class StoresMessagesHe extends StoresMessages {
   String get openingHours => """שעות פתיחה""";
 
   /// ```dart
+  /// "סדר המעברים"
+  /// ```
+  String get aisleOrder => """סדר המעברים""";
+
+  /// ```dart
+  /// "הסדר שבו עוברים בין המעברים בחנות הזו"
+  /// ```
+  String get aisleOrderBody => """הסדר שבו עוברים בין המעברים בחנות הזו""";
+
+  /// ```dart
   /// "הוספת שעות פתיחה"
   /// ```
   String get addOpeningHours => """הוספת שעות פתיחה""";
@@ -3008,6 +3729,7 @@ class ChecklistsMessagesHe extends ChecklistsMessages {
   /// "הקלד לסינון..."
   /// ```
   String get searchHint => """הקלד לסינון...""";
+  SearchChecklistsMessagesHe get search => SearchChecklistsMessagesHe(this);
   BarcodeChecklistsMessagesHe get barcode => BarcodeChecklistsMessagesHe(this);
 
   /// ```dart
@@ -3348,6 +4070,12 @@ class ChecklistsMessagesHe extends ChecklistsMessages {
   String get permanentlyDeleteList => """מחק לצמיתות""";
 
   /// ```dart
+  /// "למחוק לצמיתות ${_plural(count, one: 'רשימה אחת', many: '$count רשימות')}?"
+  /// ```
+  String permanentlyDeleteListsConfirm(int count) =>
+      """למחוק לצמיתות ${_plural(count, one: 'רשימה אחת', many: '$count רשימות')}?""";
+
+  /// ```dart
   /// "הרשימה הוסרה"
   /// ```
   String get listRemoved => """הרשימה הוסרה""";
@@ -3665,19 +4393,24 @@ class ChecklistsMessagesHe extends ChecklistsMessages {
   String get swipeArchive => """העבר לארכיון""";
 
   /// ```dart
+  /// "סימון"
+  /// ```
+  String get swipeCheck => """סימון""";
+
+  /// ```dart
+  /// "ביטול סימון"
+  /// ```
+  String get swipeUncheck => """ביטול סימון""";
+
+  /// ```dart
+  /// "כרטיס ההתקדמות הוסתר"
+  /// ```
+  String get progressHeroHidden => """כרטיס ההתקדמות הוסתר""";
+
+  /// ```dart
   /// "פעולות נוספות"
   /// ```
   String get moreActions => """פעולות נוספות""";
-
-  /// ```dart
-  /// "תצוגת רשימה"
-  /// ```
-  String get viewList => """תצוגת רשימה""";
-
-  /// ```dart
-  /// "תצוגת כרטיסים"
-  /// ```
-  String get viewCards => """תצוגת כרטיסים""";
 
   /// ```dart
   /// "צבע"
@@ -3685,6 +4418,17 @@ class ChecklistsMessagesHe extends ChecklistsMessages {
   String get listColor => """צבע""";
   ListRecurrenceChecklistsMessagesHe get listRecurrence =>
       ListRecurrenceChecklistsMessagesHe(this);
+
+  /// ```dart
+  /// "הגדרות הרשימה"
+  /// ```
+  String get listSettingsTitle => """הגדרות הרשימה""";
+
+  /// ```dart
+  /// "ההגדרות של הרשימה הזו והערכים שאיתם פריטים חדשים מתחילים"
+  /// ```
+  String get listSettingsBody =>
+      """ההגדרות של הרשימה הזו והערכים שאיתם פריטים חדשים מתחילים""";
   ItemDefaultsChecklistsMessagesHe get itemDefaults =>
       ItemDefaultsChecklistsMessagesHe(this);
   ItemTypesChecklistsMessagesHe get itemTypes =>
@@ -3714,6 +4458,94 @@ class ChecklistsMessagesHe extends ChecklistsMessages {
   String get pickListTitle => """להוסיף לאיזו רשימה?""";
   MarkdownChecklistsMessagesHe get markdown =>
       MarkdownChecklistsMessagesHe(this);
+}
+
+class SearchChecklistsMessagesHe extends SearchChecklistsMessages {
+  final ChecklistsMessagesHe _parent;
+  const SearchChecklistsMessagesHe(this._parent) : super(_parent);
+
+  /// ```dart
+  /// "נקה חיפוש"
+  /// ```
+  String get clear => """נקה חיפוש""";
+
+  /// ```dart
+  /// "אפשרויות חיפוש"
+  /// ```
+  String get options => """אפשרויות חיפוש""";
+
+  /// ```dart
+  /// "כלול פריטים מהארכיון"
+  /// ```
+  String get includeArchived => """כלול פריטים מהארכיון""";
+
+  /// ```dart
+  /// "חפש בכל הרשימות"
+  /// ```
+  String get allLists => """חפש בכל הרשימות""";
+
+  /// ```dart
+  /// "חפש בכל רשימות המלאי"
+  /// ```
+  String get allInventories => """חפש בכל רשימות המלאי""";
+
+  /// ```dart
+  /// "בארכיון"
+  /// ```
+  String get archived => """בארכיון""";
+
+  /// ```dart
+  /// "אין התאמה עבור ${operator}"
+  /// ```
+  String noMatch(String operator) => """אין התאמה עבור ${operator}""";
+  OperatorsSearchChecklistsMessagesHe get operators =>
+      OperatorsSearchChecklistsMessagesHe(this);
+}
+
+class OperatorsSearchChecklistsMessagesHe
+    extends OperatorsSearchChecklistsMessages {
+  final SearchChecklistsMessagesHe _parent;
+  const OperatorsSearchChecklistsMessagesHe(this._parent) : super(_parent);
+
+  /// ```dart
+  /// "קטגוריה"
+  /// ```
+  String get category => """קטגוריה""";
+
+  /// ```dart
+  /// "תווית"
+  /// ```
+  String get label => """תווית""";
+
+  /// ```dart
+  /// "חנות"
+  /// ```
+  String get store => """חנות""";
+
+  /// ```dart
+  /// "רשימה"
+  /// ```
+  String get list => """רשימה""";
+
+  /// ```dart
+  /// "מצב"
+  /// ```
+  String get isKeyword => """מצב""";
+
+  /// ```dart
+  /// "בארכיון"
+  /// ```
+  String get archived => """בארכיון""";
+
+  /// ```dart
+  /// "כן"
+  /// ```
+  String get yes => """כן""";
+
+  /// ```dart
+  /// "לא"
+  /// ```
+  String get no => """לא""";
 }
 
 class BarcodeChecklistsMessagesHe extends BarcodeChecklistsMessages {
@@ -3775,6 +4607,11 @@ class BarcodeChecklistsMessagesHe extends BarcodeChecklistsMessages {
 class FiltersChecklistsMessagesHe extends FiltersChecklistsMessages {
   final ChecklistsMessagesHe _parent;
   const FiltersChecklistsMessagesHe(this._parent) : super(_parent);
+
+  /// ```dart
+  /// "נקה מסננים"
+  /// ```
+  String get clear => """נקה מסננים""";
 
   /// ```dart
   /// "רשימות"
@@ -3999,6 +4836,11 @@ class MenuChecklistsMessagesHe extends MenuChecklistsMessages {
   /// "מיון ותצוגה"
   /// ```
   String get sortAndView => """מיון ותצוגה""";
+
+  /// ```dart
+  /// "הגדרות תצוגה נוספות…"
+  /// ```
+  String get moreDisplaySettings => """הגדרות תצוגה נוספות…""";
 
   /// ```dart
   /// "ניהול"
@@ -4328,6 +5170,11 @@ class ItemFormChecklistsMessagesHe extends ItemFormChecklistsMessages {
   /// "הוסף פריט"
   /// ```
   String get addTitle => """הוסף פריט""";
+
+  /// ```dart
+  /// "הוספת פרטים"
+  /// ```
+  String get addDetails => """הוספת פרטים""";
 
   /// ```dart
   /// "ערוך פריט"
@@ -4854,6 +5701,11 @@ class ItemTypesChecklistsMessagesHe extends ItemTypesChecklistsMessages {
 class ComposeChecklistsMessagesHe extends ComposeChecklistsMessages {
   final ChecklistsMessagesHe _parent;
   const ComposeChecklistsMessagesHe(this._parent) : super(_parent);
+
+  /// ```dart
+  /// "פתיחת הטופס המלא"
+  /// ```
+  String get expand => """פתיחת הטופס המלא""";
 
   /// ```dart
   /// "קטגוריה"
@@ -5989,6 +6841,11 @@ class SettingsStockMessagesHe extends SettingsStockMessages {
   String get action => """הגדרות רשימת המלאי""";
 
   /// ```dart
+  /// "התראות תפוגה ורשימת ההשלמה"
+  /// ```
+  String get summary => """התראות תפוגה ורשימת ההשלמה""";
+
+  /// ```dart
   /// "הגדרות רשימת המלאי"
   /// ```
   String get title => """הגדרות רשימת המלאי""";
@@ -6814,6 +7671,11 @@ class NotesWallMessagesHe extends NotesWallMessages {
   String get viewTrash => """הצג סל מיחזור""";
 
   /// ```dart
+  /// "הגדרות פתקים"
+  /// ```
+  String get noteSettings => """הגדרות פתקים""";
+
+  /// ```dart
   /// "צא מסל המיחזור"
   /// ```
   String get exitTrash => """צא מסל המיחזור""";
@@ -7131,6 +7993,11 @@ class PhotoBoardMessagesHe extends PhotoBoardMessages {
   const PhotoBoardMessagesHe(this._parent) : super(_parent);
 
   /// ```dart
+  /// "חפש בכל מקום"
+  /// ```
+  String get searchEverywhere => """חפש בכל מקום""";
+
+  /// ```dart
   /// "אין תמונות עדיין."
   /// ```
   String get noPhotos => """אין תמונות עדיין.""";
@@ -7198,6 +8065,11 @@ class PhotoBoardMessagesHe extends PhotoBoardMessages {
   /// "הצג סל מיחזור"
   /// ```
   String get viewTrash => """הצג סל מיחזור""";
+
+  /// ```dart
+  /// "הגדרות תמונות"
+  /// ```
+  String get photoSettings => """הגדרות תמונות""";
 
   /// ```dart
   /// "צא מסל המיחזור"
@@ -7707,6 +8579,11 @@ class ShoppingMessagesHe extends ShoppingMessages {
   String get cancelTrip => """ביטול קנייה""";
 
   /// ```dart
+  /// "סידור המעברים מחדש"
+  /// ```
+  String get reorderAisles => """סידור המעברים מחדש""";
+
+  /// ```dart
   /// "לבטל את הקנייה הזאת?"
   /// ```
   String get cancelTripTitle => """לבטל את הקנייה הזאת?""";
@@ -8045,6 +8922,11 @@ class ShoppingMessagesHe extends ShoppingMessages {
   /// ```
   String get deleteTripBody =>
       """הקנייה והסכומים שלה יוסרו לצמיתות מהיסטוריית הקניות. לא ניתן לבטל פעולה זו.""";
+
+  /// ```dart
+  /// "הקנייה נמחקה"
+  /// ```
+  String get tripDeleted => """הקנייה נמחקה""";
 
   /// ```dart
   /// "מחיקת הקנייה נכשלה."
@@ -9014,6 +9896,11 @@ class WearMessagesHe extends WearMessages {
   String nSelected(int count) => """$count נבחרו""";
 
   /// ```dart
+  /// "צ׳יפים בשעון הזה"
+  /// ```
+  String get chipsTitle => """צ׳יפים בשעון הזה""";
+
+  /// ```dart
   /// "אין עדיין חנויות"
   /// ```
   String get noStoresHere => """אין עדיין חנויות""";
@@ -9366,6 +10253,17 @@ class WatchMessagesHe extends WatchMessages {
   /// ```
   String get unpairBody =>
       """השעון יתנתק וישכח את הבית שלך. אפשר להגדיר אותו מחדש בכל עת.""";
+
+  /// ```dart
+  /// "פרטי פריט בשעון"
+  /// ```
+  String get chipsTitle => """פרטי פריט בשעון""";
+
+  /// ```dart
+  /// "השעון בוחר בעצמו אילו פרטי פריט להציג, תחת צ׳יפים בשעון הזה בהגדרות שלו. שינוי שלהם בטלפון הזה לא משנה את השעון."
+  /// ```
+  String get chipsBody =>
+      """השעון בוחר בעצמו אילו פרטי פריט להציג, תחת צ׳יפים בשעון הזה בהגדרות שלו. שינוי שלהם בטלפון הזה לא משנה את השעון.""";
 }
 
 class WatchTipsMessagesHe extends WatchTipsMessages {
@@ -9704,7 +10602,184 @@ class WatchTipsMessagesHe extends WatchTipsMessages {
       """הקש על רשימה באריח כדי לפתוח את האפליקציה ישירות עליה.""";
 }
 
+class TourMessagesHe extends TourMessages {
+  final MessagesHe _parent;
+  const TourMessagesHe(this._parent) : super(_parent);
+
+  /// ```dart
+  /// "החלפת רשימות כאן"
+  /// ```
+  String get switcherTitle => """החלפת רשימות כאן""";
+
+  /// ```dart
+  /// "הקש על שם הרשימה כדי לעבור לרשימה אחרת או ליצור רשימה חדשה."
+  /// ```
+  String get switcherBody =>
+      """הקש על שם הרשימה כדי לעבור לרשימה אחרת או ליצור רשימה חדשה.""";
+
+  /// ```dart
+  /// "הוספת פריט"
+  /// ```
+  String get composeTitle => """הוספת פריט""";
+
+  /// ```dart
+  /// "הקלד כאן משהו שצריך והוסף אותו. הצ׳יפים שמעליו קובעים קטגוריה, כמות ועוד."
+  /// ```
+  String get composeBody =>
+      """הקלד כאן משהו שצריך והוסף אותו. הצ׳יפים שמעליו קובעים קטגוריה, כמות ועוד.""";
+
+  /// ```dart
+  /// "הכול בתפריט אחד"
+  /// ```
+  String get menuTitle => """הכול בתפריט אחד""";
+
+  /// ```dart
+  /// "לחיצה ארוכה על הפריט מציגה את כל מה שאפשר לעשות איתו."
+  /// ```
+  String get menuBodyTouch =>
+      """לחיצה ארוכה על הפריט מציגה את כל מה שאפשר לעשות איתו.""";
+
+  /// ```dart
+  /// "לחיצה ימנית על הפריט מציגה את כל מה שאפשר לעשות איתו."
+  /// ```
+  String get menuBodyPointer =>
+      """לחיצה ימנית על הפריט מציגה את כל מה שאפשר לעשות איתו.""";
+
+  /// ```dart
+  /// "החלקה לפעולות מהירות"
+  /// ```
+  String get swipeTitle => """החלקה לפעולות מהירות""";
+
+  /// ```dart
+  /// "החלק את הפריט שמאלה כדי לסמן אותו, או ימינה כדי להסיר אותו או להעביר אותו לארכיון. החלקה עד הסוף מבצעת את הפעולה מיד."
+  /// ```
+  String get swipeBody =>
+      """החלק את הפריט שמאלה כדי לסמן אותו, או ימינה כדי להסיר אותו או להעביר אותו לארכיון. החלקה עד הסוף מבצעת את הפעולה מיד.""";
+
+  /// ```dart
+  /// "פעולות מהירות במעבר עכבר"
+  /// ```
+  String get hoverTitle => """פעולות מהירות במעבר עכבר""";
+
+  /// ```dart
+  /// "הצבע על הפריט והפעולות המהירות שלו יופיעו בפינה שלו."
+  /// ```
+  String get hoverBody =>
+      """הצבע על הפריט והפעולות המהירות שלו יופיעו בפינה שלו.""";
+
+  /// ```dart
+  /// "התפריט של הרשימה"
+  /// ```
+  String get listMenuTitle => """התפריט של הרשימה""";
+
+  /// ```dart
+  /// "הקש על ⋮ למיון ולתצוגה, לבחירת פריטים, להגדרות הרשימה, ולקטגוריות, החנויות והתוויות שלה."
+  /// ```
+  String get listMenuBody =>
+      """הקש על ⋮ למיון ולתצוגה, לבחירת פריטים, להגדרות הרשימה, ולקטגוריות, החנויות והתוויות שלה.""";
+
+  /// ```dart
+  /// "ספירת מה שיש"
+  /// ```
+  String get stockStepperTitle => """ספירת מה שיש""";
+
+  /// ```dart
+  /// "הקש על − או + כדי לספור אחד-אחד. החזק את − כשהכול נגמר, או החזק את + כדי למלא בחזרה עד המקסימום."
+  /// ```
+  String get stockStepperBody =>
+      """הקש על − או + כדי לספור אחד-אחד. החזק את − כשהכול נגמר, או החזק את + כדי למלא בחזרה עד המקסימום.""";
+
+  /// ```dart
+  /// "הקלדת כמות"
+  /// ```
+  String get stockAmountTitle => """הקלדת כמות""";
+
+  /// ```dart
+  /// "החזק את הכמות כדי להקליד אותה ידנית."
+  /// ```
+  String get stockAmountBody => """החזק את הכמות כדי להקליד אותה ידנית.""";
+
+  /// ```dart
+  /// "כבר בעגלה?"
+  /// ```
+  String get tripCheckTitle => """כבר בעגלה?""";
+
+  /// ```dart
+  /// "החלק את הפריט שמאלה כדי לסמן אותו."
+  /// ```
+  String get tripCheckBodyTouch => """החלק את הפריט שמאלה כדי לסמן אותו.""";
+
+  /// ```dart
+  /// "גרור את הפריט שמאלה כדי לסמן אותו."
+  /// ```
+  String get tripCheckBodyPointer => """גרור את הפריט שמאלה כדי לסמן אותו.""";
+
+  /// ```dart
+  /// "לא הפעם?"
+  /// ```
+  String get tripDropTitle => """לא הפעם?""";
+
+  /// ```dart
+  /// "החלק את הפריט ימינה כדי להוציא אותו מהקנייה הזו. הוא נשאר ברשימה שלך."
+  /// ```
+  String get tripDropBodyTouch =>
+      """החלק את הפריט ימינה כדי להוציא אותו מהקנייה הזו. הוא נשאר ברשימה שלך.""";
+
+  /// ```dart
+  /// "גרור את הפריט ימינה כדי להוציא אותו מהקנייה הזו. הוא נשאר ברשימה שלך."
+  /// ```
+  String get tripDropBodyPointer =>
+      """גרור את הפריט ימינה כדי להוציא אותו מהקנייה הזו. הוא נשאר ברשימה שלך.""";
+
+  /// ```dart
+  /// "הבנתי"
+  /// ```
+  String get gotIt => """הבנתי""";
+
+  /// ```dart
+  /// "צריך יותר משם?"
+  /// ```
+  String get expandTitle => """צריך יותר משם?""";
+
+  /// ```dart
+  /// "הרחב את שורת ההוספה לטופס המלא, לכמות, לקטגוריה, להערות ועוד."
+  /// ```
+  String get expandBody =>
+      """הרחב את שורת ההוספה לטופס המלא, לכמות, לקטגוריה, להערות ועוד.""";
+
+  /// ```dart
+  /// "הכול לרשימה הזו"
+  /// ```
+  String get gridMenuTitle => """הכול לרשימה הזו""";
+
+  /// ```dart
+  /// "כל אריח הוא קבוצה. הקש עליו כדי לראות מה יש בו, או כדי לבצע אותו מיד."
+  /// ```
+  String get gridMenuBody =>
+      """כל אריח הוא קבוצה. הקש עליו כדי לראות מה יש בו, או כדי לבצע אותו מיד.""";
+
+  /// ```dart
+  /// "בחירה"
+  /// ```
+  String get selectionTitle => """בחירה""";
+
+  /// ```dart
+  /// "הקש על פריטים כדי לבחור אותם או לבטל את בחירתם. הסרגל למטה פועל על כל מה שנבחר."
+  /// ```
+  String get selectionBodyTouch =>
+      """הקש על פריטים כדי לבחור אותם או לבטל את בחירתם. הסרגל למטה פועל על כל מה שנבחר.""";
+
+  /// ```dart
+  /// "לחץ על פריטים כדי לבחור אותם או לבטל את בחירתם. הכפתורים כאן למעלה פועלים על כל מה שנבחר."
+  /// ```
+  String get selectionBodyPointer =>
+      """לחץ על פריטים כדי לבחור אותם או לבטל את בחירתם. הכפתורים כאן למעלה פועלים על כל מה שנבחר.""";
+}
+
 Map<String, String> get messagesHeMap => {
+  """common.scopeFilter""": """הצגה""",
+  """common.scopeEverything""": """הכול""",
+  """common.scopeGlobalOnly""": """גלובליים בלבד""",
   """common.appTitle""": """Pantry""",
   """common.add""": """הוספה""",
   """common.cancel""": """ביטול""",
@@ -9720,6 +10795,11 @@ Map<String, String> get messagesHeMap => {
   """common.closeDialog""": """סיום""",
   """common.dismiss""": """סגור""",
   """common.remove""": """הסר""",
+  """common.noSearchResults""": """אין תוצאות לחיפוש.""",
+  """common.selectAll""": """בחר הכל""",
+  """common.clearSelection""": """נקה בחירה""",
+  """common.select""": """בחירה""",
+  """common.search""": """חיפוש""",
   """common.clear""": """נקה""",
   """common.more""": """עוד""",
   """common.sort""": """מיון""",
@@ -9800,12 +10880,7 @@ Map<String, String> get messagesHeMap => {
   """onboarding.back""": """חזור""",
   """onboarding.skip""": """דלג""",
   """onboarding.done""": """בואו נתחיל""",
-  """onboarding.welcomeNewTitle""": """ברוכים הבאים ל-Pantry""",
-  """onboarding.welcomeNewBody""":
-      """בוא נעבור סיור קצר על איך Pantry עובד כדי שתפיק ממנו את המקסימום.""",
   """onboarding.welcomeUpdateTitle""": """מה חדש""",
-  """onboarding.welcomeUpdateBody""":
-      """מאז הפעם האחרונה שפתחת את Pantry נוספו כמה דברים חדשים. הנה סקירה קצרה של מה שהשתנה.""",
   """onboarding.checklistsRedesignTitle""": """הרשימות בעיצוב חדש""",
   """onboarding.checklistsRedesignBody""":
       """עמוד הרשימות נבנה מחדש מהיסוד — מבנה נקי יותר, דרך מהירה להוסיף פריטים ופעולות מהירות על כל שורה. הדפים הבאים יסבירו מה חדש.""",
@@ -9817,14 +10892,19 @@ Map<String, String> get messagesHeMap => {
   """onboarding.mockListHardware""": """חומרי בניין""",
   """onboarding.mockListWeekend""": """טיול סוף שבוע""",
   """onboarding.newListLabel""": """רשימה חדשה""",
-  """onboarding.swipeActionsTitle""": """החלק פריטים כדי לנהל אותם""",
+  """onboarding.swipeActionsTitle""": """החלקה לפעולות מהירות""",
   """onboarding.swipeActionsBody""":
-      """החלק פריט ברשימה משמאל לימין כדי לחשוף פעולות מהירות לעריכה, העברה או מחיקה.""",
+      """החלק פריט שמאלה כדי לסמן אותו, או ימינה כדי להסיר אותו או להעביר אותו לארכיון. החלקה עד הסוף מבצעת את הפעולה מיד, ו״ביטול״ זמין אם זו הייתה טעות.""",
   """onboarding.swipeActionsHint""": """החלק ימינה""",
   """onboarding.swipeActionsHintBack""": """החלק שמאלה""",
-  """onboarding.quickActionsTitle""": """פעולות מהירות לכל פריט""",
+  """onboarding.quickActionsTitle""": """פעולות מהירות במעבר עכבר""",
   """onboarding.quickActionsBody""":
-      """לכל פריט יש כפתורי פעולה בקצה — לחץ עליהם כדי לערוך, להעביר או למחוק את הפריט בלי לפתוח אותו.""",
+      """הצבע על פריט והפעולות המהירות שלו יופיעו בפינה שלו. לחץ על אחת כדי להסיר את הפריט או להעביר אותו לארכיון בלי לפתוח אותו, או על ⋮ לכל השאר.""",
+  """onboarding.contextMenuTitle""": """הכול בתפריט אחד""",
+  """onboarding.contextMenuBody""":
+      """לחיצה ארוכה על פריט, רשימה, הערה או תמונה מציגה את כל מה שאפשר לעשות איתם. עם עכבר, לחץ לחיצה ימנית.""",
+  """onboarding.contextMenuHintTouch""": """לחיצה ארוכה""",
+  """onboarding.contextMenuHintPointer""": """לחיצה ימנית""",
   """onboarding.addItemsTitle""": """דרך מהירה יותר להוסיף פריטים""",
   """onboarding.addItemsBody""":
       """הקש על השדה בתחתית כדי להקליד פריט חדש, ואז סמן אותו עם קטגוריה, כמות, חזרתיות או תמונה באמצעות הצ'יפים שמעליו.""",
@@ -9844,7 +10924,7 @@ Map<String, String> get messagesHeMap => {
   """onboarding.widgetListsWidgetEmpty""": """הכל בוצע""",
   """onboarding.pinnedNotesTitle""": """השאר הערות חשובות בראש הקיר""",
   """onboarding.pinnedNotesBody""":
-      """הצמד הערה מתפריט שלוש הנקודות שלה כדי שתישאר בראש קיר ההערות, מעל הערות חדשות יותר.""",
+      """הצמד הערה מהתפריט שלה — בלחיצה ארוכה או בלחיצה ימנית — כדי שתישאר בראש קיר ההערות, מעל הערות חדשות יותר.""",
   """onboarding.mockPinnedNoteTitle""": """סיסמת Wi-Fi""",
   """onboarding.mockPinnedNoteContent""": """רשת: בית
 סיסמה: pantry-rocks""",
@@ -9862,7 +10942,7 @@ Map<String, String> get messagesHeMap => {
       """הפעל את מתג מרובה והשדה הופך לתיבת קלט רב-שורתית — כל שורה הופכת לפריט נפרד. נוח כשמדביקים רשימה או רושמים קנייה שלמה בבת אחת.""",
   """onboarding.bulkSelectTitle""": """בצע פעולה על כמה פריטים בבת אחת""",
   """onboarding.bulkSelectBody""":
-      """לחיצה ארוכה על פריט — או הקשה על ״בחירה״ בתפריט — כדי להתחיל לבחור, ואז להעביר, להעתיק, להגדיר קטגוריה או למחוק את כל מה שבחרת בבת אחת.""",
+      """בחר ״בחירה״ בתפריט של פריט — או ״בחירת פריטים״ בתפריט הרשימה — כדי להתחיל לבחור, ואז העבר, העתק, קבע קטגוריה או מחק את כל מה שבחרת בבת אחת.""",
   """onboarding.barcodeScanTitle""": """סרוק ברקוד כדי להוסיף פריטים""",
   """onboarding.barcodeScanBody""":
       """הקש על כפתור הסריקה בשורת ההוספה וכוון את המצלמה אל הברקוד של מוצר. Pantry מאתר את השם, הקטגוריה והתמונה וממלא אותם עבורך — או הקלד את המספר ידנית. הסריקה הראשונה של מוצר מבצעת את החיפוש; לאחר מכן זה מיידי עבור כל בני הבית.""",
@@ -9929,6 +11009,7 @@ Map<String, String> get messagesHeMap => {
   """onboarding.dev.neverSeen""": """מעולם לא נצפה (משתמש חדש)""",
   """onboarding.dev.forceAllFeatures""": """הפעל את כל התכונות""",
   """onboarding.dev.sendTestNotification""": """שלח התראת בדיקה""",
+  """onboarding.dev.pretendTouch""": """הדמיית מגע""",
   """notificationsIntro.title""": """הישאר מעודכן""",
   """notificationsIntro.body""":
       """Pantry יכול להודיע לך כשבני משק הבית מוסיפים פריטים לרשימות, מעלים תמונות או משאירים הערות. ההתראות נשלפות מהשרת שלך — שום דבר לא עובר דרך Google או צדדים שלישיים.""",
@@ -9944,6 +11025,11 @@ Map<String, String> get messagesHeMap => {
   """about.title""": """אודות""",
   """about.developer""": """מפתח""",
   """about.documentation""": """תיעוד""",
+  """about.tour""": """סיור היכרות""",
+  """about.tourConfirmBody""":
+      """פעולה זו מחזירה אותך לרשימות שלך ומתחילה שם את הסיור. שאר הטיפים, כמו אלה למלאים ולקניות, יוצגו שוב כשתגיע אליהם.""",
+  """about.tourConfirmStart""": """התחלת הסיור""",
+  """about.whatsNew""": """מה חדש""",
   """about.repository""": """קוד מקור""",
   """about.nextcloudApp""": """אפליקציית Nextcloud""",
   """about.privacyPolicy""": """מדיניות פרטיות""",
@@ -9953,17 +11039,103 @@ Map<String, String> get messagesHeMap => {
   """about.versionUnknown""": """לא ידוע""",
   """about.buyMeACoffee""": """קנו לי קפה""",
   """settings.title""": """הגדרות האפליקציה""",
+  """settings.searchHint""": """חיפוש בהגדרות""",
+  """settings.searchEmpty""": """אין הגדרות שמתאימות לחיפוש.""",
   """settings.generalSection""": """כללי""",
   """settings.generalSectionBody""": """שפה, ערכת נושא וצבעים""",
   """settings.interfaceSection""": """ממשק""",
-  """settings.interfaceSectionBody""": """ניווט, רשימות ופעולות על פריטים""",
+  """settings.interfaceSectionBody""": """ניווט, רשימות, פתקים ותמונות""",
+  """settings.houseSection""": """בית""",
+  """settings.houseSectionBody""":
+      """שם, שעות, סל מחזור, קטגוריות, חנויות ועוד""",
+  """settings.houseCategories""": """קטגוריות""",
+  """settings.houseCategoriesBody""": """קיבוץ פריטים וקביעת סדר הקנייה""",
+  """settings.houseLabels""": """תוויות""",
+  """settings.houseLabelsBody""": """סימון פריטים בכל הרשימות""",
+  """settings.houseCustomFields""": """שדות מותאמים אישית""",
+  """settings.houseCustomFieldsBody""": """פרטים נוספים לשמור על פריטים""",
+  """settings.houseStores""": """חנויות""",
+  """settings.houseStoresBody""": """איפה קונים ומה קונים שם""",
+  """settings.houseReminders""": """תזכורות קנייה""",
+  """settings.houseRemindersBody""": """מה לזכור כשמתחילים קנייה""",
+  """settings.houseGeneral""": """כללי""",
+  """settings.houseAdminOnly""": """רק מנהלי הבית יכולים לשנות את אלה.""",
+  """settings.houseDescriptionTitle""": """תיאור""",
+  """settings.houseNoDescription""": """אין תיאור""",
+  """settings.houseTimes""": """שעות""",
+  """settings.houseTimezone""": """אזור זמן""",
+  """settings.houseTimezoneBody""":
+      """שעות הפתיחה מחדש והתזכורות, ותחילת כל יום, נקבעות לפי אזור הזמן הזה.""",
+  """settings.houseTimezoneSearch""": """חיפוש אזורי זמן""",
+  """settings.houseRecurrenceTime""": """פריטים חוזרים נפתחים מחדש""",
+  """settings.houseRecurrenceTimeBody""":
+      """פריטים חוזרים חוזרים להיות פתוחים בסביבות השעה הזו, לפי אזור הזמן של הבית.""",
+  """settings.houseRecurrenceTimeBodyServer""":
+      """פריטים חוזרים חוזרים להיות פתוחים בסביבות השעה הזו, לפי אזור הזמן של השרת.""",
+  """settings.houseFieldReminderTime""": """תזכורות תאריך""",
+  """settings.houseFieldReminderTimeBody""":
+      """תזכורות לשדות תאריך נשלחות בסביבות השעה הזו, לפי אזור הזמן של הבית.""",
+  """settings.houseFieldReminderTimeBodyServer""":
+      """תזכורות לשדות תאריך נשלחות בסביבות השעה הזו, לפי אזור הזמן של השרת.""",
+  """settings.houseTrash""": """סל המחזור""",
+  """settings.houseTrashRetention""": """שמירה בסל המחזור""",
+  """settings.houseTrashRetentionBody""":
+      """כמה זמן רשימות, פריטים, הערות ותמונות שנמחקו נשארים בסל המחזור לפני שהם נמחקים לצמיתות.""",
+  """settings.houseTrashRetentionForever""": """עד שיוסרו""",
+  """settings.houseTrashRetentionLabel""": """ימים""",
+  """settings.houseTrashRetentionHint""": """עם 0 הם נשארים עד שתסיר אותם.""",
+  """settings.houseTrashRetentionInvalid""":
+      """יש להזין מספר שלם בין 0 ל-3650.""",
+  """settings.houseSaveFailed""": """לא ניתן היה לשמור את הגדרות הבית.""",
   """settings.interfaceNavigationSection""": """ניווט""",
   """settings.interfaceListsSection""": """רשימות""",
   """settings.interfaceItemActionsSection""": """פעולות על פריטים""",
   """settings.interfaceAddingSection""": """הוספת פריטים""",
   """settings.interfaceNotesSection""": """פתקים""",
+  """settings.interfacePhotosSection""": """תמונות""",
+  """settings.interfaceNavigationPage""": """ניווט ותפריטים""",
+  """settings.interfaceNavigationPageBody""":
+      """סדר הלשוניות, הכפתורים התחתונים וסגנון התפריט""",
+  """settings.interfaceListsPageBody""":
+      """שורות פריטים, לחיצה, החלקה והוספת פריטים""",
+  """settings.interfaceNotesPageBody""": """סדר, לחיצה ולחיצה ארוכה""",
+  """settings.interfacePhotosPageBody""": """לחיצה ולחיצה ארוכה""",
+  """settings.interfaceDevicePage""": """מכשיר""",
+  """settings.interfaceDevicePageBody""": """השארת המסך דולק""",
+  """settings.interfaceDisplaySection""": """תצוגה""",
+  """settings.noteTapAction""": """לחיצה על פתק""",
+  """settings.noteTapActionBody""": """מה קורה כשלוחצים על פתק.""",
+  """settings.noteLongPressAction""": """לחיצה ארוכה על פתק""",
+  """settings.noteLongPressActionBody""":
+      """מה קורה כשלוחצים לחיצה ארוכה על פתק בלי לגרור אותו.""",
+  """settings.photoTapAction""": """לחיצה על תמונה""",
+  """settings.photoTapActionBody""": """מה קורה כשלוחצים על תמונה.""",
+  """settings.photoLongPressAction""": """לחיצה ארוכה על תמונה""",
+  """settings.photoLongPressActionBody""":
+      """מה קורה כשלוחצים לחיצה ארוכה על תמונה בלי לגרור אותה.""",
+  """settings.gestureActionNames.open""": """פתיחה""",
+  """settings.gestureActionNames.edit""": """עריכה""",
+  """settings.gestureActionNames.menu""": """הצגת פעולות""",
+  """settings.gestureActionNames.select""": """בחירה""",
+  """settings.gestureActionNames.none""": """כלום""",
+  """settings.mainButton""": """כפתור ראשי""",
+  """settings.mainButtonBody""": """הכפתור הגדול בתחתית המסך.""",
+  """settings.sideButton""": """כפתור צדדי""",
+  """settings.sideButtonBody""": """הכפתור הקטן שמעליו, בהישג האגודל.""",
+  """settings.navButtonNames.search""": """חיפוש""",
+  """settings.navButtonNames.none""": """כלום""",
+  """settings.navButtonNames.addNote""": """פתק חדש""",
+  """settings.navButtonNames.addPhoto""": """הוספת תמונה""",
   """settings.interfaceBarcodeSection""": """סריקת ברקוד""",
-  """settings.interfaceShoppingSection""": """קניות""",
+  """settings.interfaceFiltersSection""": """סינון""",
+  """settings.listFilters""": """זכירת מסננים""",
+  """settings.listFiltersBody""":
+      """האם לרשימות ולרשימות המלאי יש מסננים משלהם.""",
+  """settings.listFiltersSeparate""": """נפרדים לרשימות ולרשימות מלאי""",
+  """settings.listFiltersSeparateHint""":
+      """כל סוג רשימה שומר את המסננים שבחרתם בו.""",
+  """settings.listFiltersShared""": """משותפים לכל הרשימות""",
+  """settings.listFiltersSharedHint""": """מסנן שבוחרים חל על כל הרשימות.""",
   """settings.defaultItemTapAction""": """פעולת ברירת מחדל בלחיצה""",
   """settings.defaultItemTapActionBody""":
       """מה קורה כאשר לוחצים על שורת פריט.""",
@@ -9975,6 +11147,11 @@ Map<String, String> get messagesHeMap => {
       """פעולת ברירת מחדל בלחיצה ארוכה""",
   """settings.defaultItemLongPressActionBody""":
       """מה קורה כאשר לוחצים לחיצה ארוכה על שורת פריט.""",
+  """settings.itemLongPressActionHints.menu""":
+      """פותח את הפעולות של הפריט. החזיקו וגררו כדי לשנות את הסדר.""",
+  """settings.itemLongPressActionHints.multiselect""":
+      """מתחיל בחירה של פריטים. החזיקו וגררו כדי לשנות את הסדר.""",
+  """settings.itemLongPressActionNames.menu""": """הצגת פעולות/סידור מחדש""",
   """settings.itemLongPressActionNames.multiselect""":
       """בחירה מרובה/סידור מחדש""",
   """settings.itemLongPressActionNames.done""": """סמן כהושלם""",
@@ -9991,24 +11168,48 @@ Map<String, String> get messagesHeMap => {
       """באיזה צד של הרשימה תמוקם השורה להוספת פריטים.""",
   """settings.composeBarPositionNames.bottom""": """למטה""",
   """settings.composeBarPositionNames.top""": """למעלה""",
+  """settings.itemView""": """תצוגת פריטים""",
+  """settings.itemViewBody""": """הצג את הפריטים בשורות או ברשת של כרטיסים.""",
+  """settings.itemViewNames.list""": """רשימה""",
+  """settings.itemViewNames.cards""": """כרטיסים""",
   """settings.density""": """צפיפות הרשימה""",
   """settings.densityBody""": """כמה מקום כל פריט תופס ברשימות שלך.""",
+  """settings.densityHints.normal""": """שורות מרווחות שקל ללחוץ עליהן.""",
+  """settings.densityHints.dense""":
+      """שורות צפופות יותר, כך שיותר נכנסות למסך.""",
+  """settings.densityHints.compact""":
+      """הכי הרבה שורות על המסך, עם אזורי לחיצה קטנים יותר.""",
   """settings.densityNames.normal""": """רגילה""",
   """settings.densityNames.dense""": """צפופה""",
   """settings.densityNames.compact""": """צפופה מאוד""",
   """settings.swipeActions""": """פעולות החלקה""",
   """settings.swipeActionsBody""":
-      """החליקו פריטים כדי לחשוף פעולות מהירות. כשמכובה, הפעולות עוברות לכפתור תפריט בכל פריט.""",
+      """החליקו פריט לאחד הצדדים כדי לראות פעולות מהירות. כשכבוי, הפעולות עוברות לכפתור תפריט בכל פריט.""",
+  """settings.swipeChecklistRight""": """החלקה שמאלה על פריט ברשימה""",
+  """settings.swipeChecklistLeft""": """החלקה ימינה על פריט ברשימה""",
+  """settings.swipeInventoryRight""": """החלקה שמאלה על פריט במלאי""",
+  """settings.swipeInventoryLeft""": """החלקה ימינה על פריט במלאי""",
+  """settings.swipeShoppingRight""": """החלקה שמאלה בזמן קנייה""",
+  """settings.swipeSideBody""": """החלקה עד הסוף מפעילה את הפעולה מיד.""",
+  """settings.swipeActionNames.done""": """סימון""",
+  """settings.swipeActionNames.renew""": """חידוש""",
+  """settings.swipeActionNames.view""": """צפייה""",
+  """settings.swipeActionNames.edit""": """עריכה""",
+  """settings.swipeActionNames.move""": """העברה""",
+  """settings.swipeActionNames.copy""": """העתקה""",
+  """settings.swipeActionNames.archive""": """העברה לארכיון""",
+  """settings.swipeActionNames.delete""": """הסרה""",
+  """settings.swipeActionNames.none""": """כלום""",
   """settings.itemActions""": """פעולות פריט""",
   """settings.itemActionsBody""":
-      """הצגת פעולות מהירות בכל פריט. כשמכובה, הפעולות עוברות לכפתור תפריט בכל פריט.""",
-  """settings.startShoppingButton""": """כפתור «התחלת קניות»""",
-  """settings.startShoppingButtonBody""":
-      """הצגת הכפתור הצף «התחלת קניות» במסך הרשימות. כשמכובה, הוא עובר לתפריט.""",
+      """הצגת פעולות מהירות כשמצביעים על פריט. כשמכובה, הפעולות עוברות לכפתור תפריט בכל פריט.""",
   """settings.listMenuStyle""": """סגנון תפריט הרשימה""",
   """settings.listMenuStyleBody""":
-      """איך תפריט הרשימה מציג את הפעולות שלו: רשת של קטגוריות, או רשימה אחת עם כל הפעולות.""",
-  """settings.listMenuStyleNames.grid""": """רשת""",
+      """איך תפריט הרשימה מציג את הפעולות שלו: כרטיסים לפי קטגוריה, או רשימה אחת עם כל הפעולות.""",
+  """settings.listMenuStyleHints.grid""":
+      """פעולות מקובצות לכרטיסים לפי מטרתן.""",
+  """settings.listMenuStyleHints.list""": """כל הפעולות ברשימה נגללת אחת.""",
+  """settings.listMenuStyleNames.grid""": """כרטיסים""",
   """settings.listMenuStyleNames.list""": """רשימה""",
   """settings.truncateItemNames""": """קיצור שמות פריטים ארוכים""",
   """settings.truncateItemNamesBody""":
@@ -10022,12 +11223,22 @@ Map<String, String> get messagesHeMap => {
   """settings.itemDescription""": """תיאור על פריטים""",
   """settings.itemDescriptionBody""":
       """היכן מוצג התיאור של פריט בשורה שלו. תיאור ארוך מדי מסתיים בשלוש נקודות בשני המקרים.""",
+  """settings.itemDescriptionHints.off""":
+      """סמל קטן מראה שלפריט יש תיאור. פתחו את הפריט כדי לקרוא אותו.""",
+  """settings.itemDescriptionHints.line""": """התיאור מופיע מתחת לשם הפריט.""",
+  """settings.itemDescriptionHints.chip""":
+      """התיאור מופיע בתוך שבב ההערה, בין פרטי הפריט.""",
   """settings.itemDescriptionNames.off""": """סמל פתק בלבד""",
   """settings.itemDescriptionNames.line""": """בשורה נפרדת""",
   """settings.itemDescriptionNames.chip""": """בתגית הפתק""",
   """settings.reuseExistingItems""": """שימוש חוזר בפריטים קיימים בעת הוספה""",
   """settings.reuseExistingItemsBody""":
       """כשמנסים להוסיף פריט שכבר קיים ברשימה, השתמש בפריט הקיים.""",
+  """settings.reuseExistingItemsHints.ask""":
+      """שואל אם להשתמש בפריט הקיים או להוסיף חדש.""",
+  """settings.reuseExistingItemsHints.reuse""":
+      """משתמש בפריט שכבר ברשימה בלי לשאול.""",
+  """settings.reuseExistingItemsHints.never""": """תמיד מוסיף פריט חדש.""",
   """settings.reuseExistingItemsNames.ask""": """תמיד לשאול""",
   """settings.reuseExistingItemsNames.reuse""": """תמיד להשתמש מחדש""",
   """settings.reuseExistingItemsNames.never""": """לעולם לא להשתמש מחדש""",
@@ -10163,6 +11374,7 @@ Map<String, String> get messagesHeMap => {
   """notifications.failedToLoad""": """טעינת ההתראות נכשלה.""",
   """notifications.dismissAll""": """סגור הכל""",
   """notifications.justNow""": """הרגע""",
+  """notifications.dismissed""": """ההתראה נדחתה""",
   """categories.manageTitle""": """ניהול קטגוריות""",
   """categories.noCategories""": """אין קטגוריות עדיין.""",
   """categories.editTitle""": """עריכת קטגוריה""",
@@ -10181,7 +11393,7 @@ Map<String, String> get messagesHeMap => {
   """categories.sort.nameAZ""": """שם א'–ת'""",
   """categories.sort.nameZA""": """שם ת'–א'""",
   """categories.sort.custom""": """מותאם אישית""",
-  """categories.storeOrder.title""": """סדר לפי חנות""",
+  """categories.storeOrder.title""": """סדר המעברים""",
   """categories.storeOrder.hint""":
       """סדרו את הקטגוריות לפי הסדר שבו אתם עוברים בחנות הזו. מצב קניות יעקוב אחרי הסדר הזה בזמן שאתם שם.""",
   """categories.storeOrder.store""": """חנות""",
@@ -10194,6 +11406,8 @@ Map<String, String> get messagesHeMap => {
   """customFields.empty""":
       """אין עדיין שדות מותאמים אישית. הוסיפו אחד כדי לצרף מידע נוסף לפריטים.""",
   """customFields.addField""": """הוספת שדה""",
+  """customFields.addTitle""": """שדה חדש""",
+  """customFields.editTitle""": """עריכת שדה""",
   """customFields.allLists""": """כל הרשימות""",
   """customFields.deleteTitle""": """מחיקת שדה""",
   """customFields.deleteConfirm""":
@@ -10262,6 +11476,8 @@ Map<String, String> get messagesHeMap => {
   """stores.location""": """מיקום""",
   """stores.locationHint""": """לדוגמה: רחוב הרצל 12""",
   """stores.openingHours""": """שעות פתיחה""",
+  """stores.aisleOrder""": """סדר המעברים""",
+  """stores.aisleOrderBody""": """הסדר שבו עוברים בין המעברים בחנות הזו""",
   """stores.addOpeningHours""": """הוספת שעות פתיחה""",
   """stores.openingHoursStart""": """התחלה""",
   """stores.openingHoursEnd""": """סיום""",
@@ -10299,6 +11515,20 @@ Map<String, String> get messagesHeMap => {
   """checklists.noItems""": """אין פריטים ברשימה.""",
   """checklists.noSearchResults""": """אין פריטים תואמים לחיפוש.""",
   """checklists.searchHint""": """הקלד לסינון...""",
+  """checklists.search.clear""": """נקה חיפוש""",
+  """checklists.search.options""": """אפשרויות חיפוש""",
+  """checklists.search.includeArchived""": """כלול פריטים מהארכיון""",
+  """checklists.search.allLists""": """חפש בכל הרשימות""",
+  """checklists.search.allInventories""": """חפש בכל רשימות המלאי""",
+  """checklists.search.archived""": """בארכיון""",
+  """checklists.search.operators.category""": """קטגוריה""",
+  """checklists.search.operators.label""": """תווית""",
+  """checklists.search.operators.store""": """חנות""",
+  """checklists.search.operators.list""": """רשימה""",
+  """checklists.search.operators.isKeyword""": """מצב""",
+  """checklists.search.operators.archived""": """בארכיון""",
+  """checklists.search.operators.yes""": """כן""",
+  """checklists.search.operators.no""": """לא""",
   """checklists.barcode.scan""": """סרוק ברקוד""",
   """checklists.barcode.scanTitle""": """סריקת ברקוד""",
   """checklists.barcode.scanInstructions""":
@@ -10313,6 +11543,7 @@ Map<String, String> get messagesHeMap => {
   """checklists.allListsChip""": """הכל""",
   """checklists.filterByList""": """סינון לפי רשימה""",
   """checklists.filterByCategory""": """סינון לפי קטגוריה""",
+  """checklists.filters.clear""": """נקה מסננים""",
   """checklists.filters.lists""": """רשימות""",
   """checklists.filters.categories""": """קטגוריות""",
   """checklists.filters.stores""": """חנויות""",
@@ -10374,6 +11605,7 @@ Map<String, String> get messagesHeMap => {
   """checklists.tasksSync.relinkFailed""":
       """לא ניתן לסנכרן את הפריט למשימות.""",
   """checklists.menu.sortAndView""": """מיון ותצוגה""",
+  """checklists.menu.moreDisplaySettings""": """הגדרות תצוגה נוספות…""",
   """checklists.menu.manage""": """ניהול""",
   """checklists.menu.list""": """רשימה""",
   """checklists.menu.shopping""": """קניות""",
@@ -10480,6 +11712,7 @@ Map<String, String> get messagesHeMap => {
   """checklists.viewItem.relToday""": """היום""",
   """checklists.viewItem.relYesterday""": """אתמול""",
   """checklists.itemForm.addTitle""": """הוסף פריט""",
+  """checklists.itemForm.addDetails""": """הוספת פרטים""",
   """checklists.itemForm.editTitle""": """ערוך פריט""",
   """checklists.itemForm.name""": """שם הפריט""",
   """checklists.itemForm.description""": """תיאור""",
@@ -10581,9 +11814,10 @@ Map<String, String> get messagesHeMap => {
   """checklists.swipeCopy""": """העתקה""",
   """checklists.swipeDelete""": """הסר""",
   """checklists.swipeArchive""": """העבר לארכיון""",
+  """checklists.swipeCheck""": """סימון""",
+  """checklists.swipeUncheck""": """ביטול סימון""",
+  """checklists.progressHeroHidden""": """כרטיס ההתקדמות הוסתר""",
   """checklists.moreActions""": """פעולות נוספות""",
-  """checklists.viewList""": """תצוגת רשימה""",
-  """checklists.viewCards""": """תצוגת כרטיסים""",
   """checklists.listColor""": """צבע""",
   """checklists.listRecurrence.label""": """חזרתיות ברירת מחדל""",
   """checklists.listRecurrence.remember""": """לזכור את האחרון""",
@@ -10598,6 +11832,9 @@ Map<String, String> get messagesHeMap => {
   """checklists.listRecurrence.recurring""": """חוזר""",
   """checklists.listRecurrence.recurringHint""":
       """פריטים חדשים חוזרים לפי לוח הזמנים שלמטה.""",
+  """checklists.listSettingsTitle""": """הגדרות הרשימה""",
+  """checklists.listSettingsBody""":
+      """ההגדרות של הרשימה הזו והערכים שאיתם פריטים חדשים מתחילים""",
   """checklists.itemDefaults.title""": """ברירות מחדל לפריטים""",
   """checklists.itemDefaults.intro""":
       """פריטים חדשים ברשימה הזו מתחילים עם הערכים האלה.""",
@@ -10626,6 +11863,7 @@ Map<String, String> get messagesHeMap => {
   """checklists.itemTypes.recurring""": """חוזר""",
   """checklists.itemTypes.recurringBody""": """חוזר ברשימה לפי לוח זמנים""",
   """checklists.itemTypes.weekly""": """שבועי""",
+  """checklists.compose.expand""": """פתיחת הטופס המלא""",
   """checklists.compose.chipCategory""": """קטגוריה""",
   """checklists.compose.chipStore""": """חנויות""",
   """checklists.compose.chipLabel""": """תוויות""",
@@ -10823,6 +12061,7 @@ Map<String, String> get messagesHeMap => {
   """stock.writeRefused""":
       """לא ניתן היה לשמור את שינוי המלאי. רשימת המלאי מציגה כעת את מה שיש בשרת.""",
   """stock.settings.action""": """הגדרות רשימת המלאי""",
+  """stock.settings.summary""": """התראות תפוגה ורשימת ההשלמה""",
   """stock.settings.title""": """הגדרות רשימת המלאי""",
   """stock.settings.name""": """שם""",
   """stock.settings.nameHint""":
@@ -10940,6 +12179,7 @@ Map<String, String> get messagesHeMap => {
   """notesWall.deleteConfirm""": """למחוק את ההערה?""",
   """notesWall.selectNotes""": """בחירת הערות""",
   """notesWall.viewTrash""": """הצג סל מיחזור""",
+  """notesWall.noteSettings""": """הגדרות פתקים""",
   """notesWall.exitTrash""": """צא מסל המיחזור""",
   """notesWall.trashTitle""": """סל מיחזור""",
   """notesWall.trashEmpty""": """סל המיחזור ריק.""",
@@ -11001,6 +12241,7 @@ Map<String, String> get messagesHeMap => {
   """notesWall.sort.titleAZ""": """כותרת א–ת""",
   """notesWall.sort.titleZA""": """כותרת ת–א""",
   """notesWall.sort.custom""": """מותאם אישית""",
+  """photoBoard.searchEverywhere""": """חפש בכל מקום""",
   """photoBoard.noPhotos""": """אין תמונות עדיין.""",
   """photoBoard.failedToLoad""": """טעינת התמונות נכשלה.""",
   """photoBoard.uploadFailed""": """העלאת התמונה נכשלה.""",
@@ -11010,6 +12251,7 @@ Map<String, String> get messagesHeMap => {
   """photoBoard.deleteConfirm""": """למחוק את התמונה?""",
   """photoBoard.selectPhotos""": """בחירת תמונות""",
   """photoBoard.viewTrash""": """הצג סל מיחזור""",
+  """photoBoard.photoSettings""": """הגדרות תמונות""",
   """photoBoard.exitTrash""": """צא מסל המיחזור""",
   """photoBoard.trashTitle""": """סל מיחזור""",
   """photoBoard.trashEmpty""": """סל המיחזור ריק.""",
@@ -11099,6 +12341,7 @@ Map<String, String> get messagesHeMap => {
   """shopping.loadItemsFailed""": """טעינת הפריטים נכשלה.""",
   """shopping.tripEndedByHousemate""": """הקנייה הזאת הסתיימה.""",
   """shopping.cancelTrip""": """ביטול קנייה""",
+  """shopping.reorderAisles""": """סידור המעברים מחדש""",
   """shopping.cancelTripTitle""": """לבטל את הקנייה הזאת?""",
   """shopping.cancelTripBody""":
       """הקנייה תסתיים עבור כל מי שמשתתף בה. שום דבר שסומן בקנייה הזאת לא יסומן ברשימות שלך, והמלאי לא ישתנה.""",
@@ -11160,6 +12403,7 @@ Map<String, String> get messagesHeMap => {
   """shopping.deleteTripTitle""": """מחיקת קנייה""",
   """shopping.deleteTripBody""":
       """הקנייה והסכומים שלה יוסרו לצמיתות מהיסטוריית הקניות. לא ניתן לבטל פעולה זו.""",
+  """shopping.tripDeleted""": """הקנייה נמחקה""",
   """shopping.deleteTripFailed""": """מחיקת הקנייה נכשלה.""",
   """shopping.cancelledBadge""": """בוטלה""",
   """shopping.undoTrip""": """החזרת הקנייה לאחור""",
@@ -11312,6 +12556,7 @@ Map<String, String> get messagesHeMap => {
   """wear.needsConnection""": """צריך חיבור""",
   """wear.needsWifi""": """השרת צריך Wi-Fi""",
   """wear.pickAList""": """בחר קודם רשימה""",
+  """wear.chipsTitle""": """צ׳יפים בשעון הזה""",
   """wear.noStoresHere""": """אין עדיין חנויות""",
   """wear.hereNow""": """כאן עכשיו""",
   """wear.advanceFailed""": """לא הצלחנו להתקדם""",
@@ -11374,6 +12619,9 @@ Map<String, String> get messagesHeMap => {
   """watch.unpairTitle""": """לנתק את השעון הזה?""",
   """watch.unpairBody""":
       """השעון יתנתק וישכח את הבית שלך. אפשר להגדיר אותו מחדש בכל עת.""",
+  """watch.chipsTitle""": """פרטי פריט בשעון""",
+  """watch.chipsBody""":
+      """השעון בוחר בעצמו אילו פרטי פריט להציג, תחת צ׳יפים בשעון הזה בהגדרות שלו. שינוי שלהם בטלפון הזה לא משנה את השעון.""",
   """watchTips.section""": """טיפים""",
   """watchTips.sectionBody""":
       """הסברים קצרים על אופן העבודה עם אפליקציית השעון.""",
@@ -11471,4 +12719,49 @@ Map<String, String> get messagesHeMap => {
       """לחץ לחיצה ארוכה, הקש על הפלוס, ובחר את Pantry מהרשימה.""",
   """watchTips.tileStep3""":
       """הקש על רשימה באריח כדי לפתוח את האפליקציה ישירות עליה.""",
+  """tour.switcherTitle""": """החלפת רשימות כאן""",
+  """tour.switcherBody""":
+      """הקש על שם הרשימה כדי לעבור לרשימה אחרת או ליצור רשימה חדשה.""",
+  """tour.composeTitle""": """הוספת פריט""",
+  """tour.composeBody""":
+      """הקלד כאן משהו שצריך והוסף אותו. הצ׳יפים שמעליו קובעים קטגוריה, כמות ועוד.""",
+  """tour.menuTitle""": """הכול בתפריט אחד""",
+  """tour.menuBodyTouch""":
+      """לחיצה ארוכה על הפריט מציגה את כל מה שאפשר לעשות איתו.""",
+  """tour.menuBodyPointer""":
+      """לחיצה ימנית על הפריט מציגה את כל מה שאפשר לעשות איתו.""",
+  """tour.swipeTitle""": """החלקה לפעולות מהירות""",
+  """tour.swipeBody""":
+      """החלק את הפריט שמאלה כדי לסמן אותו, או ימינה כדי להסיר אותו או להעביר אותו לארכיון. החלקה עד הסוף מבצעת את הפעולה מיד.""",
+  """tour.hoverTitle""": """פעולות מהירות במעבר עכבר""",
+  """tour.hoverBody""":
+      """הצבע על הפריט והפעולות המהירות שלו יופיעו בפינה שלו.""",
+  """tour.listMenuTitle""": """התפריט של הרשימה""",
+  """tour.listMenuBody""":
+      """הקש על ⋮ למיון ולתצוגה, לבחירת פריטים, להגדרות הרשימה, ולקטגוריות, החנויות והתוויות שלה.""",
+  """tour.stockStepperTitle""": """ספירת מה שיש""",
+  """tour.stockStepperBody""":
+      """הקש על − או + כדי לספור אחד-אחד. החזק את − כשהכול נגמר, או החזק את + כדי למלא בחזרה עד המקסימום.""",
+  """tour.stockAmountTitle""": """הקלדת כמות""",
+  """tour.stockAmountBody""": """החזק את הכמות כדי להקליד אותה ידנית.""",
+  """tour.tripCheckTitle""": """כבר בעגלה?""",
+  """tour.tripCheckBodyTouch""": """החלק את הפריט שמאלה כדי לסמן אותו.""",
+  """tour.tripCheckBodyPointer""": """גרור את הפריט שמאלה כדי לסמן אותו.""",
+  """tour.tripDropTitle""": """לא הפעם?""",
+  """tour.tripDropBodyTouch""":
+      """החלק את הפריט ימינה כדי להוציא אותו מהקנייה הזו. הוא נשאר ברשימה שלך.""",
+  """tour.tripDropBodyPointer""":
+      """גרור את הפריט ימינה כדי להוציא אותו מהקנייה הזו. הוא נשאר ברשימה שלך.""",
+  """tour.gotIt""": """הבנתי""",
+  """tour.expandTitle""": """צריך יותר משם?""",
+  """tour.expandBody""":
+      """הרחב את שורת ההוספה לטופס המלא, לכמות, לקטגוריה, להערות ועוד.""",
+  """tour.gridMenuTitle""": """הכול לרשימה הזו""",
+  """tour.gridMenuBody""":
+      """כל אריח הוא קבוצה. הקש עליו כדי לראות מה יש בו, או כדי לבצע אותו מיד.""",
+  """tour.selectionTitle""": """בחירה""",
+  """tour.selectionBodyTouch""":
+      """הקש על פריטים כדי לבחור אותם או לבטל את בחירתם. הסרגל למטה פועל על כל מה שנבחר.""",
+  """tour.selectionBodyPointer""":
+      """לחץ על פריטים כדי לבחור אותם או לבטל את בחירתם. הכפתורים כאן למעלה פועלים על כל מה שנבחר.""",
 };

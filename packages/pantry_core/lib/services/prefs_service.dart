@@ -45,9 +45,49 @@ class PrefsService extends ChangeNotifier {
   static const _checklistDensityKey = 'checklist_density';
   static const _validDensities = {'normal', 'dense', 'compact'};
   static const _swipeActionsEnabledKey = 'swipe_actions_enabled';
+
+  /// What a swipe runs, per screen and side, where the user gets a choice: the
+  /// default first, then every other choice.
+  static const swipeChoices = <String, List<String>>{
+    'checklist_right': [
+      'done',
+      'view',
+      'edit',
+      'move',
+      'copy',
+      'archive',
+      'none',
+    ],
+    'checklist_left': ['delete', 'archive'],
+    'inventory_right': [
+      'renew',
+      'view',
+      'edit',
+      'move',
+      'copy',
+      'archive',
+      'none',
+    ],
+    'inventory_left': ['delete', 'archive'],
+    'shopping_right': ['none', 'done'],
+  };
+
+  /// What a tap or long-press on a note or photo does: the default first, then
+  /// every other choice. List items keep their own, older settings.
+  static const gestureChoices = <String, List<String>>{
+    'notes_tap': ['open', 'edit', 'menu', 'none'],
+    'notes_long_press': ['menu', 'select', 'open', 'edit', 'none'],
+    'photos_tap': ['open', 'menu', 'none'],
+    'photos_long_press': ['menu', 'select', 'open', 'none'],
+  };
   static const _startShoppingFabEnabledKey = 'start_shopping_fab_enabled';
   static const _keepScreenOnWhileShoppingKey = 'keep_screen_on_while_shopping';
+  static const navButtonTabs = {'lists', 'notes', 'photos'};
+  static const navButtonChoices = {'action', 'search', 'none'};
+  static String _navMainKey(String tab) => 'nav_main_button_$tab';
+  static String _navSideKey(String tab) => 'nav_side_button_$tab';
   static const _listMenuStyleKey = 'list_menu_style';
+  static const _listFiltersSharedKey = 'list_filters_shared';
   static const _validListMenuStyles = {'grid', 'list'};
   static const _truncateItemNamesKey = 'truncate_item_names';
   static const _notesCheckedToBottomKey = 'notes_checked_to_bottom';
@@ -63,6 +103,7 @@ class PrefsService extends ChangeNotifier {
       'restock_notice_hidden_list_ids';
   static const _putAwayOpenHouseIdsKey = 'put_away_open_house_ids';
   static const _lastSeenOnboardingVersionKey = 'last_seen_onboarding_version';
+  static const _pendingToursKey = 'pending_tours';
   static const _navOrderKey = 'nav_order';
   static const _navDisabledKey = 'nav_disabled';
   static const _themeColorKey = 'theme_color';
@@ -137,10 +178,11 @@ class PrefsService extends ChangeNotifier {
   String get defaultItemTapAction => _defaultItemTapAction;
 
   /// Action performed when the user long-presses an item row. One of:
-  /// `multiselect`, `done`, `view`, `edit`, `none`. Default is `multiselect`,
-  /// which keeps the built-in behavior: enter multi-select under any
-  /// non-custom sort, or drag-to-reorder under custom sort.
-  String _defaultItemLongPressAction = 'multiselect';
+  /// `menu`, `multiselect`, `done`, `view`, `edit`, `none`. Default is `menu`,
+  /// the row's menu, as on every other row and tile. `menu` and `multiselect`
+  /// keep drag-to-reorder under custom sort, running their action when a
+  /// lifted row is put back down in place.
+  String _defaultItemLongPressAction = 'menu';
   String get defaultItemLongPressAction => _defaultItemLongPressAction;
 
   /// Account-scoped pref synced from the Pantry user-prefs endpoint, cached
@@ -219,11 +261,39 @@ class PrefsService extends ChangeNotifier {
   bool _swipeActionsEnabled = true;
   bool get swipeActionsEnabled => _swipeActionsEnabled;
 
+  final Map<String, String> _swipeActions = {};
+
+  /// The action [setting] (a key of [swipeChoices]) has the swipe run.
+  String swipeAction(String setting) =>
+      _swipeActions[setting] ?? swipeChoices[setting]!.first;
+
+  final Map<String, String> _gestureActions = {};
+
+  /// What [setting] (a key of [gestureChoices]) has the tap or long-press do.
+  String gestureAction(String setting) =>
+      _gestureActions[setting] ?? gestureChoices[setting]!.first;
+
   /// When true (default), the "Start shopping" floating action button shows on
   /// the checklists screen. When false, the button is hidden and the action
   /// moves into the overflow menu instead.
+  ///
+  /// Superseded by the Lists tab's [navMainButton]; read only to carry a
+  /// choice made with it over to that setting.
   bool _startShoppingFabEnabled = true;
-  bool get startShoppingFabEnabled => _startShoppingFabEnabled;
+
+  final Map<String, String> _navMain = {};
+  final Map<String, String> _navSide = {};
+
+  /// What [tab]'s bottom main button holds: "action" (the tab's own, such as
+  /// Start shopping or New note), "search", or "none". Someone who had turned
+  /// the Start shopping button off starts with Lists on "none".
+  String navMainButton(String tab) =>
+      _navMain[tab] ??
+      (tab == 'lists' && !_startShoppingFabEnabled ? 'none' : 'action');
+
+  /// What [tab]'s side button holds, from the same choices as
+  /// [navMainButton]. Search by default, within thumb reach.
+  String navSideButton(String tab) => _navSide[tab] ?? 'search';
 
   /// When true, the screen stays awake while a shopping trip is open. Off by
   /// default since a screen that never dims costs battery.
@@ -235,6 +305,11 @@ class PrefsService extends ChangeNotifier {
   /// every action in one labelled list.
   String _listMenuStyle = 'grid';
   String get listMenuStyle => _listMenuStyle;
+
+  /// When false (default), checklists and inventories each keep the item
+  /// filters picked on them; when true, one set applies to every list.
+  bool _listFiltersShared = false;
+  bool get listFiltersShared => _listFiltersShared;
 
   /// When false (default), long item names wrap onto multiple lines. When true,
   /// each item name is kept to a single line and truncated with an ellipsis.
@@ -307,6 +382,11 @@ class PrefsService extends ChangeNotifier {
   /// pages still need to be shown.
   String? _lastSeenOnboardingVersion;
   String? get lastSeenOnboardingVersion => _lastSeenOnboardingVersion;
+
+  /// Names of the page tours still to run, each the first time its page
+  /// shows. Filled for a new user, and again by resetting the tour.
+  Set<String> _pendingTours = {};
+  Set<String> get pendingTours => Set.unmodifiable(_pendingTours);
 
   /// Order of primary navigation destinations (bottom bar on mobile, rail on
   /// desktop). The first entry is also the section opened by default at
@@ -543,13 +623,35 @@ class PrefsService extends ChangeNotifier {
 
     final swipeActions = all[_swipeActionsEnabledKey];
     if (swipeActions != null) _swipeActionsEnabled = swipeActions == 'true';
+    for (final MapEntry(key: setting, value: choices) in swipeChoices.entries) {
+      final stored = all[_swipeActionKey(setting)];
+      if (stored != null && choices.contains(stored)) {
+        _swipeActions[setting] = stored;
+      }
+    }
+    for (final MapEntry(key: setting, value: choices)
+        in gestureChoices.entries) {
+      final stored = all[_gestureActionKey(setting)];
+      if (stored != null && choices.contains(stored)) {
+        _gestureActions[setting] = stored;
+      }
+    }
 
     final startShoppingFab = all[_startShoppingFabEnabledKey];
     if (startShoppingFab != null) {
       _startShoppingFabEnabled = startShoppingFab == 'true';
     }
 
+    for (final tab in navButtonTabs) {
+      final main = all[_navMainKey(tab)];
+      if (main != null && navButtonChoices.contains(main)) _navMain[tab] = main;
+      final side = all[_navSideKey(tab)];
+      if (side != null && navButtonChoices.contains(side)) _navSide[tab] = side;
+    }
+
     _keepScreenOnWhileShopping = all[_keepScreenOnWhileShoppingKey] == 'true';
+
+    _listFiltersShared = all[_listFiltersSharedKey] == 'true';
 
     final listMenuStyle = all[_listMenuStyleKey];
     if (listMenuStyle != null && _validListMenuStyles.contains(listMenuStyle)) {
@@ -630,6 +732,10 @@ class PrefsService extends ChangeNotifier {
     }
 
     _lastSeenOnboardingVersion = all[_lastSeenOnboardingVersionKey];
+    final pendingTours = all[_pendingToursKey];
+    if (pendingTours != null && pendingTours.isNotEmpty) {
+      _pendingTours = pendingTours.split(',').toSet();
+    }
 
     _navOrder = decodeNavOrder(all[_navOrderKey]);
     _navDisabled = decodeNavDisabled(all[_navDisabledKey]);
@@ -726,7 +832,12 @@ class PrefsService extends ChangeNotifier {
   static bool _isValidTapAction(String value) =>
       value == 'done' || value == 'view' || value == 'edit' || value == 'none';
 
+  static String _swipeActionKey(String setting) => 'swipe_$setting';
+
+  static String _gestureActionKey(String setting) => 'gesture_$setting';
+
   static bool _isValidLongPressAction(String value) =>
+      value == 'menu' ||
       value == 'multiselect' ||
       value == 'done' ||
       value == 'view' ||
@@ -742,6 +853,16 @@ class PrefsService extends ChangeNotifier {
       await _storage.delete(key: _lastSeenOnboardingVersionKey);
     } else {
       await _storage.write(key: _lastSeenOnboardingVersionKey, value: version);
+    }
+    notifyListeners();
+  }
+
+  Future<void> setPendingTours(Set<String> tours) async {
+    _pendingTours = Set.of(tours);
+    if (tours.isEmpty) {
+      await _storage.delete(key: _pendingToursKey);
+    } else {
+      await _storage.write(key: _pendingToursKey, value: tours.join(','));
     }
     notifyListeners();
   }
@@ -763,7 +884,7 @@ class PrefsService extends ChangeNotifier {
     _locale = null;
     _themeMode = null;
     _defaultItemTapAction = 'view';
-    _defaultItemLongPressAction = 'multiselect';
+    _defaultItemLongPressAction = 'menu';
     _reuseExistingItems = 'ask';
     _suggestArchivedItems = false;
     _shopAllStores = false;
@@ -775,9 +896,14 @@ class PrefsService extends ChangeNotifier {
     _composeBarPosition = 'bottom';
     _checklistDensity = 'normal';
     _swipeActionsEnabled = true;
+    _swipeActions.clear();
+    _gestureActions.clear();
     _startShoppingFabEnabled = true;
+    _navMain.clear();
+    _navSide.clear();
     _keepScreenOnWhileShopping = false;
     _listMenuStyle = 'grid';
+    _listFiltersShared = false;
     _truncateItemNames = false;
     _smartItemInput = true;
     _notesCheckedToBottom = false;
@@ -790,6 +916,7 @@ class PrefsService extends ChangeNotifier {
     _restockNoticeHiddenListIds = {};
     _putAwayOpenHouseIds = {};
     _lastSeenOnboardingVersion = null;
+    _pendingTours = {};
     _navOrder = List.of(kDefaultNavOrder);
     _navDisabled = {};
     _themeColorHex = null;
@@ -831,9 +958,12 @@ class PrefsService extends ChangeNotifier {
       _composeBarPositionKey,
       _checklistDensityKey,
       _swipeActionsEnabledKey,
+      for (final setting in swipeChoices.keys) _swipeActionKey(setting),
+      for (final setting in gestureChoices.keys) _gestureActionKey(setting),
       _startShoppingFabEnabledKey,
       _keepScreenOnWhileShoppingKey,
       _listMenuStyleKey,
+      _listFiltersSharedKey,
       _truncateItemNamesKey,
       _smartItemInputKey,
       _notesCheckedToBottomKey,
@@ -846,6 +976,7 @@ class PrefsService extends ChangeNotifier {
       _restockNoticeHiddenListIdsKey,
       _putAwayOpenHouseIdsKey,
       _lastSeenOnboardingVersionKey,
+      _pendingToursKey,
       _navOrderKey,
       _navDisabledKey,
       _themeColorKey,

@@ -1,4 +1,7 @@
 common:
+  scopeFilter: "Show"
+  scopeEverything: "Everything"
+  scopeGlobalOnly: "Global only"
   appTitle: Pantry
   add: Add
   cancel: Cancel
@@ -14,6 +17,12 @@ common:
   closeDialog: Done
   dismiss: Dismiss
   remove: Remove
+  noSearchResults: Nothing matches your search.
+  selectAll: Select all
+  clearSelection: Clear selection
+  select: Select
+  selected(int count): "${_plural(count, one: '1 selected', many: '$count selected')}"
+  search: Search
   clear: Clear
   more: More
   sort: Sort
@@ -94,10 +103,7 @@ onboarding:
   skip: Skip
   done: Get started
   stepLabel(int current, int total): "Step ${current} of ${total}"
-  welcomeNewTitle: "Welcome to Pantry"
-  welcomeNewBody: "Let's take a quick tour of how Pantry works so you can get the most out of it."
   welcomeUpdateTitle: "What's new"
-  welcomeUpdateBody: "Pantry has picked up a few new tricks since you last opened it. Here's a quick look at what changed."
   checklistsRedesignTitle: "Checklists got a fresh look"
   checklistsRedesignBody: "The checklist page has been rebuilt from the ground up — a cleaner layout, faster way to add items, and quick actions on every row. The next few pages walk through what's new."
   checklistSelectorTitle: "Switch lists from the top"
@@ -108,12 +114,16 @@ onboarding:
   mockListWeekend: "Weekend trip"
   mockItemCountSummary(int count): "${count} items"
   newListLabel: "New list"
-  swipeActionsTitle: "Swipe items to manage them"
-  swipeActionsBody: "Swipe a list item from right to left to reveal quick actions for editing, moving, or deleting it."
+  swipeActionsTitle: "Swipe for quick actions"
+  swipeActionsBody: "Swipe an item right to check it off, or left to remove or archive it. Swipe all the way across to do it in one go, with Undo right there if you didn't mean it."
   swipeActionsHint: "Swipe left"
   swipeActionsHintBack: "Swipe right"
-  quickActionsTitle: "Quick actions on every item"
-  quickActionsBody: "Each item shows action buttons at its trailing edge — click one to edit, move, or delete the item without opening it."
+  quickActionsTitle: "Quick actions on hover"
+  quickActionsBody: "Point at an item and its quick actions appear on its corner. Click one to remove or archive the item without opening it, or ⋮ for everything else."
+  contextMenuTitle: "Everything in one menu"
+  contextMenuBody: "Long-press an item, list, note or photo to see everything you can do with it. With a mouse, right-click it instead."
+  contextMenuHintTouch: "Long-press"
+  contextMenuHintPointer: "Right-click"
   addItemsTitle: "A faster way to add items"
   addItemsBody: "Tap the field at the bottom to type a new item, then tag it with a category, quantity, recurrence, or photo using the chips above."
   mockComposeListName: "Groceries"
@@ -131,7 +141,7 @@ onboarding:
   widgetListsWidgetItemsLeft(int count): "${_plural(count, one: '1 left', many: '${count} left')}"
   widgetListsWidgetEmpty: "All done"
   pinnedNotesTitle: "Keep important notes on top"
-  pinnedNotesBody: "Pin a note from its overflow menu to lock it to the top of your Notes Wall, so it stays visible above newer notes."
+  pinnedNotesBody: "Pin a note from its menu — long-press or right-click it — to lock it to the top of your Notes Wall, so it stays visible above newer notes."
   mockPinnedNoteTitle: "Wi-Fi password"
   mockPinnedNoteContent: "Network: Home\nPassword: pantry-rocks"
   mockItemName: "Tomatoes"
@@ -145,7 +155,7 @@ onboarding:
   bulkAddTitle: "Add many items at once"
   bulkAddBody: "Flip on the Multiple toggle and the input grows into a multi-line box — every line becomes its own item. Handy when you're pasting a list or jotting down a whole grocery run."
   bulkSelectTitle: "Act on many items at once"
-  bulkSelectBody: "Long-press an item — or tap Select items in the menu — to start selecting, then move, copy, set a category, or delete everything you picked in one go."
+  bulkSelectBody: "Pick Select from an item's menu — or Select items in the list menu — to start selecting, then move, copy, set a category, or delete everything you picked in one go."
   barcodeScanTitle: "Scan a barcode to add items"
   barcodeScanBody: "Tap the scan button in the add bar and point your camera at a product's barcode. Pantry looks up the name, category and photo and fills them in for you — or type the number by hand. The first scan of a product does the lookup; after that it's instant for everyone in your house."
   barcodeScanMockName: "Coca-Cola Zero"
@@ -191,7 +201,7 @@ onboarding:
   templateMockSecond: "Mince"
   smartInputTitle: "Type it the way you'd say it"
   smartInputBody: 'Write "2 L milk" and Pantry fills in the amount, then suggests a category from what your household picked for that item before. Anything you type or pick yourself always wins.'
-  smartInputHow(String settings, String section, String toggle): "Drop a guess you don't want with its ✕. To stop the guessing altogether, turn off ${toggle} in ${settings} → ${section}."
+  smartInputHow(String settings, String section, String page, String toggle): "Drop a guess you don't want with its ✕. To stop the guessing altogether, turn off ${toggle} in ${settings} → ${section} → ${page}."
   smartInputMockTyped: "2 L milk"
   smartInputMockName: "milk"
   smartInputMockAmount: "2 L"
@@ -204,6 +214,7 @@ onboarding:
     neverSeen: "Never seen (new user)"
     forceAllFeatures: "Force-enable all features"
     sendTestNotification: "Send test notification"
+    pretendTouch: "Pretend to use touch"
 
 notificationsIntro:
   title: Stay in the loop
@@ -221,6 +232,10 @@ about:
   title: About
   developer: Developer
   documentation: Documentation
+  tour: "Take the tour"
+  tourConfirmBody: "This takes you back to your lists and starts the tour there. The other tips, such as those for inventories and shopping trips, show again as you come across them."
+  tourConfirmStart: "Start the tour"
+  whatsNew: "What's new"
   repository: Source code
   nextcloudApp: Nextcloud app
   privacyPolicy: Privacy policy
@@ -232,17 +247,93 @@ about:
 
 settings:
   title: App Settings
+  searchHint: "Search settings"
+  searchEmpty: "No settings match your search."
   generalSection: General
   generalSectionBody: Language, theme and colors
   interfaceSection: Interface
-  interfaceSectionBody: Navigation, lists and item actions
+  interfaceSectionBody: Navigation, lists, notes and photos
+  houseSection: "House"
+  houseSectionBody: "Name, times, trash, categories, stores and more"
+  houseBody(String house): "Shared by everyone in ${house}."
+  houseCategories: "Categories"
+  houseCategoriesBody: "Group items and set the order you shop them in"
+  houseLabels: "Labels"
+  houseLabelsBody: "Tag items across your lists"
+  houseCustomFields: "Custom fields"
+  houseCustomFieldsBody: "Extra details to keep on items"
+  houseStores: "Stores"
+  houseStoresBody: "Where you shop and what you buy there"
+  houseReminders: "Shopping reminders"
+  houseRemindersBody: "What to remember when a trip starts"
+  houseGeneral: "General"
+  houseAdminOnly: "Only the house's admins can change these."
+  houseDescriptionTitle: "Description"
+  houseNoDescription: "No description"
+  houseTimes: "Times"
+  houseTimezone: "Timezone"
+  houseTimezoneBody: "The reopen and reminder times, and when each day starts, follow this timezone."
+  houseTimezoneSearch: "Search timezones"
+  houseRecurrenceTime: "Repeating items reopen"
+  houseRecurrenceTimeBody: "Repeating items become due again around this time, in the house timezone."
+  houseRecurrenceTimeBodyServer: "Repeating items become due again around this time, in the server's timezone."
+  houseFieldReminderTime: "Date reminders"
+  houseFieldReminderTimeBody: "Reminders for date fields are sent around this time, in the house timezone."
+  houseFieldReminderTimeBodyServer: "Reminders for date fields are sent around this time, in the server's timezone."
+  houseTrash: "Trash"
+  houseTrashRetention: "Keep in the trash"
+  houseTrashRetentionBody: "How long deleted lists, items, notes and photos stay in the trash before they're gone for good."
+  houseTrashRetentionDays(int count): "${_plural(count, one: '1 day', many: '$count days')}"
+  houseTrashRetentionForever: "Until removed"
+  houseTrashRetentionLabel: "Days"
+  houseTrashRetentionHint: "0 keeps them until you remove them."
+  houseTrashRetentionInvalid: "Enter a whole number from 0 to 3650."
+  houseSaveFailed: "Couldn't save the house settings."
   interfaceNavigationSection: Navigation
   interfaceListsSection: Lists
   interfaceItemActionsSection: Item actions
   interfaceAddingSection: Adding items
   interfaceNotesSection: Notes
+  interfacePhotosSection: Photos
+  interfaceNavigationPage: Navigation & menus
+  interfaceNavigationPageBody: Tab order, bottom buttons and menu style
+  interfaceListsPageBody: Item rows, tapping, swiping and adding items
+  interfaceNotesPageBody: Order, tapping and long-pressing
+  interfacePhotosPageBody: Tapping and long-pressing
+  interfaceDevicePage: Device
+  interfaceDevicePageBody: Keeping the screen on
+  interfaceDisplaySection: Display
+  noteTapAction: Tapping a note
+  noteTapActionBody: What happens when you tap a note.
+  noteLongPressAction: Long-pressing a note
+  noteLongPressActionBody: What happens when you long-press a note without dragging it.
+  photoTapAction: Tapping a photo
+  photoTapActionBody: What happens when you tap a photo.
+  photoLongPressAction: Long-pressing a photo
+  photoLongPressActionBody: What happens when you long-press a photo without dragging it.
+  gestureActionNames:
+    open: Open
+    edit: Edit
+    menu: Show actions
+    select: Select
+    none: Nothing
+  mainButton: Main button
+  mainButtonBody: The big button at the bottom of the screen.
+  sideButton: Side button
+  sideButtonBody: The small button above it, within thumb reach.
+  navButtonNames:
+    search: Search
+    none: Nothing
+    addNote: New note
+    addPhoto: Add photo
   interfaceBarcodeSection: Barcode scanning
-  interfaceShoppingSection: "Shopping"
+  interfaceFiltersSection: "Filters"
+  listFilters: "Remember filters"
+  listFiltersBody: "Whether checklists and inventories keep their own filters."
+  listFiltersSeparate: "Separate for checklists and inventories"
+  listFiltersSeparateHint: "Each kind of list keeps the filters you pick on it."
+  listFiltersShared: "Shared by all lists"
+  listFiltersSharedHint: "A filter you pick applies to every list."
   defaultItemTapAction: Default item tap action
   defaultItemTapActionBody: "What happens when you tap an item row."
   itemTapActionNames:
@@ -252,7 +343,11 @@ settings:
     none: None
   defaultItemLongPressAction: Default item long-press action
   defaultItemLongPressActionBody: "What happens when you long-press an item row."
+  itemLongPressActionHints:
+    menu: "Opens the item's actions. Hold and drag to reorder."
+    multiselect: "Starts selecting items. Hold and drag to reorder."
   itemLongPressActionNames:
+    menu: Show actions/Reorder
     multiselect: Multi-select/Reorder
     done: Mark as done
     view: View
@@ -268,22 +363,48 @@ settings:
   composeBarPositionNames:
     bottom: Bottom
     top: Top
+  itemView: Item view
+  itemViewBody: Show list items as rows, or as a grid of cards.
+  itemViewNames:
+    list: List
+    cards: Cards
   density: List density
   densityBody: How much space each item takes up in your lists.
+  densityHints:
+    normal: "Roomy rows that are easy to tap."
+    dense: "Tighter rows, so more fit on screen."
+    compact: "The most rows on screen, with smaller tap targets."
   densityNames:
     normal: Normal
     dense: Dense
     compact: Extra dense
   swipeActions: Swipe actions
-  swipeActionsBody: Swipe items left to reveal quick actions. When off, actions move to a menu button on each item.
+  swipeActionsBody: "Swipe items either way to reveal quick actions. When off, actions move to a menu button on each item."
+  swipeChecklistRight: "Swipe right on a checklist item"
+  swipeChecklistLeft: "Swipe left on a checklist item"
+  swipeInventoryRight: "Swipe right on an inventory item"
+  swipeInventoryLeft: "Swipe left on an inventory item"
+  swipeShoppingRight: "Swipe right while shopping"
+  swipeSideBody: "A full swipe runs it right away."
+  swipeActionNames:
+    done: "Check"
+    renew: "Renew"
+    view: "View"
+    edit: "Edit"
+    move: "Move"
+    copy: "Copy"
+    archive: "Archive"
+    delete: "Remove"
+    none: "Nothing"
   itemActions: Item actions
-  itemActionsBody: Show quick actions on each item. When off, actions move to a menu button on each item.
-  startShoppingButton: Start shopping button
-  startShoppingButtonBody: Show the floating "Start shopping" button on the checklists screen. When off, it moves to the menu.
+  itemActionsBody: "Show quick actions when you point at an item. When off, actions move to a menu button on each item."
   listMenuStyle: List menu style
-  listMenuStyleBody: "How the list menu presents its actions: a grid of categories, or one list with every action."
+  listMenuStyleBody: "How the list menu presents its actions: cards grouped by category, or one list with every action."
+  listMenuStyleHints:
+    grid: "Actions grouped into cards by what they're for."
+    list: "Every action in one scrolling list."
   listMenuStyleNames:
-    grid: Grid
+    grid: Cards
     list: List
   truncateItemNames: Truncate long item names
   truncateItemNamesBody: Keep each item name on a single line, ending with an ellipsis. When off, long names wrap onto multiple lines.
@@ -293,12 +414,20 @@ settings:
   keepScreenOnWhileShoppingBody: "Stop the screen from turning off by itself during a shopping trip. The power button still turns it off."
   itemDescription: Description on items
   itemDescriptionBody: Where an item's description is shown on its row. A description too long to fit ends with an ellipsis either way.
+  itemDescriptionHints:
+    off: "A small icon shows an item has a description. Open the item to read it."
+    line: "The description shows under the item's name."
+    chip: "The description shows inside the note chip, among the item's details."
   itemDescriptionNames:
     off: Note icon only
     line: On its own line
     chip: In the note chip
   reuseExistingItems: Reuse existing items when adding
   reuseExistingItemsBody: "When you try to add an item that already exists in the list, reuse that item."
+  reuseExistingItemsHints:
+    ask: "Asks whether to reuse the item or add a new one."
+    reuse: "Reuses the item already in the list without asking."
+    never: "Always adds a new item."
   reuseExistingItemsNames:
     ask: Always ask
     reuse: Always reuse
@@ -414,6 +543,7 @@ notifications:
   failedToLoad: Failed to load notifications.
   dismissAll: Dismiss all
   justNow: just now
+  dismissed: "Notification dismissed"
   minutesAgo(int count): "${count}m ago"
   hoursAgo(int count): "${count}h ago"
   daysAgo(int count): "${count}d ago"
@@ -438,7 +568,7 @@ categories:
     nameZA: "Name Z–A"
     custom: Custom
   storeOrder:
-    title: Per-store order
+    title: Aisle order
     hint: "Arrange the categories in the order you walk this store. Shopping mode follows this order while you're there."
     store: Store
     noStores: "No stores yet. Add a store to give it an order of its own."
@@ -450,6 +580,8 @@ customFields:
   manageTitle: Custom fields
   empty: No custom fields yet. Add one to attach extra info to items.
   addField: Add field
+  addTitle: "New field"
+  editTitle: "Edit field"
   allLists: All lists
   deleteTitle: Delete field
   deleteConfirm: "Delete this field? Values already set on items are kept but hidden."
@@ -523,6 +655,8 @@ stores:
   location: Location
   locationHint: "e.g. 12 Main Street"
   openingHours: Opening hours
+  aisleOrder: "Aisle order"
+  aisleOrderBody: "The order you walk this store's aisles in"
   addOpeningHours: Add opening hours
   openingHoursStart: Start
   openingHoursEnd: End
@@ -565,6 +699,23 @@ checklists:
   noItems: No items in this list.
   noSearchResults: No items match your search.
   searchHint: Type to filter...
+  search:
+    clear: Clear search
+    options: Search options
+    includeArchived: Include archived
+    allLists: Search all lists
+    allInventories: Search all inventories
+    archived: Archived
+    noMatch(String operator): "No match for ${operator}"
+    operators:
+      category: cat
+      label: label
+      store: store
+      list: list
+      isKeyword: is
+      archived: archived
+      "yes": "yes"
+      "no": "no"
   barcode:
     scan: Scan barcode
     scanTitle: Scan barcode
@@ -581,6 +732,7 @@ checklists:
   filterByList: Filter by list
   filterByCategory: Filter by category
   filters:
+    clear: Clear filters
     lists: Lists
     categories: Categories
     stores: Stores
@@ -639,6 +791,7 @@ checklists:
     relinkFailed: "Couldn't sync the item to Tasks."
   menu:
     sortAndView: "Sort & view"
+    moreDisplaySettings: "More display settings…"
     manage: Manage
     list: List
     shopping: Shopping
@@ -722,6 +875,7 @@ checklists:
   removeListFailed: Failed to remove list.
   restoreList: Restore list
   permanentlyDeleteList: Delete forever
+  permanentlyDeleteListsConfirm(int count): "Delete ${_plural(count, one: '1 list', many: '$count lists')} forever?"
   listRemoved: List removed
   archivedLists: Archived checklists
   archivedListsTitle: Archived checklists
@@ -769,6 +923,7 @@ checklists:
     relYearsAgo(int n): "${_plural(n, one: '1 year ago', many: '$n years ago')}"
   itemForm:
     addTitle: Add item
+    addDetails: "Add details"
     editTitle: Edit item
     name: Item name
     description: Description
@@ -873,9 +1028,10 @@ checklists:
   swipeCopy: Copy
   swipeDelete: Remove
   swipeArchive: Archive
+  swipeCheck: "Check"
+  swipeUncheck: "Uncheck"
+  progressHeroHidden: "Progress card hidden"
   moreActions: More actions
-  viewList: List view
-  viewCards: Cards view
   listColor: Color
   listRecurrence:
     label: Default recurrence
@@ -887,6 +1043,8 @@ checklists:
     onceHint: New items are removed from the list once marked done.
     recurring: Recurring
     recurringHint: New items come back on the schedule below.
+  listSettingsTitle: "List settings"
+  listSettingsBody: "This list's own settings and the values new items start with"
   itemDefaults:
     title: Item defaults
     intro: New items on this list start with these values.
@@ -916,6 +1074,7 @@ checklists:
     weekly: Weekly
     everyNWeeks(int n): "Every $n wks"
   compose:
+    expand: "Open the full form"
     chipCategory: Category
     chipStore: Stores
     chipLabel: Labels
@@ -1134,6 +1293,7 @@ stock:
   writeRefused: Could not save the stock change. The inventory now shows what the server has.
   settings:
     action: Inventory settings
+    summary: "Expiry warnings and the restock checklist"
     title: Inventory settings
     name: Name
     nameHint: Icon, colour and sharing work as they do on checklists.
@@ -1297,6 +1457,7 @@ notesWall:
   selectNotes: Select notes
   selected(int count): "${_plural(count, one: '1 selected', many: '$count selected')}"
   viewTrash: View trash
+  noteSettings: "Note settings"
   exitTrash: Exit trash
   trashTitle: Trash
   trashEmpty: Trash is empty.
@@ -1360,6 +1521,7 @@ notesWall:
     custom: Custom
 
 photoBoard:
+  searchEverywhere: Search everywhere
   noPhotos: No photos yet.
   failedToLoad: Failed to load photos.
   uploadFailed: Failed to upload photo.
@@ -1373,6 +1535,7 @@ photoBoard:
   selectPhotos: Select photos
   selected(int count): "${_plural(count, one: '1 selected', many: '$count selected')}"
   viewTrash: View trash
+  photoSettings: "Photo settings"
   exitTrash: Exit trash
   trashTitle: Trash
   trashEmpty: Trash is empty.
@@ -1478,6 +1641,7 @@ shopping:
   loadItemsFailed: Failed to load items.
   tripEndedByHousemate: This shopping trip has ended.
   cancelTrip: Cancel trip
+  reorderAisles: "Reorder aisles"
   cancelTripTitle: Cancel this trip?
   cancelTripBody: The trip ends for everyone on it. Nothing checked off on this trip is checked off on your lists, and no stock is changed.
   keepShopping: Keep shopping
@@ -1548,6 +1712,7 @@ shopping:
   deleteTrip: Delete trip
   deleteTripTitle: Delete trip
   deleteTripBody: This trip and its totals will be permanently removed from shopping history. This cannot be undone.
+  tripDeleted: "Trip deleted"
   deleteTripFailed: Could not delete the trip.
   cancelledBadge: Cancelled
   undoTrip: Undo trip
@@ -1740,6 +1905,7 @@ wear:
   needsWifi: Server needs Wi-Fi
   pickAList: Pick a list first
   nSelected(int count): "$count selected"
+  chipsTitle: "Chips on this watch"
   noStoresHere: No stores here yet
   hereNow: Here now
   nextIs(String store): "Next: ${store}"
@@ -1812,6 +1978,8 @@ watch:
   unpairSubtitle: Sign this watch out and stop syncing to it
   unpairTitle: Unpair this watch?
   unpairBody: The watch signs out and forgets your household. You can set it up again any time.
+  chipsTitle: "Item details on the watch"
+  chipsBody: "The watch picks its own item details, under Chips on this watch in its settings. Changing them on this phone leaves the watch as it is."
 
 watchTips:
   section: Tips
@@ -1881,3 +2049,36 @@ watchTips:
   tileStep1: From the watch face, swipe sideways until you reach the tiles.
   tileStep2: Press and hold, tap the plus, and pick Pantry from the list.
   tileStep3: Tap a list on the tile to open the app straight on it.
+
+tour:
+  switcherTitle: "Switch lists here"
+  switcherBody: "Tap the list's name to move to another list, or to make a new one."
+  composeTitle: "Add an item"
+  composeBody: "Type something you need here and add it. The chips above it set a category, an amount and more."
+  menuTitle: "Everything in one menu"
+  menuBodyTouch: "Long-press the item to see everything you can do with it."
+  menuBodyPointer: "Right-click the item to see everything you can do with it."
+  swipeTitle: "Swipe for quick actions"
+  swipeBody: "Swipe the item right to check it off, or left to remove or archive it. Swipe all the way to do it at once."
+  hoverTitle: "Quick actions on hover"
+  hoverBody: "Point at the item and its quick actions appear on its corner."
+  listMenuTitle: "Your list's own menu"
+  listMenuBody: "Tap ⋮ for sorting and views, selecting items, the list's settings, and its categories, stores and labels."
+  stockStepperTitle: "Count what you have"
+  stockStepperBody: "Tap − or + to count one at a time. Hold − when it's all gone, or hold + to fill it back up to max."
+  stockAmountTitle: "Type an amount"
+  stockAmountBody: "Hold the amount to type it manually."
+  tripCheckTitle: "In the cart?"
+  tripCheckBodyTouch: "Swipe the item right to check it off."
+  tripCheckBodyPointer: "Drag the item right to check it off."
+  tripDropTitle: "Not this time?"
+  tripDropBodyTouch: "Swipe the item left to drop it from this trip. It stays on your list."
+  tripDropBodyPointer: "Drag the item left to drop it from this trip. It stays on your list."
+  gotIt: "Got it"
+  expandTitle: "Need more than a name?"
+  expandBody: "Expand the add bar into the full form for the amount, category, notes and more."
+  gridMenuTitle: "Everything for this list"
+  gridMenuBody: "Each tile is a group. Tap one to see what's in it, or to do it right away."
+  selectionTitle: "Selecting"
+  selectionBodyTouch: "Tap items to select or unselect them. The bar at the bottom acts on everything selected."
+  selectionBodyPointer: "Click items to select or unselect them. The buttons up here act on everything selected."

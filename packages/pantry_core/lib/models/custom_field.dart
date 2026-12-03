@@ -324,6 +324,16 @@ class FieldValue {
   /// `null` inherits the field's `leadDays`.
   final int? notifyLeadDays;
 
+  /// Whether the value says anything: some text, a number, a ticked box, a
+  /// date or a picked option. An unticked box is no value at all.
+  bool get isSet =>
+      (valueText?.trim().isNotEmpty ?? false) ||
+      valueNumber != null ||
+      valueBool ||
+      valueDate != null ||
+      valueOptionId != null ||
+      offsetDays != null;
+
   const FieldValue({
     required this.fieldId,
     this.valueText,

@@ -247,13 +247,25 @@ class FakeNotificationsController extends NotificationsController {
   }
 
   @override
-  Future<void> dismiss(NcNotification notification) async {
-    dismissCalls++;
-    lastDismissed = notification;
-    _notifications.removeWhere(
+  int hide(NcNotification notification) {
+    final index = _notifications.indexWhere(
       (n) => n.notificationId == notification.notificationId,
     );
+    if (index != -1) _notifications.removeAt(index);
     notifyListeners();
+    return index;
+  }
+
+  @override
+  void restore(NcNotification notification, int index) {
+    _notifications.insert(index, notification);
+    notifyListeners();
+  }
+
+  @override
+  Future<void> commitDismiss(NcNotification notification) async {
+    dismissCalls++;
+    lastDismissed = notification;
   }
 
   @override

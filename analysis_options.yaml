@@ -16,6 +16,13 @@ analyzer:
     # fail. They are analyzed after tool/fdroid/apply.sh copies the active one
     # into lib/. See fdroid/README.md.
     - fdroid/**
+    - build/**
+    - android/**
+    - ios/**
+    - web/**
+    - windows/**
+    - macos/**
+    - linux/**
 
 linter:
   # The lint rules applied to this project can be customized in the

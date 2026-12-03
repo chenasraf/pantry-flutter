@@ -39,6 +39,13 @@ subprojects {
     // as raw dirs, so ordinary source-set/task excludes are ignored — filter
     // those two file collections directly. The Kotlin copy is kept.
     if (project.name == "flutter_avif_android") {
+        // It compiles against android-31, while the AndroidX libraries it
+        // pulls in need 34, which AGP 9 enforces on release builds.
+        plugins.withId("com.android.library") {
+            extensions.configure<com.android.build.api.variant.LibraryAndroidComponentsExtension> {
+                finalizeDsl { it.compileSdk = 36 }
+            }
+        }
         project.afterEvaluate {
             fun dropDuplicate(fc: org.gradle.api.file.ConfigurableFileCollection) {
                 val snapshot = project.files(fc.files.toList())

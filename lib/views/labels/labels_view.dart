@@ -10,13 +10,24 @@ import 'package:pantry_core/sync/sync_manager.dart';
 import 'package:pantry_core/sync/sync_op.dart';
 import 'package:pantry_core/utils/label_icons.dart';
 import 'package:pantry_core/utils/list_kind_strings.dart';
-import 'package:pantry_core/utils/platform_info.dart';
-import 'package:pantry/widgets/create_label_dialog.dart';
+import 'package:pantry_core/utils/search_match.dart';
+import 'package:pantry/utils/form_factor.dart';
+import 'package:pantry/views/labels/label_form_view.dart';
+import 'package:pantry/widgets/catalog_form.dart';
+import 'package:pantry/widgets/search_field.dart';
+import 'package:pantry/widgets/search_highlight.dart';
+import 'package:pantry/widgets/sort_picker.dart';
+import 'package:pantry/widgets/list_scope_filter.dart';
+import 'package:pantry/widgets/refresh_shortcuts.dart';
 
 class LabelsView extends StatefulWidget {
   final int houseId;
 
-  const LabelsView({super.key, required this.houseId});
+  /// The list the screen was opened from, which the list filter starts on.
+  /// `null` starts it on every label in the house.
+  final int? listId;
+
+  const LabelsView({super.key, required this.houseId, this.listId});
 
   @override
   State<LabelsView> createState() => _LabelsViewState();
@@ -35,6 +46,19 @@ class _LabelsViewState extends State<LabelsView> {
   List<ChecklistList> _lists = [];
   bool get _scopingEnabled => ServerFeature.labelLists;
   String _sort = 'name_asc';
+  SearchQuery _search = SearchQuery('');
+
+  late ListScope _scope = ListScope.openedFrom(widget.listId);
+
+  List<Label> get _shownLabels => [
+    for (final l in _labels)
+      if ((!_scopingEnabled || _scope.shows(l.listId)) &&
+          _search.matches([l.name]))
+        l,
+  ];
+
+  /// Dragging renumbers the whole set, which a filtered list doesn't show.
+  bool get _reorderable => _sort == 'custom' && _search.isEmpty;
   bool _isLoading = true;
   String? _error;
 
@@ -164,13 +188,15 @@ class _LabelsViewState extends State<LabelsView> {
   /// lists") section first, then one section per list that has labels, in the
   /// lists' display order. Any label scoped to a list that isn't loaded (e.g.
   /// mid-removal) still gets a best-effort section so it stays visible.
-  List<_LabelGroup> _buildGroups() {
+  /// [from] narrows it to some of the labels, such as a search's matches.
+  List<_LabelGroup> _buildGroups([List<Label>? from]) {
+    final source = from ?? _labels;
     final globals = [
-      for (final l in _labels)
+      for (final l in source)
         if (l.listId == null) l,
     ];
     final byList = <int, List<Label>>{};
-    for (final l in _labels) {
+    for (final l in source) {
       final lid = l.listId;
       if (lid != null) byList.putIfAbsent(lid, () => []).add(l);
     }
@@ -207,9 +233,9 @@ class _LabelsViewState extends State<LabelsView> {
   }
 
   Future<void> _create() async {
-    final created = await showDialog<Label>(
-      context: context,
-      builder: (_) => CreateLabelDialog(houseId: widget.houseId),
+    final created = await openCatalogForm<Label>(
+      context,
+      LabelFormView(houseId: widget.houseId, defaultListId: _scope.listId),
     );
     if (created != null) {
       setState(() {
@@ -219,10 +245,9 @@ class _LabelsViewState extends State<LabelsView> {
   }
 
   Future<void> _edit(Label label) async {
-    final updated = await showDialog<Label>(
-      context: context,
-      builder: (_) =>
-          CreateLabelDialog(houseId: widget.houseId, existing: label),
+    final updated = await openCatalogForm<Label>(
+      context,
+      LabelFormView(houseId: widget.houseId, existing: label),
     );
     if (updated != null) {
       setState(() {
@@ -292,77 +317,79 @@ class _LabelsViewState extends State<LabelsView> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
 
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(m.labels.manageTitle),
-        actions: [
-          PopupMenuButton<String>(
-            icon: const Icon(Icons.sort),
-            tooltip: '',
-            onSelected: _setSort,
-            itemBuilder: (context) => [
-              for (final key in _sortKeys)
-                PopupMenuItem<String>(
-                  value: key,
-                  child: Row(
-                    children: [
-                      Icon(
-                        key == _sort
-                            ? Icons.radio_button_checked
-                            : Icons.radio_button_unchecked,
-                        size: 20,
-                        color: key == _sort ? theme.colorScheme.primary : null,
-                      ),
-                      const SizedBox(width: 12),
-                      Text(_sortLabel(key)),
-                    ],
-                  ),
-                ),
-            ],
-          ),
-          if (PlatformInfo.isDesktop)
-            IconButton(
-              icon: const Icon(Icons.refresh),
-              tooltip: m.common.refresh,
-              onPressed: _load,
+    return RefreshShortcuts(
+      onRefresh: _load,
+      child: Scaffold(
+        appBar: AppBar(
+          title: Text(m.labels.manageTitle),
+          actions: [
+            SortButton(
+              options: [
+                for (final key in _sortKeys) (key: key, label: _sortLabel(key)),
+              ],
+              selected: _sort,
+              onSorted: _setSort,
             ),
-        ],
-      ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: _create,
-        child: const Icon(Icons.add),
-      ),
-      body: _isLoading
-          ? const Center(child: CircularProgressIndicator())
-          : _error != null
-          ? Center(
-              child: Padding(
-                padding: const EdgeInsets.all(32),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text(_error!, textAlign: TextAlign.center),
-                    const SizedBox(height: 16),
-                    FilledButton(onPressed: _load, child: Text(m.common.retry)),
-                  ],
-                ),
+            if (usesPointer(context))
+              IconButton(
+                icon: const Icon(Icons.refresh),
+                tooltip: m.common.refresh,
+                onPressed: _load,
               ),
-            )
-          : _labels.isEmpty
-          ? Center(child: Text(m.labels.noLabels))
-          : RefreshIndicator(
-              onRefresh: _load,
-              child: _scopingEnabled
-                  ? _buildGroupedList(theme)
-                  : _buildFlatList(theme),
-            ),
+          ],
+        ),
+        floatingActionButton: FloatingActionButton(
+          onPressed: _create,
+          child: const Icon(Icons.add),
+        ),
+        body: SearchableBody(
+          query: _search,
+          onSearch: (q) => setState(() => _search = q),
+          trailing: _scopingEnabled && _lists.isNotEmpty
+              ? ListScopeButton(
+                  lists: _lists,
+                  value: _scope,
+                  onChanged: (scope) => setState(() => _scope = scope),
+                )
+              : null,
+          child: _isLoading
+              ? const Center(child: CircularProgressIndicator())
+              : _error != null
+              ? Center(
+                  child: Padding(
+                    padding: const EdgeInsets.all(32),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(_error!, textAlign: TextAlign.center),
+                        const SizedBox(height: 16),
+                        FilledButton(
+                          onPressed: _load,
+                          child: Text(m.common.retry),
+                        ),
+                      ],
+                    ),
+                  ),
+                )
+              : _labels.isEmpty
+              ? Center(child: Text(m.labels.noLabels))
+              : _shownLabels.isEmpty
+              ? Center(child: Text(m.common.noSearchResults))
+              : RefreshIndicator(
+                  onRefresh: _load,
+                  child: _scopingEnabled
+                      ? _buildGroupedList(theme)
+                      : _buildFlatList(theme),
+                ),
+        ),
+      ),
     );
   }
 
   /// Flat, ungrouped list — used on servers without `label-lists`, where every
   /// label is global.
   Widget _buildFlatList(ThemeData theme) {
-    if (_sort == 'custom') {
+    if (_reorderable) {
       return ReorderableListView.builder(
         padding: const EdgeInsets.only(bottom: 96),
         itemCount: _labels.length,
@@ -371,10 +398,11 @@ class _LabelsViewState extends State<LabelsView> {
             _buildTile(theme, _labels[index], dragIndex: index),
       );
     }
+    final shown = _shownLabels;
     return ListView.builder(
       padding: const EdgeInsets.only(bottom: 96),
-      itemCount: _labels.length,
-      itemBuilder: (context, index) => _buildTile(theme, _labels[index]),
+      itemCount: shown.length,
+      itemBuilder: (context, index) => _buildTile(theme, shown[index]),
     );
   }
 
@@ -382,13 +410,13 @@ class _LabelsViewState extends State<LabelsView> {
   /// has labels. In custom sort each group is its own reorderable, so drags
   /// stay within a scope.
   Widget _buildGroupedList(ThemeData theme) {
-    final groups = _buildGroups();
+    final groups = _buildGroups(_shownLabels);
     return ListView(
       padding: const EdgeInsets.only(bottom: 96),
       children: [
         for (final group in groups) ...[
           _buildSectionHeader(theme, group.title),
-          if (_sort == 'custom')
+          if (_reorderable)
             ReorderableListView.builder(
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
@@ -429,7 +457,7 @@ class _LabelsViewState extends State<LabelsView> {
         backgroundColor: color.withAlpha(40),
         child: Icon(labelIcon(label.icon), color: color),
       ),
-      title: Text(label.name),
+      title: HighlightedText(label.name),
       trailing: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -441,7 +469,7 @@ class _LabelsViewState extends State<LabelsView> {
             icon: const Icon(Icons.delete, size: 20),
             onPressed: () => _delete(label),
           ),
-          if (_sort == 'custom' && dragIndex != null)
+          if (_reorderable && dragIndex != null)
             ReorderableDragStartListener(
               index: dragIndex,
               child: Icon(

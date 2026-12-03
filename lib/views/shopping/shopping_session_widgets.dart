@@ -13,6 +13,7 @@ import 'package:pantry_core/utils/store_icons.dart';
 import 'package:pantry_core/utils/text_direction.dart';
 import 'package:pantry/views/checklists/restock_markers.dart';
 import 'package:pantry/theme/app_theme.dart';
+import 'package:pantry/views/onboarding/app_tour.dart';
 import 'package:pantry/views/shopping/shopping_item_row.dart';
 import 'package:pantry/views/shopping/shopping_session_controller.dart';
 import 'package:pantry/widgets/member_avatar.dart';
@@ -313,7 +314,7 @@ class ShoppingItemArea extends StatelessWidget {
                         itemCount: group.items.length,
                         itemBuilder: (context, index) {
                           final item = group.items[index];
-                          return ShoppingItemRow(
+                          final row = ShoppingItemRow(
                             // Key by item id so the Dismissible tracks the
                             // right row as the list shifts when items above it
                             // are checked or removed.
@@ -324,6 +325,8 @@ class ShoppingItemArea extends StatelessWidget {
                             onSkip: () => onSkip(item),
                             onView: () => onView(item),
                           );
+                          if (group != groups.first || index != 0) return row;
+                          return TourRow(child: row);
                         },
                       ),
                     ],

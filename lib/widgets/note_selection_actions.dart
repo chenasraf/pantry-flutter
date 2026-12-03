@@ -4,26 +4,68 @@ import 'package:pantry_core/i18n.dart';
 import 'package:pantry_core/services/server_version_service.dart';
 import 'package:pantry/utils/app_toast.dart';
 import 'package:pantry/views/notes/notes_controller.dart';
+import 'package:pantry/widgets/selection_bar.dart';
 
-class NoteSelectionActions extends StatelessWidget {
+/// What selected notes can be acted on with, for [SelectionBar] and the
+/// selection AppBar to lay out.
+class NoteSelection {
   final NotesController controller;
 
-  const NoteSelectionActions({super.key, required this.controller});
+  const NoteSelection(this.controller);
 
-  @override
-  Widget build(BuildContext context) {
-    final count = controller.selected.length;
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
+  SelectionActions actions(BuildContext context) {
+    if (controller.isTrashMode) {
+      final none = controller.selected.isEmpty;
+      return SelectionActions(
+        primary: [
+          SelectionAction(
+            icon: Icons.restore_from_trash,
+            label: m.notesWall.restore,
+            onTap: none ? null : controller.restoreSelected,
+          ),
+          SelectionAction(
+            icon: Icons.delete_forever,
+            label: m.notesWall.permanentlyDelete,
+            onTap: none ? null : () => _confirmPermanentDelete(context),
+          ),
+        ],
+      );
+    }
+    return SelectionActions(
+      primary: [
         if (controller.permissions.canDeleteNotes)
-          IconButton(
-            icon: const Icon(Icons.delete_outlined),
-            tooltip: '',
-            onPressed: count > 0 ? () => _confirmDelete(context) : null,
+          SelectionAction(
+            icon: Icons.delete_outlined,
+            label: ServerFeature.noteTrash ? m.common.remove : m.common.delete,
+            onTap: controller.selected.isEmpty
+                ? null
+                : () => _confirmDelete(context),
           ),
       ],
     );
+  }
+
+  Future<void> _confirmPermanentDelete(BuildContext context) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(
+          m.notesWall.deleteSelectedConfirm(controller.selected.length),
+        ),
+        content: Text(m.notesWall.permanentlyDeleteConfirmBody),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: Text(m.common.cancel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            child: Text(m.notesWall.permanentlyDelete),
+          ),
+        ],
+      ),
+    );
+    if (confirmed == true) await controller.permanentlyDeleteSelected();
   }
 
   void _confirmDelete(BuildContext context) {

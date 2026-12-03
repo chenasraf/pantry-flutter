@@ -155,6 +155,11 @@ class _WatchPairingViewState extends State<WatchPairingView> {
                   subtitle: Text(m.watch.pairedStatus),
                 ),
                 ListTile(
+                  leading: const Icon(Icons.more_horiz),
+                  title: Text(m.watch.chipsTitle),
+                  subtitle: Text(m.watch.chipsBody),
+                ),
+                ListTile(
                   leading: const Icon(Icons.link_off),
                   title: Text(m.watch.unpair),
                   subtitle: Text(m.watch.unpairSubtitle),

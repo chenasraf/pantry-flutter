@@ -4,7 +4,8 @@ import 'package:pantry_core/models/store.dart';
 import 'package:pantry_core/utils/opening_hours.dart';
 import 'package:pantry_core/utils/store_icons.dart';
 import 'package:pantry_core/utils/text_direction.dart';
-import 'package:pantry/widgets/create_store_dialog.dart';
+import 'package:pantry/views/stores/store_form_view.dart';
+import 'package:pantry/widgets/catalog_form.dart';
 
 /// Opens the read-only store details dialog. If the user taps Edit and saves,
 /// the updated [Store] is returned; otherwise the returned value is null.
@@ -77,10 +78,9 @@ class StoreDetailDialog extends StatelessWidget {
         ),
         FilledButton(
           onPressed: () async {
-            final updated = await showDialog<Store>(
-              context: context,
-              builder: (_) =>
-                  CreateStoreDialog(houseId: store.houseId, existing: store),
+            final updated = await openCatalogForm<Store>(
+              context,
+              StoreFormView(houseId: store.houseId, existing: store),
             );
             if (updated != null && context.mounted) {
               Navigator.pop(context, updated);

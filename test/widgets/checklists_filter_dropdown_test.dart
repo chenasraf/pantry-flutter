@@ -53,8 +53,6 @@ void main() {
           showPriceFilter: false,
           priceFilter: PriceFilter.empty,
           onPriceFilterChanged: (_) {},
-          view: 'list',
-          onViewChanged: (_) {},
         ),
       ),
     );

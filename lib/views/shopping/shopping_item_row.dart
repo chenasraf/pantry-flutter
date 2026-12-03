@@ -17,7 +17,10 @@ import 'package:pantry_core/utils/rrule.dart';
 import 'package:pantry_core/utils/store_icons.dart';
 import 'package:pantry_core/utils/text_direction.dart';
 import 'package:pantry_core/widgets/entity_chip.dart';
+import 'package:pantry/theme/app_theme.dart';
 import 'package:pantry/views/checklists/restock_markers.dart';
+import 'package:pantry/views/checklists/swipe_reveal_row.dart';
+import 'package:pantry/views/onboarding/app_tour.dart';
 import 'package:pantry/views/shopping/shopping_session_controller.dart';
 import 'package:pantry/widgets/amount_stepper.dart';
 import 'package:pantry/widgets/item_description.dart';
@@ -36,7 +39,9 @@ import 'package:pantry/widgets/item_thumb.dart';
 /// trailing button, a counted item has a stepper for buying more or less of it
 /// than the list asked for.
 ///
-/// Swiping the row aside removes the item from this trip only (see [onSkip]).
+/// Swiping the row toward the start removes the item from this trip only (see
+/// [onSkip]); swiping it the other way can check it off, by the shopping swipe
+/// setting.
 class ShoppingItemRow extends StatelessWidget {
   final ListItem item;
   final ShoppingSessionController controller;
@@ -85,13 +90,34 @@ class ShoppingItemRow extends StatelessWidget {
       hideQuantity: stepsAmount && !narrow,
     );
 
-    return Dismissible(
+    final cs = theme.colorScheme;
+    Color tinted(Color tint, double alpha) =>
+        Color.alphaBlend(tint.withValues(alpha: alpha), cs.surface);
+    final checksBySwipe = prefs.swipeAction('shopping_right') == 'done';
+    final row = SwipeRevealRow(
       key: ValueKey('skip-${item.id}'),
-      // End-to-start (trailing → leading) keeps the "swipe it away" gesture
-      // distinct from the whole-row tap and is direction-aware for RTL.
-      direction: DismissDirection.endToStart,
-      onDismissed: (_) => onSkip(),
-      background: _skipBackground(theme),
+      hoverWithPointer: false,
+      startActions: [
+        if (checksBySwipe)
+          SwipeAction(
+            icon: Icons.check,
+            label: m.checklists.swipeCheck,
+            tint: AppSurfaces.of(context).success,
+            background: tinted(AppSurfaces.of(context).success, 0.16),
+            onPressed: onCheck,
+            carriesRow: true,
+          ),
+      ],
+      endActions: [
+        SwipeAction(
+          icon: Icons.remove_shopping_cart_outlined,
+          label: m.common.remove,
+          tint: cs.onSurfaceVariant,
+          background: cs.surfaceContainerHighest,
+          onPressed: onSkip,
+          carriesRow: true,
+        ),
+      ],
       child: InkWell(
         onTap: onCheck,
         child: Padding(
@@ -160,6 +186,10 @@ class ShoppingItemRow extends StatelessWidget {
         ),
       ),
     );
+    if (!TourRow.of(context)) return row;
+    final drop = TourTarget(step: TourStep.tripDrop, child: row);
+    if (!checksBySwipe) return drop;
+    return TourTarget(step: TourStep.tripCheck, child: drop);
   }
 
   /// How much of the item is being bought, for a shopper picking up more or
@@ -291,27 +321,5 @@ class ShoppingItemRow extends StatelessWidget {
     }
 
     return chips;
-  }
-
-  Widget _skipBackground(ThemeData theme) {
-    final cs = theme.colorScheme;
-    return Container(
-      color: cs.surfaceContainerHighest,
-      alignment: AlignmentDirectional.centerEnd,
-      padding: const EdgeInsetsDirectional.symmetric(horizontal: 20),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(
-            m.shopping.removeFromTrip,
-            style: theme.textTheme.labelLarge?.copyWith(
-              color: cs.onSurfaceVariant,
-            ),
-          ),
-          const SizedBox(width: 8),
-          Icon(Icons.remove_shopping_cart_outlined, color: cs.onSurfaceVariant),
-        ],
-      ),
-    );
   }
 }

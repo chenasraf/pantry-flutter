@@ -1,28 +1,34 @@
 import 'package:flutter/material.dart';
 import 'package:pantry/theme/app_theme.dart';
+import 'package:provider/provider.dart';
 
 import 'package:pantry_core/i18n.dart';
 import 'package:pantry_core/models/photo.dart';
 import 'package:pantry_core/services/auth_service.dart';
 import 'package:pantry_core/services/photo_service.dart';
+import 'package:pantry_core/services/prefs_service.dart';
 import 'package:pantry_core/services/server_version_service.dart';
 import 'package:pantry/utils/app_toast.dart';
 import 'package:pantry/views/photos/photo_board_controller.dart';
 import 'package:pantry/views/photos/photo_detail_view.dart';
 import 'package:pantry_core/widgets/avif_image.dart';
-import 'package:pantry/widgets/context_menu_region.dart';
-import 'package:pantry/widgets/tile_menu_button.dart';
+import 'package:pantry/widgets/context_menu.dart';
+import 'package:pantry/widgets/search_highlight.dart';
 
 class PhotoTile extends StatelessWidget {
   final Photo photo;
   final int houseId;
   final PhotoBoardController controller;
 
+  /// Names the photo's folder on the tile, for results drawn from several.
+  final String? folderName;
+
   const PhotoTile({
     super.key,
     required this.photo,
     required this.houseId,
     required this.controller,
+    this.folderName,
   });
 
   @override
@@ -69,7 +75,7 @@ class PhotoTile extends StatelessWidget {
                         ],
                       ),
                     ),
-                    child: Text(
+                    child: HighlightedText(
                       photo.caption!,
                       style: theme.textTheme.bodySmall?.copyWith(
                         color: Colors.white,
@@ -95,10 +101,29 @@ class PhotoTile extends StatelessWidget {
       );
     }
 
+    final prefs = context.watch<PrefsService>();
+    void open(BuildContext context, Offset _) =>
+        _showPhotoDetail(context, uri, headers);
+    GestureAction gesture(String setting) => gestureActionFor(
+      prefs.gestureAction(setting),
+      actions: () => _menuActions(context),
+      others: {
+        'open': open,
+        'select': (_, _) => controller.selectAll([photo.id]),
+      },
+      fallback: open,
+    );
+    final tap = gesture('photos_tap');
+    final hold = gesture('photos_long_press');
+
     // Reordering moves the photo within/between folders — gated by
     // canMovePhotos, and by a sort the stored order is actually read by.
     if (!controller.permissions.canMovePhotos || !controller.canReorder) {
-      return _buildTileContent(context, theme, uri, headers);
+      return ContextMenuArea(
+        actions: () => _menuActions(context),
+        onLongPress: hold,
+        child: _buildTileContent(context, theme, uri, headers, tap),
+      );
     }
 
     return DragTarget<int>(
@@ -108,11 +133,13 @@ class PhotoTile extends StatelessWidget {
         controller.hoverReorder(photo.id);
       },
       builder: (context, candidateData, _) {
-        return LongPressDraggable<int>(
+        return DraggableWithMenu<int>(
           data: photo.id,
+          actions: () => _menuActions(context),
+          onHeld: hold,
           onDragStarted: () => controller.startDrag(photo.id),
-          onDragEnd: (_) => controller.endDrag(),
-          onDraggableCanceled: (_, _) => controller.cancelDrag(),
+          onDragEnd: controller.endDrag,
+          onDragCanceled: controller.cancelDrag,
           feedback: Material(
             elevation: 4,
             borderRadius: BorderRadius.circular(SurfaceRadius.tile),
@@ -129,7 +156,7 @@ class PhotoTile extends StatelessWidget {
               ),
             ),
           ),
-          child: _buildTileContent(context, theme, uri, headers),
+          child: _buildTileContent(context, theme, uri, headers, tap),
         );
       },
     );
@@ -140,11 +167,10 @@ class PhotoTile extends StatelessWidget {
     ThemeData theme,
     Uri uri,
     Map<String, String> headers,
+    GestureAction tap,
   ) {
-    final menuItems = _menuItems();
-    final hasMenu = menuItems.isNotEmpty;
-    final tile = GestureDetector(
-      onTap: () => _showPhotoDetail(context, uri, headers),
+    return GestureDetector(
+      onTapUp: (d) => tap(context, d.globalPosition),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(SurfaceRadius.tile),
         child: Stack(
@@ -159,15 +185,25 @@ class PhotoTile extends StatelessWidget {
                 child: const Icon(Icons.broken_image_outlined, size: 32),
               ),
             ),
-            if (hasMenu)
-              Positioned(
-                top: 2,
-                right: 2,
-                child: TileMenuButton(
-                  items: menuItems,
-                  onSelected: (value) => _onMenuSelected(context, value),
+            if (folderName case final name?)
+              PositionedDirectional(
+                top: 4,
+                start: 4,
+                end: 32,
+                child: Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: _FolderBadge(name: name),
                 ),
               ),
+            PositionedDirectional(
+              top: 2,
+              end: 2,
+              child: ContextMenuButton(
+                actions: () => _menuActions(context),
+                color: Colors.white,
+                shadows: const [Shadow(blurRadius: 4)],
+              ),
+            ),
             if (photo.caption != null && photo.caption!.isNotEmpty)
               Positioned(
                 left: 0,
@@ -185,7 +221,7 @@ class PhotoTile extends StatelessWidget {
                       colors: [Colors.black.withAlpha(180), Colors.transparent],
                     ),
                   ),
-                  child: Text(
+                  child: HighlightedText(
                     photo.caption!,
                     style: theme.textTheme.bodySmall?.copyWith(
                       color: Colors.white,
@@ -199,50 +235,31 @@ class PhotoTile extends StatelessWidget {
         ),
       ),
     );
-    if (!hasMenu) return tile;
-    return ContextMenuRegion<String>(
-      itemBuilder: _menuItems,
-      onSelected: (value) => _onMenuSelected(context, value),
-      child: tile,
-    );
   }
 
-  List<PopupMenuEntry<String>> _menuItems() => [
+  List<ContextMenuAction> _menuActions(BuildContext context) => [
+    ContextMenuAction(
+      icon: Icons.check_circle_outline,
+      label: m.common.select,
+      onSelected: () => controller.selectAll([photo.id]),
+    ),
     if (photo.canEditWith(controller.permissions.canUpdatePhotos))
-      PopupMenuItem(
-        value: 'caption',
-        child: Row(
-          children: [
-            const Icon(Icons.edit, size: 18),
-            const SizedBox(width: 8),
-            Text(m.photoBoard.caption),
-          ],
-        ),
+      ContextMenuAction(
+        icon: Icons.edit_outlined,
+        label: m.photoBoard.caption,
+        onSelected: () => _editCaption(context),
       ),
     if (controller.permissions.canDeletePhotos)
-      PopupMenuItem(
-        value: 'delete',
-        child: Row(
-          children: [
-            const Icon(Icons.delete, size: 18),
-            const SizedBox(width: 8),
-            Text(_softDeleteLabel),
-          ],
-        ),
+      ContextMenuAction(
+        icon: Icons.delete_outline,
+        label: _softDeleteLabel,
+        destructive: true,
+        onSelected: () => _confirmDelete(context),
       ),
   ];
 
   String get _softDeleteLabel =>
       ServerFeature.photoTrash ? m.common.remove : m.common.delete;
-
-  void _onMenuSelected(BuildContext context, String value) {
-    switch (value) {
-      case 'caption':
-        _editCaption(context);
-      case 'delete':
-        _confirmDelete(context);
-    }
-  }
 
   void _showPhotoDetail(
     BuildContext context,
@@ -330,5 +347,39 @@ class PhotoTile extends StatelessWidget {
         }
       }
     });
+  }
+}
+
+class _FolderBadge extends StatelessWidget {
+  final String name;
+
+  const _FolderBadge({required this.name});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsetsDirectional.fromSTEB(4, 2, 6, 2),
+      decoration: BoxDecoration(
+        color: Colors.black.withAlpha(150),
+        borderRadius: BorderRadius.circular(6),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const Icon(Icons.folder_outlined, size: 12, color: Colors.white),
+          const SizedBox(width: 3),
+          Flexible(
+            child: HighlightedText(
+              name,
+              style: Theme.of(
+                context,
+              ).textTheme.labelSmall?.copyWith(color: Colors.white),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
+        ],
+      ),
+    );
   }
 }

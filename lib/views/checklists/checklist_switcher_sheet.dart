@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:pantry_core/models/checklist.dart';
-import 'package:pantry_core/utils/platform_info.dart';
+import 'package:pantry/utils/form_factor.dart';
 import 'package:pantry/theme/app_theme.dart';
 import 'package:pantry/views/checklists/checklists_controller.dart';
 
@@ -12,10 +12,10 @@ import 'switcher_form_stage.dart';
 import 'switcher_list_stage.dart';
 import 'switcher_trash_stage.dart';
 
-/// Show the checklist switcher. On mobile/web it slides up as a bottom sheet;
-/// on desktop, when [anchorContext] is provided, it opens as a positioned
-/// dropdown panel directly under the anchor (typically the AppBar's title
-/// row) so the interaction reads as a desktop popup menu.
+/// Show the checklist switcher. On a narrow window it slides up as a bottom
+/// sheet; on a wide one, when [anchorContext] is provided, it opens as a
+/// positioned dropdown panel directly under the anchor (typically the AppBar's
+/// title row) so the interaction reads as a popup menu.
 ///
 /// With [duplicating], the switcher opens straight into the duplicate form for
 /// that list, and backing out of it closes the switcher.
@@ -26,7 +26,10 @@ Future<void> showChecklistSwitcher(
   BuildContext? anchorContext,
   ChecklistList? duplicating,
 }) {
-  if (PlatformInfo.isDesktop && anchorContext != null) {
+  // A long list with its own search, so a narrow touch screen keeps the
+  // bottom sheet, where the keyboard rises to meet the field.
+  if ((isWideWindow(context) || usesPointer(context)) &&
+      anchorContext != null) {
     final anchor = anchorContext.findRenderObject() as RenderBox?;
     if (anchor != null && anchor.attached) {
       return Navigator.of(context).push(
@@ -55,10 +58,10 @@ class SheetHost extends StatefulWidget {
   final ChecklistsController controller;
   final Future<int> Function(int listId) itemCountForList;
 
-  /// When true, render as a desktop dropdown panel: no grabber bar, all
-  /// corners rounded, drop shadow instead of a top border. Mobile bottom
+  /// When true, render as a dropdown panel: no grabber bar, all
+  /// corners rounded, drop shadow instead of a top border. Bottom
   /// sheets keep the grabber + top-only rounding.
-  final bool desktop;
+  final bool asDropdown;
 
   final ChecklistList? duplicating;
 
@@ -66,7 +69,7 @@ class SheetHost extends StatefulWidget {
     super.key,
     required this.controller,
     required this.itemCountForList,
-    this.desktop = false,
+    this.asDropdown = false,
     this.duplicating,
   });
 
@@ -91,8 +94,8 @@ class _SheetHostState extends State<SheetHost> {
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
     final surfaces = AppSurfaces.of(context);
-    final desktop = widget.desktop;
-    final radius = desktop
+    final dropdown = widget.asDropdown;
+    final radius = dropdown
         ? BorderRadius.circular(SurfaceRadius.menu)
         : const BorderRadius.vertical(
             top: Radius.circular(SurfaceRadius.sheet),
@@ -101,25 +104,25 @@ class _SheetHostState extends State<SheetHost> {
       color: surfaces.base,
       borderRadius: radius,
       clipBehavior: Clip.antiAlias,
-      elevation: desktop ? 8 : 0,
+      elevation: dropdown ? 8 : 0,
       shadowColor: Colors.black.withValues(alpha: 0.25),
       child: Container(
         decoration: BoxDecoration(
-          border: desktop
+          border: dropdown
               ? Border.all(color: cs.outlineVariant)
               : Border(top: BorderSide(color: cs.outlineVariant)),
           borderRadius: radius,
         ),
         padding: EdgeInsets.fromLTRB(
           16,
-          desktop ? 16 : 10,
+          dropdown ? 16 : 10,
           16,
-          desktop ? 16 : 22,
+          dropdown ? 16 : 22,
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            if (!desktop)
+            if (!dropdown)
               Container(
                 width: 38,
                 height: 5,
@@ -131,7 +134,7 @@ class _SheetHostState extends State<SheetHost> {
         ),
       ),
     );
-    return desktop
+    return dropdown
         ? AnimatedSize(
             duration: const Duration(milliseconds: 220),
             curve: Curves.easeOutCubic,

@@ -10,6 +10,7 @@ import 'package:pantry_core/models/store.dart' as models;
 import 'package:pantry_core/models/label.dart' as models;
 import 'package:pantry_core/models/checklist.dart';
 import 'package:pantry_core/models/custom_field.dart';
+import 'package:pantry_core/services/custom_field_service.dart';
 import 'package:pantry_core/models/file_attach.dart';
 import 'package:pantry_core/services/auth_service.dart';
 import 'package:pantry_core/services/checklist_service.dart';
@@ -26,8 +27,9 @@ import 'package:pantry/views/categories/category_form_view.dart';
 import 'package:pantry/views/custom_fields/item_custom_fields_editor.dart';
 import 'package:pantry/views/notes/nextcloud_file_picker.dart';
 import 'package:pantry_core/widgets/avif_image.dart';
-import 'package:pantry/widgets/create_label_dialog.dart';
-import 'package:pantry/widgets/create_store_dialog.dart';
+import 'package:pantry/views/labels/label_form_view.dart';
+import 'package:pantry/widgets/catalog_form.dart';
+import 'package:pantry/views/stores/store_form_view.dart';
 import 'package:pantry/widgets/markdown_editor.dart';
 import 'package:pantry_core/models/item_defaults.dart';
 import 'package:pantry_core/models/item_lifecycle.dart';
@@ -41,6 +43,7 @@ import 'item_form_pickers.dart';
 import 'price_input.dart';
 import 'stock_cards.dart';
 import 'stock_link_parts.dart';
+import 'package:pantry/views/checklists/item_draft.dart';
 
 class ItemFormView extends StatefulWidget {
   final ChecklistsController controller;
@@ -48,13 +51,42 @@ class ItemFormView extends StatefulWidget {
   /// If non-null, we're editing this item. Otherwise creating a new one.
   final ListItem? item;
 
-  const ItemFormView({super.key, required this.controller, this.item});
+  /// The add bar's draft, when the bar was expanded into this form. Saving
+  /// writes the form back into it and closes with `true`; the bar then adds
+  /// the item, the way it adds any other.
+  final ExpandedDraft? expanded;
+
+  const ItemFormView({
+    super.key,
+    required this.controller,
+    this.item,
+    this.expanded,
+  });
 
   @override
   State<ItemFormView> createState() => _ItemFormViewState();
 }
 
+/// The parts of the item form shown only once they hold something or are
+/// asked for from the "Add details" chips.
+enum _Detail { description, expiry, price, stores, customFields, type, image }
+
 class _ItemFormViewState extends State<ItemFormView> {
+  /// The optional sections on show. Seeded with those the item already fills,
+  /// its list's defaults included; the rest wait behind "Add details".
+  final Set<_Detail> _shown = {};
+
+  /// The custom fields on show: those holding a value, and those added from
+  /// "Add details". Each empty one waits there on its own chip.
+  final Set<int> _shownFieldIds = {};
+
+  /// The custom fields this item can carry: house-wide ones and its list's.
+  List<FieldDefinition> get _applicableFields => CustomFieldService.sortFields(
+    widget.controller.customFieldDefs.where(
+      (f) => f.listId == null || f.listId == _effectiveListId,
+    ),
+  );
+
   late final TextEditingController _nameController;
   late final TextEditingController _quantityController;
 
@@ -112,6 +144,7 @@ class _ItemFormViewState extends State<ItemFormView> {
   int? get _effectiveListId {
     final item = widget.item;
     if (item != null) return item.listId;
+    if (widget.expanded case final expanded?) return expanded.listId;
     final current = widget.controller.currentList;
     if (current == null || isAllListsId(current.id)) return null;
     return current.id;
@@ -120,7 +153,7 @@ class _ItemFormViewState extends State<ItemFormView> {
   /// The item defaults a new item on the current list starts from, or `null`
   /// when editing, in the All-lists view, or without the server capability.
   ItemDefaults? get _itemDefaults {
-    if (_isEditing) return null;
+    if (_isEditing || widget.expanded != null) return null;
     final current = widget.controller.currentList;
     if (current == null || isAllListsId(current.id)) return null;
     return current.activeItemDefaults;
@@ -204,7 +237,9 @@ class _ItemFormViewState extends State<ItemFormView> {
       if (item == null && start != null) _stock!.applyStart(start);
     }
     _priceEnabled = ServerFeature.itemPrice;
-    _prices = item != null
+    _prices = widget.expanded != null
+        ? widget.expanded!.draft.price.copy()
+        : item != null
         ? PricesDraft.fromItem(
             item,
             fallbackCurrency: widget.controller.lastCurrency,
@@ -214,6 +249,15 @@ class _ItemFormViewState extends State<ItemFormView> {
     if (item != null || _itemDefaults == null) {
       _customFields = List.of(item?.customFields ?? const []);
     }
+    if (widget.expanded case final expanded?) _seedFrom(expanded);
+    _shownFieldIds.addAll([
+      for (final value in _customFields)
+        if (value.isSet) value.fieldId,
+    ]);
+    _shown.addAll([
+      for (final detail in _Detail.values)
+        if (_offers(detail) && _holdsData(detail)) detail,
+    ]);
     _nameDir = detectTextDirection(item?.name);
     _nameController.addListener(() {
       final dir = detectTextDirection(_nameController.text);
@@ -239,6 +283,147 @@ class _ItemFormViewState extends State<ItemFormView> {
         }
       });
     }
+  }
+
+  /// Whether [detail] applies to this item at all.
+  bool _offers(_Detail detail) => switch (detail) {
+    _Detail.description || _Detail.image => true,
+    _Detail.expiry => _stock != null,
+    _Detail.price => _priceEnabled,
+    _Detail.stores => _storesEnabled,
+    _Detail.customFields =>
+      _customFieldsEnabled && _applicableFields.isNotEmpty,
+    _Detail.type => _hasRecurrence,
+  };
+
+  bool _holdsData(_Detail detail) => switch (detail) {
+    _Detail.description => _description.trim().isNotEmpty,
+    _Detail.expiry => _stock?.expiryMode != ExpiryMode.none,
+    _Detail.price => _prices.hasAnyPrice,
+    _Detail.stores => _selectedStoreIds.isNotEmpty,
+    _Detail.customFields => _shownFieldIds.isNotEmpty,
+    _Detail.type => _lifecycle != ItemLifecycle.staple,
+    _Detail.image =>
+      _hasExistingImage || _pickedImage != null || _pickedRemote != null,
+  };
+
+  bool _showing(_Detail detail) => detail == _Detail.customFields
+      ? _offers(detail) && _shownFieldIds.isNotEmpty
+      : _offers(detail) && _shown.contains(detail);
+
+  void _reveal(_Detail detail) {
+    setState(() => _shown.add(detail));
+    if (detail == _Detail.description) _descFocus.requestFocus();
+  }
+
+  String _detailLabel(_Detail detail) => switch (detail) {
+    _Detail.description => m.checklists.itemForm.description,
+    _Detail.expiry => m.stock.expiry.title,
+    _Detail.price => m.checklists.price.label,
+    _Detail.stores => m.checklists.itemForm.stores,
+    _Detail.customFields => m.customFields.manageTitle,
+    _Detail.type => m.checklists.itemTypes.label,
+    _Detail.image => m.checklists.itemForm.image,
+  };
+
+  /// The chips that add each optional section not on show yet.
+  Widget _addDetails() {
+    final hidden = [
+      for (final detail in _Detail.values)
+        if (detail != _Detail.customFields &&
+            _offers(detail) &&
+            !_shown.contains(detail))
+          detail,
+    ];
+    final hiddenFields = [
+      if (_offers(_Detail.customFields))
+        for (final field in _applicableFields)
+          if (!_shownFieldIds.contains(field.id)) field,
+    ];
+    if (hidden.isEmpty && hiddenFields.isEmpty) {
+      return const SizedBox.shrink();
+    }
+    return Padding(
+      padding: const EdgeInsets.only(top: 20),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          SectionLabel(text: m.checklists.itemForm.addDetails),
+          const SizedBox(height: 10),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              for (final detail in hidden)
+                ActionChip(
+                  avatar: const Icon(Icons.add, size: 18),
+                  label: Text(_detailLabel(detail)),
+                  onPressed: () => _reveal(detail),
+                ),
+              for (final field in hiddenFields)
+                ActionChip(
+                  avatar: const Icon(Icons.add, size: 18),
+                  label: Text(field.name),
+                  onPressed: () => setState(() => _shownFieldIds.add(field.id)),
+                ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  /// Starts the form where the add bar left off. Every part is copied, so
+  /// cancelling leaves the bar's draft as it was.
+  void _seedFrom(ExpandedDraft expanded) {
+    final draft = expanded.draft;
+    _nameController.text = expanded.name;
+    _description = draft.description;
+    _quantityController.text = expanded.quantity ?? draft.quantity;
+    _selectedCategoryId = draft.categoryId ?? expanded.categoryId;
+    _selectedStoreIds
+      ..clear()
+      ..addAll(draft.storeIds);
+    _selectedLabelIds
+      ..clear()
+      ..addAll(draft.labelIds);
+    _lifecycle = draft.lifecycle;
+    _recurrence = RecurrenceState.fromRrule(
+      draft.recurrence.toRrule(),
+      repeatFromCompletion: draft.recurrence.repeatFromCompletion,
+    );
+    _stock = draft.stock?.copy();
+    if (expanded.quantity case final quantity?) {
+      if (_stock?.template == false) _stock!.quantity = quantity;
+    }
+    _customFields = List.of(expanded.customFields);
+    _pickedImage = draft.imageFile;
+    _pickedRemote = draft.remoteImage;
+  }
+
+  /// Writes the form back into the add bar's draft, for the bar to add.
+  Future<void> _saveToDraft(ExpandedDraft expanded) async {
+    final draft = expanded.draft
+      ..name = _nameController.text.trim()
+      ..description = _description.trim()
+      ..quantity = _quantityController.text.trim()
+      ..categoryId = _selectedCategoryId
+      ..storeIds = {..._selectedStoreIds}
+      ..labelIds = {..._selectedLabelIds}
+      ..lifecycle = _lifecycle
+      ..recurrence = _recurrence
+      ..stock = _stock
+      ..price = _prices
+      ..customFields = List.of(_customFields)
+      ..remoteImage = _pickedRemote;
+    final picked = _pickedImage;
+    if (picked != draft.imageFile) {
+      draft
+        ..imageFile = picked
+        ..imageBytes = picked == null ? null : await picked.readAsBytes();
+    }
+    if (picked == null && _pickedRemote == null) draft.clearImage();
+    if (mounted) Navigator.of(context).pop(true);
   }
 
   @override
@@ -267,6 +452,7 @@ class _ItemFormViewState extends State<ItemFormView> {
   Future<void> _save() async {
     final name = _nameController.text.trim();
     if (name.isEmpty) return;
+    if (widget.expanded case final expanded?) return _saveToDraft(expanded);
 
     setState(() => _saving = true);
     try {
@@ -497,10 +683,10 @@ class _ItemFormViewState extends State<ItemFormView> {
     return Scaffold(
       backgroundColor: cs.surface,
       appBar: AppBar(
-        // Desktop opens the form as a modal — give it a close affordance
-        // instead of the platform-default Back chevron, which would read as
-        // navigating away from a page that doesn't exist on the stack.
-        leading: PlatformInfo.isDesktop
+        // Opened as a dialog, the form closes rather than going back, since
+        // a Back chevron would read as navigating away from a page that
+        // isn't there.
+        leading: presentedAsDialog(context)
             ? IconButton(
                 icon: const Icon(Icons.close),
                 tooltip: m.common.cancel,
@@ -556,19 +742,21 @@ class _ItemFormViewState extends State<ItemFormView> {
                     ),
                   ),
                 ),
-                const SizedBox(height: 11),
-                LabeledField(
-                  label: f.description,
-                  focused: _focusedField == 'desc',
-                  child: MarkdownEditor(
-                    initialValue: _description,
-                    onChanged: (md) => _description = md,
-                    focusNode: _descFocus,
-                    placeholder: f.descHint,
-                    minHeight: 60,
-                    maxHeight: 200,
+                if (_showing(_Detail.description)) ...[
+                  const SizedBox(height: 11),
+                  LabeledField(
+                    label: f.description,
+                    focused: _focusedField == 'desc',
+                    child: MarkdownEditor(
+                      initialValue: _description,
+                      onChanged: (md) => _description = md,
+                      focusNode: _descFocus,
+                      placeholder: f.descHint,
+                      minHeight: 60,
+                      maxHeight: 200,
+                    ),
                   ),
-                ),
+                ],
                 const SizedBox(height: 11),
                 if (_stock == null || _stock!.template)
                   QuantityField(
@@ -589,8 +777,13 @@ class _ItemFormViewState extends State<ItemFormView> {
                           ),
                     onChanged: () => setState(() {}),
                   ),
-                  const SizedBox(height: 11),
-                  ExpiryCard(draft: _stock!, onChanged: () => setState(() {})),
+                  if (_showing(_Detail.expiry)) ...[
+                    const SizedBox(height: 11),
+                    ExpiryCard(
+                      draft: _stock!,
+                      onChanged: () => setState(() {}),
+                    ),
+                  ],
                   if (_isEditing &&
                       !_stock!.template &&
                       widget.item!.id > 0) ...[
@@ -602,7 +795,7 @@ class _ItemFormViewState extends State<ItemFormView> {
                   ],
                 ],
                 const SizedBox(height: 16),
-                if (_priceEnabled) ...[
+                if (_showing(_Detail.price)) ...[
                   SectionLabel(text: m.checklists.price.label),
                   const SizedBox(height: 10),
                   ItemPricesEditor(
@@ -633,10 +826,9 @@ class _ItemFormViewState extends State<ItemFormView> {
                       });
                     },
                     onCreateRequest: _openCreateCategory,
-                    parseColor: _parseColor,
                   ),
                 ],
-                if (_storesEnabled) ...[
+                if (_showing(_Detail.stores)) ...[
                   const SizedBox(height: 16),
                   SectionLabel(text: f.stores),
                   const SizedBox(height: 8),
@@ -658,7 +850,6 @@ class _ItemFormViewState extends State<ItemFormView> {
                         }
                       }),
                       onCreateRequest: _openCreateStore,
-                      parseColor: _parseColor,
                     ),
                   ],
                 ],
@@ -684,22 +875,31 @@ class _ItemFormViewState extends State<ItemFormView> {
                         }
                       }),
                       onCreateRequest: _openCreateLabel,
-                      parseColor: _parseColor,
                     ),
                   ],
                 ],
-                if (_customFieldsEnabled) ...[
+                if (_showing(_Detail.customFields)) ...[
                   const SizedBox(height: 16),
                   SectionLabel(text: m.customFields.manageTitle),
                   const SizedBox(height: 10),
                   ItemCustomFieldsEditor(
+                    // Rebuilt when a field is added, seeded from the values
+                    // so far.
+                    key: ValueKey(Object.hashAllUnordered(_shownFieldIds)),
                     houseId: widget.controller.houseId,
                     listId: _effectiveListId,
                     initial: _customFields,
-                    onChanged: (values) => _customFields = values,
+                    onlyFieldIds: _shownFieldIds,
+                    // The editor reports only the fields it shows; the rest
+                    // keep what they hold.
+                    onChanged: (values) => _customFields = [
+                      ...values,
+                      for (final value in _customFields)
+                        if (!_shownFieldIds.contains(value.fieldId)) value,
+                    ],
                   ),
                 ],
-                if (_hasRecurrence) ...[
+                if (_showing(_Detail.type)) ...[
                   const SizedBox(height: 16),
                   SectionLabel(text: m.checklists.itemTypes.label),
                   const SizedBox(height: 10),
@@ -712,10 +912,13 @@ class _ItemFormViewState extends State<ItemFormView> {
                     ),
                   ],
                 ],
-                const SizedBox(height: 16),
-                SectionLabel(text: f.image),
-                const SizedBox(height: 10),
-                _buildImageSection(theme),
+                if (_showing(_Detail.image)) ...[
+                  const SizedBox(height: 16),
+                  SectionLabel(text: f.image),
+                  const SizedBox(height: 10),
+                  _buildImageSection(theme),
+                ],
+                _addDetails(),
                 const SizedBox(height: 8),
               ],
             ),
@@ -726,7 +929,7 @@ class _ItemFormViewState extends State<ItemFormView> {
                 : () => Navigator.of(context).maybePop(false),
             onSave: _saving ? null : _save,
             saving: _saving,
-            label: f.save,
+            label: _isEditing ? f.save : f.addTitle,
           ),
         ],
       ),
@@ -736,6 +939,7 @@ class _ItemFormViewState extends State<ItemFormView> {
   Future<void> _openCreateCategory() async {
     final created = await Navigator.of(context).push<models.Category>(
       itemModalRoute(
+        context,
         CategoryFormView(
           houseId: widget.controller.houseId,
           defaultListId: _effectiveListId,
@@ -751,9 +955,9 @@ class _ItemFormViewState extends State<ItemFormView> {
   }
 
   Future<void> _openCreateStore() async {
-    final created = await showDialog<models.Store>(
-      context: context,
-      builder: (_) => CreateStoreDialog(houseId: widget.controller.houseId),
+    final created = await openCatalogForm<models.Store>(
+      context,
+      StoreFormView(houseId: widget.controller.houseId),
     );
     if (created == null || !mounted) return;
     widget.controller.stores[created.id] = created;
@@ -761,9 +965,9 @@ class _ItemFormViewState extends State<ItemFormView> {
   }
 
   Future<void> _openCreateLabel() async {
-    final created = await showDialog<models.Label>(
-      context: context,
-      builder: (_) => CreateLabelDialog(
+    final created = await openCatalogForm<models.Label>(
+      context,
+      LabelFormView(
         houseId: widget.controller.houseId,
         defaultListId: _effectiveListId,
       ),
@@ -833,9 +1037,9 @@ class _ItemFormViewState extends State<ItemFormView> {
     );
   }
 
-  Future<void> _replaceImage() async {
+  Future<void> _replaceImage(BuildContext anchor) async {
     final source = await chooseImageSource(
-      context,
+      anchor,
       cameraSupported: _cameraSupported,
     );
     switch (source) {
