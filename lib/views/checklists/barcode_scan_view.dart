@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:pantry_core/utils/platform_info.dart';
 import 'package:pantry/views/checklists/barcode_scanner/barcode_camera_scanner.dart';
 import 'package:pantry/views/checklists/barcode_scanner/manual_barcode_dialog.dart';

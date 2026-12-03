@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../pairing/wear_pairing_client.dart';
 import '../pairing/wear_setup_page.dart';

@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart' show kDebugMode;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:provider/provider.dart';
@@ -49,6 +49,7 @@ import 'theme/app_theme.dart';
 import 'package:pantry_core/sync/sync_drop_notices.dart';
 import 'package:pantry_core/sync/sync_manager.dart';
 import 'package:pantry_core/utils/platform_info.dart';
+import 'package:pantry_core/widgets/legacy_material_bridge.dart';
 import 'utils/app_toast.dart';
 import 'utils/form_factor.dart';
 import 'views/home/home_view.dart';
@@ -305,6 +306,7 @@ class _LeanConfigApp extends StatelessWidget {
         theme: buildAppTheme(color, Brightness.light),
         darkTheme: buildAppTheme(color, Brightness.dark),
         themeMode: ThemingService.instance.themeMode,
+        builder: (_, child) => LegacyMaterialBridge(child: child!),
         // The engine's initial route is the deep config path (e.g.
         // /checklist-widget-config/131); resolve any route to [home] so it
         // isn't reported as an unresolved initial route.
@@ -521,25 +523,27 @@ class PantryAppState extends State<PantryApp> with WidgetsBindingObserver {
                 : child;
             // The title bar is the window's own chrome and stands outside the
             // app: above the toasts, which belong to what the app is doing.
-            return InputKindScope(
-              child: MacTitleBar(
-                // Outermost within the app, so a toast floats over routes,
-                // sheets and dialogs alike. It owns the overlay the toasts are
-                // inserted into, and sets the text direction for everything
-                // under it.
-                child: AppToastHost(
-                  textDirection: LocaleService.instance.textDirection,
-                  child: SessionExpiredBanner(
-                    suppressed: _reauthOpen,
-                    onSignIn: _onReauthRequested,
-                    child: ServerRedirectBanner(
+            return LegacyMaterialBridge(
+              child: InputKindScope(
+                child: MacTitleBar(
+                  // Outermost within the app, so a toast floats over routes,
+                  // sheets and dialogs alike. It owns the overlay the toasts
+                  // are inserted into, and sets the text direction for
+                  // everything under it.
+                  child: AppToastHost(
+                    textDirection: LocaleService.instance.textDirection,
+                    child: SessionExpiredBanner(
                       suppressed: _reauthOpen,
                       onSignIn: _onReauthRequested,
-                      // For tips on what opens in a route of its own, such as
-                      // a menu's sheet or popover. Home and the shopping trip
-                      // hold their own, so a sheet opened during their tours
-                      // lands above the dimming.
-                      child: AppTourScope(child: wrapped),
+                      child: ServerRedirectBanner(
+                        suppressed: _reauthOpen,
+                        onSignIn: _onReauthRequested,
+                        // For tips on what opens in a route of its own, such
+                        // as a menu's sheet or popover. Home and the shopping
+                        // trip hold their own, so a sheet opened during their
+                        // tours lands above the dimming.
+                        child: AppTourScope(child: wrapped),
+                      ),
                     ),
                   ),
                 ),

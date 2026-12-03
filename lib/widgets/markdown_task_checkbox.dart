@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A markdown task-list checkbox, centred on the first line of its item.
 ///

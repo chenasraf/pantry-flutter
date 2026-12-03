@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pantry/views/checklists/markdown_import_dialog.dart';
 import 'package:pantry_core/models/category.dart';

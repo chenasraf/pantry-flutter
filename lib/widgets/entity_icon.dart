@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// An [Icon] that can be struck through to read as the "none/off" state of the
 /// entity it represents — e.g. the "No label" filter row shows the label glyph

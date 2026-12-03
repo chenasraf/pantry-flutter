@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 const checklistIconMap = <String, IconData>{
   'clipboard-check': Icons.assignment_turned_in,

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:pantry_core/i18n.dart';
 import 'package:pantry_core/models/custom_field.dart';
 import 'package:pantry_core/services/custom_field_service.dart';

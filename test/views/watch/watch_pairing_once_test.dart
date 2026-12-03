@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pantry/services/wear_pairing_host.dart';
 import 'package:pantry/views/watch/watch_pairing_view.dart';

@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
 import 'package:provider/provider.dart';
@@ -11,6 +11,7 @@ import 'package:pantry_core/i18n.dart';
 import 'package:pantry_core/models/note.dart';
 import 'package:pantry_core/services/prefs_service.dart';
 import 'package:pantry_core/utils/markdown_list.dart';
+import 'package:pantry_core/widgets/legacy_material_bridge.dart';
 import 'package:pantry/views/checklists/import_to_list.dart';
 import 'package:pantry_core/utils/text_direction.dart';
 import 'package:pantry/views/notes/note_file_sync_actions.dart';
@@ -253,8 +254,10 @@ class _NoteDetailViewState extends State<NoteDetailView> {
                             launchUrl(Uri.parse(href));
                           }
                         },
-                        styleSheet: MarkdownStyleSheet.fromTheme(theme)
-                            .copyWith(
+                        styleSheet:
+                            MarkdownStyleSheet.fromTheme(
+                              legacyThemeOf(context),
+                            ).copyWith(
                               p: paragraphStyle,
                               h1: theme.textTheme.headlineMedium?.copyWith(
                                 color: textColor,

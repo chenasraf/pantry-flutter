@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pantry/views/checklists/item_form_fields.dart';
 import 'package:pantry/views/custom_fields/custom_field_form_view.dart';

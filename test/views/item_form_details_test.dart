@@ -1,6 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_quill/flutter_quill.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
@@ -9,6 +8,7 @@ import 'package:pantry_core/i18n.dart';
 import 'package:pantry_core/models/checklist.dart';
 import 'package:pantry_core/services/prefs_service.dart';
 import 'package:pantry_core/sync/sync_manager.dart';
+import 'package:pantry_core/widgets/legacy_material_bridge.dart';
 import 'package:pantry/views/checklists/checklists_controller.dart';
 import 'package:pantry/views/checklists/item_form_view.dart';
 import 'package:pantry/widgets/markdown_editor.dart';
@@ -46,11 +46,10 @@ void main() {
         value: PrefsService.instance,
         child: MaterialApp(
           localizationsDelegates: const [
-            GlobalMaterialLocalizations.delegate,
-            GlobalWidgetsLocalizations.delegate,
-            GlobalCupertinoLocalizations.delegate,
+            ...GlobalMaterialLocalizations.delegates,
             FlutterQuillLocalizations.delegate,
           ],
+          builder: (_, child) => LegacyMaterialBridge(child: child!),
           home: ItemFormView(controller: controller, item: item),
         ),
       ),

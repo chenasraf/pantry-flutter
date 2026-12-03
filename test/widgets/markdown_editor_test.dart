@@ -1,20 +1,19 @@
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_quill/flutter_quill.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pantry_core/i18n.dart';
+import 'package:pantry_core/widgets/legacy_material_bridge.dart';
 import 'package:pantry/widgets/markdown_editor.dart';
 
 void main() {
   Widget wrapped(Widget child) => MaterialApp(
     localizationsDelegates: const [
-      GlobalMaterialLocalizations.delegate,
-      GlobalWidgetsLocalizations.delegate,
-      GlobalCupertinoLocalizations.delegate,
+      ...GlobalMaterialLocalizations.delegates,
       FlutterQuillLocalizations.delegate,
     ],
+    builder: (_, child) => LegacyMaterialBridge(child: child!),
     home: Scaffold(body: child),
   );
 

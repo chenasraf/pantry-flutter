@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// What a section wants the shared home AppBar to show while its tab is
 /// active. Home owns the actual `AppBar` widget so the Scaffold's AppBar stays

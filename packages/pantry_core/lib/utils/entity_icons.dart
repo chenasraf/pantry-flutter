@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Generic glyph for each domain entity — filter facets, compose chips, group
 /// headers, manage/assign actions, and the fallback when an entity has no

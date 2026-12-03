@@ -5,7 +5,7 @@
 /// the prose underneath, so the picture and the words never drift apart.
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:pantry_core/i18n.dart';
 import 'package:pantry_core/utils/entity_icons.dart';
 

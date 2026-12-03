@@ -1,5 +1,5 @@
 import 'package:flutter/foundation.dart' show listEquals;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:pantry_core/models/checklist.dart';
 import 'package:pantry_core/models/list_kind.dart';

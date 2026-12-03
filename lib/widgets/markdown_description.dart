@@ -1,9 +1,10 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import 'package:pantry_core/utils/markdown_list.dart';
 import 'package:pantry_core/utils/text_direction.dart';
+import 'package:pantry_core/widgets/legacy_material_bridge.dart';
 import 'package:pantry/widgets/markdown_task_checkbox.dart';
 
 /// Matches a GitHub-style task-list checkbox at the start of a list item
@@ -47,7 +48,7 @@ class MarkdownDescription extends StatelessWidget {
     final theme = Theme.of(context);
     final cs = theme.colorScheme;
     final paragraphStyle =
-        (styleSheet ?? MarkdownStyleSheet.fromTheme(theme)).p;
+        (styleSheet ?? MarkdownStyleSheet.fromTheme(legacyThemeOf(context))).p;
     // The renderer invokes the checkbox builder once per checkbox, a parent
     // after its sub-items; this counter, through the build order, maps each
     // one back to its `- [ ]` line in the source.

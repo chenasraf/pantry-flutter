@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Parse a `#RRGGBB` / `RRGGBB` (or `#AARRGGBB`) hex string into a [Color],
 /// or null when the string is empty or malformed. Mirrors the inline parser

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Vertical and typographic scale of a chip. Each level carries its concrete
 /// metrics so callers stay declarative instead of branching on a form factor,

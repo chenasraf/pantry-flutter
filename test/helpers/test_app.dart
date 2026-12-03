@@ -1,6 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:pantry/utils/app_toast.dart';
 import 'package:pantry_core/services/prefs_service.dart';
+import 'package:pantry_core/widgets/legacy_material_bridge.dart';
 import 'package:provider/provider.dart';
 
 /// Wraps [child] in a [MaterialApp] + [Scaffold] so widgets under test have
@@ -11,9 +12,11 @@ Widget wrapForTest(Widget child, {ThemeData? theme}) {
     value: PrefsService.instance,
     child: MaterialApp(
       theme: theme ?? ThemeData.light(useMaterial3: true),
-      builder: (context, home) => AppToastHost(
-        textDirection: TextDirection.ltr,
-        child: home ?? const SizedBox.shrink(),
+      builder: (context, home) => LegacyMaterialBridge(
+        child: AppToastHost(
+          textDirection: TextDirection.ltr,
+          child: home ?? const SizedBox.shrink(),
+        ),
       ),
       home: Scaffold(body: child),
     ),

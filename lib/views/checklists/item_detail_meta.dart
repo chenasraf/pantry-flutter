@@ -1,10 +1,11 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
 
 import 'package:pantry_core/i18n.dart';
 import 'package:pantry_core/models/checklist.dart';
 import 'package:pantry_core/services/auth_service.dart';
 import 'package:pantry_core/utils/date_format.dart';
+import 'package:pantry_core/widgets/legacy_material_bridge.dart';
 import 'package:pantry/theme/app_theme.dart';
 import 'package:pantry/widgets/dashed_border.dart';
 import 'package:pantry/widgets/markdown_description.dart';
@@ -102,13 +103,14 @@ class _DescriptionCardState extends State<DescriptionCard> {
           MarkdownDescription(
             description: description,
             onChanged: widget.canToggle ? _onDescriptionChanged : null,
-            styleSheet: MarkdownStyleSheet.fromTheme(theme).copyWith(
-              p: theme.textTheme.bodyMedium?.copyWith(
-                fontSize: 15,
-                height: 1.5,
-                color: cs.onSurface,
-              ),
-            ),
+            styleSheet: MarkdownStyleSheet.fromTheme(legacyThemeOf(context))
+                .copyWith(
+                  p: theme.textTheme.bodyMedium?.copyWith(
+                    fontSize: 15,
+                    height: 1.5,
+                    color: cs.onSurface,
+                  ),
+                ),
           ),
         ],
       ),

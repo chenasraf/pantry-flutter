@@ -1,9 +1,10 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:pantry_core/services/auth_service.dart';
 import 'package:pantry_core/services/locale_service.dart';
 import 'package:pantry_core/services/theming_service.dart';
+import 'package:pantry_core/widgets/legacy_material_bridge.dart';
 
 import 'pairing/wear_pairing_client.dart';
 import 'pairing/wear_setup_page.dart';
@@ -69,8 +70,9 @@ class _PantryWearAppState extends State<PantryWearApp> {
       // Above `home` rather than inside it, so the dimmed treatment covers
       // whatever the watch is showing — a pushed route and the shell alike —
       // and the wearer keeps their place across a doze.
-      builder: (context, child) =>
-          WearAmbientSkin(child: child ?? const SizedBox.shrink()),
+      builder: (context, child) => LegacyMaterialBridge(
+        child: WearAmbientSkin(child: child ?? const SizedBox.shrink()),
+      ),
       // Deliberately not `const`. A rebuild reaches a child only when the
       // child widget differs from the one already there, and a `const` widget
       // is canonicalised to a single instance — so a landed language would

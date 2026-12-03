@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A count of unread notifications, as a small pill in the error color.
 class UnreadBadge extends StatelessWidget {

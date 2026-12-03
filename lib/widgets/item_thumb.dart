@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:pantry/theme/app_theme.dart';
 
 import 'package:pantry_core/services/auth_service.dart';

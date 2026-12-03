@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// How long things along the bottom edge take to move in and out. Matches the
 /// floating nav's own slide, so a bar arriving and the nav leaving travel

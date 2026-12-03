@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../wear_ambient_skin.dart';
 import 'wear_ink.dart';

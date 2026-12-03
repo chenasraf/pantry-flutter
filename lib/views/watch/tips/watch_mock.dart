@@ -9,7 +9,7 @@ library;
 
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The ground the watch draws on. Every face here is dark whichever theme the
 /// phone is in, because the watch is.

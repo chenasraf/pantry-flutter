@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The tinted line under an onboarding mock that says how to get going.
 class OnboardingHowTo extends StatelessWidget {

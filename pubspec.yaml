@@ -79,6 +79,8 @@ dependencies:
   unifiedpush_android: ^3.5.0
   unifiedpush_platform_interface: ^4.0.0
   showcase_tutorial: ^2.1.0
+  material_ui: ^1.12.0
+  cupertino_ui: ^1.1.7
 dev_dependencies:
   flutter_test:
     sdk: flutter

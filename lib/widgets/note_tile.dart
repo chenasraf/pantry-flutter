@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:pantry/theme/app_theme.dart';
 import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
 import 'package:provider/provider.dart';
@@ -7,6 +7,7 @@ import 'package:url_launcher/url_launcher.dart';
 import 'package:pantry_core/i18n.dart';
 import 'package:pantry_core/models/note.dart';
 import 'package:pantry_core/services/prefs_service.dart';
+import 'package:pantry_core/widgets/legacy_material_bridge.dart';
 import 'package:pantry_core/utils/color.dart';
 import 'package:pantry_core/services/server_version_service.dart';
 import 'package:pantry/views/checklists/import_to_list.dart';
@@ -193,48 +194,51 @@ class NoteTile extends StatelessWidget {
                           launchUrl(Uri.parse(href));
                         }
                       },
-                      styleSheet: MarkdownStyleSheet.fromTheme(theme).copyWith(
-                        p: theme.textTheme.bodySmall?.copyWith(
-                          color: textColor.withAlpha(200),
-                        ),
-                        h1: theme.textTheme.titleMedium?.copyWith(
-                          color: textColor,
-                          fontWeight: FontWeight.bold,
-                        ),
-                        h2: theme.textTheme.titleSmall?.copyWith(
-                          color: textColor,
-                          fontWeight: FontWeight.bold,
-                        ),
-                        h3: theme.textTheme.bodyMedium?.copyWith(
-                          color: textColor,
-                          fontWeight: FontWeight.bold,
-                        ),
-                        listBullet: theme.textTheme.bodySmall?.copyWith(
-                          color: textColor.withAlpha(200),
-                        ),
-                        strong: TextStyle(
-                          color: textColor,
-                          fontWeight: FontWeight.bold,
-                        ),
-                        em: TextStyle(
-                          color: textColor.withAlpha(200),
-                          fontStyle: FontStyle.italic,
-                        ),
-                        code: TextStyle(
-                          color: textColor,
-                          backgroundColor: textColor.withAlpha(30),
-                          fontFamily: 'monospace',
-                          fontSize: 12,
-                        ),
-                        blockquote: theme.textTheme.bodySmall?.copyWith(
-                          color: textColor.withAlpha(180),
-                          fontStyle: FontStyle.italic,
-                        ),
-                        a: TextStyle(
-                          color: textColor,
-                          decoration: TextDecoration.underline,
-                        ),
-                      ),
+                      styleSheet:
+                          MarkdownStyleSheet.fromTheme(
+                            legacyThemeOf(context),
+                          ).copyWith(
+                            p: theme.textTheme.bodySmall?.copyWith(
+                              color: textColor.withAlpha(200),
+                            ),
+                            h1: theme.textTheme.titleMedium?.copyWith(
+                              color: textColor,
+                              fontWeight: FontWeight.bold,
+                            ),
+                            h2: theme.textTheme.titleSmall?.copyWith(
+                              color: textColor,
+                              fontWeight: FontWeight.bold,
+                            ),
+                            h3: theme.textTheme.bodyMedium?.copyWith(
+                              color: textColor,
+                              fontWeight: FontWeight.bold,
+                            ),
+                            listBullet: theme.textTheme.bodySmall?.copyWith(
+                              color: textColor.withAlpha(200),
+                            ),
+                            strong: TextStyle(
+                              color: textColor,
+                              fontWeight: FontWeight.bold,
+                            ),
+                            em: TextStyle(
+                              color: textColor.withAlpha(200),
+                              fontStyle: FontStyle.italic,
+                            ),
+                            code: TextStyle(
+                              color: textColor,
+                              backgroundColor: textColor.withAlpha(30),
+                              fontFamily: 'monospace',
+                              fontSize: 12,
+                            ),
+                            blockquote: theme.textTheme.bodySmall?.copyWith(
+                              color: textColor.withAlpha(180),
+                              fontStyle: FontStyle.italic,
+                            ),
+                            a: TextStyle(
+                              color: textColor,
+                              decoration: TextDecoration.underline,
+                            ),
+                          ),
                     ),
                   ),
                 ),

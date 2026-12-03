@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:pantry_core/models/category.dart' as models;
 import 'package:pantry_core/models/store.dart' as models;

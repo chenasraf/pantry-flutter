@@ -1,7 +1,6 @@
 import 'dart:ui' as ui;
 
-import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart' show Bidi;
 import 'package:pantry_core/i18n.dart';
 import 'package:pantry_core/services/nn_localizations.dart';
@@ -50,9 +49,7 @@ const languageNativeNames = <String, String>{
 /// Nynorsk bundles and is listed first so those win for `nn` only.
 const baseLocalizationsDelegates = <LocalizationsDelegate<dynamic>>[
   ...nnLocalizationsDelegates,
-  GlobalMaterialLocalizations.delegate,
-  GlobalWidgetsLocalizations.delegate,
-  GlobalCupertinoLocalizations.delegate,
+  ...GlobalMaterialLocalizations.delegates,
 ];
 
 class LocaleService extends ChangeNotifier {
