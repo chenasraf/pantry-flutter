@@ -6627,6 +6627,76 @@ class TemplatesMessagesDe extends TemplatesMessages {
       UpdateFieldsTemplatesMessagesDe(this);
 
   /// ```dart
+  /// "Vorlage aktualisieren"
+  /// ```
+  String get updateTemplate => """Vorlage aktualisieren""";
+
+  /// ```dart
+  /// "Wähle die Vorlage, deren „$item" aktualisiert werden soll."
+  /// ```
+  String updatePickHint(String item) =>
+      """Wähle die Vorlage, deren „$item" aktualisiert werden soll.""";
+
+  /// ```dart
+  /// "${_plural(count, one: '1 Angabe weicht ab', many: '$count Angaben weichen ab')}"
+  /// ```
+  String updateDiffering(int count) =>
+      """${_plural(count, one: '1 Angabe weicht ab', many: '$count Angaben weichen ab')}""";
+
+  /// ```dart
+  /// "Nichts zu ändern"
+  /// ```
+  String get updateNothing => """Nichts zu ändern""";
+
+  /// ```dart
+  /// "Der Eintrag in $template stimmt bereits mit diesem überein."
+  /// ```
+  String updateNothingIn(String template) =>
+      """Der Eintrag in $template stimmt bereits mit diesem überein.""";
+
+  /// ```dart
+  /// "Die angehakten Angaben dieses Eintrags, wie zuletzt gespeichert, in $template übernehmen."
+  /// ```
+  String updateSummary(String template) =>
+      """Die angehakten Angaben dieses Eintrags, wie zuletzt gespeichert, in $template übernehmen.""";
+
+  /// ```dart
+  /// "${_plural(count, one: '1 Angabe aktualisieren', many: '$count Angaben aktualisieren')}"
+  /// ```
+  String updateDetails(int count) =>
+      """${_plural(count, one: '1 Angabe aktualisieren', many: '$count Angaben aktualisieren')}""";
+
+  /// ```dart
+  /// "Keine"
+  /// ```
+  String get updateEmpty => """Keine""";
+
+  /// ```dart
+  /// "Hat ein Bild"
+  /// ```
+  String get updateHasImage => """Hat ein Bild""";
+
+  /// ```dart
+  /// "$field: $value"
+  /// ```
+  String updateFieldValue(String field, String value) => """$field: $value""";
+
+  /// ```dart
+  /// "Nachkaufschwelle: $value"
+  /// ```
+  String updateReorderPoint(String value) => """Nachkaufschwelle: $value""";
+
+  /// ```dart
+  /// "$template aktualisiert"
+  /// ```
+  String updated(String template) => """$template aktualisiert""";
+
+  /// ```dart
+  /// "Die Vorlage konnte nicht aktualisiert werden"
+  /// ```
+  String get updateFailed => """Die Vorlage konnte nicht aktualisiert werden""";
+
+  /// ```dart
   /// "$list ($kind)"
   /// ```
   String listWithKind(String list, String kind) => """$list ($kind)""";
@@ -12386,6 +12456,12 @@ Passwort: pantry-rocks""",
   """templates.updateFields.customFields""": """Benutzerdefinierte Felder""",
   """templates.updateFields.recurrence""": """Wiederholen""",
   """templates.updateFields.stock""": """Bestandseinstellungen""",
+  """templates.updateTemplate""": """Vorlage aktualisieren""",
+  """templates.updateNothing""": """Nichts zu ändern""",
+  """templates.updateEmpty""": """Keine""",
+  """templates.updateHasImage""": """Hat ein Bild""",
+  """templates.updateFailed""":
+      """Die Vorlage konnte nicht aktualisiert werden""",
   """templates.attachFailed""":
       """Die angehängten Vorlagen konnten nicht gespeichert werden""",
   """templates.fillLabel""": """Vorlageneinträge mit diesen Vorgaben füllen""",

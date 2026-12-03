@@ -131,30 +131,37 @@ class _ItemCustomFieldsDisplayState extends State<ItemCustomFieldsDisplay> {
     _ => _format(def, v) != null,
   };
 
-  /// Format a non-checkbox value for display, or `null` when it holds nothing.
-  String? _format(FieldDefinition def, FieldValue v) {
-    switch (def.type) {
-      case FieldType.text:
-        final t = v.valueText?.trim();
-        return (t == null || t.isEmpty) ? null : t;
-      case FieldType.number:
-        final n = v.valueNumber;
-        if (n == null) return null;
-        return n == n.roundToDouble() ? n.toInt().toString() : n.toString();
-      case FieldType.checkbox:
-        return null;
-      case FieldType.select:
-        final id = v.valueOptionId;
-        if (id == null) return null;
-        for (final o in def.options) {
-          if (o.id == id) return o.label;
-        }
-        return null;
-      case FieldType.date:
-        final secs = v.valueDate;
-        if (secs == null) return null;
-        final date = DateTime.fromMillisecondsSinceEpoch(secs * 1000);
-        return MaterialLocalizations.of(context).formatMediumDate(date);
-    }
+  String? _format(FieldDefinition def, FieldValue v) =>
+      formatFieldValue(def, v, MaterialLocalizations.of(context));
+}
+
+/// A non-checkbox value as text, or `null` when it holds nothing.
+String? formatFieldValue(
+  FieldDefinition def,
+  FieldValue v,
+  MaterialLocalizations localizations,
+) {
+  switch (def.type) {
+    case FieldType.text:
+      final t = v.valueText?.trim();
+      return (t == null || t.isEmpty) ? null : t;
+    case FieldType.number:
+      final n = v.valueNumber;
+      if (n == null) return null;
+      return n == n.roundToDouble() ? n.toInt().toString() : n.toString();
+    case FieldType.checkbox:
+      return null;
+    case FieldType.select:
+      final id = v.valueOptionId;
+      if (id == null) return null;
+      for (final o in def.options) {
+        if (o.id == id) return o.label;
+      }
+      return null;
+    case FieldType.date:
+      final secs = v.valueDate;
+      if (secs == null) return null;
+      final date = DateTime.fromMillisecondsSinceEpoch(secs * 1000);
+      return localizations.formatMediumDate(date);
   }
 }

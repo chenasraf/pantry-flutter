@@ -72,6 +72,28 @@ void main() {
       expect(changed.updateSkipFields, ['links', 'barcode']);
     });
 
+    test('reads a template update preview, skipping unknown fields', () {
+      final value = TemplateItemUpdate.fromJson({
+        'template': {'id': 9, 'name': 'Staples'},
+        'item': {
+          'id': 41,
+          'listId': 9,
+          'name': 'Milk',
+          'quantity': '2',
+          'sortOrder': 0,
+          'createdAt': 0,
+          'updatedAt': 0,
+        },
+        'fields': ['quantity', 'sparkle', 'stores'],
+      });
+      expect(value.template, (id: 9, name: 'Staples'));
+      expect(value.item.quantity, '2');
+      expect(value.fields, [
+        TemplateUpdateField.quantity,
+        TemplateUpdateField.stores,
+      ]);
+    });
+
     test('copyWith keeps the fields it is not given', () {
       const value = TemplateLists(everyList: true, listIds: [1]);
       final changed = value.copyWith(learnItems: true);

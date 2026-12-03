@@ -6623,6 +6623,77 @@ class TemplatesMessagesFr extends TemplatesMessages {
       UpdateFieldsTemplatesMessagesFr(this);
 
   /// ```dart
+  /// "Mettre à jour le modèle"
+  /// ```
+  String get updateTemplate => """Mettre à jour le modèle""";
+
+  /// ```dart
+  /// "Choisissez le modèle dont l'article « $item » doit être mis à jour."
+  /// ```
+  String updatePickHint(String item) =>
+      """Choisissez le modèle dont l'article « $item » doit être mis à jour.""";
+
+  /// ```dart
+  /// "${_plural(count, one: '1 détail diffère', many: '$count détails diffèrent')}"
+  /// ```
+  String updateDiffering(int count) =>
+      """${_plural(count, one: '1 détail diffère', many: '$count détails diffèrent')}""";
+
+  /// ```dart
+  /// "Rien à changer"
+  /// ```
+  String get updateNothing => """Rien à changer""";
+
+  /// ```dart
+  /// "L'article de $template correspond déjà à celui-ci."
+  /// ```
+  String updateNothingIn(String template) =>
+      """L'article de $template correspond déjà à celui-ci.""";
+
+  /// ```dart
+  /// "Copier les détails cochés de cet article, tel qu'enregistré en dernier, dans $template."
+  /// ```
+  String updateSummary(String template) =>
+      """Copier les détails cochés de cet article, tel qu'enregistré en dernier, dans $template.""";
+
+  /// ```dart
+  /// "${_plural(count, one: 'Mettre à jour 1 détail', many: 'Mettre à jour $count détails')}"
+  /// ```
+  String updateDetails(int count) =>
+      """${_plural(count, one: 'Mettre à jour 1 détail', many: 'Mettre à jour $count détails')}""";
+
+  /// ```dart
+  /// "Aucun"
+  /// ```
+  String get updateEmpty => """Aucun""";
+
+  /// ```dart
+  /// "A une image"
+  /// ```
+  String get updateHasImage => """A une image""";
+
+  /// ```dart
+  /// "$field : $value"
+  /// ```
+  String updateFieldValue(String field, String value) => """$field : $value""";
+
+  /// ```dart
+  /// "Seuil de réapprovisionnement : $value"
+  /// ```
+  String updateReorderPoint(String value) =>
+      """Seuil de réapprovisionnement : $value""";
+
+  /// ```dart
+  /// "$template mis à jour"
+  /// ```
+  String updated(String template) => """$template mis à jour""";
+
+  /// ```dart
+  /// "Impossible de mettre à jour le modèle"
+  /// ```
+  String get updateFailed => """Impossible de mettre à jour le modèle""";
+
+  /// ```dart
   /// "$list ($kind)"
   /// ```
   String listWithKind(String list, String kind) => """$list ($kind)""";
@@ -12382,6 +12453,11 @@ Mot de passe : pantry-rocks""",
   """templates.updateFields.customFields""": """Champs personnalisés""",
   """templates.updateFields.recurrence""": """Répéter""",
   """templates.updateFields.stock""": """Réglages de stock""",
+  """templates.updateTemplate""": """Mettre à jour le modèle""",
+  """templates.updateNothing""": """Rien à changer""",
+  """templates.updateEmpty""": """Aucun""",
+  """templates.updateHasImage""": """A une image""",
+  """templates.updateFailed""": """Impossible de mettre à jour le modèle""",
   """templates.attachFailed""":
       """Impossible d'enregistrer les modèles associés""",
   """templates.fillLabel""":

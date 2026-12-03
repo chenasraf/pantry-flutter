@@ -37,6 +37,42 @@ extension ChecklistServiceTemplates on ChecklistService {
     );
   }
 
+  /// The templates attached to item [itemId]'s list that hold its name and
+  /// that the member can edit, each with how its item differs. Needs
+  /// [ServerFeature.templateUpdateItems].
+  Future<List<TemplateItemUpdate>> getTemplateItemUpdates(
+    int houseId,
+    int listId,
+    int itemId,
+  ) async {
+    return ApiClient.instance.get<List<dynamic>, List<TemplateItemUpdate>>(
+      '${listPath(houseId, listId)}/items/$itemId/template-update',
+      fromJson: (data) => [
+        for (final row in data)
+          TemplateItemUpdate.fromJson(Map<String, dynamic>.from(row as Map)),
+      ],
+    );
+  }
+
+  /// Copies [fields] of item [itemId] onto template [templateId]'s item of
+  /// the same name, and returns that template item.
+  Future<ListItem> updateTemplateItemFrom(
+    int houseId,
+    int listId,
+    int itemId, {
+    required int templateId,
+    required List<TemplateUpdateField> fields,
+  }) async {
+    return ApiClient.instance.post<Map<String, dynamic>, ListItem>(
+      '${listPath(houseId, listId)}/items/$itemId/template-update',
+      body: {
+        'templateId': templateId,
+        'fields': [for (final f in fields) f.wire],
+      },
+      fromJson: (data) => ListItem.fromJson(data),
+    );
+  }
+
   Future<AttachedTemplates> getAttachedTemplates(
     int houseId,
     int listId,

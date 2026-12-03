@@ -1255,6 +1255,19 @@ templates:
     customFields: Benutzerdefinierte Felder
     recurrence: Wiederholen
     stock: Bestandseinstellungen
+  updateTemplate: Vorlage aktualisieren
+  updatePickHint(String item): 'Wähle die Vorlage, deren „$item" aktualisiert werden soll.'
+  updateDiffering(int count): "${_plural(count, one: '1 Angabe weicht ab', many: '$count Angaben weichen ab')}"
+  updateNothing: Nichts zu ändern
+  updateNothingIn(String template): "Der Eintrag in $template stimmt bereits mit diesem überein."
+  updateSummary(String template): "Die angehakten Angaben dieses Eintrags, wie zuletzt gespeichert, in $template übernehmen."
+  updateDetails(int count): "${_plural(count, one: '1 Angabe aktualisieren', many: '$count Angaben aktualisieren')}"
+  updateEmpty: Keine
+  updateHasImage: Hat ein Bild
+  updateFieldValue(String field, String value): "$field: $value"
+  updateReorderPoint(String value): "Nachkaufschwelle: $value"
+  updated(String template): "$template aktualisiert"
+  updateFailed: Die Vorlage konnte nicht aktualisiert werden
   listWithKind(String list, String kind): "$list ($kind)"
   attachFailed: Die angehängten Vorlagen konnten nicht gespeichert werden
   fillLabel: Vorlageneinträge mit diesen Vorgaben füllen

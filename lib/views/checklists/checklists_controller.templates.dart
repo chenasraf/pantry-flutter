@@ -77,6 +77,37 @@ extension ChecklistsControllerTemplates on ChecklistsController {
     return result;
   }
 
+  /// Whether [item] can offer to update the templates attached to its list:
+  /// it is on the server, and its list draws from templates.
+  bool canUpdateTemplatesFrom(ListItem item) =>
+      ServerFeature.templateUpdateItems &&
+      item.id > 0 &&
+      drawsFromTemplates(item.listId) &&
+      SyncManager.instance.isOnline;
+
+  Future<List<TemplateItemUpdate>> loadTemplateItemUpdates(ListItem item) =>
+      _checklistService.getTemplateItemUpdates(houseId, item.listId, item.id);
+
+  /// Copies [fields] of [item] onto template [templateId]'s item of the same
+  /// name.
+  Future<ListItem> updateTemplateItemFrom(
+    ListItem item, {
+    required int templateId,
+    required List<TemplateUpdateField> fields,
+  }) async {
+    final updated = await _checklistService.updateTemplateItemFrom(
+      houseId,
+      item.listId,
+      item.id,
+      templateId: templateId,
+      fields: fields,
+    );
+    await _refreshScopedTaxonomies();
+    _mergeServerItems(templateId, [updated]);
+    _resetTemplateSuggestions();
+    return updated;
+  }
+
   /// Copies of template items may point at categories, labels and fields the
   /// server just copied onto the target list.
   Future<void> _refreshScopedTaxonomies() => Future.wait([

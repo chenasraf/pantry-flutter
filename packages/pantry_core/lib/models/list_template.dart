@@ -90,6 +90,44 @@ enum TemplateUpdateField {
   stock;
 
   String get wire => name;
+
+  static TemplateUpdateField? parse(Object? raw) {
+    for (final field in values) {
+      if (field.wire == raw) return field;
+    }
+    return null;
+  }
+}
+
+/// A template whose item of the same name a list item can update, with the
+/// details where the two differ.
+class TemplateItemUpdate {
+  final ({int id, String name}) template;
+
+  /// The template's item, as it is before the update.
+  final ListItem item;
+
+  /// The details that differ, in the order the server gives them. Keys this
+  /// app doesn't know are left out.
+  final List<TemplateUpdateField> fields;
+
+  const TemplateItemUpdate({
+    required this.template,
+    required this.item,
+    required this.fields,
+  });
+
+  factory TemplateItemUpdate.fromJson(Map<String, dynamic> json) {
+    final template = Map<String, dynamic>.from(json['template'] as Map);
+    return TemplateItemUpdate(
+      template: (id: template['id'] as int, name: template['name'] as String),
+      item: ListItem.fromJson(Map<String, dynamic>.from(json['item'] as Map)),
+      fields: [
+        for (final key in (json['fields'] as List?) ?? const [])
+          ?TemplateUpdateField.parse(key),
+      ],
+    );
+  }
 }
 
 /// The lists a template feeds suggestions to.

@@ -6547,6 +6547,75 @@ class TemplatesMessagesHe extends TemplatesMessages {
       UpdateFieldsTemplatesMessagesHe(this);
 
   /// ```dart
+  /// "עדכון תבנית"
+  /// ```
+  String get updateTemplate => """עדכון תבנית""";
+
+  /// ```dart
+  /// "בחירת התבנית שבה יעודכן „$item"."
+  /// ```
+  String updatePickHint(String item) => """בחירת התבנית שבה יעודכן „$item".""";
+
+  /// ```dart
+  /// "${_plural(count, one: 'פרט אחד שונה', many: '$count פרטים שונים')}"
+  /// ```
+  String updateDiffering(int count) =>
+      """${_plural(count, one: 'פרט אחד שונה', many: '$count פרטים שונים')}""";
+
+  /// ```dart
+  /// "אין מה לשנות"
+  /// ```
+  String get updateNothing => """אין מה לשנות""";
+
+  /// ```dart
+  /// "הפריט בתבנית $template כבר זהה לפריט הזה."
+  /// ```
+  String updateNothingIn(String template) =>
+      """הפריט בתבנית $template כבר זהה לפריט הזה.""";
+
+  /// ```dart
+  /// "העתקת הפרטים המסומנים של הפריט הזה, כפי שנשמר לאחרונה, אל $template."
+  /// ```
+  String updateSummary(String template) =>
+      """העתקת הפרטים המסומנים של הפריט הזה, כפי שנשמר לאחרונה, אל $template.""";
+
+  /// ```dart
+  /// "${_plural(count, one: 'עדכון פרט אחד', many: 'עדכון $count פרטים')}"
+  /// ```
+  String updateDetails(int count) =>
+      """${_plural(count, one: 'עדכון פרט אחד', many: 'עדכון $count פרטים')}""";
+
+  /// ```dart
+  /// "אין"
+  /// ```
+  String get updateEmpty => """אין""";
+
+  /// ```dart
+  /// "יש תמונה"
+  /// ```
+  String get updateHasImage => """יש תמונה""";
+
+  /// ```dart
+  /// "$field: $value"
+  /// ```
+  String updateFieldValue(String field, String value) => """$field: $value""";
+
+  /// ```dart
+  /// "סף הזמנה מחדש: $value"
+  /// ```
+  String updateReorderPoint(String value) => """סף הזמנה מחדש: $value""";
+
+  /// ```dart
+  /// "התבנית $template עודכנה"
+  /// ```
+  String updated(String template) => """התבנית $template עודכנה""";
+
+  /// ```dart
+  /// "לא ניתן לעדכן את התבנית"
+  /// ```
+  String get updateFailed => """לא ניתן לעדכן את התבנית""";
+
+  /// ```dart
   /// "$list ($kind)"
   /// ```
   String listWithKind(String list, String kind) => """$list ($kind)""";
@@ -12139,6 +12208,11 @@ Map<String, String> get messagesHeMap => {
   """templates.updateFields.customFields""": """שדות מותאמים אישית""",
   """templates.updateFields.recurrence""": """חזרה""",
   """templates.updateFields.stock""": """הגדרות מלאי""",
+  """templates.updateTemplate""": """עדכון תבנית""",
+  """templates.updateNothing""": """אין מה לשנות""",
+  """templates.updateEmpty""": """אין""",
+  """templates.updateHasImage""": """יש תמונה""",
+  """templates.updateFailed""": """לא ניתן לעדכן את התבנית""",
   """templates.attachFailed""": """לא ניתן היה לשמור את התבניות המצורפות""",
   """templates.fillLabel""": """מילוי פריטי תבנית מברירות המחדל האלה""",
   """templates.fillHint""":

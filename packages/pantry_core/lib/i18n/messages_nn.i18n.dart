@@ -6570,6 +6570,76 @@ class TemplatesMessagesNn extends TemplatesMessages {
       UpdateFieldsTemplatesMessagesNn(this);
 
   /// ```dart
+  /// "Oppdater mal"
+  /// ```
+  String get updateTemplate => """Oppdater mal""";
+
+  /// ```dart
+  /// "Vel malen der «$item» skal oppdaterast."
+  /// ```
+  String updatePickHint(String item) =>
+      """Vel malen der «$item» skal oppdaterast.""";
+
+  /// ```dart
+  /// "${_plural(count, one: '1 detalj er ulik', many: '$count detaljar er ulike')}"
+  /// ```
+  String updateDiffering(int count) =>
+      """${_plural(count, one: '1 detalj er ulik', many: '$count detaljar er ulike')}""";
+
+  /// ```dart
+  /// "Ingenting å endre"
+  /// ```
+  String get updateNothing => """Ingenting å endre""";
+
+  /// ```dart
+  /// "Oppføringa i $template er alt lik denne."
+  /// ```
+  String updateNothingIn(String template) =>
+      """Oppføringa i $template er alt lik denne.""";
+
+  /// ```dart
+  /// "Kopier dei avkryssa detaljane i denne oppføringa, slik ho sist vart lagra, til $template."
+  /// ```
+  String updateSummary(String template) =>
+      """Kopier dei avkryssa detaljane i denne oppføringa, slik ho sist vart lagra, til $template.""";
+
+  /// ```dart
+  /// "${_plural(count, one: 'Oppdater 1 detalj', many: 'Oppdater $count detaljar')}"
+  /// ```
+  String updateDetails(int count) =>
+      """${_plural(count, one: 'Oppdater 1 detalj', many: 'Oppdater $count detaljar')}""";
+
+  /// ```dart
+  /// "Ingen"
+  /// ```
+  String get updateEmpty => """Ingen""";
+
+  /// ```dart
+  /// "Har eit bilete"
+  /// ```
+  String get updateHasImage => """Har eit bilete""";
+
+  /// ```dart
+  /// "$field: $value"
+  /// ```
+  String updateFieldValue(String field, String value) => """$field: $value""";
+
+  /// ```dart
+  /// "Påfyllingspunkt: $value"
+  /// ```
+  String updateReorderPoint(String value) => """Påfyllingspunkt: $value""";
+
+  /// ```dart
+  /// "Oppdaterte $template"
+  /// ```
+  String updated(String template) => """Oppdaterte $template""";
+
+  /// ```dart
+  /// "Kunne ikkje oppdatere malen"
+  /// ```
+  String get updateFailed => """Kunne ikkje oppdatere malen""";
+
+  /// ```dart
   /// "$list ($kind)"
   /// ```
   String listWithKind(String list, String kind) => """$list ($kind)""";
@@ -12253,6 +12323,11 @@ Passord: pantry""",
   """templates.updateFields.customFields""": """Eigendefinerte felt""",
   """templates.updateFields.recurrence""": """Gjentek""",
   """templates.updateFields.stock""": """Lagerinnstillingar""",
+  """templates.updateTemplate""": """Oppdater mal""",
+  """templates.updateNothing""": """Ingenting å endre""",
+  """templates.updateEmpty""": """Ingen""",
+  """templates.updateHasImage""": """Har eit bilete""",
+  """templates.updateFailed""": """Kunne ikkje oppdatere malen""",
   """templates.attachFailed""": """Klarte ikkje lagre dei tilknytte malane""",
   """templates.fillLabel""":
       """Fyll maloppføringar frå desse standardverdiane""",

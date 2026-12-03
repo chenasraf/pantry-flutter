@@ -43,6 +43,7 @@ import 'item_form_pickers.dart';
 import 'price_input.dart';
 import 'stock_cards.dart';
 import 'stock_link_parts.dart';
+import 'update_template_view.dart';
 import 'package:pantry/views/checklists/item_draft.dart';
 
 class ItemFormView extends StatefulWidget {
@@ -119,6 +120,9 @@ class _ItemFormViewState extends State<ItemFormView> {
   XFile? _pickedImage;
   NextcloudImagePick? _pickedRemote;
   bool _removeExistingImage = false;
+
+  /// The templates attached to this item's list that it can update.
+  List<TemplateItemUpdate> _templateUpdates = const [];
   String? _focusedField;
   bool _cameraSupported = !PlatformInfo.isDesktop;
   final _nameFocus = FocusNode();
@@ -283,6 +287,32 @@ class _ItemFormViewState extends State<ItemFormView> {
         }
       });
     }
+    _loadTemplateUpdates();
+  }
+
+  /// Finds the templates this item can update. The action stays hidden until
+  /// one turns up, and when the lookup fails.
+  Future<void> _loadTemplateUpdates() async {
+    final item = widget.item;
+    if (item == null || !widget.controller.canUpdateTemplatesFrom(item)) {
+      return;
+    }
+    try {
+      final updates = await widget.controller.loadTemplateItemUpdates(item);
+      if (mounted) setState(() => _templateUpdates = updates);
+    } catch (e) {
+      debugPrint('[ItemForm] Failed to load template updates: $e');
+    }
+  }
+
+  Future<void> _openUpdateTemplate() async {
+    final updated = await showUpdateTemplate(
+      context,
+      widget.controller,
+      widget.item!,
+      _templateUpdates,
+    );
+    if (updated == true) _loadTemplateUpdates();
   }
 
   /// Whether [detail] applies to this item at all.
@@ -695,6 +725,12 @@ class _ItemFormViewState extends State<ItemFormView> {
             : null,
         title: Text(_isEditing ? f.editTitle : f.addTitle),
         actions: [
+          if (_templateUpdates.isNotEmpty)
+            IconButton(
+              icon: const Icon(Icons.published_with_changes),
+              tooltip: m.templates.updateTemplate,
+              onPressed: _saving || _deleting ? null : _openUpdateTemplate,
+            ),
           if (_isEditing)
             Padding(
               padding: const EdgeInsetsDirectional.only(end: 12),

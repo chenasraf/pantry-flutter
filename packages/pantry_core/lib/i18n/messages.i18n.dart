@@ -6530,6 +6530,76 @@ class TemplatesMessages {
       UpdateFieldsTemplatesMessages(this);
 
   /// ```dart
+  /// "Update template"
+  /// ```
+  String get updateTemplate => """Update template""";
+
+  /// ```dart
+  /// "Pick the template whose "$item" to update."
+  /// ```
+  String updatePickHint(String item) =>
+      """Pick the template whose "$item" to update.""";
+
+  /// ```dart
+  /// "${_plural(count, one: '1 detail differs', many: '$count details differ')}"
+  /// ```
+  String updateDiffering(int count) =>
+      """${_plural(count, one: '1 detail differs', many: '$count details differ')}""";
+
+  /// ```dart
+  /// "Nothing to change"
+  /// ```
+  String get updateNothing => """Nothing to change""";
+
+  /// ```dart
+  /// "The item in $template already matches this one."
+  /// ```
+  String updateNothingIn(String template) =>
+      """The item in $template already matches this one.""";
+
+  /// ```dart
+  /// "Copy the ticked details of this item, as last saved, into $template."
+  /// ```
+  String updateSummary(String template) =>
+      """Copy the ticked details of this item, as last saved, into $template.""";
+
+  /// ```dart
+  /// "${_plural(count, one: 'Update 1 detail', many: 'Update $count details')}"
+  /// ```
+  String updateDetails(int count) =>
+      """${_plural(count, one: 'Update 1 detail', many: 'Update $count details')}""";
+
+  /// ```dart
+  /// "None"
+  /// ```
+  String get updateEmpty => """None""";
+
+  /// ```dart
+  /// "Has an image"
+  /// ```
+  String get updateHasImage => """Has an image""";
+
+  /// ```dart
+  /// "$field: $value"
+  /// ```
+  String updateFieldValue(String field, String value) => """$field: $value""";
+
+  /// ```dart
+  /// "Reorder point: $value"
+  /// ```
+  String updateReorderPoint(String value) => """Reorder point: $value""";
+
+  /// ```dart
+  /// "Updated $template"
+  /// ```
+  String updated(String template) => """Updated $template""";
+
+  /// ```dart
+  /// "Could not update the template"
+  /// ```
+  String get updateFailed => """Could not update the template""";
+
+  /// ```dart
   /// "$list ($kind)"
   /// ```
   String listWithKind(String list, String kind) => """$list ($kind)""";
@@ -12168,6 +12238,11 @@ Password: pantry-rocks""",
   """templates.updateFields.customFields""": """Custom fields""",
   """templates.updateFields.recurrence""": """Repeat""",
   """templates.updateFields.stock""": """Stock settings""",
+  """templates.updateTemplate""": """Update template""",
+  """templates.updateNothing""": """Nothing to change""",
+  """templates.updateEmpty""": """None""",
+  """templates.updateHasImage""": """Has an image""",
+  """templates.updateFailed""": """Could not update the template""",
   """templates.attachFailed""": """Could not save the attached templates""",
   """templates.fillLabel""": """Fill template items from these defaults""",
   """templates.fillHint""":

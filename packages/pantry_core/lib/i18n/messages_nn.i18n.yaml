@@ -1371,6 +1371,19 @@ templates:
     customFields: Eigendefinerte felt
     recurrence: Gjentek
     stock: Lagerinnstillingar
+  updateTemplate: Oppdater mal
+  updatePickHint(String item): "Vel malen der «$item» skal oppdaterast."
+  updateDiffering(int count): "${_plural(count, one: '1 detalj er ulik', many: '$count detaljar er ulike')}"
+  updateNothing: Ingenting å endre
+  updateNothingIn(String template): "Oppføringa i $template er alt lik denne."
+  updateSummary(String template): "Kopier dei avkryssa detaljane i denne oppføringa, slik ho sist vart lagra, til $template."
+  updateDetails(int count): "${_plural(count, one: 'Oppdater 1 detalj', many: 'Oppdater $count detaljar')}"
+  updateEmpty: Ingen
+  updateHasImage: Har eit bilete
+  updateFieldValue(String field, String value): "$field: $value"
+  updateReorderPoint(String value): "Påfyllingspunkt: $value"
+  updated(String template): "Oppdaterte $template"
+  updateFailed: Kunne ikkje oppdatere malen
   listWithKind(String list, String kind): "$list ($kind)"
   attachFailed: Klarte ikkje lagre dei tilknytte malane
   fillLabel: Fyll maloppføringar frå desse standardverdiane

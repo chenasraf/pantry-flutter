@@ -6616,6 +6616,76 @@ class TemplatesMessagesEs extends TemplatesMessages {
       UpdateFieldsTemplatesMessagesEs(this);
 
   /// ```dart
+  /// "Actualizar plantilla"
+  /// ```
+  String get updateTemplate => """Actualizar plantilla""";
+
+  /// ```dart
+  /// "Elige la plantilla cuyo «$item» quieres actualizar."
+  /// ```
+  String updatePickHint(String item) =>
+      """Elige la plantilla cuyo «$item» quieres actualizar.""";
+
+  /// ```dart
+  /// "${_plural(count, one: '1 detalle es distinto', many: '$count detalles son distintos')}"
+  /// ```
+  String updateDiffering(int count) =>
+      """${_plural(count, one: '1 detalle es distinto', many: '$count detalles son distintos')}""";
+
+  /// ```dart
+  /// "No hay nada que cambiar"
+  /// ```
+  String get updateNothing => """No hay nada que cambiar""";
+
+  /// ```dart
+  /// "El artículo de $template ya coincide con este."
+  /// ```
+  String updateNothingIn(String template) =>
+      """El artículo de $template ya coincide con este.""";
+
+  /// ```dart
+  /// "Copiar los detalles marcados de este artículo, tal como se guardó por última vez, en $template."
+  /// ```
+  String updateSummary(String template) =>
+      """Copiar los detalles marcados de este artículo, tal como se guardó por última vez, en $template.""";
+
+  /// ```dart
+  /// "${_plural(count, one: 'Actualizar 1 detalle', many: 'Actualizar $count detalles')}"
+  /// ```
+  String updateDetails(int count) =>
+      """${_plural(count, one: 'Actualizar 1 detalle', many: 'Actualizar $count detalles')}""";
+
+  /// ```dart
+  /// "Ninguno"
+  /// ```
+  String get updateEmpty => """Ninguno""";
+
+  /// ```dart
+  /// "Tiene una imagen"
+  /// ```
+  String get updateHasImage => """Tiene una imagen""";
+
+  /// ```dart
+  /// "$field: $value"
+  /// ```
+  String updateFieldValue(String field, String value) => """$field: $value""";
+
+  /// ```dart
+  /// "Punto de reposición: $value"
+  /// ```
+  String updateReorderPoint(String value) => """Punto de reposición: $value""";
+
+  /// ```dart
+  /// "Se actualizó $template"
+  /// ```
+  String updated(String template) => """Se actualizó $template""";
+
+  /// ```dart
+  /// "No se pudo actualizar la plantilla"
+  /// ```
+  String get updateFailed => """No se pudo actualizar la plantilla""";
+
+  /// ```dart
   /// "$list ($kind)"
   /// ```
   String listWithKind(String list, String kind) => """$list ($kind)""";
@@ -12350,6 +12420,11 @@ Contraseña: pantry-rocks""",
   """templates.updateFields.customFields""": """Campos personalizados""",
   """templates.updateFields.recurrence""": """Repetir""",
   """templates.updateFields.stock""": """Ajustes de existencias""",
+  """templates.updateTemplate""": """Actualizar plantilla""",
+  """templates.updateNothing""": """No hay nada que cambiar""",
+  """templates.updateEmpty""": """Ninguno""",
+  """templates.updateHasImage""": """Tiene una imagen""",
+  """templates.updateFailed""": """No se pudo actualizar la plantilla""",
   """templates.attachFailed""":
       """No se pudieron guardar las plantillas adjuntas""",
   """templates.fillLabel""":
