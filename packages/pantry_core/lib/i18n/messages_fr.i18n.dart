@@ -6583,6 +6583,46 @@ class TemplatesMessagesFr extends TemplatesMessages {
       """Un article ajouté dans ces listes est copié dans ce modèle, sauf si un modèle associé à cette liste contient déjà un article du même nom.""";
 
   /// ```dart
+  /// "Apprendre des listes :"
+  /// ```
+  String get learnLabel => """Apprendre des listes :""";
+
+  /// ```dart
+  /// "Ne pas ajouter d'articles des listes associées"
+  /// ```
+  String get learnOff => """Ne pas ajouter d'articles des listes associées""";
+
+  /// ```dart
+  /// "Ajouter les nouveaux articles et les tenir à jour"
+  /// ```
+  String get updateItems =>
+      """Ajouter les nouveaux articles et les tenir à jour""";
+
+  /// ```dart
+  /// "Un article ajouté dans ces listes est copié dans ce modèle, et le modifier là-bas modifie l'article du même nom dans ce modèle. Chaque liste garde ses propres quantités mémorisées, et la quantité en stock d'un inventaire n'est jamais copiée. Les détails effacés n'atteignent jamais le modèle, et une image n'est ajoutée que si l'article du modèle n'en a pas. Seules les personnes qui peuvent modifier ce modèle le changent ainsi."
+  /// ```
+  String get updateItemsHint =>
+      """Un article ajouté dans ces listes est copié dans ce modèle, et le modifier là-bas modifie l'article du même nom dans ce modèle. Chaque liste garde ses propres quantités mémorisées, et la quantité en stock d'un inventaire n'est jamais copiée. Les détails effacés n'atteignent jamais le modèle, et une image n'est ajoutée que si l'article du modèle n'en a pas. Seules les personnes qui peuvent modifier ce modèle le changent ainsi.""";
+
+  /// ```dart
+  /// "Détails à tenir à jour"
+  /// ```
+  String get updateFieldsLabel => """Détails à tenir à jour""";
+
+  /// ```dart
+  /// "Tous les détails"
+  /// ```
+  String get updateFieldsAll => """Tous les détails""";
+
+  /// ```dart
+  /// "${_plural(count, one: '1 détail', many: '$count détails')}"
+  /// ```
+  String updateFieldsSome(int count) =>
+      """${_plural(count, one: '1 détail', many: '$count détails')}""";
+  UpdateFieldsTemplatesMessagesFr get updateFields =>
+      UpdateFieldsTemplatesMessagesFr(this);
+
+  /// ```dart
   /// "$list ($kind)"
   /// ```
   String listWithKind(String list, String kind) => """$list ($kind)""";
@@ -6703,6 +6743,66 @@ class TemplatesMessagesFr extends TemplatesMessages {
   /// "Retour"
   /// ```
   String get back => """Retour""";
+}
+
+class UpdateFieldsTemplatesMessagesFr extends UpdateFieldsTemplatesMessages {
+  final TemplatesMessagesFr _parent;
+  const UpdateFieldsTemplatesMessagesFr(this._parent) : super(_parent);
+
+  /// ```dart
+  /// "Quantité"
+  /// ```
+  String get quantity => """Quantité""";
+
+  /// ```dart
+  /// "Catégorie"
+  /// ```
+  String get category => """Catégorie""";
+
+  /// ```dart
+  /// "Description"
+  /// ```
+  String get description => """Description""";
+
+  /// ```dart
+  /// "Magasins"
+  /// ```
+  String get stores => """Magasins""";
+
+  /// ```dart
+  /// "Prix"
+  /// ```
+  String get prices => """Prix""";
+
+  /// ```dart
+  /// "Étiquettes"
+  /// ```
+  String get labels => """Étiquettes""";
+
+  /// ```dart
+  /// "Code-barres"
+  /// ```
+  String get barcode => """Code-barres""";
+
+  /// ```dart
+  /// "Image"
+  /// ```
+  String get image => """Image""";
+
+  /// ```dart
+  /// "Champs personnalisés"
+  /// ```
+  String get customFields => """Champs personnalisés""";
+
+  /// ```dart
+  /// "Répéter"
+  /// ```
+  String get recurrence => """Répéter""";
+
+  /// ```dart
+  /// "Réglages de stock"
+  /// ```
+  String get stock => """Réglages de stock""";
 }
 
 class FillPrefNamesTemplatesMessagesFr extends FillPrefNamesTemplatesMessages {
@@ -12262,6 +12362,26 @@ Mot de passe : pantry-rocks""",
       """Ajouter automatiquement les nouveaux articles des listes associées""",
   """templates.learnItemsHint""":
       """Un article ajouté dans ces listes est copié dans ce modèle, sauf si un modèle associé à cette liste contient déjà un article du même nom.""",
+  """templates.learnLabel""": """Apprendre des listes :""",
+  """templates.learnOff""":
+      """Ne pas ajouter d'articles des listes associées""",
+  """templates.updateItems""":
+      """Ajouter les nouveaux articles et les tenir à jour""",
+  """templates.updateItemsHint""":
+      """Un article ajouté dans ces listes est copié dans ce modèle, et le modifier là-bas modifie l'article du même nom dans ce modèle. Chaque liste garde ses propres quantités mémorisées, et la quantité en stock d'un inventaire n'est jamais copiée. Les détails effacés n'atteignent jamais le modèle, et une image n'est ajoutée que si l'article du modèle n'en a pas. Seules les personnes qui peuvent modifier ce modèle le changent ainsi.""",
+  """templates.updateFieldsLabel""": """Détails à tenir à jour""",
+  """templates.updateFieldsAll""": """Tous les détails""",
+  """templates.updateFields.quantity""": """Quantité""",
+  """templates.updateFields.category""": """Catégorie""",
+  """templates.updateFields.description""": """Description""",
+  """templates.updateFields.stores""": """Magasins""",
+  """templates.updateFields.prices""": """Prix""",
+  """templates.updateFields.labels""": """Étiquettes""",
+  """templates.updateFields.barcode""": """Code-barres""",
+  """templates.updateFields.image""": """Image""",
+  """templates.updateFields.customFields""": """Champs personnalisés""",
+  """templates.updateFields.recurrence""": """Répéter""",
+  """templates.updateFields.stock""": """Réglages de stock""",
   """templates.attachFailed""":
       """Impossible d'enregistrer les modèles associés""",
   """templates.fillLabel""":

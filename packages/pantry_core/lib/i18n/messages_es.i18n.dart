@@ -6577,6 +6577,45 @@ class TemplatesMessagesEs extends TemplatesMessages {
       """Un artículo añadido en estas listas se copia a esta plantilla, salvo que una plantilla vinculada a esa lista ya tenga un artículo con el mismo nombre.""";
 
   /// ```dart
+  /// "Aprender de las listas:"
+  /// ```
+  String get learnLabel => """Aprender de las listas:""";
+
+  /// ```dart
+  /// "No añadir artículos de las listas vinculadas"
+  /// ```
+  String get learnOff => """No añadir artículos de las listas vinculadas""";
+
+  /// ```dart
+  /// "Añadir artículos nuevos y mantenerlos al día"
+  /// ```
+  String get updateItems => """Añadir artículos nuevos y mantenerlos al día""";
+
+  /// ```dart
+  /// "Un artículo añadido en estas listas se copia a esta plantilla, y cambiarlo allí cambia el artículo de la plantilla con el mismo nombre. Cada lista conserva sus propias cantidades recordadas, y la cantidad disponible de un inventario nunca se copia. Los detalles borrados nunca llegan a la plantilla, y solo se añade una imagen cuando el artículo de la plantilla no tiene ninguna. Solo quienes pueden editar esta plantilla la cambian así."
+  /// ```
+  String get updateItemsHint =>
+      """Un artículo añadido en estas listas se copia a esta plantilla, y cambiarlo allí cambia el artículo de la plantilla con el mismo nombre. Cada lista conserva sus propias cantidades recordadas, y la cantidad disponible de un inventario nunca se copia. Los detalles borrados nunca llegan a la plantilla, y solo se añade una imagen cuando el artículo de la plantilla no tiene ninguna. Solo quienes pueden editar esta plantilla la cambian así.""";
+
+  /// ```dart
+  /// "Detalles que mantener al día"
+  /// ```
+  String get updateFieldsLabel => """Detalles que mantener al día""";
+
+  /// ```dart
+  /// "Todos los detalles"
+  /// ```
+  String get updateFieldsAll => """Todos los detalles""";
+
+  /// ```dart
+  /// "${_plural(count, one: '1 detalle', many: '$count detalles')}"
+  /// ```
+  String updateFieldsSome(int count) =>
+      """${_plural(count, one: '1 detalle', many: '$count detalles')}""";
+  UpdateFieldsTemplatesMessagesEs get updateFields =>
+      UpdateFieldsTemplatesMessagesEs(this);
+
+  /// ```dart
   /// "$list ($kind)"
   /// ```
   String listWithKind(String list, String kind) => """$list ($kind)""";
@@ -6698,6 +6737,66 @@ class TemplatesMessagesEs extends TemplatesMessages {
   /// "Atrás"
   /// ```
   String get back => """Atrás""";
+}
+
+class UpdateFieldsTemplatesMessagesEs extends UpdateFieldsTemplatesMessages {
+  final TemplatesMessagesEs _parent;
+  const UpdateFieldsTemplatesMessagesEs(this._parent) : super(_parent);
+
+  /// ```dart
+  /// "Cantidad"
+  /// ```
+  String get quantity => """Cantidad""";
+
+  /// ```dart
+  /// "Categoría"
+  /// ```
+  String get category => """Categoría""";
+
+  /// ```dart
+  /// "Descripción"
+  /// ```
+  String get description => """Descripción""";
+
+  /// ```dart
+  /// "Tiendas"
+  /// ```
+  String get stores => """Tiendas""";
+
+  /// ```dart
+  /// "Precios"
+  /// ```
+  String get prices => """Precios""";
+
+  /// ```dart
+  /// "Etiquetas"
+  /// ```
+  String get labels => """Etiquetas""";
+
+  /// ```dart
+  /// "Código de barras"
+  /// ```
+  String get barcode => """Código de barras""";
+
+  /// ```dart
+  /// "Imagen"
+  /// ```
+  String get image => """Imagen""";
+
+  /// ```dart
+  /// "Campos personalizados"
+  /// ```
+  String get customFields => """Campos personalizados""";
+
+  /// ```dart
+  /// "Repetir"
+  /// ```
+  String get recurrence => """Repetir""";
+
+  /// ```dart
+  /// "Ajustes de existencias"
+  /// ```
+  String get stock => """Ajustes de existencias""";
 }
 
 class FillPrefNamesTemplatesMessagesEs extends FillPrefNamesTemplatesMessages {
@@ -12232,6 +12331,25 @@ Contraseña: pantry-rocks""",
       """Añadir automáticamente los artículos nuevos de las listas vinculadas""",
   """templates.learnItemsHint""":
       """Un artículo añadido en estas listas se copia a esta plantilla, salvo que una plantilla vinculada a esa lista ya tenga un artículo con el mismo nombre.""",
+  """templates.learnLabel""": """Aprender de las listas:""",
+  """templates.learnOff""": """No añadir artículos de las listas vinculadas""",
+  """templates.updateItems""":
+      """Añadir artículos nuevos y mantenerlos al día""",
+  """templates.updateItemsHint""":
+      """Un artículo añadido en estas listas se copia a esta plantilla, y cambiarlo allí cambia el artículo de la plantilla con el mismo nombre. Cada lista conserva sus propias cantidades recordadas, y la cantidad disponible de un inventario nunca se copia. Los detalles borrados nunca llegan a la plantilla, y solo se añade una imagen cuando el artículo de la plantilla no tiene ninguna. Solo quienes pueden editar esta plantilla la cambian así.""",
+  """templates.updateFieldsLabel""": """Detalles que mantener al día""",
+  """templates.updateFieldsAll""": """Todos los detalles""",
+  """templates.updateFields.quantity""": """Cantidad""",
+  """templates.updateFields.category""": """Categoría""",
+  """templates.updateFields.description""": """Descripción""",
+  """templates.updateFields.stores""": """Tiendas""",
+  """templates.updateFields.prices""": """Precios""",
+  """templates.updateFields.labels""": """Etiquetas""",
+  """templates.updateFields.barcode""": """Código de barras""",
+  """templates.updateFields.image""": """Imagen""",
+  """templates.updateFields.customFields""": """Campos personalizados""",
+  """templates.updateFields.recurrence""": """Repetir""",
+  """templates.updateFields.stock""": """Ajustes de existencias""",
   """templates.attachFailed""":
       """No se pudieron guardar las plantillas adjuntas""",
   """templates.fillLabel""":

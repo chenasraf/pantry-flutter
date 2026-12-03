@@ -1352,6 +1352,25 @@ templates:
   suggestInHint: Når du skriv inn ei ny oppføring i desse listene, får du forslag om samsvarande oppføringar frå denne malen. Vel du «Alle lister», kjem òg lister som vert oppretta seinare med.
   learnItems: Legg automatisk til nye oppføringar frå tilknytte lister
   learnItemsHint: Ei oppføring som vert lagd til i desse listene, vert kopiert til denne malen, med mindre ein mal som er knytt til den lista, alt har ei oppføring med same namn.
+  learnLabel: "Lær frå lister:"
+  learnOff: Ikkje legg til oppføringar frå tilknytte lister
+  updateItems: Legg til nye oppføringar og hald dei oppdaterte
+  updateItemsHint: Ei oppføring som vert lagd til i desse listene, vert kopiert til denne malen, og endrar du ho der, endrar det oppføringa med same namn i malen. Kvar liste held på sine eigne hugsa mengder, og mengda på lager i ei lagerliste vert aldri kopiert. Tømde detaljar når aldri malen, og eit bilete vert berre lagt til når oppføringa i malen ikkje har noko. Berre dei som kan redigere denne malen, endrar han på denne måten.
+  updateFieldsLabel: Detaljar som skal haldast oppdaterte
+  updateFieldsAll: Alle detaljar
+  updateFieldsSome(int count): "${_plural(count, one: '1 detalj', many: '$count detaljar')}"
+  updateFields:
+    quantity: Tal
+    category: Kategori
+    description: Skildring
+    stores: Butikkar
+    prices: Prisar
+    labels: Etikettar
+    barcode: Strekkode
+    image: Bilete
+    customFields: Eigendefinerte felt
+    recurrence: Gjentek
+    stock: Lagerinnstillingar
   listWithKind(String list, String kind): "$list ($kind)"
   attachFailed: Klarte ikkje lagre dei tilknytte malane
   fillLabel: Fyll maloppføringar frå desse standardverdiane

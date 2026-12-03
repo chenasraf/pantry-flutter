@@ -6588,6 +6588,45 @@ class TemplatesMessagesDe extends TemplatesMessages {
       """Ein auf diesen Listen hinzugefügter Eintrag wird in diese Vorlage kopiert, außer eine mit der Liste verknüpfte Vorlage enthält bereits einen Eintrag mit demselben Namen.""";
 
   /// ```dart
+  /// "Von Listen lernen:"
+  /// ```
+  String get learnLabel => """Von Listen lernen:""";
+
+  /// ```dart
+  /// "Keine Einträge aus verknüpften Listen hinzufügen"
+  /// ```
+  String get learnOff => """Keine Einträge aus verknüpften Listen hinzufügen""";
+
+  /// ```dart
+  /// "Neue Einträge hinzufügen und aktuell halten"
+  /// ```
+  String get updateItems => """Neue Einträge hinzufügen und aktuell halten""";
+
+  /// ```dart
+  /// "Ein auf diesen Listen hinzugefügter Eintrag wird in diese Vorlage kopiert, und Änderungen daran ändern den gleichnamigen Eintrag der Vorlage. Jede Liste behält ihre eigenen gemerkten Mengen, und der Bestand eines Inventars wird nie übernommen. Geleerte Angaben erreichen die Vorlage nie, und ein Bild wird nur hinzugefügt, wenn der Eintrag der Vorlage keines hat. Nur wer diese Vorlage bearbeiten darf, ändert sie auf diese Weise."
+  /// ```
+  String get updateItemsHint =>
+      """Ein auf diesen Listen hinzugefügter Eintrag wird in diese Vorlage kopiert, und Änderungen daran ändern den gleichnamigen Eintrag der Vorlage. Jede Liste behält ihre eigenen gemerkten Mengen, und der Bestand eines Inventars wird nie übernommen. Geleerte Angaben erreichen die Vorlage nie, und ein Bild wird nur hinzugefügt, wenn der Eintrag der Vorlage keines hat. Nur wer diese Vorlage bearbeiten darf, ändert sie auf diese Weise.""";
+
+  /// ```dart
+  /// "Aktuell zu haltende Angaben"
+  /// ```
+  String get updateFieldsLabel => """Aktuell zu haltende Angaben""";
+
+  /// ```dart
+  /// "Alle Angaben"
+  /// ```
+  String get updateFieldsAll => """Alle Angaben""";
+
+  /// ```dart
+  /// "${_plural(count, one: '1 Angabe', many: '$count Angaben')}"
+  /// ```
+  String updateFieldsSome(int count) =>
+      """${_plural(count, one: '1 Angabe', many: '$count Angaben')}""";
+  UpdateFieldsTemplatesMessagesDe get updateFields =>
+      UpdateFieldsTemplatesMessagesDe(this);
+
+  /// ```dart
   /// "$list ($kind)"
   /// ```
   String listWithKind(String list, String kind) => """$list ($kind)""";
@@ -6709,6 +6748,66 @@ class TemplatesMessagesDe extends TemplatesMessages {
   /// "Zurück"
   /// ```
   String get back => """Zurück""";
+}
+
+class UpdateFieldsTemplatesMessagesDe extends UpdateFieldsTemplatesMessages {
+  final TemplatesMessagesDe _parent;
+  const UpdateFieldsTemplatesMessagesDe(this._parent) : super(_parent);
+
+  /// ```dart
+  /// "Menge"
+  /// ```
+  String get quantity => """Menge""";
+
+  /// ```dart
+  /// "Kategorie"
+  /// ```
+  String get category => """Kategorie""";
+
+  /// ```dart
+  /// "Beschreibung"
+  /// ```
+  String get description => """Beschreibung""";
+
+  /// ```dart
+  /// "Geschäfte"
+  /// ```
+  String get stores => """Geschäfte""";
+
+  /// ```dart
+  /// "Preise"
+  /// ```
+  String get prices => """Preise""";
+
+  /// ```dart
+  /// "Etiketten"
+  /// ```
+  String get labels => """Etiketten""";
+
+  /// ```dart
+  /// "Barcode"
+  /// ```
+  String get barcode => """Barcode""";
+
+  /// ```dart
+  /// "Bild"
+  /// ```
+  String get image => """Bild""";
+
+  /// ```dart
+  /// "Benutzerdefinierte Felder"
+  /// ```
+  String get customFields => """Benutzerdefinierte Felder""";
+
+  /// ```dart
+  /// "Wiederholen"
+  /// ```
+  String get recurrence => """Wiederholen""";
+
+  /// ```dart
+  /// "Bestandseinstellungen"
+  /// ```
+  String get stock => """Bestandseinstellungen""";
 }
 
 class FillPrefNamesTemplatesMessagesDe extends FillPrefNamesTemplatesMessages {
@@ -12267,6 +12366,26 @@ Passwort: pantry-rocks""",
       """Neue Einträge aus verknüpften Listen automatisch hinzufügen""",
   """templates.learnItemsHint""":
       """Ein auf diesen Listen hinzugefügter Eintrag wird in diese Vorlage kopiert, außer eine mit der Liste verknüpfte Vorlage enthält bereits einen Eintrag mit demselben Namen.""",
+  """templates.learnLabel""": """Von Listen lernen:""",
+  """templates.learnOff""":
+      """Keine Einträge aus verknüpften Listen hinzufügen""",
+  """templates.updateItems""":
+      """Neue Einträge hinzufügen und aktuell halten""",
+  """templates.updateItemsHint""":
+      """Ein auf diesen Listen hinzugefügter Eintrag wird in diese Vorlage kopiert, und Änderungen daran ändern den gleichnamigen Eintrag der Vorlage. Jede Liste behält ihre eigenen gemerkten Mengen, und der Bestand eines Inventars wird nie übernommen. Geleerte Angaben erreichen die Vorlage nie, und ein Bild wird nur hinzugefügt, wenn der Eintrag der Vorlage keines hat. Nur wer diese Vorlage bearbeiten darf, ändert sie auf diese Weise.""",
+  """templates.updateFieldsLabel""": """Aktuell zu haltende Angaben""",
+  """templates.updateFieldsAll""": """Alle Angaben""",
+  """templates.updateFields.quantity""": """Menge""",
+  """templates.updateFields.category""": """Kategorie""",
+  """templates.updateFields.description""": """Beschreibung""",
+  """templates.updateFields.stores""": """Geschäfte""",
+  """templates.updateFields.prices""": """Preise""",
+  """templates.updateFields.labels""": """Etiketten""",
+  """templates.updateFields.barcode""": """Barcode""",
+  """templates.updateFields.image""": """Bild""",
+  """templates.updateFields.customFields""": """Benutzerdefinierte Felder""",
+  """templates.updateFields.recurrence""": """Wiederholen""",
+  """templates.updateFields.stock""": """Bestandseinstellungen""",
   """templates.attachFailed""":
       """Die angehängten Vorlagen konnten nicht gespeichert werden""",
   """templates.fillLabel""": """Vorlageneinträge mit diesen Vorgaben füllen""",

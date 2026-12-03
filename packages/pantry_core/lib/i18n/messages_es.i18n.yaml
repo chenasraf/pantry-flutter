@@ -1236,6 +1236,25 @@ templates:
   suggestInHint: Al escribir un artículo nuevo en estas listas, se sugieren artículos coincidentes de esta plantilla. Al seleccionar "Todas las listas" también se incluyen las listas creadas más adelante.
   learnItems: Añadir automáticamente los artículos nuevos de las listas vinculadas
   learnItemsHint: Un artículo añadido en estas listas se copia a esta plantilla, salvo que una plantilla vinculada a esa lista ya tenga un artículo con el mismo nombre.
+  learnLabel: "Aprender de las listas:"
+  learnOff: No añadir artículos de las listas vinculadas
+  updateItems: Añadir artículos nuevos y mantenerlos al día
+  updateItemsHint: Un artículo añadido en estas listas se copia a esta plantilla, y cambiarlo allí cambia el artículo de la plantilla con el mismo nombre. Cada lista conserva sus propias cantidades recordadas, y la cantidad disponible de un inventario nunca se copia. Los detalles borrados nunca llegan a la plantilla, y solo se añade una imagen cuando el artículo de la plantilla no tiene ninguna. Solo quienes pueden editar esta plantilla la cambian así.
+  updateFieldsLabel: Detalles que mantener al día
+  updateFieldsAll: Todos los detalles
+  updateFieldsSome(int count): "${_plural(count, one: '1 detalle', many: '$count detalles')}"
+  updateFields:
+    quantity: Cantidad
+    category: Categoría
+    description: Descripción
+    stores: Tiendas
+    prices: Precios
+    labels: Etiquetas
+    barcode: Código de barras
+    image: Imagen
+    customFields: Campos personalizados
+    recurrence: Repetir
+    stock: Ajustes de existencias
   listWithKind(String list, String kind): "$list ($kind)"
   attachFailed: No se pudieron guardar las plantillas adjuntas
   fillLabel: Rellenar los artículos de plantillas con estos valores

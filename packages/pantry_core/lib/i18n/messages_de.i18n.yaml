@@ -1236,6 +1236,25 @@ templates:
   suggestInHint: Beim Eintippen eines neuen Eintrags auf diesen Listen werden passende Einträge aus dieser Vorlage vorgeschlagen. Mit „Jede Liste“ werden auch später erstellte Listen einbezogen.
   learnItems: Neue Einträge aus verknüpften Listen automatisch hinzufügen
   learnItemsHint: Ein auf diesen Listen hinzugefügter Eintrag wird in diese Vorlage kopiert, außer eine mit der Liste verknüpfte Vorlage enthält bereits einen Eintrag mit demselben Namen.
+  learnLabel: "Von Listen lernen:"
+  learnOff: Keine Einträge aus verknüpften Listen hinzufügen
+  updateItems: Neue Einträge hinzufügen und aktuell halten
+  updateItemsHint: Ein auf diesen Listen hinzugefügter Eintrag wird in diese Vorlage kopiert, und Änderungen daran ändern den gleichnamigen Eintrag der Vorlage. Jede Liste behält ihre eigenen gemerkten Mengen, und der Bestand eines Inventars wird nie übernommen. Geleerte Angaben erreichen die Vorlage nie, und ein Bild wird nur hinzugefügt, wenn der Eintrag der Vorlage keines hat. Nur wer diese Vorlage bearbeiten darf, ändert sie auf diese Weise.
+  updateFieldsLabel: Aktuell zu haltende Angaben
+  updateFieldsAll: Alle Angaben
+  updateFieldsSome(int count): "${_plural(count, one: '1 Angabe', many: '$count Angaben')}"
+  updateFields:
+    quantity: Menge
+    category: Kategorie
+    description: Beschreibung
+    stores: Geschäfte
+    prices: Preise
+    labels: Etiketten
+    barcode: Barcode
+    image: Bild
+    customFields: Benutzerdefinierte Felder
+    recurrence: Wiederholen
+    stock: Bestandseinstellungen
   listWithKind(String list, String kind): "$list ($kind)"
   attachFailed: Die angehängten Vorlagen konnten nicht gespeichert werden
   fillLabel: Vorlageneinträge mit diesen Vorgaben füllen

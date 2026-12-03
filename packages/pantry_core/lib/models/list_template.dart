@@ -62,6 +62,36 @@ class AttachedTemplates {
       );
 }
 
+/// How a template learns from the lists it is attached to.
+enum TemplateLearnMode {
+  off,
+
+  /// New items on the attached lists are copied into the template.
+  add,
+
+  /// As [add], and edits to an item on an attached list also change the
+  /// template's item of the same name.
+  update,
+}
+
+/// The item details a template in [TemplateLearnMode.update] can take from
+/// its lists, keyed as the server names them.
+enum TemplateUpdateField {
+  quantity,
+  category,
+  description,
+  stores,
+  prices,
+  labels,
+  barcode,
+  image,
+  customFields,
+  recurrence,
+  stock;
+
+  String get wire => name;
+}
+
 /// The lists a template feeds suggestions to.
 class TemplateLists {
   /// Attached to every checklist and inventory in the house, including ones
@@ -72,34 +102,78 @@ class TemplateLists {
   /// New items created on the attached lists are copied into the template.
   final bool learnItems;
 
+  /// Edits to items on the attached lists also update the template's item of
+  /// the same name. Implies [learnItems].
+  final bool updateItems;
+
+  /// The details [updateItems] leaves alone. The server stores the fields left
+  /// out, so a detail it adds later starts on. Keys it may add are kept as
+  /// they came, so saving never drops them.
+  final List<String> updateSkipFields;
+
   const TemplateLists({
     this.everyList = false,
     this.listIds = const [],
     this.learnItems = false,
+    this.updateItems = false,
+    this.updateSkipFields = const [],
   });
 
   bool get isEmpty => !everyList && listIds.isEmpty;
+
+  TemplateLearnMode get learnMode => updateItems
+      ? TemplateLearnMode.update
+      : learnItems
+      ? TemplateLearnMode.add
+      : TemplateLearnMode.off;
+
+  TemplateLists withLearnMode(TemplateLearnMode mode) => copyWith(
+    learnItems: mode != TemplateLearnMode.off,
+    updateItems: mode == TemplateLearnMode.update,
+  );
+
+  bool updates(TemplateUpdateField field) =>
+      !updateSkipFields.contains(field.wire);
+
+  TemplateLists withUpdated(TemplateUpdateField field, bool on) => copyWith(
+    updateSkipFields: [
+      for (final key in updateSkipFields)
+        if (key != field.wire) key,
+      if (!on) field.wire,
+    ],
+  );
 
   TemplateLists copyWith({
     bool? everyList,
     List<int>? listIds,
     bool? learnItems,
+    bool? updateItems,
+    List<String>? updateSkipFields,
   }) => TemplateLists(
     everyList: everyList ?? this.everyList,
     listIds: listIds ?? this.listIds,
     learnItems: learnItems ?? this.learnItems,
+    updateItems: updateItems ?? this.updateItems,
+    updateSkipFields: updateSkipFields ?? this.updateSkipFields,
   );
 
   factory TemplateLists.fromJson(Map<String, dynamic> json) => TemplateLists(
     everyList: json['everyList'] as bool? ?? false,
     listIds: _ids(json['listIds']),
     learnItems: json['learnItems'] as bool? ?? false,
+    updateItems: json['updateItems'] as bool? ?? false,
+    updateSkipFields: [
+      for (final key in (json['updateSkipFields'] as List?) ?? const [])
+        key as String,
+    ],
   );
 
   Map<String, dynamic> toJson() => {
     'everyList': everyList,
     'listIds': listIds,
     'learnItems': learnItems,
+    'updateItems': updateItems,
+    'updateSkipFields': updateSkipFields,
   };
 }
 

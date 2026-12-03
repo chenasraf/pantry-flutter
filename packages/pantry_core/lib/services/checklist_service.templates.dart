@@ -77,7 +77,12 @@ extension ChecklistServiceTemplates on ChecklistService {
       '${kindPath(houseId, ListKind.template)}/$templateId/lists',
       body: value.toJson()
         ..removeWhere(
-          (k, _) => k == 'learnItems' && !ServerFeature.templateLearnItems,
+          (k, _) => switch (k) {
+            'learnItems' => !ServerFeature.templateLearnItems,
+            'updateItems' ||
+            'updateSkipFields' => !ServerFeature.templateUpdateItems,
+            _ => false,
+          },
         ),
       fromJson: (data) => TemplateLists.fromJson(data),
     );

@@ -6491,6 +6491,45 @@ class TemplatesMessages {
       """An item added on these lists is copied into this template, unless a template attached to that list already has an item with the same name.""";
 
   /// ```dart
+  /// "Learn from lists:"
+  /// ```
+  String get learnLabel => """Learn from lists:""";
+
+  /// ```dart
+  /// "Don't add items from attached lists"
+  /// ```
+  String get learnOff => """Don't add items from attached lists""";
+
+  /// ```dart
+  /// "Add new items and keep them up to date"
+  /// ```
+  String get updateItems => """Add new items and keep them up to date""";
+
+  /// ```dart
+  /// "An item added on these lists is copied into this template, and changing it there changes this template's item of the same name. Each list keeps its own remembered amounts, and an inventory's amount on hand is never copied. Cleared details never reach the template, and an image is only added when the template's item has none. Only people who can edit this template change it this way."
+  /// ```
+  String get updateItemsHint =>
+      """An item added on these lists is copied into this template, and changing it there changes this template's item of the same name. Each list keeps its own remembered amounts, and an inventory's amount on hand is never copied. Cleared details never reach the template, and an image is only added when the template's item has none. Only people who can edit this template change it this way.""";
+
+  /// ```dart
+  /// "Details to keep up to date"
+  /// ```
+  String get updateFieldsLabel => """Details to keep up to date""";
+
+  /// ```dart
+  /// "All details"
+  /// ```
+  String get updateFieldsAll => """All details""";
+
+  /// ```dart
+  /// "${_plural(count, one: '1 detail', many: '$count details')}"
+  /// ```
+  String updateFieldsSome(int count) =>
+      """${_plural(count, one: '1 detail', many: '$count details')}""";
+  UpdateFieldsTemplatesMessages get updateFields =>
+      UpdateFieldsTemplatesMessages(this);
+
+  /// ```dart
   /// "$list ($kind)"
   /// ```
   String listWithKind(String list, String kind) => """$list ($kind)""";
@@ -6609,6 +6648,66 @@ class TemplatesMessages {
   /// "Back"
   /// ```
   String get back => """Back""";
+}
+
+class UpdateFieldsTemplatesMessages {
+  final TemplatesMessages _parent;
+  const UpdateFieldsTemplatesMessages(this._parent);
+
+  /// ```dart
+  /// "Quantity"
+  /// ```
+  String get quantity => """Quantity""";
+
+  /// ```dart
+  /// "Category"
+  /// ```
+  String get category => """Category""";
+
+  /// ```dart
+  /// "Description"
+  /// ```
+  String get description => """Description""";
+
+  /// ```dart
+  /// "Stores"
+  /// ```
+  String get stores => """Stores""";
+
+  /// ```dart
+  /// "Prices"
+  /// ```
+  String get prices => """Prices""";
+
+  /// ```dart
+  /// "Labels"
+  /// ```
+  String get labels => """Labels""";
+
+  /// ```dart
+  /// "Barcode"
+  /// ```
+  String get barcode => """Barcode""";
+
+  /// ```dart
+  /// "Image"
+  /// ```
+  String get image => """Image""";
+
+  /// ```dart
+  /// "Custom fields"
+  /// ```
+  String get customFields => """Custom fields""";
+
+  /// ```dart
+  /// "Repeat"
+  /// ```
+  String get recurrence => """Repeat""";
+
+  /// ```dart
+  /// "Stock settings"
+  /// ```
+  String get stock => """Stock settings""";
 }
 
 class FillPrefNamesTemplatesMessages {
@@ -12051,6 +12150,24 @@ Password: pantry-rocks""",
       """Automatically add new items from attached lists""",
   """templates.learnItemsHint""":
       """An item added on these lists is copied into this template, unless a template attached to that list already has an item with the same name.""",
+  """templates.learnLabel""": """Learn from lists:""",
+  """templates.learnOff""": """Don't add items from attached lists""",
+  """templates.updateItems""": """Add new items and keep them up to date""",
+  """templates.updateItemsHint""":
+      """An item added on these lists is copied into this template, and changing it there changes this template's item of the same name. Each list keeps its own remembered amounts, and an inventory's amount on hand is never copied. Cleared details never reach the template, and an image is only added when the template's item has none. Only people who can edit this template change it this way.""",
+  """templates.updateFieldsLabel""": """Details to keep up to date""",
+  """templates.updateFieldsAll""": """All details""",
+  """templates.updateFields.quantity""": """Quantity""",
+  """templates.updateFields.category""": """Category""",
+  """templates.updateFields.description""": """Description""",
+  """templates.updateFields.stores""": """Stores""",
+  """templates.updateFields.prices""": """Prices""",
+  """templates.updateFields.labels""": """Labels""",
+  """templates.updateFields.barcode""": """Barcode""",
+  """templates.updateFields.image""": """Image""",
+  """templates.updateFields.customFields""": """Custom fields""",
+  """templates.updateFields.recurrence""": """Repeat""",
+  """templates.updateFields.stock""": """Stock settings""",
   """templates.attachFailed""": """Could not save the attached templates""",
   """templates.fillLabel""": """Fill template items from these defaults""",
   """templates.fillHint""":

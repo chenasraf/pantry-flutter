@@ -6530,6 +6530,46 @@ class TemplatesMessagesNn extends TemplatesMessages {
       """Ei oppføring som vert lagd til i desse listene, vert kopiert til denne malen, med mindre ein mal som er knytt til den lista, alt har ei oppføring med same namn.""";
 
   /// ```dart
+  /// "Lær frå lister:"
+  /// ```
+  String get learnLabel => """Lær frå lister:""";
+
+  /// ```dart
+  /// "Ikkje legg til oppføringar frå tilknytte lister"
+  /// ```
+  String get learnOff => """Ikkje legg til oppføringar frå tilknytte lister""";
+
+  /// ```dart
+  /// "Legg til nye oppføringar og hald dei oppdaterte"
+  /// ```
+  String get updateItems =>
+      """Legg til nye oppføringar og hald dei oppdaterte""";
+
+  /// ```dart
+  /// "Ei oppføring som vert lagd til i desse listene, vert kopiert til denne malen, og endrar du ho der, endrar det oppføringa med same namn i malen. Kvar liste held på sine eigne hugsa mengder, og mengda på lager i ei lagerliste vert aldri kopiert. Tømde detaljar når aldri malen, og eit bilete vert berre lagt til når oppføringa i malen ikkje har noko. Berre dei som kan redigere denne malen, endrar han på denne måten."
+  /// ```
+  String get updateItemsHint =>
+      """Ei oppføring som vert lagd til i desse listene, vert kopiert til denne malen, og endrar du ho der, endrar det oppføringa med same namn i malen. Kvar liste held på sine eigne hugsa mengder, og mengda på lager i ei lagerliste vert aldri kopiert. Tømde detaljar når aldri malen, og eit bilete vert berre lagt til når oppføringa i malen ikkje har noko. Berre dei som kan redigere denne malen, endrar han på denne måten.""";
+
+  /// ```dart
+  /// "Detaljar som skal haldast oppdaterte"
+  /// ```
+  String get updateFieldsLabel => """Detaljar som skal haldast oppdaterte""";
+
+  /// ```dart
+  /// "Alle detaljar"
+  /// ```
+  String get updateFieldsAll => """Alle detaljar""";
+
+  /// ```dart
+  /// "${_plural(count, one: '1 detalj', many: '$count detaljar')}"
+  /// ```
+  String updateFieldsSome(int count) =>
+      """${_plural(count, one: '1 detalj', many: '$count detaljar')}""";
+  UpdateFieldsTemplatesMessagesNn get updateFields =>
+      UpdateFieldsTemplatesMessagesNn(this);
+
+  /// ```dart
   /// "$list ($kind)"
   /// ```
   String listWithKind(String list, String kind) => """$list ($kind)""";
@@ -6648,6 +6688,66 @@ class TemplatesMessagesNn extends TemplatesMessages {
   /// "Tilbake"
   /// ```
   String get back => """Tilbake""";
+}
+
+class UpdateFieldsTemplatesMessagesNn extends UpdateFieldsTemplatesMessages {
+  final TemplatesMessagesNn _parent;
+  const UpdateFieldsTemplatesMessagesNn(this._parent) : super(_parent);
+
+  /// ```dart
+  /// "Tal"
+  /// ```
+  String get quantity => """Tal""";
+
+  /// ```dart
+  /// "Kategori"
+  /// ```
+  String get category => """Kategori""";
+
+  /// ```dart
+  /// "Skildring"
+  /// ```
+  String get description => """Skildring""";
+
+  /// ```dart
+  /// "Butikkar"
+  /// ```
+  String get stores => """Butikkar""";
+
+  /// ```dart
+  /// "Prisar"
+  /// ```
+  String get prices => """Prisar""";
+
+  /// ```dart
+  /// "Etikettar"
+  /// ```
+  String get labels => """Etikettar""";
+
+  /// ```dart
+  /// "Strekkode"
+  /// ```
+  String get barcode => """Strekkode""";
+
+  /// ```dart
+  /// "Bilete"
+  /// ```
+  String get image => """Bilete""";
+
+  /// ```dart
+  /// "Eigendefinerte felt"
+  /// ```
+  String get customFields => """Eigendefinerte felt""";
+
+  /// ```dart
+  /// "Gjentek"
+  /// ```
+  String get recurrence => """Gjentek""";
+
+  /// ```dart
+  /// "Lagerinnstillingar"
+  /// ```
+  String get stock => """Lagerinnstillingar""";
 }
 
 class FillPrefNamesTemplatesMessagesNn extends FillPrefNamesTemplatesMessages {
@@ -12133,6 +12233,26 @@ Passord: pantry""",
       """Legg automatisk til nye oppføringar frå tilknytte lister""",
   """templates.learnItemsHint""":
       """Ei oppføring som vert lagd til i desse listene, vert kopiert til denne malen, med mindre ein mal som er knytt til den lista, alt har ei oppføring med same namn.""",
+  """templates.learnLabel""": """Lær frå lister:""",
+  """templates.learnOff""":
+      """Ikkje legg til oppføringar frå tilknytte lister""",
+  """templates.updateItems""":
+      """Legg til nye oppføringar og hald dei oppdaterte""",
+  """templates.updateItemsHint""":
+      """Ei oppføring som vert lagd til i desse listene, vert kopiert til denne malen, og endrar du ho der, endrar det oppføringa med same namn i malen. Kvar liste held på sine eigne hugsa mengder, og mengda på lager i ei lagerliste vert aldri kopiert. Tømde detaljar når aldri malen, og eit bilete vert berre lagt til når oppføringa i malen ikkje har noko. Berre dei som kan redigere denne malen, endrar han på denne måten.""",
+  """templates.updateFieldsLabel""": """Detaljar som skal haldast oppdaterte""",
+  """templates.updateFieldsAll""": """Alle detaljar""",
+  """templates.updateFields.quantity""": """Tal""",
+  """templates.updateFields.category""": """Kategori""",
+  """templates.updateFields.description""": """Skildring""",
+  """templates.updateFields.stores""": """Butikkar""",
+  """templates.updateFields.prices""": """Prisar""",
+  """templates.updateFields.labels""": """Etikettar""",
+  """templates.updateFields.barcode""": """Strekkode""",
+  """templates.updateFields.image""": """Bilete""",
+  """templates.updateFields.customFields""": """Eigendefinerte felt""",
+  """templates.updateFields.recurrence""": """Gjentek""",
+  """templates.updateFields.stock""": """Lagerinnstillingar""",
   """templates.attachFailed""": """Klarte ikkje lagre dei tilknytte malane""",
   """templates.fillLabel""":
       """Fyll maloppføringar frå desse standardverdiane""",

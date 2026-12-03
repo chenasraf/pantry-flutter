@@ -133,8 +133,16 @@ class _ListFormStageState extends State<ListFormStage> {
     final changed = isTemplate
         ? _templateLists.everyList != _initialTemplateLists.everyList ||
               _templateLists.learnItems != _initialTemplateLists.learnItems ||
-              !_sameIds(_templateLists.listIds, _initialTemplateLists.listIds)
-        : !_sameIds(_templateIds, _initialTemplateIds);
+              _templateLists.updateItems != _initialTemplateLists.updateItems ||
+              !_sameEntries(
+                _templateLists.listIds,
+                _initialTemplateLists.listIds,
+              ) ||
+              !_sameEntries(
+                _templateLists.updateSkipFields,
+                _initialTemplateLists.updateSkipFields,
+              )
+        : !_sameEntries(_templateIds, _initialTemplateIds);
     if (!changed) return;
     final controller = widget.controller;
     final templateLists = _templateLists;
@@ -153,7 +161,7 @@ class _ListFormStageState extends State<ListFormStage> {
     }
   }
 
-  static bool _sameIds(List<int> a, List<int> b) =>
+  static bool _sameEntries<T>(List<T> a, List<T> b) =>
       a.length == b.length && a.toSet().containsAll(b);
 
   @override

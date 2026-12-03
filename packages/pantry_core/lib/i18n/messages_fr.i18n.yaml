@@ -1236,6 +1236,25 @@ templates:
   suggestInHint: La saisie d'un nouvel article dans ces listes suggère les articles correspondants de ce modèle. Sélectionner « Toutes les listes » inclut aussi les listes créées par la suite.
   learnItems: Ajouter automatiquement les nouveaux articles des listes associées
   learnItemsHint: Un article ajouté dans ces listes est copié dans ce modèle, sauf si un modèle associé à cette liste contient déjà un article du même nom.
+  learnLabel: "Apprendre des listes :"
+  learnOff: Ne pas ajouter d'articles des listes associées
+  updateItems: Ajouter les nouveaux articles et les tenir à jour
+  updateItemsHint: Un article ajouté dans ces listes est copié dans ce modèle, et le modifier là-bas modifie l'article du même nom dans ce modèle. Chaque liste garde ses propres quantités mémorisées, et la quantité en stock d'un inventaire n'est jamais copiée. Les détails effacés n'atteignent jamais le modèle, et une image n'est ajoutée que si l'article du modèle n'en a pas. Seules les personnes qui peuvent modifier ce modèle le changent ainsi.
+  updateFieldsLabel: Détails à tenir à jour
+  updateFieldsAll: Tous les détails
+  updateFieldsSome(int count): "${_plural(count, one: '1 détail', many: '$count détails')}"
+  updateFields:
+    quantity: Quantité
+    category: Catégorie
+    description: Description
+    stores: Magasins
+    prices: Prix
+    labels: Étiquettes
+    barcode: Code-barres
+    image: Image
+    customFields: Champs personnalisés
+    recurrence: Répéter
+    stock: Réglages de stock
   listWithKind(String list, String kind): "$list ($kind)"
   attachFailed: Impossible d'enregistrer les modèles associés
   fillLabel: Remplir les articles de modèle avec ces valeurs

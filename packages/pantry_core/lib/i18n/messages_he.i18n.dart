@@ -6508,6 +6508,45 @@ class TemplatesMessagesHe extends TemplatesMessages {
       """פריט שנוסף לרשימות האלה מועתק לתבנית הזו, אלא אם לתבנית שמקושרת לאותה רשימה כבר יש פריט באותו שם.""";
 
   /// ```dart
+  /// "למידה מהרשימות:"
+  /// ```
+  String get learnLabel => """למידה מהרשימות:""";
+
+  /// ```dart
+  /// "לא להוסיף פריטים מהרשימות המקושרות"
+  /// ```
+  String get learnOff => """לא להוסיף פריטים מהרשימות המקושרות""";
+
+  /// ```dart
+  /// "הוספת פריטים חדשים ועדכונם"
+  /// ```
+  String get updateItems => """הוספת פריטים חדשים ועדכונם""";
+
+  /// ```dart
+  /// "פריט שנוסף לרשימות האלה מועתק לתבנית הזו, ושינוי שלו שם משנה את הפריט בתבנית שיש לו אותו שם. כל רשימה שומרת על הכמויות שהיא זוכרת, והכמות שבמלאי של רשימת מלאי לעולם לא מועתקת. פרטים שנמחקו לא מגיעים לתבנית, ותמונה נוספת רק כשלפריט בתבנית אין תמונה. רק מי שיכול לערוך את התבנית הזו משנה אותה כך."
+  /// ```
+  String get updateItemsHint =>
+      """פריט שנוסף לרשימות האלה מועתק לתבנית הזו, ושינוי שלו שם משנה את הפריט בתבנית שיש לו אותו שם. כל רשימה שומרת על הכמויות שהיא זוכרת, והכמות שבמלאי של רשימת מלאי לעולם לא מועתקת. פרטים שנמחקו לא מגיעים לתבנית, ותמונה נוספת רק כשלפריט בתבנית אין תמונה. רק מי שיכול לערוך את התבנית הזו משנה אותה כך.""";
+
+  /// ```dart
+  /// "פרטים לעדכון"
+  /// ```
+  String get updateFieldsLabel => """פרטים לעדכון""";
+
+  /// ```dart
+  /// "כל הפרטים"
+  /// ```
+  String get updateFieldsAll => """כל הפרטים""";
+
+  /// ```dart
+  /// "${_plural(count, one: 'פרט אחד', many: '$count פרטים')}"
+  /// ```
+  String updateFieldsSome(int count) =>
+      """${_plural(count, one: 'פרט אחד', many: '$count פרטים')}""";
+  UpdateFieldsTemplatesMessagesHe get updateFields =>
+      UpdateFieldsTemplatesMessagesHe(this);
+
+  /// ```dart
   /// "$list ($kind)"
   /// ```
   String listWithKind(String list, String kind) => """$list ($kind)""";
@@ -6626,6 +6665,66 @@ class TemplatesMessagesHe extends TemplatesMessages {
   /// "חזרה"
   /// ```
   String get back => """חזרה""";
+}
+
+class UpdateFieldsTemplatesMessagesHe extends UpdateFieldsTemplatesMessages {
+  final TemplatesMessagesHe _parent;
+  const UpdateFieldsTemplatesMessagesHe(this._parent) : super(_parent);
+
+  /// ```dart
+  /// "כמות"
+  /// ```
+  String get quantity => """כמות""";
+
+  /// ```dart
+  /// "קטגוריה"
+  /// ```
+  String get category => """קטגוריה""";
+
+  /// ```dart
+  /// "תיאור"
+  /// ```
+  String get description => """תיאור""";
+
+  /// ```dart
+  /// "חנויות"
+  /// ```
+  String get stores => """חנויות""";
+
+  /// ```dart
+  /// "מחירים"
+  /// ```
+  String get prices => """מחירים""";
+
+  /// ```dart
+  /// "תוויות"
+  /// ```
+  String get labels => """תוויות""";
+
+  /// ```dart
+  /// "ברקוד"
+  /// ```
+  String get barcode => """ברקוד""";
+
+  /// ```dart
+  /// "תמונה"
+  /// ```
+  String get image => """תמונה""";
+
+  /// ```dart
+  /// "שדות מותאמים אישית"
+  /// ```
+  String get customFields => """שדות מותאמים אישית""";
+
+  /// ```dart
+  /// "חזרה"
+  /// ```
+  String get recurrence => """חזרה""";
+
+  /// ```dart
+  /// "הגדרות מלאי"
+  /// ```
+  String get stock => """הגדרות מלאי""";
 }
 
 class FillPrefNamesTemplatesMessagesHe extends FillPrefNamesTemplatesMessages {
@@ -12022,6 +12121,24 @@ Map<String, String> get messagesHeMap => {
       """הוספה אוטומטית של פריטים חדשים מהרשימות המקושרות""",
   """templates.learnItemsHint""":
       """פריט שנוסף לרשימות האלה מועתק לתבנית הזו, אלא אם לתבנית שמקושרת לאותה רשימה כבר יש פריט באותו שם.""",
+  """templates.learnLabel""": """למידה מהרשימות:""",
+  """templates.learnOff""": """לא להוסיף פריטים מהרשימות המקושרות""",
+  """templates.updateItems""": """הוספת פריטים חדשים ועדכונם""",
+  """templates.updateItemsHint""":
+      """פריט שנוסף לרשימות האלה מועתק לתבנית הזו, ושינוי שלו שם משנה את הפריט בתבנית שיש לו אותו שם. כל רשימה שומרת על הכמויות שהיא זוכרת, והכמות שבמלאי של רשימת מלאי לעולם לא מועתקת. פרטים שנמחקו לא מגיעים לתבנית, ותמונה נוספת רק כשלפריט בתבנית אין תמונה. רק מי שיכול לערוך את התבנית הזו משנה אותה כך.""",
+  """templates.updateFieldsLabel""": """פרטים לעדכון""",
+  """templates.updateFieldsAll""": """כל הפרטים""",
+  """templates.updateFields.quantity""": """כמות""",
+  """templates.updateFields.category""": """קטגוריה""",
+  """templates.updateFields.description""": """תיאור""",
+  """templates.updateFields.stores""": """חנויות""",
+  """templates.updateFields.prices""": """מחירים""",
+  """templates.updateFields.labels""": """תוויות""",
+  """templates.updateFields.barcode""": """ברקוד""",
+  """templates.updateFields.image""": """תמונה""",
+  """templates.updateFields.customFields""": """שדות מותאמים אישית""",
+  """templates.updateFields.recurrence""": """חזרה""",
+  """templates.updateFields.stock""": """הגדרות מלאי""",
   """templates.attachFailed""": """לא ניתן היה לשמור את התבניות המצורפות""",
   """templates.fillLabel""": """מילוי פריטי תבנית מברירות המחדל האלה""",
   """templates.fillHint""":

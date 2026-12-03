@@ -1236,6 +1236,25 @@ templates:
   suggestInHint: Typing a new item on these lists suggests matching items from this template. Selecting "Every list" includes lists made later.
   learnItems: Automatically add new items from attached lists
   learnItemsHint: An item added on these lists is copied into this template, unless a template attached to that list already has an item with the same name.
+  learnLabel: "Learn from lists:"
+  learnOff: Don't add items from attached lists
+  updateItems: Add new items and keep them up to date
+  updateItemsHint: An item added on these lists is copied into this template, and changing it there changes this template's item of the same name. Each list keeps its own remembered amounts, and an inventory's amount on hand is never copied. Cleared details never reach the template, and an image is only added when the template's item has none. Only people who can edit this template change it this way.
+  updateFieldsLabel: Details to keep up to date
+  updateFieldsAll: All details
+  updateFieldsSome(int count): "${_plural(count, one: '1 detail', many: '$count details')}"
+  updateFields:
+    quantity: Quantity
+    category: Category
+    description: Description
+    stores: Stores
+    prices: Prices
+    labels: Labels
+    barcode: Barcode
+    image: Image
+    customFields: Custom fields
+    recurrence: Repeat
+    stock: Stock settings
   listWithKind(String list, String kind): "$list ($kind)"
   attachFailed: Could not save the attached templates
   fillLabel: Fill template items from these defaults
