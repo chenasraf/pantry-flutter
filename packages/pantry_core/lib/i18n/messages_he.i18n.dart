@@ -693,15 +693,9 @@ class OnboardingMessagesHe extends OnboardingMessages {
   String get swipeActionsHintBack => """החלק שמאלה""";
 
   /// ```dart
-  /// "פעולות מהירות במעבר עכבר"
+  /// "החליקו עד הסוף"
   /// ```
-  String get quickActionsTitle => """פעולות מהירות במעבר עכבר""";
-
-  /// ```dart
-  /// "הצבע על פריט והפעולות המהירות שלו יופיעו בפינה שלו. לחץ על אחת כדי להסיר את הפריט או להעביר אותו לארכיון בלי לפתוח אותו, או על ⋮ לכל השאר."
-  /// ```
-  String get quickActionsBody =>
-      """הצבע על פריט והפעולות המהירות שלו יופיעו בפינה שלו. לחץ על אחת כדי להסיר את הפריט או להעביר אותו לארכיון בלי לפתוח אותו, או על ⋮ לכל השאר.""";
+  String get swipeActionsHintFull => """החליקו עד הסוף""";
 
   /// ```dart
   /// "הכול בתפריט אחד"
@@ -718,11 +712,6 @@ class OnboardingMessagesHe extends OnboardingMessages {
   /// "לחיצה ארוכה"
   /// ```
   String get contextMenuHintTouch => """לחיצה ארוכה""";
-
-  /// ```dart
-  /// "לחיצה ימנית"
-  /// ```
-  String get contextMenuHintPointer => """לחיצה ימנית""";
 
   /// ```dart
   /// "דרך מהירה יותר להוסיף פריטים"
@@ -1194,15 +1183,52 @@ class DevOnboardingMessagesHe extends DevOnboardingMessages {
   String get pickLastSeenTitle => """תצוגה מקדימה של החדש""";
 
   /// ```dart
-  /// "בחר את הגרסה שברצונך לראות מה חדש בה, כפי שמשתמש שמשדרג לגרסה הזו היה רואה."
+  /// "בחרו פלטפורמה וגרסה: תראו את החידושים והסיורים שמי שמעדכן אליה מקבל שם."
   /// ```
   String get pickLastSeenBody =>
-      """בחר את הגרסה שברצונך לראות מה חדש בה, כפי שמשתמש שמשדרג לגרסה הזו היה רואה.""";
+      """בחרו פלטפורמה וגרסה: תראו את החידושים והסיורים שמי שמעדכן אליה מקבל שם.""";
 
   /// ```dart
   /// "מעולם לא נצפה (משתמש חדש)"
   /// ```
   String get neverSeen => """מעולם לא נצפה (משתמש חדש)""";
+
+  /// ```dart
+  /// "Android"
+  /// ```
+  String get platformAndroid => """Android""";
+
+  /// ```dart
+  /// "iPhone"
+  /// ```
+  String get platformIphone => """iPhone""";
+
+  /// ```dart
+  /// "מחשב"
+  /// ```
+  String get platformDesktop => """מחשב""";
+
+  /// ```dart
+  /// "הסיור המלא"
+  /// ```
+  String get previewNewUser => """הסיור המלא""";
+
+  /// ```dart
+  /// "אין חידושים"
+  /// ```
+  String get previewNoPages => """אין חידושים""";
+
+  /// ```dart
+  /// "${_plural(count, one: 'עמוד חידושים אחד', many: '$count עמודי חידושים')}"
+  /// ```
+  String previewPages(int count) =>
+      """${_plural(count, one: 'עמוד חידושים אחד', many: '$count עמודי חידושים')}""";
+
+  /// ```dart
+  /// "${_plural(count, one: 'סיור אחד', many: '$count סיורים')}"
+  /// ```
+  String previewTours(int count) =>
+      """${_plural(count, one: 'סיור אחד', many: '$count סיורים')}""";
 
   /// ```dart
   /// "הפעל את כל התכונות"
@@ -10942,6 +10968,28 @@ class TourMessagesHe extends TourMessages {
   /// ```
   String get selectionBodyPointer =>
       """לחץ על פריטים כדי לבחור אותם או לבטל את בחירתם. הכפתורים כאן למעלה פועלים על כל מה שנבחר.""";
+
+  /// ```dart
+  /// "החיפוש נמצא כאן למטה"
+  /// ```
+  String get navSearchTitle => """החיפוש נמצא כאן למטה""";
+
+  /// ```dart
+  /// "החיפוש נמצא למטה, בהישג האגודל. הקש עליו כדי לחפש ברשימה הזו. אפשר לבחור מה יופיע בכפתורים האלה בהגדרות."
+  /// ```
+  String get navSearchBody =>
+      """החיפוש נמצא למטה, בהישג האגודל. הקש עליו כדי לחפש ברשימה הזו. אפשר לבחור מה יופיע בכפתורים האלה בהגדרות.""";
+
+  /// ```dart
+  /// "חיפוש וסינון"
+  /// ```
+  String get searchFieldTitle => """חיפוש וסינון""";
+
+  /// ```dart
+  /// "הקלד מילים בכל סדר. הקלד מסנן כמו תווית:דחוף או חנות:שופרסל ולחץ על רווח כדי להפוך אותו למסנן."
+  /// ```
+  String get searchFieldBody =>
+      """הקלד מילים בכל סדר. הקלד מסנן כמו תווית:דחוף או חנות:שופרסל ולחץ על רווח כדי להפוך אותו למסנן.""";
 }
 
 Map<String, String> get messagesHeMap => {
@@ -11065,14 +11113,11 @@ Map<String, String> get messagesHeMap => {
       """החלק פריט שמאלה כדי לסמן אותו, או ימינה כדי להסיר אותו או להעביר אותו לארכיון. החלקה עד הסוף מבצעת את הפעולה מיד, ו״ביטול״ זמין אם זו הייתה טעות.""",
   """onboarding.swipeActionsHint""": """החלק ימינה""",
   """onboarding.swipeActionsHintBack""": """החלק שמאלה""",
-  """onboarding.quickActionsTitle""": """פעולות מהירות במעבר עכבר""",
-  """onboarding.quickActionsBody""":
-      """הצבע על פריט והפעולות המהירות שלו יופיעו בפינה שלו. לחץ על אחת כדי להסיר את הפריט או להעביר אותו לארכיון בלי לפתוח אותו, או על ⋮ לכל השאר.""",
+  """onboarding.swipeActionsHintFull""": """החליקו עד הסוף""",
   """onboarding.contextMenuTitle""": """הכול בתפריט אחד""",
   """onboarding.contextMenuBody""":
       """לחיצה ארוכה על פריט, רשימה, הערה או תמונה מציגה את כל מה שאפשר לעשות איתם. עם עכבר, לחץ לחיצה ימנית.""",
   """onboarding.contextMenuHintTouch""": """לחיצה ארוכה""",
-  """onboarding.contextMenuHintPointer""": """לחיצה ימנית""",
   """onboarding.addItemsTitle""": """דרך מהירה יותר להוסיף פריטים""",
   """onboarding.addItemsBody""":
       """הקש על השדה בתחתית כדי להקליד פריט חדש, ואז סמן אותו עם קטגוריה, כמות, חזרתיות או תמונה באמצעות הצ'יפים שמעליו.""",
@@ -11173,8 +11218,13 @@ Map<String, String> get messagesHeMap => {
   """onboarding.dev.showOnboarding""": """הצג היכרות""",
   """onboarding.dev.pickLastSeenTitle""": """תצוגה מקדימה של החדש""",
   """onboarding.dev.pickLastSeenBody""":
-      """בחר את הגרסה שברצונך לראות מה חדש בה, כפי שמשתמש שמשדרג לגרסה הזו היה רואה.""",
+      """בחרו פלטפורמה וגרסה: תראו את החידושים והסיורים שמי שמעדכן אליה מקבל שם.""",
   """onboarding.dev.neverSeen""": """מעולם לא נצפה (משתמש חדש)""",
+  """onboarding.dev.platformAndroid""": """Android""",
+  """onboarding.dev.platformIphone""": """iPhone""",
+  """onboarding.dev.platformDesktop""": """מחשב""",
+  """onboarding.dev.previewNewUser""": """הסיור המלא""",
+  """onboarding.dev.previewNoPages""": """אין חידושים""",
   """onboarding.dev.forceAllFeatures""": """הפעל את כל התכונות""",
   """onboarding.dev.sendTestNotification""": """שלח התראת בדיקה""",
   """onboarding.dev.pretendTouch""": """הדמיית מגע""",
@@ -12955,4 +13005,10 @@ Map<String, String> get messagesHeMap => {
       """הקש על פריטים כדי לבחור אותם או לבטל את בחירתם. הסרגל למטה פועל על כל מה שנבחר.""",
   """tour.selectionBodyPointer""":
       """לחץ על פריטים כדי לבחור אותם או לבטל את בחירתם. הכפתורים כאן למעלה פועלים על כל מה שנבחר.""",
+  """tour.navSearchTitle""": """החיפוש נמצא כאן למטה""",
+  """tour.navSearchBody""":
+      """החיפוש נמצא למטה, בהישג האגודל. הקש עליו כדי לחפש ברשימה הזו. אפשר לבחור מה יופיע בכפתורים האלה בהגדרות.""",
+  """tour.searchFieldTitle""": """חיפוש וסינון""",
+  """tour.searchFieldBody""":
+      """הקלד מילים בכל סדר. הקלד מסנן כמו תווית:דחוף או חנות:שופרסל ולחץ על רווח כדי להפוך אותו למסנן.""",
 };

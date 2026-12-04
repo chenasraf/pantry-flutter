@@ -698,15 +698,9 @@ class OnboardingMessagesEs extends OnboardingMessages {
   String get swipeActionsHintBack => """Desliza a la derecha""";
 
   /// ```dart
-  /// "Acciones rápidas al pasar el ratón"
+  /// "Desliza hasta el final"
   /// ```
-  String get quickActionsTitle => """Acciones rápidas al pasar el ratón""";
-
-  /// ```dart
-  /// "Pasa el puntero sobre un artículo y sus acciones rápidas aparecen en su esquina. Haz clic en una para quitarlo o archivarlo sin abrirlo, o en ⋮ para todo lo demás."
-  /// ```
-  String get quickActionsBody =>
-      """Pasa el puntero sobre un artículo y sus acciones rápidas aparecen en su esquina. Haz clic en una para quitarlo o archivarlo sin abrirlo, o en ⋮ para todo lo demás.""";
+  String get swipeActionsHintFull => """Desliza hasta el final""";
 
   /// ```dart
   /// "Todo en un solo menú"
@@ -723,11 +717,6 @@ class OnboardingMessagesEs extends OnboardingMessages {
   /// "Mantén pulsado"
   /// ```
   String get contextMenuHintTouch => """Mantén pulsado""";
-
-  /// ```dart
-  /// "Clic derecho"
-  /// ```
-  String get contextMenuHintPointer => """Clic derecho""";
 
   /// ```dart
   /// "Una forma más rápida de añadir"
@@ -1200,15 +1189,52 @@ class DevOnboardingMessagesEs extends DevOnboardingMessages {
   String get pickLastSeenTitle => """Ver novedades""";
 
   /// ```dart
-  /// "Elige la versión cuyas novedades quieres ver, tal como las vería quien actualiza a esa versión."
+  /// "Elige una plataforma y la versión: verás las novedades y los recorridos que recibe allí quien actualiza a ella."
   /// ```
   String get pickLastSeenBody =>
-      """Elige la versión cuyas novedades quieres ver, tal como las vería quien actualiza a esa versión.""";
+      """Elige una plataforma y la versión: verás las novedades y los recorridos que recibe allí quien actualiza a ella.""";
 
   /// ```dart
   /// "Nunca vista (usuario nuevo)"
   /// ```
   String get neverSeen => """Nunca vista (usuario nuevo)""";
+
+  /// ```dart
+  /// "Android"
+  /// ```
+  String get platformAndroid => """Android""";
+
+  /// ```dart
+  /// "iPhone"
+  /// ```
+  String get platformIphone => """iPhone""";
+
+  /// ```dart
+  /// "Escritorio"
+  /// ```
+  String get platformDesktop => """Escritorio""";
+
+  /// ```dart
+  /// "El recorrido completo"
+  /// ```
+  String get previewNewUser => """El recorrido completo""";
+
+  /// ```dart
+  /// "Sin novedades"
+  /// ```
+  String get previewNoPages => """Sin novedades""";
+
+  /// ```dart
+  /// "${_plural(count, one: '1 página de novedades', many: '$count páginas de novedades')}"
+  /// ```
+  String previewPages(int count) =>
+      """${_plural(count, one: '1 página de novedades', many: '$count páginas de novedades')}""";
+
+  /// ```dart
+  /// "${_plural(count, one: '1 recorrido', many: '$count recorridos')}"
+  /// ```
+  String previewTours(int count) =>
+      """${_plural(count, one: '1 recorrido', many: '$count recorridos')}""";
 
   /// ```dart
   /// "Forzar todas las funciones"
@@ -11063,6 +11089,28 @@ class TourMessagesEs extends TourMessages {
   /// ```
   String get selectionBodyPointer =>
       """Haz clic en los artículos para seleccionarlos o quitarlos. Los botones de arriba actúan sobre todo lo seleccionado.""";
+
+  /// ```dart
+  /// "La búsqueda está aquí abajo"
+  /// ```
+  String get navSearchTitle => """La búsqueda está aquí abajo""";
+
+  /// ```dart
+  /// "La búsqueda está abajo, al alcance del pulgar. Tócala para buscar en esta lista. Puedes elegir qué contienen estos botones en Ajustes."
+  /// ```
+  String get navSearchBody =>
+      """La búsqueda está abajo, al alcance del pulgar. Tócala para buscar en esta lista. Puedes elegir qué contienen estos botones en Ajustes.""";
+
+  /// ```dart
+  /// "Busca y filtra"
+  /// ```
+  String get searchFieldTitle => """Busca y filtra""";
+
+  /// ```dart
+  /// "Escribe palabras en cualquier orden, con o sin acentos. Escribe un filtro como etiqueta:urgente o tienda:mercadona y pulsa espacio para convertirlo en filtro."
+  /// ```
+  String get searchFieldBody =>
+      """Escribe palabras en cualquier orden, con o sin acentos. Escribe un filtro como etiqueta:urgente o tienda:mercadona y pulsa espacio para convertirlo en filtro.""";
 }
 
 Map<String, String> get messagesEsMap => {
@@ -11192,14 +11240,11 @@ Por favor, completa el inicio de sesión en tu navegador.""",
       """Desliza un artículo a la derecha para marcarlo, o a la izquierda para quitarlo o archivarlo. Desliza hasta el final para hacerlo de una vez, con Deshacer a mano por si no era tu intención.""",
   """onboarding.swipeActionsHint""": """Desliza a la izquierda""",
   """onboarding.swipeActionsHintBack""": """Desliza a la derecha""",
-  """onboarding.quickActionsTitle""": """Acciones rápidas al pasar el ratón""",
-  """onboarding.quickActionsBody""":
-      """Pasa el puntero sobre un artículo y sus acciones rápidas aparecen en su esquina. Haz clic en una para quitarlo o archivarlo sin abrirlo, o en ⋮ para todo lo demás.""",
+  """onboarding.swipeActionsHintFull""": """Desliza hasta el final""",
   """onboarding.contextMenuTitle""": """Todo en un solo menú""",
   """onboarding.contextMenuBody""":
       """Mantén pulsado un artículo, una lista, una nota o una foto para ver todo lo que puedes hacer con ello. Con ratón, haz clic derecho.""",
   """onboarding.contextMenuHintTouch""": """Mantén pulsado""",
-  """onboarding.contextMenuHintPointer""": """Clic derecho""",
   """onboarding.addItemsTitle""": """Una forma más rápida de añadir""",
   """onboarding.addItemsBody""":
       """Toca el campo de abajo para escribir un nuevo artículo, y luego etiquétalo con una categoría, cantidad, recurrencia o foto usando los chips de arriba.""",
@@ -11303,8 +11348,13 @@ Contraseña: pantry-rocks""",
   """onboarding.dev.showOnboarding""": """Mostrar introducción""",
   """onboarding.dev.pickLastSeenTitle""": """Ver novedades""",
   """onboarding.dev.pickLastSeenBody""":
-      """Elige la versión cuyas novedades quieres ver, tal como las vería quien actualiza a esa versión.""",
+      """Elige una plataforma y la versión: verás las novedades y los recorridos que recibe allí quien actualiza a ella.""",
   """onboarding.dev.neverSeen""": """Nunca vista (usuario nuevo)""",
+  """onboarding.dev.platformAndroid""": """Android""",
+  """onboarding.dev.platformIphone""": """iPhone""",
+  """onboarding.dev.platformDesktop""": """Escritorio""",
+  """onboarding.dev.previewNewUser""": """El recorrido completo""",
+  """onboarding.dev.previewNoPages""": """Sin novedades""",
   """onboarding.dev.forceAllFeatures""": """Forzar todas las funciones""",
   """onboarding.dev.sendTestNotification""":
       """Enviar notificación de prueba""",
@@ -13214,4 +13264,10 @@ Contraseña: pantry-rocks""",
       """Toca los artículos para seleccionarlos o quitarlos. La barra de abajo actúa sobre todo lo seleccionado.""",
   """tour.selectionBodyPointer""":
       """Haz clic en los artículos para seleccionarlos o quitarlos. Los botones de arriba actúan sobre todo lo seleccionado.""",
+  """tour.navSearchTitle""": """La búsqueda está aquí abajo""",
+  """tour.navSearchBody""":
+      """La búsqueda está abajo, al alcance del pulgar. Tócala para buscar en esta lista. Puedes elegir qué contienen estos botones en Ajustes.""",
+  """tour.searchFieldTitle""": """Busca y filtra""",
+  """tour.searchFieldBody""":
+      """Escribe palabras en cualquier orden, con o sin acentos. Escribe un filtro como etiqueta:urgente o tienda:mercadona y pulsa espacio para convertirlo en filtro.""",
 };

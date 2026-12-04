@@ -180,10 +180,16 @@ class _HomeViewBodyState extends State<_HomeViewBody>
       _consumePendingWatchSetup();
       WidgetLinkService.instance.checkOnResume();
       if (!mounted) return;
-      if (PrefsService.instance.lastSeenOnboardingVersion == null) {
+      final lastSeen = PrefsService.instance.lastSeenOnboardingVersion;
+      if (lastSeen == null) {
         AppTour.instance.requestAll();
       } else {
-        unawaited(showWhatsNewIfPending(context, appVersion: appVersion));
+        // Queued before What's new records this version as seen, and shown
+        // once it closes.
+        AppTour.instance.requestUpgradeTours(lastSeen);
+        AppTour.instance.holdUntil(
+          showWhatsNewIfPending(context, appVersion: appVersion),
+        );
       }
     });
 

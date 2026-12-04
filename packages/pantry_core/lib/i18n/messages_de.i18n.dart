@@ -698,15 +698,9 @@ class OnboardingMessagesDe extends OnboardingMessages {
   String get swipeActionsHintBack => """Nach rechts wischen""";
 
   /// ```dart
-  /// "Schnelle Aktionen beim Darüberfahren"
+  /// "Ganz durchwischen"
   /// ```
-  String get quickActionsTitle => """Schnelle Aktionen beim Darüberfahren""";
-
-  /// ```dart
-  /// "Zeige mit der Maus auf einen Eintrag, und seine schnellen Aktionen erscheinen an seiner Ecke. Klicke auf eine, um den Eintrag zu entfernen oder zu archivieren, ohne ihn zu öffnen, oder auf ⋮ für alles andere."
-  /// ```
-  String get quickActionsBody =>
-      """Zeige mit der Maus auf einen Eintrag, und seine schnellen Aktionen erscheinen an seiner Ecke. Klicke auf eine, um den Eintrag zu entfernen oder zu archivieren, ohne ihn zu öffnen, oder auf ⋮ für alles andere.""";
+  String get swipeActionsHintFull => """Ganz durchwischen""";
 
   /// ```dart
   /// "Alles in einem Menü"
@@ -723,11 +717,6 @@ class OnboardingMessagesDe extends OnboardingMessages {
   /// "Gedrückt halten"
   /// ```
   String get contextMenuHintTouch => """Gedrückt halten""";
-
-  /// ```dart
-  /// "Rechtsklick"
-  /// ```
-  String get contextMenuHintPointer => """Rechtsklick""";
 
   /// ```dart
   /// "Einträge schneller hinzufügen"
@@ -1200,15 +1189,52 @@ class DevOnboardingMessagesDe extends DevOnboardingMessages {
   String get pickLastSeenTitle => """Neuigkeiten ansehen""";
 
   /// ```dart
-  /// "Wähle die Version, deren Neuigkeiten du sehen möchtest – so, wie sie ein Nutzer beim Upgrade auf diese Version sähe."
+  /// "Wähle eine Plattform und die Version: Du siehst die Neuigkeiten und Touren, die jemand beim Update darauf dort bekommt."
   /// ```
   String get pickLastSeenBody =>
-      """Wähle die Version, deren Neuigkeiten du sehen möchtest – so, wie sie ein Nutzer beim Upgrade auf diese Version sähe.""";
+      """Wähle eine Plattform und die Version: Du siehst die Neuigkeiten und Touren, die jemand beim Update darauf dort bekommt.""";
 
   /// ```dart
   /// "Noch nie gesehen (neuer Benutzer)"
   /// ```
   String get neverSeen => """Noch nie gesehen (neuer Benutzer)""";
+
+  /// ```dart
+  /// "Android"
+  /// ```
+  String get platformAndroid => """Android""";
+
+  /// ```dart
+  /// "iPhone"
+  /// ```
+  String get platformIphone => """iPhone""";
+
+  /// ```dart
+  /// "Desktop"
+  /// ```
+  String get platformDesktop => """Desktop""";
+
+  /// ```dart
+  /// "Die ganze Tour"
+  /// ```
+  String get previewNewUser => """Die ganze Tour""";
+
+  /// ```dart
+  /// "Keine Neuigkeiten"
+  /// ```
+  String get previewNoPages => """Keine Neuigkeiten""";
+
+  /// ```dart
+  /// "${_plural(count, one: '1 Neuigkeiten-Seite', many: '$count Neuigkeiten-Seiten')}"
+  /// ```
+  String previewPages(int count) =>
+      """${_plural(count, one: '1 Neuigkeiten-Seite', many: '$count Neuigkeiten-Seiten')}""";
+
+  /// ```dart
+  /// "${_plural(count, one: '1 Tour', many: '$count Touren')}"
+  /// ```
+  String previewTours(int count) =>
+      """${_plural(count, one: '1 Tour', many: '$count Touren')}""";
 
   /// ```dart
   /// "Alle Funktionen erzwingen"
@@ -11089,6 +11115,28 @@ class TourMessagesDe extends TourMessages {
   /// ```
   String get selectionBodyPointer =>
       """Klicke auf Einträge, um sie aus- oder abzuwählen. Die Schaltflächen hier oben wirken auf alles Ausgewählte.""";
+
+  /// ```dart
+  /// "Die Suche ist hier unten"
+  /// ```
+  String get navSearchTitle => """Die Suche ist hier unten""";
+
+  /// ```dart
+  /// "Die Suche sitzt unten, in Reichweite deines Daumens. Tippe darauf, um diese Liste zu durchsuchen. Was diese Schaltflächen enthalten, legst du in den Einstellungen fest."
+  /// ```
+  String get navSearchBody =>
+      """Die Suche sitzt unten, in Reichweite deines Daumens. Tippe darauf, um diese Liste zu durchsuchen. Was diese Schaltflächen enthalten, legst du in den Einstellungen fest.""";
+
+  /// ```dart
+  /// "Suchen und filtern"
+  /// ```
+  String get searchFieldTitle => """Suchen und filtern""";
+
+  /// ```dart
+  /// "Gib Wörter in beliebiger Reihenfolge ein, mit oder ohne Akzente. Tippe einen Filter wie etikett:dringend oder laden:aldi und drücke die Leertaste, um ihn zum Filter zu machen."
+  /// ```
+  String get searchFieldBody =>
+      """Gib Wörter in beliebiger Reihenfolge ein, mit oder ohne Akzente. Tippe einen Filter wie etikett:dringend oder laden:aldi und drücke die Leertaste, um ihn zum Filter zu machen.""";
 }
 
 Map<String, String> get messagesDeMap => {
@@ -11217,15 +11265,11 @@ Bitte melde dich in deinem Browser an.""",
       """Wische einen Eintrag nach rechts, um ihn abzuhaken, oder nach links, um ihn zu entfernen oder zu archivieren. Wische ganz durch, um es sofort zu erledigen – mit „Rückgängig“ gleich zur Hand, falls es ein Versehen war.""",
   """onboarding.swipeActionsHint""": """Nach links wischen""",
   """onboarding.swipeActionsHintBack""": """Nach rechts wischen""",
-  """onboarding.quickActionsTitle""":
-      """Schnelle Aktionen beim Darüberfahren""",
-  """onboarding.quickActionsBody""":
-      """Zeige mit der Maus auf einen Eintrag, und seine schnellen Aktionen erscheinen an seiner Ecke. Klicke auf eine, um den Eintrag zu entfernen oder zu archivieren, ohne ihn zu öffnen, oder auf ⋮ für alles andere.""",
+  """onboarding.swipeActionsHintFull""": """Ganz durchwischen""",
   """onboarding.contextMenuTitle""": """Alles in einem Menü""",
   """onboarding.contextMenuBody""":
       """Halte einen Eintrag, eine Liste, eine Notiz oder ein Foto gedrückt, um alles zu sehen, was du damit tun kannst. Mit der Maus geht das per Rechtsklick.""",
   """onboarding.contextMenuHintTouch""": """Gedrückt halten""",
-  """onboarding.contextMenuHintPointer""": """Rechtsklick""",
   """onboarding.addItemsTitle""": """Einträge schneller hinzufügen""",
   """onboarding.addItemsBody""":
       """Tippe auf das Feld unten, um einen neuen Eintrag einzugeben, und versieh ihn dann über die Chips darüber mit Kategorie, Menge, Wiederholung oder Foto.""",
@@ -11329,8 +11373,13 @@ Passwort: pantry-rocks""",
   """onboarding.dev.showOnboarding""": """Onboarding anzeigen""",
   """onboarding.dev.pickLastSeenTitle""": """Neuigkeiten ansehen""",
   """onboarding.dev.pickLastSeenBody""":
-      """Wähle die Version, deren Neuigkeiten du sehen möchtest – so, wie sie ein Nutzer beim Upgrade auf diese Version sähe.""",
+      """Wähle eine Plattform und die Version: Du siehst die Neuigkeiten und Touren, die jemand beim Update darauf dort bekommt.""",
   """onboarding.dev.neverSeen""": """Noch nie gesehen (neuer Benutzer)""",
+  """onboarding.dev.platformAndroid""": """Android""",
+  """onboarding.dev.platformIphone""": """iPhone""",
+  """onboarding.dev.platformDesktop""": """Desktop""",
+  """onboarding.dev.previewNewUser""": """Die ganze Tour""",
+  """onboarding.dev.previewNoPages""": """Keine Neuigkeiten""",
   """onboarding.dev.forceAllFeatures""": """Alle Funktionen erzwingen""",
   """onboarding.dev.sendTestNotification""": """Testbenachrichtigung senden""",
   """onboarding.dev.pretendTouch""": """Touch-Bedienung vortäuschen""",
@@ -13267,4 +13316,10 @@ Passwort: pantry-rocks""",
       """Tippe auf Einträge, um sie aus- oder abzuwählen. Die Leiste unten wirkt auf alles Ausgewählte.""",
   """tour.selectionBodyPointer""":
       """Klicke auf Einträge, um sie aus- oder abzuwählen. Die Schaltflächen hier oben wirken auf alles Ausgewählte.""",
+  """tour.navSearchTitle""": """Die Suche ist hier unten""",
+  """tour.navSearchBody""":
+      """Die Suche sitzt unten, in Reichweite deines Daumens. Tippe darauf, um diese Liste zu durchsuchen. Was diese Schaltflächen enthalten, legst du in den Einstellungen fest.""",
+  """tour.searchFieldTitle""": """Suchen und filtern""",
+  """tour.searchFieldBody""":
+      """Gib Wörter in beliebiger Reihenfolge ein, mit oder ohne Akzente. Tippe einen Filter wie etikett:dringend oder laden:aldi und drücke die Leertaste, um ihn zum Filter zu machen.""",
 };

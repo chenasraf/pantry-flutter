@@ -574,10 +574,36 @@ class _BodyState extends State<_Body> {
               badge:
                   body.searchCtrl.text.trim().isNotEmpty ||
                   body.filtersActive(selectedListIds),
-              onTap: body.openBottomSearch,
+              tourStep: TourStep.navSearch,
+              onTap: () {
+                body.openBottomSearch();
+                AppTour.instance.reached(TourStep.navSearch);
+              },
             ),
           );
           body.searchAtBottom = slots.searchAtBottom;
+          if (TourActiveScope.of(context)) {
+            final motion = bottomEdgeMotion(context);
+            AppTour.instance
+              ..prepareWith(
+                TourStep.navSearch,
+                slots.searchAtBottom
+                    ? () {
+                        body.closeBottomSearch();
+                        return Future.delayed(motion);
+                      }
+                    : null,
+              )
+              ..prepareWith(
+                TourStep.searchField,
+                slots.searchAtBottom
+                    ? () {
+                        body.openBottomSearch();
+                        return Future.delayed(motion);
+                      }
+                    : null,
+              );
+          }
           final bottomSearch =
               slots.searchAtBottom &&
               body.bottomSearchOpen &&
@@ -884,18 +910,21 @@ class _BodyState extends State<_Body> {
                   ],
                   fields: controller.customFieldDefs,
                 );
-                final searchField = ChecklistsSearchField(
-                  controller: body.searchCtrl,
-                  focusNode: body.searchFocus,
-                  onChanged: body.handleSearchChanged,
-                  onClear: body.clearSearch,
-                  includeArchived: body.searchIncludesArchived,
-                  onIncludeArchivedChanged: controller.isSoftView
-                      ? null
-                      : body.setSearchIncludesArchived,
-                  suggestionsFor: body.operatorSuggestions,
-                  textAfterPicking: body.textAfterPicking,
-                  onPickSuggestion: body.pickOperatorSuggestion,
+                final searchField = TourTarget(
+                  step: TourStep.searchField,
+                  child: ChecklistsSearchField(
+                    controller: body.searchCtrl,
+                    focusNode: body.searchFocus,
+                    onChanged: body.handleSearchChanged,
+                    onClear: body.clearSearch,
+                    includeArchived: body.searchIncludesArchived,
+                    onIncludeArchivedChanged: controller.isSoftView
+                        ? null
+                        : body.setSearchIncludesArchived,
+                    suggestionsFor: body.operatorSuggestions,
+                    textAfterPicking: body.textAfterPicking,
+                    onPickSuggestion: body.pickOperatorSuggestion,
+                  ),
                 );
                 final filtersSection = ChecklistsFiltersSection(
                   categories: filterCategories,
@@ -1284,22 +1313,26 @@ class _BodyState extends State<_Body> {
                                 ),
                                 child: BottomSearchBar(
                                   onDone: body.closeBottomSearch,
-                                  field: ChecklistsSearchField(
-                                    controller: body.searchCtrl,
-                                    focusNode: body.searchFocus,
-                                    onChanged: body.handleSearchChanged,
-                                    onClear: body.clearSearch,
-                                    includeArchived:
-                                        body.searchIncludesArchived,
-                                    onIncludeArchivedChanged:
-                                        controller.isSoftView
-                                        ? null
-                                        : body.setSearchIncludesArchived,
-                                    suggestionsFor: body.operatorSuggestions,
-                                    textAfterPicking: body.textAfterPicking,
-                                    onPickSuggestion:
-                                        body.pickOperatorSuggestion,
-                                    suggestionsAbove: true,
+                                  field: TourTarget(
+                                    step: TourStep.searchField,
+                                    enabledWhen: () => body.searchAtBottom,
+                                    child: ChecklistsSearchField(
+                                      controller: body.searchCtrl,
+                                      focusNode: body.searchFocus,
+                                      onChanged: body.handleSearchChanged,
+                                      onClear: body.clearSearch,
+                                      includeArchived:
+                                          body.searchIncludesArchived,
+                                      onIncludeArchivedChanged:
+                                          controller.isSoftView
+                                          ? null
+                                          : body.setSearchIncludesArchived,
+                                      suggestionsFor: body.operatorSuggestions,
+                                      textAfterPicking: body.textAfterPicking,
+                                      onPickSuggestion:
+                                          body.pickOperatorSuggestion,
+                                      suggestionsAbove: true,
+                                    ),
                                   ),
                                 ),
                               )

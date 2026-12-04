@@ -306,10 +306,12 @@ extension ChecklistsBodyDialogs on ChecklistsBodyController {
           if (!promoted.contains(g.id)) g,
       ];
       if (groups().isEmpty) return;
+      // The input kind too: the developer group's touch toggle reads it.
       final listenable = Listenable.merge([
         domain,
         this,
         PrefsService.instance,
+        InputKindService.instance,
       ]);
       void onToggle(String value) => onOverflow(context, value);
       selected = usesPointer(context) || isWideWindow(context)
@@ -499,27 +501,33 @@ extension ChecklistsBodyDialogs on ChecklistsBodyController {
     }
   }
 
-  /// Dev-only: replays onboarding as someone who saw it last at a picked
-  /// version would get it — the tour for a new user, or What's new from that
-  /// version on — without uninstalling the app.
+  /// Dev-only: replays onboarding as someone on a picked platform who saw it
+  /// last at a picked version would get it — the tour for a new user, or
+  /// What's new and the upgrade tours from that version on — without
+  /// uninstalling the app. The platform holds until the app restarts.
   Future<void> devShowOnboarding(BuildContext context) async {
     final picked = await showDialog<ChecklistsDevLastSeenChoice>(
       context: context,
       builder: (ctx) => const ChecklistsDevLastSeenPickerDialog(),
     );
     if (picked == null || !context.mounted) return;
+    debugOnboardingAudience = picked.platform.audience;
+    InputKindService.instance.debugForced = picked.platform.touch
+        ? InputKind.touch
+        : InputKind.pointer;
     final version = picked.value;
     final prefs = PrefsService.instance;
+    final tour = AppTour.instance;
     if (version == null) {
       await prefs.setLastSeenOnboardingVersion(null);
-      AppTour.instance.requestAll();
+      tour.requestAll();
       return;
     }
-    await prefs.setLastSeenOnboardingVersion(
-      onboardingPreviewLastSeen(version),
-    );
+    final lastSeen = onboardingPreviewLastSeen(version);
+    await prefs.setLastSeenOnboardingVersion(lastSeen);
     if (!context.mounted) return;
-    await showWhatsNewIfPending(context, appVersion: appVersion);
+    tour.requestUpgradeTours(lastSeen);
+    tour.holdUntil(showWhatsNewIfPending(context, appVersion: appVersion));
   }
 
   Future<void> copyListLink(BuildContext context) async {

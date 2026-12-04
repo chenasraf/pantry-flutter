@@ -21,8 +21,10 @@ enum InputKind { pointer, touch }
 /// than the platform: a tablet with a trackpad gets hover and right-click, a
 /// touchscreen laptop gets swipe and long-press.
 class InputKindService extends ValueNotifier<InputKind> {
-  InputKindService._()
-    : super(PlatformInfo.isDesktopHost ? InputKind.pointer : InputKind.touch);
+  InputKindService._() : super(_platformDefault);
+
+  static InputKind get _platformDefault =>
+      PlatformInfo.isDesktopHost ? InputKind.pointer : InputKind.touch;
   static final InputKindService instance = InputKindService._();
 
   bool get isPointer => value == InputKind.pointer;
@@ -32,10 +34,11 @@ class InputKindService extends ValueNotifier<InputKind> {
   InputKind? get debugForced => _debugForced;
 
   /// Pins the input kind regardless of what the user touches, so the touch
-  /// layout can be checked from a desktop build. Null follows the user again.
+  /// layout can be checked from a desktop build. Null goes back to the
+  /// platform's own kind and follows the user again.
   set debugForced(InputKind? kind) {
     _debugForced = kind;
-    if (kind != null) value = kind;
+    value = kind ?? _platformDefault;
   }
 
   void attach() {

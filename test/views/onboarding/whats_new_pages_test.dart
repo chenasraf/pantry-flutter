@@ -2,7 +2,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pantry/views/onboarding/onboarding_pages.dart';
 import 'package:pantry/views/onboarding/pages/context_menu_page.dart';
-import 'package:pantry/views/onboarding/pages/quick_actions_page.dart';
 import 'package:pantry/views/onboarding/pages/smart_input_page.dart';
 import 'package:pantry/views/onboarding/pages/swipe_actions_page.dart';
 
@@ -33,11 +32,7 @@ void main() {
     ]);
     expect(
       _types(context, resolveWhatsNewPages('0.39.0', audience: _desktop)),
-      [
-        SmartInputOnboardingPage,
-        ContextMenuOnboardingPage,
-        QuickActionsOnboardingPage,
-      ],
+      [SmartInputOnboardingPage],
     );
     expect(resolveWhatsNewPages('0.41.0', audience: _phone), isEmpty);
   });
@@ -45,9 +40,13 @@ void main() {
   testWidgets('replaying What\'s new shows the newest version', (tester) async {
     final context = await _aContext(tester);
 
-    expect(_types(context, resolveLatestWhatsNewPages(audience: _desktop)), [
+    expect(_types(context, resolveLatestWhatsNewPages(audience: _phone)), [
       ContextMenuOnboardingPage,
-      QuickActionsOnboardingPage,
+      SwipeActionsOnboardingPage,
+    ]);
+    // Desktop has nothing for 0.41.0, so it replays the newest it has.
+    expect(_types(context, resolveLatestWhatsNewPages(audience: _desktop)), [
+      SmartInputOnboardingPage,
     ]);
   });
 
@@ -59,7 +58,7 @@ void main() {
     expect(hasPendingOnboardingCandidates(null), isTrue);
   });
 
-  test('a version adds at most two pages per platform', () {
+  test('a version adds at most three pages per platform', () {
     const platforms = [
       _phone,
       OnboardingAudience(isAndroid: false, isDesktop: false),
@@ -73,7 +72,7 @@ void main() {
         final shown = pages.where(
           (p) => p.showWhen == null || p.showWhen!(audience),
         );
-        expect(shown.length, lessThanOrEqualTo(2), reason: version);
+        expect(shown.length, lessThanOrEqualTo(3), reason: version);
       }
     }
   });

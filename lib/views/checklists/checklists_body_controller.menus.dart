@@ -234,7 +234,13 @@ extension ChecklistsBodyMenus on ChecklistsBodyController {
     final selected = await showOverflowList(
       anchorContext,
       entries: entries,
-      listenable: Listenable.merge([domain, this, PrefsService.instance]),
+      // The input kind too: the developer group's touch toggle reads it.
+      listenable: Listenable.merge([
+        domain,
+        this,
+        PrefsService.instance,
+        InputKindService.instance,
+      ]),
       onToggle: (value) => onOverflow(anchorContext, value),
     );
     if (selected != null && anchorContext.mounted) {

@@ -98,6 +98,18 @@ class SwipeRevealRowState extends State<SwipeRevealRow>
 
   void close() => _settle(0);
 
+  /// Holds the row where a drag to [value] would leave it, armed for a full
+  /// swipe past the same point unless [arm] is off, without running anything.
+  /// Lets the swipe onboarding page play the gesture on a real row. Positive
+  /// reveals [SwipeRevealRow.startActions].
+  void showSwipeAt(double value, {bool arm = true}) {
+    _offset.value = value;
+    final actions = _shownActions;
+    final armed =
+        arm && actions.isNotEmpty && value.abs() >= _fullSwipeAt(actions);
+    if (armed != _armed) setState(() => _armed = armed);
+  }
+
   void _settle(double to) {
     _armed = false;
     _offset.animateTo(

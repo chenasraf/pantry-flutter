@@ -694,15 +694,9 @@ class OnboardingMessagesNn extends OnboardingMessages {
   String get swipeActionsHintBack => """Sveip mot høgre""";
 
   /// ```dart
-  /// "Snarhandlingar når du peikar"
+  /// "Sveip heilt over"
   /// ```
-  String get quickActionsTitle => """Snarhandlingar når du peikar""";
-
-  /// ```dart
-  /// "Peik på ei oppføring, så dukkar snarhandlingane opp i hjørnet hennar. Klikk på ei for å fjerne eller arkivere oppføringa utan å opne henne, eller på ⋮ for alt anna."
-  /// ```
-  String get quickActionsBody =>
-      """Peik på ei oppføring, så dukkar snarhandlingane opp i hjørnet hennar. Klikk på ei for å fjerne eller arkivere oppføringa utan å opne henne, eller på ⋮ for alt anna.""";
+  String get swipeActionsHintFull => """Sveip heilt over""";
 
   /// ```dart
   /// "Alt i éin meny"
@@ -719,11 +713,6 @@ class OnboardingMessagesNn extends OnboardingMessages {
   /// "Hald inne"
   /// ```
   String get contextMenuHintTouch => """Hald inne""";
-
-  /// ```dart
-  /// "Høgreklikk"
-  /// ```
-  String get contextMenuHintPointer => """Høgreklikk""";
 
   /// ```dart
   /// "Ein raskare måte å leggje til oppføringar"
@@ -1197,15 +1186,52 @@ class DevOnboardingMessagesNn extends DevOnboardingMessages {
   String get pickLastSeenTitle => """Førehandsvis kva som er nytt""";
 
   /// ```dart
-  /// "Vel versjonen du vil sjå endringar sidan."
+  /// "Vel ei plattform og versjonen: du ser nyheitene og omvisingane den som oppdaterer til ho får der."
   /// ```
   String get pickLastSeenBody =>
-      """Vel versjonen du vil sjå endringar sidan.""";
+      """Vel ei plattform og versjonen: du ser nyheitene og omvisingane den som oppdaterer til ho får der.""";
 
   /// ```dart
   /// "Aldri sett (ny brukar)"
   /// ```
   String get neverSeen => """Aldri sett (ny brukar)""";
+
+  /// ```dart
+  /// "Android"
+  /// ```
+  String get platformAndroid => """Android""";
+
+  /// ```dart
+  /// "iPhone"
+  /// ```
+  String get platformIphone => """iPhone""";
+
+  /// ```dart
+  /// "Datamaskin"
+  /// ```
+  String get platformDesktop => """Datamaskin""";
+
+  /// ```dart
+  /// "Heile omvisinga"
+  /// ```
+  String get previewNewUser => """Heile omvisinga""";
+
+  /// ```dart
+  /// "Ingen nyheiter"
+  /// ```
+  String get previewNoPages => """Ingen nyheiter""";
+
+  /// ```dart
+  /// "${_plural(count, one: '1 nyheitsside', many: '$count nyheitssider')}"
+  /// ```
+  String previewPages(int count) =>
+      """${_plural(count, one: '1 nyheitsside', many: '$count nyheitssider')}""";
+
+  /// ```dart
+  /// "${_plural(count, one: '1 omvising', many: '$count omvisingar')}"
+  /// ```
+  String previewTours(int count) =>
+      """${_plural(count, one: '1 omvising', many: '$count omvisingar')}""";
 
   /// ```dart
   /// "Tving alle funksjonar på"
@@ -11003,6 +11029,28 @@ class TourMessagesNn extends TourMessages {
   /// ```
   String get selectionBodyPointer =>
       """Klikk på oppføringar for å velje eller fjerne dei. Knappane her oppe verkar på alt som er valt.""";
+
+  /// ```dart
+  /// "Søket er her nede"
+  /// ```
+  String get navSearchTitle => """Søket er her nede""";
+
+  /// ```dart
+  /// "Søket ligg nedst, innan rekkjevidd for tommelen. Trykk på det for å søkje i denne lista. Du kan velje kva desse knappane held i Innstillingar."
+  /// ```
+  String get navSearchBody =>
+      """Søket ligg nedst, innan rekkjevidd for tommelen. Trykk på det for å søkje i denne lista. Du kan velje kva desse knappane held i Innstillingar.""";
+
+  /// ```dart
+  /// "Søk og filtrer"
+  /// ```
+  String get searchFieldTitle => """Søk og filtrer""";
+
+  /// ```dart
+  /// "Skriv ord i kva rekkjefølgje du vil, med eller utan aksentar. Skriv eit filter som etikett:viktig eller butikk:rema og trykk mellomrom for å gjere det til eit filter."
+  /// ```
+  String get searchFieldBody =>
+      """Skriv ord i kva rekkjefølgje du vil, med eller utan aksentar. Skriv eit filter som etikett:viktig eller butikk:rema og trykk mellomrom for å gjere det til eit filter.""";
 }
 
 Map<String, String> get messagesNnMap => {
@@ -11128,14 +11176,11 @@ Fullfør innlogginga i nettlesaren din.""",
       """Sveip ei oppføring mot høgre for å hake henne av, eller mot venstre for å fjerne eller arkivere henne. Sveip heilt over for å gjere det med ein gong, med Angre rett for handa om det var eit mistak.""",
   """onboarding.swipeActionsHint""": """Sveip mot venstre""",
   """onboarding.swipeActionsHintBack""": """Sveip mot høgre""",
-  """onboarding.quickActionsTitle""": """Snarhandlingar når du peikar""",
-  """onboarding.quickActionsBody""":
-      """Peik på ei oppføring, så dukkar snarhandlingane opp i hjørnet hennar. Klikk på ei for å fjerne eller arkivere oppføringa utan å opne henne, eller på ⋮ for alt anna.""",
+  """onboarding.swipeActionsHintFull""": """Sveip heilt over""",
   """onboarding.contextMenuTitle""": """Alt i éin meny""",
   """onboarding.contextMenuBody""":
       """Hald inne på ei oppføring, ei liste, eit notat eller eit bilete for å sjå alt du kan gjere med det. Med mus høgreklikkar du i staden.""",
   """onboarding.contextMenuHintTouch""": """Hald inne""",
-  """onboarding.contextMenuHintPointer""": """Høgreklikk""",
   """onboarding.addItemsTitle""":
       """Ein raskare måte å leggje til oppføringar""",
   """onboarding.addItemsBody""":
@@ -11240,8 +11285,13 @@ Passord: pantry""",
   """onboarding.dev.showOnboarding""": """Vis oppstartshjelp""",
   """onboarding.dev.pickLastSeenTitle""": """Førehandsvis kva som er nytt""",
   """onboarding.dev.pickLastSeenBody""":
-      """Vel versjonen du vil sjå endringar sidan.""",
+      """Vel ei plattform og versjonen: du ser nyheitene og omvisingane den som oppdaterer til ho får der.""",
   """onboarding.dev.neverSeen""": """Aldri sett (ny brukar)""",
+  """onboarding.dev.platformAndroid""": """Android""",
+  """onboarding.dev.platformIphone""": """iPhone""",
+  """onboarding.dev.platformDesktop""": """Datamaskin""",
+  """onboarding.dev.previewNewUser""": """Heile omvisinga""",
+  """onboarding.dev.previewNoPages""": """Ingen nyheiter""",
   """onboarding.dev.forceAllFeatures""": """Tving alle funksjonar på""",
   """onboarding.dev.sendTestNotification""": """Send ein testvarsling""",
   """onboarding.dev.pretendTouch""": """Lat som det er berøring""",
@@ -13100,4 +13150,10 @@ Passord: pantry""",
       """Trykk på oppføringar for å velje eller fjerne dei. Linja nedst verkar på alt som er valt.""",
   """tour.selectionBodyPointer""":
       """Klikk på oppføringar for å velje eller fjerne dei. Knappane her oppe verkar på alt som er valt.""",
+  """tour.navSearchTitle""": """Søket er her nede""",
+  """tour.navSearchBody""":
+      """Søket ligg nedst, innan rekkjevidd for tommelen. Trykk på det for å søkje i denne lista. Du kan velje kva desse knappane held i Innstillingar.""",
+  """tour.searchFieldTitle""": """Søk og filtrer""",
+  """tour.searchFieldBody""":
+      """Skriv ord i kva rekkjefølgje du vil, med eller utan aksentar. Skriv eit filter som etikett:viktig eller butikk:rema og trykk mellomrom for å gjere det til eit filter.""",
 };

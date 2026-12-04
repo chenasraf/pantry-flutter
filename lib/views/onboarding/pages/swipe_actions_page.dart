@@ -1,12 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'package:pantry_core/i18n.dart';
-import 'package:pantry/views/checklists/swipe_reveal_row.dart'
-    show SwipeActionColors;
+import 'package:pantry/theme/app_theme.dart';
+import 'package:pantry/views/checklists/swipe_reveal_row.dart';
 
-/// Teaches the swipe-to-reveal gesture on list items. Runs a continuous demo
-/// that swipes a mocked row open, holds, then snaps back, so the reader sees
-/// the affordance without swiping.
+/// Teaches both swipes on a real [SwipeRevealRow], played on a loop: right
+/// opens Check and a full swipe checks the item off; left opens Remove,
+/// Archive and More, and a full swipe removes it with Undo to bring it back.
 class SwipeActionsOnboardingPage extends StatefulWidget {
   const SwipeActionsOnboardingPage({super.key});
 
@@ -15,23 +15,55 @@ class SwipeActionsOnboardingPage extends StatefulWidget {
       _SwipeActionsOnboardingPageState();
 }
 
+/// What the demo shows at one moment of the loop.
+class _Frame {
+  /// How far the row is dragged, between stops: 0 closed, 1 open, 2 a full
+  /// swipe, 3 off the edge. Positive swipes right.
+  final double swipe;
+
+  /// The row settling back in from off the edge, as a share of its width,
+  /// in place of [swipe]: nothing is being dragged, so nothing arms.
+  final double? settling;
+  final bool checked;
+  final double rowOpacity;
+  final double toastOpacity;
+  final String? hint;
+  final _SwipeDirection hintDirection;
+  final double hintOpacity;
+
+  const _Frame({
+    this.swipe = 0,
+    this.settling,
+    this.checked = false,
+    this.rowOpacity = 1,
+    this.toastOpacity = 0,
+    this.hint,
+    this.hintDirection = _SwipeDirection.right,
+    this.hintOpacity = 0,
+  });
+
+  static const full = 2.0;
+}
+
 class _SwipeActionsOnboardingPageState extends State<SwipeActionsOnboardingPage>
     with SingleTickerProviderStateMixin {
   late final AnimationController _controller;
+  final _row = GlobalKey<SwipeRevealRowState>();
+  double _width = 0;
 
-  // Action button width — matches SwipeRevealRow._actionWidth so the demo
-  // looks identical to the real list.
+  // Matches the default list density, as the real row uses.
   static const double _actionWidth = 62;
-  static const int _actionCount = 2;
-  double get _maxSwipe => _actionWidth * _actionCount;
+  static const _rightActions = 1;
+  static const _leftActions = 3;
 
   @override
   void initState() {
     super.initState();
     _controller = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 7000),
-    )..repeat();
+      duration: const Duration(milliseconds: 14000),
+    )..addListener(_drive);
+    _controller.repeat();
   }
 
   @override
@@ -40,52 +72,136 @@ class _SwipeActionsOnboardingPageState extends State<SwipeActionsOnboardingPage>
     super.dispose();
   }
 
-  /// Phase boundaries (fractions of one loop). Opening and closing are short
-  /// active motions; the two holds give the eye time to read the action
-  /// labels (held-open) and reset (held-closed) before the next pass.
-  static const double _openEnd = 0.18;
-  static const double _holdOpenEnd = 0.46;
-  static const double _closeEnd = 0.64;
-
-  /// Maps the controller's 0..1 progress to a swipe offset (0 closed,
-  /// `_maxSwipe` fully open).
-  double _offsetFor(double t) {
-    if (t < _openEnd) {
-      final p = Curves.easeOutCubic.transform(t / _openEnd);
-      return _maxSwipe * p;
-    } else if (t < _holdOpenEnd) {
-      return _maxSwipe;
-    } else if (t < _closeEnd) {
-      // Symmetric easing — same curve as the open phase so both motions
-      // feel equally snappy. Using easeInCubic here made the close drag,
-      // because most of the visible motion ended up bunched at the end.
-      final p = Curves.easeOutCubic.transform(
-        (t - _holdOpenEnd) / (_closeEnd - _holdOpenEnd),
-      );
-      return _maxSwipe * (1 - p);
-    } else {
-      return 0;
+  /// Moves the row to this moment's swipe. Outside build: arming a full swipe
+  /// rebuilds the row.
+  void _drive() {
+    final row = _row.currentState;
+    if (row == null || _width == 0) return;
+    final frame = _frameAt(_controller.value);
+    final settling = frame.settling;
+    if (settling != null) {
+      row.showSwipeAt(_width * settling, arm: false);
+      return;
     }
+    final swipe = frame.swipe;
+    final side = (swipe < 0 ? _leftActions : _rightActions) * _actionWidth;
+    final fullAt = (_width * 0.85).clamp(side + 80, _width).toDouble();
+    final v = swipe.abs();
+    final magnitude = v <= 1
+        ? side * v
+        : v <= 2
+        ? side + (fullAt - side) * (v - 1)
+        : fullAt + (_width - fullAt) * (v - 2);
+    row.showSwipeAt(magnitude * swipe.sign);
   }
 
-  /// Hint opacity during the opening phase (covers fade-in/visible/fade-out).
-  double _openingHintOpacity(double t) {
-    if (t < 0.02) return t / 0.02;
-    if (t < _openEnd - 0.04) return 1;
-    if (t < _openEnd) return 1 - (t - (_openEnd - 0.04)) / 0.04;
-    return 0;
-  }
+  static double _ease(double from, double to, double p) =>
+      from + (to - from) * Curves.easeOutCubic.transform(p.clamp(0, 1));
 
-  /// Hint opacity during the closing phase: fades in just before the close
-  /// motion, holds through it, fades out as the row settles.
-  double _closingHintOpacity(double t) {
-    const fadeIn = 0.02;
-    const fadeOut = 0.04;
-    if (t < _holdOpenEnd - fadeIn) return 0;
-    if (t < _holdOpenEnd) return (t - (_holdOpenEnd - fadeIn)) / fadeIn;
-    if (t < _closeEnd - fadeOut) return 1;
-    if (t < _closeEnd) return 1 - (t - (_closeEnd - fadeOut)) / fadeOut;
-    return 0;
+  /// Where [from] .. [to] of the loop [t] is, from 0 to 1.
+  static double _progress(double t, double from, double to) =>
+      ((t - from) / (to - from)).clamp(0, 1);
+
+  _Frame _frameAt(double t) {
+    final ob = m.onboarding;
+    // Right half: open, hold, all the way, the row leaves and comes back
+    // checked off.
+    if (t < 0.5) {
+      final u = t / 0.5;
+      if (u < 0.08) {
+        return _Frame(
+          swipe: _ease(0, 1, u / 0.08),
+          hint: ob.swipeActionsHintBack,
+          hintOpacity: u / 0.08,
+        );
+      }
+      if (u < 0.28) {
+        return _Frame(swipe: 1, hint: ob.swipeActionsHintBack, hintOpacity: 1);
+      }
+      if (u < 0.38) {
+        return _Frame(
+          swipe: _ease(1, _Frame.full, _progress(u, 0.28, 0.38)),
+          hint: ob.swipeActionsHintFull,
+          hintOpacity: 1,
+        );
+      }
+      if (u < 0.52) {
+        return _Frame(
+          swipe: _Frame.full,
+          hint: ob.swipeActionsHintFull,
+          hintOpacity: 1,
+        );
+      }
+      if (u < 0.58) {
+        return _Frame(
+          swipe: _Frame.full + _progress(u, 0.52, 0.58),
+          hint: ob.swipeActionsHintFull,
+          hintOpacity: 1 - _progress(u, 0.52, 0.58),
+        );
+      }
+      if (u < 0.64) return const _Frame(settling: 1, checked: true);
+      if (u < 0.74) {
+        // Back in from the edge, checked off.
+        return _Frame(
+          settling: _ease(1, 0, _progress(u, 0.64, 0.74)),
+          checked: true,
+        );
+      }
+      return const _Frame(checked: true);
+    }
+    // Left half: open, hold, all the way, the row is removed and Undo brings
+    // it back.
+    final u = (t - 0.5) / 0.5;
+    const left = _SwipeDirection.left;
+    if (u < 0.06) return const _Frame();
+    if (u < 0.14) {
+      return _Frame(
+        swipe: -_ease(0, 1, _progress(u, 0.06, 0.14)),
+        hint: ob.swipeActionsHint,
+        hintDirection: left,
+        hintOpacity: _progress(u, 0.06, 0.14),
+      );
+    }
+    if (u < 0.32) {
+      return _Frame(
+        swipe: -1,
+        hint: ob.swipeActionsHint,
+        hintDirection: left,
+        hintOpacity: 1,
+      );
+    }
+    if (u < 0.42) {
+      return _Frame(
+        swipe: -_ease(1, _Frame.full, _progress(u, 0.32, 0.42)),
+        hint: ob.swipeActionsHintFull,
+        hintDirection: left,
+        hintOpacity: 1,
+      );
+    }
+    if (u < 0.56) {
+      return _Frame(
+        swipe: -_Frame.full,
+        hint: ob.swipeActionsHintFull,
+        hintDirection: left,
+        hintOpacity: 1,
+      );
+    }
+    if (u < 0.62) {
+      final p = _progress(u, 0.56, 0.62);
+      return _Frame(
+        rowOpacity: 1 - p,
+        toastOpacity: p,
+        hint: ob.swipeActionsHintFull,
+        hintDirection: left,
+        hintOpacity: 1 - p,
+      );
+    }
+    if (u < 0.84) return const _Frame(rowOpacity: 0, toastOpacity: 1);
+    if (u < 0.94) {
+      final p = _progress(u, 0.84, 0.94);
+      return _Frame(rowOpacity: p, toastOpacity: 1 - p);
+    }
+    return const _Frame();
   }
 
   @override
@@ -93,6 +209,10 @@ class _SwipeActionsOnboardingPageState extends State<SwipeActionsOnboardingPage>
     final theme = Theme.of(context);
     final cs = theme.colorScheme;
     final ob = m.onboarding;
+    final c = m.checklists;
+    final success = AppSurfaces.of(context).success;
+    Color tinted(Color tint, double alpha) =>
+        Color.alphaBlend(tint.withValues(alpha: alpha), cs.surface);
 
     return Padding(
       padding: const EdgeInsets.fromLTRB(24, 16, 24, 16),
@@ -117,48 +237,109 @@ class _SwipeActionsOnboardingPageState extends State<SwipeActionsOnboardingPage>
             ),
             textAlign: TextAlign.center,
           ),
-          const SizedBox(height: 32),
-          // Card-shaped container so the swipe motion clips cleanly inside,
-          // mirroring how the real list item lives inside the list's surface.
-          // Border lives in `foregroundDecoration` so it paints on top of the
-          // (already-clipped) child — same fix as ChecklistItemTile's cards
-          // view; otherwise the swipe row's Material surface erodes the
-          // rounded corners and the border looks faded at the edges.
-          Container(
-            decoration: BoxDecoration(
-              color: cs.surface,
-              borderRadius: BorderRadius.circular(16),
-            ),
-            foregroundDecoration: BoxDecoration(
-              border: Border.all(color: cs.outlineVariant),
-              borderRadius: BorderRadius.circular(16),
-            ),
-            clipBehavior: Clip.antiAlias,
-            child: AnimatedBuilder(
-              animation: _controller,
-              builder: (context, _) {
-                final t = _controller.value;
-                final offset = _offsetFor(t);
-                // Show whichever hint is currently fading in or out. Opening
-                // and closing phases never overlap, so picking the bigger
-                // opacity is safe and avoids stacking two pills.
-                final openingOp = _openingHintOpacity(t);
-                final closingOp = _closingHintOpacity(t);
-                final showClosing = closingOp > openingOp;
-                return _DemoRow(
-                  offset: offset,
-                  maxSwipe: _maxSwipe,
-                  actionWidth: _actionWidth,
-                  hintOpacity: showClosing ? closingOp : openingOp,
-                  hintText: showClosing
-                      ? ob.swipeActionsHintBack
-                      : ob.swipeActionsHint,
-                  hintDirection: showClosing
-                      ? _SwipeDirection.right
-                      : _SwipeDirection.left,
-                );
-              },
-            ),
+          const SizedBox(height: 20),
+          AnimatedBuilder(
+            animation: _controller,
+            builder: (context, _) {
+              final frame = _frameAt(_controller.value);
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  SizedBox(
+                    height: 30,
+                    child: Center(
+                      child: Opacity(
+                        opacity: frame.hintOpacity,
+                        child: frame.hint == null
+                            ? null
+                            : _SwipeHintPill(
+                                text: frame.hint!,
+                                direction: frame.hintDirection,
+                              ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                  Opacity(
+                    opacity: frame.rowOpacity,
+                    // Card-shaped like the list's own rows. The border is a
+                    // foreground decoration so it paints over the clipped
+                    // swipe rather than being eroded by it.
+                    child: Container(
+                      decoration: BoxDecoration(
+                        color: cs.surface,
+                        borderRadius: BorderRadius.circular(16),
+                      ),
+                      foregroundDecoration: BoxDecoration(
+                        border: Border.all(color: cs.outlineVariant),
+                        borderRadius: BorderRadius.circular(16),
+                      ),
+                      clipBehavior: Clip.antiAlias,
+                      child: LayoutBuilder(
+                        builder: (context, constraints) {
+                          _width = constraints.maxWidth;
+                          return IgnorePointer(
+                            child: SwipeRevealRow(
+                              key: _row,
+                              hoverWithPointer: false,
+                              startActions: [
+                                SwipeAction(
+                                  icon: Icons.check,
+                                  label: c.swipeCheck,
+                                  tint: success,
+                                  background: tinted(success, 0.16),
+                                  onPressed: () {},
+                                  carriesRow: true,
+                                ),
+                              ],
+                              endActions: [
+                                SwipeAction(
+                                  icon: Icons.delete_outline,
+                                  label: c.swipeDelete,
+                                  tint: SwipeActionColors.delete,
+                                  background: tinted(
+                                    SwipeActionColors.delete,
+                                    0.2,
+                                  ),
+                                  onPressed: () {},
+                                ),
+                                SwipeAction(
+                                  icon: Icons.archive_outlined,
+                                  label: c.swipeArchive,
+                                  tint: SwipeActionColors.archive,
+                                  background: tinted(
+                                    SwipeActionColors.archive,
+                                    0.2,
+                                  ),
+                                  onPressed: () {},
+                                ),
+                                SwipeAction.more(
+                                  label: m.common.more,
+                                  tint: cs.onSurfaceVariant,
+                                  background: tinted(cs.onSurface, 0.07),
+                                  menu: () => const [],
+                                ),
+                              ],
+                              child: _MockListItem(checked: frame.checked),
+                            ),
+                          );
+                        },
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  SizedBox(
+                    height: 40,
+                    child: Center(
+                      child: Opacity(
+                        opacity: frame.toastOpacity,
+                        child: const _UndoToast(),
+                      ),
+                    ),
+                  ),
+                ],
+              );
+            },
           ),
         ],
       ),
@@ -166,88 +347,35 @@ class _SwipeActionsOnboardingPageState extends State<SwipeActionsOnboardingPage>
   }
 }
 
-/// Renders the mock row + the action buttons sliding in from the trailing
-/// edge. Identical layering to the real `SwipeRevealRow`: foreground stays
-/// put, actions translate in on top of it.
 enum _SwipeDirection { left, right }
 
-class _DemoRow extends StatelessWidget {
-  final double offset;
-  final double maxSwipe;
-  final double actionWidth;
-  final double hintOpacity;
-  final String hintText;
-  final _SwipeDirection hintDirection;
-
-  const _DemoRow({
-    required this.offset,
-    required this.maxSwipe,
-    required this.actionWidth,
-    required this.hintOpacity,
-    required this.hintText,
-    required this.hintDirection,
-  });
+/// The toast a removal leaves, with Undo to bring the item back.
+class _UndoToast extends StatelessWidget {
+  const _UndoToast();
 
   @override
   Widget build(BuildContext context) {
-    final isRtl = Directionality.of(context) == TextDirection.rtl;
-    // SwipeRevealRow uses negative offsets internally; we work in positive
-    // here for clarity, then flip for direction.
-    final slide = (maxSwipe - offset) * (isRtl ? -1 : 1);
-    return ClipRect(
-      child: Stack(
+    final cs = Theme.of(context).colorScheme;
+    return Container(
+      padding: const EdgeInsetsDirectional.fromSTEB(14, 8, 8, 8),
+      decoration: BoxDecoration(
+        color: cs.inverseSurface,
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
         children: [
-          const _MockListItem(),
-          PositionedDirectional(
-            top: 0,
-            bottom: 0,
-            end: 0,
-            child: Transform.translate(
-              offset: Offset(slide, 0),
-              child: SizedBox(
-                height: double.infinity,
-                child: Row(
-                  children: [
-                    _DemoActionButton(
-                      width: actionWidth,
-                      icon: Icons.delete_outline,
-                      label: m.checklists.swipeDelete,
-                      tint: SwipeActionColors.delete,
-                      background: Color.alphaBlend(
-                        SwipeActionColors.delete.withValues(alpha: 0.2),
-                        Theme.of(context).colorScheme.surface,
-                      ),
-                    ),
-                    _DemoActionButton(
-                      width: actionWidth,
-                      icon: Icons.archive_outlined,
-                      label: m.checklists.swipeArchive,
-                      tint: SwipeActionColors.archive,
-                      background: Color.alphaBlend(
-                        SwipeActionColors.archive.withValues(alpha: 0.2),
-                        Theme.of(context).colorScheme.surface,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
+          Text(
+            m.checklists.itemRemoved,
+            style: TextStyle(color: cs.onInverseSurface, fontSize: 13),
           ),
-          // Floating swipe hint over the row during the slide so it reads as a
-          // gesture instruction.
-          IgnorePointer(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-              child: Align(
-                alignment: AlignmentDirectional.centerEnd,
-                child: Opacity(
-                  opacity: hintOpacity,
-                  child: _SwipeHintPill(
-                    text: hintText,
-                    direction: hintDirection,
-                  ),
-                ),
-              ),
+          const SizedBox(width: 16),
+          Text(
+            m.checklists.undo,
+            style: TextStyle(
+              color: cs.inversePrimary,
+              fontSize: 13,
+              fontWeight: FontWeight.w700,
             ),
           ),
         ],
@@ -313,49 +441,12 @@ class _SwipeHintPill extends StatelessWidget {
   }
 }
 
-class _DemoActionButton extends StatelessWidget {
-  final double width;
-  final IconData icon;
-  final String label;
-  final Color tint;
-  final Color background;
-
-  const _DemoActionButton({
-    required this.width,
-    required this.icon,
-    required this.label,
-    required this.tint,
-    required this.background,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: width,
-      color: background,
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(icon, color: tint, size: 20),
-          const SizedBox(height: 4),
-          Text(
-            label,
-            style: TextStyle(
-              color: tint,
-              fontSize: 10,
-              fontWeight: FontWeight.w700,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
 /// Mocked list-item row — checkbox + name + quantity pill + category chip,
 /// styled to match the real ChecklistItemTile content.
 class _MockListItem extends StatelessWidget {
-  const _MockListItem();
+  final bool checked;
+
+  const _MockListItem({this.checked = false});
 
   @override
   Widget build(BuildContext context) {
@@ -367,7 +458,7 @@ class _MockListItem extends StatelessWidget {
       color: cs.surface,
       child: Row(
         children: [
-          _MockCheckbox(),
+          _MockCheckbox(checked: checked),
           const SizedBox(width: 14),
           Expanded(
             child: Column(
@@ -376,9 +467,11 @@ class _MockListItem extends StatelessWidget {
               children: [
                 Text(
                   ob.mockItemName,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 16.5,
                     fontWeight: FontWeight.w600,
+                    color: checked ? cs.onSurfaceVariant : null,
+                    decoration: checked ? TextDecoration.lineThrough : null,
                   ),
                 ),
                 const SizedBox(height: 6),
@@ -408,6 +501,10 @@ class _MockListItem extends StatelessWidget {
 }
 
 class _MockCheckbox extends StatelessWidget {
+  final bool checked;
+
+  const _MockCheckbox({required this.checked});
+
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
@@ -415,9 +512,11 @@ class _MockCheckbox extends StatelessWidget {
       width: 22,
       height: 22,
       decoration: BoxDecoration(
-        border: Border.all(color: cs.outline, width: 2),
+        color: checked ? cs.primary : null,
+        border: Border.all(color: checked ? cs.primary : cs.outline, width: 2),
         borderRadius: BorderRadius.circular(7),
       ),
+      child: checked ? Icon(Icons.check, size: 14, color: cs.onPrimary) : null,
     );
   }
 }

@@ -701,15 +701,9 @@ class OnboardingMessagesFr extends OnboardingMessages {
   String get swipeActionsHintBack => """Balaie vers la droite""";
 
   /// ```dart
-  /// "Actions rapides au survol"
+  /// "Balayez jusqu'au bout"
   /// ```
-  String get quickActionsTitle => """Actions rapides au survol""";
-
-  /// ```dart
-  /// "Survole un élément et ses actions rapides apparaissent dans son coin. Clique sur l'une d'elles pour le retirer ou l'archiver sans l'ouvrir, ou sur ⋮ pour tout le reste."
-  /// ```
-  String get quickActionsBody =>
-      """Survole un élément et ses actions rapides apparaissent dans son coin. Clique sur l'une d'elles pour le retirer ou l'archiver sans l'ouvrir, ou sur ⋮ pour tout le reste.""";
+  String get swipeActionsHintFull => """Balayez jusqu'au bout""";
 
   /// ```dart
   /// "Tout dans un seul menu"
@@ -726,11 +720,6 @@ class OnboardingMessagesFr extends OnboardingMessages {
   /// "Appui long"
   /// ```
   String get contextMenuHintTouch => """Appui long""";
-
-  /// ```dart
-  /// "Clic droit"
-  /// ```
-  String get contextMenuHintPointer => """Clic droit""";
 
   /// ```dart
   /// "Une façon plus rapide d'ajouter"
@@ -1204,15 +1193,52 @@ class DevOnboardingMessagesFr extends DevOnboardingMessages {
   String get pickLastSeenTitle => """Aperçu des nouveautés""";
 
   /// ```dart
-  /// "Choisis la version dont tu veux voir les nouveautés, telles qu'un utilisateur les verrait en passant à cette version."
+  /// "Choisissez une plateforme et la version : vous verrez les nouveautés et les visites guidées qu'y reçoit qui la met à jour."
   /// ```
   String get pickLastSeenBody =>
-      """Choisis la version dont tu veux voir les nouveautés, telles qu'un utilisateur les verrait en passant à cette version.""";
+      """Choisissez une plateforme et la version : vous verrez les nouveautés et les visites guidées qu'y reçoit qui la met à jour.""";
 
   /// ```dart
   /// "Jamais vue (nouvel utilisateur)"
   /// ```
   String get neverSeen => """Jamais vue (nouvel utilisateur)""";
+
+  /// ```dart
+  /// "Android"
+  /// ```
+  String get platformAndroid => """Android""";
+
+  /// ```dart
+  /// "iPhone"
+  /// ```
+  String get platformIphone => """iPhone""";
+
+  /// ```dart
+  /// "Ordinateur"
+  /// ```
+  String get platformDesktop => """Ordinateur""";
+
+  /// ```dart
+  /// "La visite complète"
+  /// ```
+  String get previewNewUser => """La visite complète""";
+
+  /// ```dart
+  /// "Aucune nouveauté"
+  /// ```
+  String get previewNoPages => """Aucune nouveauté""";
+
+  /// ```dart
+  /// "${_plural(count, one: '1 page de nouveautés', many: '$count pages de nouveautés')}"
+  /// ```
+  String previewPages(int count) =>
+      """${_plural(count, one: '1 page de nouveautés', many: '$count pages de nouveautés')}""";
+
+  /// ```dart
+  /// "${_plural(count, one: '1 visite', many: '$count visites')}"
+  /// ```
+  String previewTours(int count) =>
+      """${_plural(count, one: '1 visite', many: '$count visites')}""";
 
   /// ```dart
   /// "Forcer toutes les fonctionnalités"
@@ -11080,6 +11106,28 @@ class TourMessagesFr extends TourMessages {
   /// ```
   String get selectionBodyPointer =>
       """Clique sur des éléments pour les sélectionner ou les retirer. Les boutons en haut agissent sur toute la sélection.""";
+
+  /// ```dart
+  /// "La recherche est ici en bas"
+  /// ```
+  String get navSearchTitle => """La recherche est ici en bas""";
+
+  /// ```dart
+  /// "La recherche se trouve en bas, à portée de pouce. Touche-la pour chercher dans cette liste. Tu peux choisir ce que contiennent ces boutons dans les Réglages."
+  /// ```
+  String get navSearchBody =>
+      """La recherche se trouve en bas, à portée de pouce. Touche-la pour chercher dans cette liste. Tu peux choisir ce que contiennent ces boutons dans les Réglages.""";
+
+  /// ```dart
+  /// "Cherche et filtre"
+  /// ```
+  String get searchFieldTitle => """Cherche et filtre""";
+
+  /// ```dart
+  /// "Tape des mots dans n'importe quel ordre, avec ou sans accents. Tape un filtre comme étiquette:urgent ou magasin:carrefour et appuie sur espace pour en faire un filtre."
+  /// ```
+  String get searchFieldBody =>
+      """Tape des mots dans n'importe quel ordre, avec ou sans accents. Tape un filtre comme étiquette:urgent ou magasin:carrefour et appuie sur espace pour en faire un filtre.""";
 }
 
 Map<String, String> get messagesFrMap => {
@@ -11212,14 +11260,11 @@ Veuillez terminer la connexion dans votre navigateur.""",
       """Balaie un élément vers la droite pour le cocher, ou vers la gauche pour le retirer ou l'archiver. Balaie jusqu'au bout pour le faire d'un coup, avec Annuler à portée de main si ce n'était pas voulu.""",
   """onboarding.swipeActionsHint""": """Balaie vers la gauche""",
   """onboarding.swipeActionsHintBack""": """Balaie vers la droite""",
-  """onboarding.quickActionsTitle""": """Actions rapides au survol""",
-  """onboarding.quickActionsBody""":
-      """Survole un élément et ses actions rapides apparaissent dans son coin. Clique sur l'une d'elles pour le retirer ou l'archiver sans l'ouvrir, ou sur ⋮ pour tout le reste.""",
+  """onboarding.swipeActionsHintFull""": """Balayez jusqu'au bout""",
   """onboarding.contextMenuTitle""": """Tout dans un seul menu""",
   """onboarding.contextMenuBody""":
       """Appuie longuement sur un élément, une liste, une note ou une photo pour voir tout ce que tu peux en faire. Avec une souris, fais un clic droit.""",
   """onboarding.contextMenuHintTouch""": """Appui long""",
-  """onboarding.contextMenuHintPointer""": """Clic droit""",
   """onboarding.addItemsTitle""": """Une façon plus rapide d'ajouter""",
   """onboarding.addItemsBody""":
       """Touche le champ en bas pour saisir un nouvel élément, puis associe-lui une catégorie, une quantité, une récurrence ou une photo via les chips au-dessus.""",
@@ -11326,8 +11371,13 @@ Mot de passe : pantry-rocks""",
   """onboarding.dev.showOnboarding""": """Afficher l'intro""",
   """onboarding.dev.pickLastSeenTitle""": """Aperçu des nouveautés""",
   """onboarding.dev.pickLastSeenBody""":
-      """Choisis la version dont tu veux voir les nouveautés, telles qu'un utilisateur les verrait en passant à cette version.""",
+      """Choisissez une plateforme et la version : vous verrez les nouveautés et les visites guidées qu'y reçoit qui la met à jour.""",
   """onboarding.dev.neverSeen""": """Jamais vue (nouvel utilisateur)""",
+  """onboarding.dev.platformAndroid""": """Android""",
+  """onboarding.dev.platformIphone""": """iPhone""",
+  """onboarding.dev.platformDesktop""": """Ordinateur""",
+  """onboarding.dev.previewNewUser""": """La visite complète""",
+  """onboarding.dev.previewNoPages""": """Aucune nouveauté""",
   """onboarding.dev.forceAllFeatures""":
       """Forcer toutes les fonctionnalités""",
   """onboarding.dev.sendTestNotification""":
@@ -13257,4 +13307,10 @@ Mot de passe : pantry-rocks""",
       """Touche des éléments pour les sélectionner ou les retirer. La barre du bas agit sur toute la sélection.""",
   """tour.selectionBodyPointer""":
       """Clique sur des éléments pour les sélectionner ou les retirer. Les boutons en haut agissent sur toute la sélection.""",
+  """tour.navSearchTitle""": """La recherche est ici en bas""",
+  """tour.navSearchBody""":
+      """La recherche se trouve en bas, à portée de pouce. Touche-la pour chercher dans cette liste. Tu peux choisir ce que contiennent ces boutons dans les Réglages.""",
+  """tour.searchFieldTitle""": """Cherche et filtre""",
+  """tour.searchFieldBody""":
+      """Tape des mots dans n'importe quel ordre, avec ou sans accents. Tape un filtre comme étiquette:urgent ou magasin:carrefour et appuie sur espace pour en faire un filtre.""",
 };

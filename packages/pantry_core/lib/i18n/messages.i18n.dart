@@ -693,15 +693,9 @@ class OnboardingMessages {
   String get swipeActionsHintBack => """Swipe right""";
 
   /// ```dart
-  /// "Quick actions on hover"
+  /// "Swipe all the way"
   /// ```
-  String get quickActionsTitle => """Quick actions on hover""";
-
-  /// ```dart
-  /// "Point at an item and its quick actions appear on its corner. Click one to remove or archive the item without opening it, or ⋮ for everything else."
-  /// ```
-  String get quickActionsBody =>
-      """Point at an item and its quick actions appear on its corner. Click one to remove or archive the item without opening it, or ⋮ for everything else.""";
+  String get swipeActionsHintFull => """Swipe all the way""";
 
   /// ```dart
   /// "Everything in one menu"
@@ -718,11 +712,6 @@ class OnboardingMessages {
   /// "Long-press"
   /// ```
   String get contextMenuHintTouch => """Long-press""";
-
-  /// ```dart
-  /// "Right-click"
-  /// ```
-  String get contextMenuHintPointer => """Right-click""";
 
   /// ```dart
   /// "A faster way to add items"
@@ -1194,15 +1183,52 @@ class DevOnboardingMessages {
   String get pickLastSeenTitle => """Preview what's new""";
 
   /// ```dart
-  /// "Pick the version whose what's-new you want to see, as an upgrader to that version would."
+  /// "Pick a platform and the version to preview: you get the What's new and tours someone updating to it gets there."
   /// ```
   String get pickLastSeenBody =>
-      """Pick the version whose what's-new you want to see, as an upgrader to that version would.""";
+      """Pick a platform and the version to preview: you get the What's new and tours someone updating to it gets there.""";
 
   /// ```dart
   /// "Never seen (new user)"
   /// ```
   String get neverSeen => """Never seen (new user)""";
+
+  /// ```dart
+  /// "Android"
+  /// ```
+  String get platformAndroid => """Android""";
+
+  /// ```dart
+  /// "iPhone"
+  /// ```
+  String get platformIphone => """iPhone""";
+
+  /// ```dart
+  /// "Desktop"
+  /// ```
+  String get platformDesktop => """Desktop""";
+
+  /// ```dart
+  /// "The full tour"
+  /// ```
+  String get previewNewUser => """The full tour""";
+
+  /// ```dart
+  /// "No pages"
+  /// ```
+  String get previewNoPages => """No pages""";
+
+  /// ```dart
+  /// "${_plural(count, one: '1 page', many: '$count pages')}"
+  /// ```
+  String previewPages(int count) =>
+      """${_plural(count, one: '1 page', many: '$count pages')}""";
+
+  /// ```dart
+  /// "${_plural(count, one: '1 tour', many: '$count tours')}"
+  /// ```
+  String previewTours(int count) =>
+      """${_plural(count, one: '1 tour', many: '$count tours')}""";
 
   /// ```dart
   /// "Force-enable all features"
@@ -10949,6 +10975,28 @@ class TourMessages {
   /// ```
   String get selectionBodyPointer =>
       """Click items to select or unselect them. The buttons up here act on everything selected.""";
+
+  /// ```dart
+  /// "Search is down here"
+  /// ```
+  String get navSearchTitle => """Search is down here""";
+
+  /// ```dart
+  /// "Search sits at the bottom, within thumb reach. Tap it to search this list. You can choose what these buttons hold in Settings."
+  /// ```
+  String get navSearchBody =>
+      """Search sits at the bottom, within thumb reach. Tap it to search this list. You can choose what these buttons hold in Settings.""";
+
+  /// ```dart
+  /// "Search and filter"
+  /// ```
+  String get searchFieldTitle => """Search and filter""";
+
+  /// ```dart
+  /// "Type words in any order, with or without accents. Type a filter like label:urgent or store:costco and press space to turn it into a filter."
+  /// ```
+  String get searchFieldBody =>
+      """Type words in any order, with or without accents. Type a filter like label:urgent or store:costco and press space to turn it into a filter.""";
 }
 
 Map<String, String> get messagesMap => {
@@ -11074,14 +11122,11 @@ Please complete login in your browser.""",
       """Swipe an item right to check it off, or left to remove or archive it. Swipe all the way across to do it in one go, with Undo right there if you didn't mean it.""",
   """onboarding.swipeActionsHint""": """Swipe left""",
   """onboarding.swipeActionsHintBack""": """Swipe right""",
-  """onboarding.quickActionsTitle""": """Quick actions on hover""",
-  """onboarding.quickActionsBody""":
-      """Point at an item and its quick actions appear on its corner. Click one to remove or archive the item without opening it, or ⋮ for everything else.""",
+  """onboarding.swipeActionsHintFull""": """Swipe all the way""",
   """onboarding.contextMenuTitle""": """Everything in one menu""",
   """onboarding.contextMenuBody""":
       """Long-press an item, list, note or photo to see everything you can do with it. With a mouse, right-click it instead.""",
   """onboarding.contextMenuHintTouch""": """Long-press""",
-  """onboarding.contextMenuHintPointer""": """Right-click""",
   """onboarding.addItemsTitle""": """A faster way to add items""",
   """onboarding.addItemsBody""":
       """Tap the field at the bottom to type a new item, then tag it with a category, quantity, recurrence, or photo using the chips above.""",
@@ -11182,8 +11227,13 @@ Password: pantry-rocks""",
   """onboarding.dev.showOnboarding""": """Show onboarding""",
   """onboarding.dev.pickLastSeenTitle""": """Preview what's new""",
   """onboarding.dev.pickLastSeenBody""":
-      """Pick the version whose what's-new you want to see, as an upgrader to that version would.""",
+      """Pick a platform and the version to preview: you get the What's new and tours someone updating to it gets there.""",
   """onboarding.dev.neverSeen""": """Never seen (new user)""",
+  """onboarding.dev.platformAndroid""": """Android""",
+  """onboarding.dev.platformIphone""": """iPhone""",
+  """onboarding.dev.platformDesktop""": """Desktop""",
+  """onboarding.dev.previewNewUser""": """The full tour""",
+  """onboarding.dev.previewNoPages""": """No pages""",
   """onboarding.dev.forceAllFeatures""": """Force-enable all features""",
   """onboarding.dev.sendTestNotification""": """Send test notification""",
   """onboarding.dev.pretendTouch""": """Pretend to use touch""",
@@ -13003,4 +13053,10 @@ Password: pantry-rocks""",
       """Tap items to select or unselect them. The bar at the bottom acts on everything selected.""",
   """tour.selectionBodyPointer""":
       """Click items to select or unselect them. The buttons up here act on everything selected.""",
+  """tour.navSearchTitle""": """Search is down here""",
+  """tour.navSearchBody""":
+      """Search sits at the bottom, within thumb reach. Tap it to search this list. You can choose what these buttons hold in Settings.""",
+  """tour.searchFieldTitle""": """Search and filter""",
+  """tour.searchFieldBody""":
+      """Type words in any order, with or without accents. Type a filter like label:urgent or store:costco and press space to turn it into a filter.""",
 };

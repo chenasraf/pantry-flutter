@@ -147,12 +147,10 @@ onboarding:
   swipeActionsBody: "Sveip ei oppføring mot høgre for å hake henne av, eller mot venstre for å fjerne eller arkivere henne. Sveip heilt over for å gjere det med ein gong, med Angre rett for handa om det var eit mistak."
   swipeActionsHint: Sveip mot venstre
   swipeActionsHintBack: Sveip mot høgre
-  quickActionsTitle: "Snarhandlingar når du peikar"
-  quickActionsBody: "Peik på ei oppføring, så dukkar snarhandlingane opp i hjørnet hennar. Klikk på ei for å fjerne eller arkivere oppføringa utan å opne henne, eller på ⋮ for alt anna."
+  swipeActionsHintFull: "Sveip heilt over"
   contextMenuTitle: "Alt i éin meny"
   contextMenuBody: "Hald inne på ei oppføring, ei liste, eit notat eller eit bilete for å sjå alt du kan gjere med det. Med mus høgreklikkar du i staden."
   contextMenuHintTouch: "Hald inne"
-  contextMenuHintPointer: "Høgreklikk"
   addItemsTitle: Ein raskare måte å leggje til oppføringar
   addItemsBody:
     Trykk på feltet ved bunnen for å skrive inn ei ny oppføring, merk
@@ -263,8 +261,15 @@ onboarding:
   dev:
     showOnboarding: Vis oppstartshjelp
     pickLastSeenTitle: Førehandsvis kva som er nytt
-    pickLastSeenBody: Vel versjonen du vil sjå endringar sidan.
+    pickLastSeenBody: "Vel ei plattform og versjonen: du ser nyheitene og omvisingane den som oppdaterer til ho får der."
     neverSeen: Aldri sett (ny brukar)
+    platformAndroid: "Android"
+    platformIphone: "iPhone"
+    platformDesktop: "Datamaskin"
+    previewNewUser: "Heile omvisinga"
+    previewNoPages: "Ingen nyheiter"
+    previewPages(int count): "${_plural(count, one: '1 nyheitsside', many: '$count nyheitssider')}"
+    previewTours(int count): "${_plural(count, one: '1 omvising', many: '$count omvisingar')}"
     forceAllFeatures: Tving alle funksjonar på
     sendTestNotification: Send ein testvarsling
     pretendTouch: "Lat som det er berøring"
@@ -2231,3 +2236,7 @@ tour:
   selectionTitle: "Vel"
   selectionBodyTouch: "Trykk på oppføringar for å velje eller fjerne dei. Linja nedst verkar på alt som er valt."
   selectionBodyPointer: "Klikk på oppføringar for å velje eller fjerne dei. Knappane her oppe verkar på alt som er valt."
+  navSearchTitle: "Søket er her nede"
+  navSearchBody: "Søket ligg nedst, innan rekkjevidd for tommelen. Trykk på det for å søkje i denne lista. Du kan velje kva desse knappane held i Innstillingar."
+  searchFieldTitle: "Søk og filtrer"
+  searchFieldBody: "Skriv ord i kva rekkjefølgje du vil, med eller utan aksentar. Skriv eit filter som etikett:viktig eller butikk:rema og trykk mellomrom for å gjere det til eit filter."

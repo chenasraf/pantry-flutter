@@ -18,7 +18,6 @@ import 'pages/join_trip_page.dart';
 import 'pages/pinned_notes_page.dart';
 import 'pages/progress_hero_dismiss_page.dart';
 import 'pages/progress_hero_page.dart';
-import 'pages/quick_actions_page.dart';
 import 'pages/shopping_mode_page.dart';
 import 'pages/smart_input_page.dart';
 import 'pages/swipe_actions_page.dart';
@@ -152,16 +151,16 @@ final Map<String, List<OnboardingPageEntry>> kAppOnboardingPages = {
     OnboardingPageEntry(builder: (_) => const SmartInputOnboardingPage()),
   ],
   // Long-press used to start a selection, and rows carried pinned buttons;
-  // both habits changed.
+  // both habits changed. A mouse already right-clicked and hovered, so
+  // nothing changed there.
   '0.41.0': [
-    OnboardingPageEntry(builder: (_) => const ContextMenuOnboardingPage()),
     OnboardingPageEntry(
-      builder: (_) => const SwipeActionsOnboardingPage(),
+      builder: (_) => const ContextMenuOnboardingPage(),
       showWhen: onboardingMobileOnly,
     ),
     OnboardingPageEntry(
-      builder: (_) => const QuickActionsOnboardingPage(),
-      showWhen: onboardingDesktopOnly,
+      builder: (_) => const SwipeActionsOnboardingPage(),
+      showWhen: onboardingMobileOnly,
     ),
   ],
 };
@@ -221,11 +220,17 @@ bool hasPendingOnboardingCandidates(String? lastSeen) {
   );
 }
 
+/// Dev-only: the platform the "Show onboarding" preview stands in for, in
+/// place of the device's own.
+OnboardingAudience? debugOnboardingAudience;
+
 /// The audience of the device this build is running on.
-OnboardingAudience onboardingAudience() => OnboardingAudience(
-  isAndroid: PlatformInfo.isAndroidPhone,
-  isDesktop: PlatformInfo.isDesktop,
-);
+OnboardingAudience onboardingAudience() =>
+    debugOnboardingAudience ??
+    OnboardingAudience(
+      isAndroid: PlatformInfo.isAndroidPhone,
+      isDesktop: PlatformInfo.isDesktop,
+    );
 
 List<WidgetBuilder> _builders(
   Iterable<OnboardingPageEntry> entries,

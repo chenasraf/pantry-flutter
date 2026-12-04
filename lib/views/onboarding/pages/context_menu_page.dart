@@ -1,14 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'package:pantry_core/i18n.dart';
-import 'package:pantry_core/utils/platform_info.dart';
 import 'package:pantry/views/checklists/swipe_reveal_row.dart'
     show SwipeActionColors;
 
 import 'onboarding_mocks.dart';
 
-/// Teaches that long-press, or right-click with a mouse, opens one menu with
-/// everything a row can do. The mock shows a row with that menu open under it.
+/// Teaches that long-press opens one menu with everything a row can do. The mock shows a row with that menu open under it.
 class ContextMenuOnboardingPage extends StatelessWidget {
   const ContextMenuOnboardingPage({super.key});
 
@@ -31,10 +29,8 @@ class ContextMenuOnboardingPage extends StatelessWidget {
               top: -12,
               end: 12,
               child: OnboardingHintPill(
-                icon: PlatformInfo.isDesktop ? Icons.mouse : Icons.touch_app,
-                text: PlatformInfo.isDesktop
-                    ? ob.contextMenuHintPointer
-                    : ob.contextMenuHintTouch,
+                icon: Icons.touch_app,
+                text: ob.contextMenuHintTouch,
               ),
             ),
           ],

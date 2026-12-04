@@ -3,7 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:pantry_core/i18n.dart';
 import 'package:pantry/views/onboarding/onboarding_view.dart';
 import 'package:pantry/views/onboarding/pages/context_menu_page.dart';
-import 'package:pantry/views/onboarding/pages/quick_actions_page.dart';
+import 'package:pantry/views/onboarding/pages/swipe_actions_page.dart';
 
 void main() {
   Future<void> pumpPage(WidgetTester tester, Widget page) async {
@@ -26,11 +26,45 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('the hover page shows the corner toolbar', (tester) async {
-    await pumpPage(tester, const QuickActionsOnboardingPage());
+  testWidgets('the swipe page plays both sides and the full swipe', (
+    tester,
+  ) async {
+    final c = m.checklists;
+    final ob = m.onboarding;
+    double opacityOf(Finder finder) => tester
+        .widget<Opacity>(
+          find.ancestor(of: finder, matching: find.byType(Opacity)).first,
+        )
+        .opacity;
 
-    expect(find.text(m.onboarding.quickActionsTitle), findsOneWidget);
-    expect(find.byIcon(Icons.more_vert), findsOneWidget);
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: Scaffold(
+          body: SizedBox(width: 400, child: SwipeActionsOnboardingPage()),
+        ),
+      ),
+    );
+
+    // Right: Check opens, then a full swipe checks the item off.
+    await tester.pump(const Duration(milliseconds: 1400));
+    expect(find.text(c.swipeCheck), findsOneWidget);
+    expect(find.text(ob.swipeActionsHintBack), findsOneWidget);
+    await tester.pump(const Duration(milliseconds: 1750));
+    expect(find.text(ob.swipeActionsHintFull), findsOneWidget);
+    await tester.pump(const Duration(milliseconds: 2450));
+    expect(find.text(c.swipeCheck), findsNothing);
+    final name = tester.widget<Text>(find.text(ob.mockItemName));
+    expect(name.style?.decoration, TextDecoration.lineThrough);
+
+    // Left: Remove, Archive and More open, then a full swipe removes it.
+    await tester.pump(const Duration(milliseconds: 2800));
+    expect(find.text(c.swipeDelete), findsOneWidget);
+    expect(find.text(c.swipeArchive), findsOneWidget);
+    expect(find.text(m.common.more), findsOneWidget);
+    expect(find.text(ob.swipeActionsHint), findsOneWidget);
+    expect(opacityOf(find.text(c.undo)), 0);
+    await tester.pump(const Duration(milliseconds: 3500));
+    expect(opacityOf(find.text(c.undo)), 1);
     expect(tester.takeException(), isNull);
   });
 

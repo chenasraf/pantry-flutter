@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'package:pantry/views/onboarding/app_tour.dart';
 import 'package:pantry/widgets/bottom_edge_switcher.dart';
 
 typedef NavDestination = ({IconData icon, String label});
@@ -29,6 +30,9 @@ class NavPrimaryAction {
   /// such as a search still narrowing the screen.
   final bool badge;
 
+  /// The tour step that spotlights the button, wherever it lands.
+  final TourStep? tourStep;
+
   const NavPrimaryAction({
     required this.icon,
     required this.label,
@@ -36,6 +40,7 @@ class NavPrimaryAction {
     this.menu = const [],
     this.extended = false,
     this.badge = false,
+    this.tourStep,
   });
 
   // Sections re-offer their action on every build, and each offer carries
@@ -49,6 +54,7 @@ class NavPrimaryAction {
       other.label == label &&
       other.extended == extended &&
       other.badge == badge &&
+      other.tourStep == tourStep &&
       other.menu.length == menu.length &&
       Iterable<int>.generate(menu.length).every(
         (i) =>
@@ -62,6 +68,7 @@ class NavPrimaryAction {
     label,
     extended,
     badge,
+    tourStep,
     Object.hashAll([for (final a in menu) Object.hash(a.icon, a.label)]),
   );
 }
@@ -521,43 +528,57 @@ class _TrailingButton extends StatelessWidget {
       ),
     );
 
-    return Tooltip(
-      message: action.label,
-      child: Material(
-        color: cs.primaryContainer,
-        elevation: 3,
-        shadowColor: Colors.black26,
-        shape: const StadiumBorder(),
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: onTap,
-          child: SizedBox(
-            height: _barHeight,
-            child: action.extended
-                ? Padding(
-                    padding: const EdgeInsetsDirectional.fromSTEB(20, 0, 24, 0),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        icon,
-                        const SizedBox(width: 8),
-                        Text(
-                          action.label,
-                          style: Theme.of(context).textTheme.labelLarge
-                              ?.copyWith(color: cs.onPrimaryContainer),
-                        ),
-                      ],
+    return _inTour(
+      action,
+      Tooltip(
+        message: action.label,
+        child: Material(
+          color: cs.primaryContainer,
+          elevation: 3,
+          shadowColor: Colors.black26,
+          shape: const StadiumBorder(),
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            onTap: onTap,
+            child: SizedBox(
+              height: _barHeight,
+              child: action.extended
+                  ? Padding(
+                      padding: const EdgeInsetsDirectional.fromSTEB(
+                        20,
+                        0,
+                        24,
+                        0,
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          icon,
+                          const SizedBox(width: 8),
+                          Text(
+                            action.label,
+                            style: Theme.of(context).textTheme.labelLarge
+                                ?.copyWith(color: cs.onPrimaryContainer),
+                          ),
+                        ],
+                      ),
+                    )
+                  : SizedBox(
+                      width: _barHeight,
+                      child: Center(child: icon),
                     ),
-                  )
-                : SizedBox(
-                    width: _barHeight,
-                    child: Center(child: icon),
-                  ),
+            ),
           ),
         ),
       ),
     );
   }
+}
+
+/// [child], spotlit by [action]'s tour step when it has one.
+Widget _inTour(NavPrimaryAction action, Widget child) {
+  final step = action.tourStep;
+  return step == null ? child : TourTarget(step: step, child: child);
 }
 
 /// The section's second button: smaller than the trailing one and quieter,
@@ -602,24 +623,27 @@ class _SideButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
-    return Tooltip(
-      message: action.label,
-      child: Material(
-        color: cs.surfaceContainerHigh,
-        elevation: 3,
-        shadowColor: Colors.black26,
-        shape: const CircleBorder(),
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: action.menu.isNotEmpty
-              ? () => _openMenu(context)
-              : action.onTap,
-          child: SizedBox.square(
-            dimension: kNavSideButtonSize,
-            child: Center(
-              child: _Badged(
-                show: action.badge,
-                child: Icon(action.icon, color: cs.onSurface),
+    return _inTour(
+      action,
+      Tooltip(
+        message: action.label,
+        child: Material(
+          color: cs.surfaceContainerHigh,
+          elevation: 3,
+          shadowColor: Colors.black26,
+          shape: const CircleBorder(),
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            onTap: action.menu.isNotEmpty
+                ? () => _openMenu(context)
+                : action.onTap,
+            child: SizedBox.square(
+              dimension: kNavSideButtonSize,
+              child: Center(
+                child: _Badged(
+                  show: action.badge,
+                  child: Icon(action.icon, color: cs.onSurface),
+                ),
               ),
             ),
           ),

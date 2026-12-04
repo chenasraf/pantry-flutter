@@ -5,6 +5,7 @@ import 'package:showcase_tutorial/showcase_tutorial.dart';
 
 import 'package:pantry_core/i18n.dart';
 import 'package:pantry_core/services/prefs_service.dart';
+import 'package:pantry_core/utils/version.dart';
 import 'package:pantry/utils/form_factor.dart';
 
 /// A stop on one of the tours; [Tour.steps] puts them in order.
@@ -44,6 +45,12 @@ enum TourStep {
 
   /// The selection's count, at the top while selecting.
   selection,
+
+  /// The bottom button that opens search, on touch.
+  navSearch,
+
+  /// The search field, at the bottom once opened there or above the list.
+  searchField,
 }
 
 /// A run of steps shown together.
@@ -55,7 +62,13 @@ enum Tour {
     TourStep.rowMenu,
     TourStep.rowActions,
     TourStep.listMenu,
+    TourStep.navSearch,
+    TourStep.searchField,
   ]),
+
+  /// Where search sits and what it can do, for people updating from before
+  /// search moved; a new account meets the same steps in [list].
+  search([TourStep.navSearch, TourStep.searchField]),
 
   /// An inventory's stock controls, the first time an inventory shows a row.
   inventory([TourStep.stockStepper, TourStep.stockAmount]),
@@ -79,6 +92,20 @@ enum Tour {
   /// The tours that wait for their screen or feature to show, rather than
   /// being asked for.
   static const pageTours = [inventory, trip, expand, gridMenu, selection];
+
+  /// Tours shown once to people updating from before the version each is
+  /// keyed by.
+  static const upgradeTours = {'0.41.0': search};
+
+  /// The [upgradeTours] for versions after [lastSeen].
+  static List<Tour> upgradeToursAfter(String lastSeen) {
+    final seen = Version.tryParse(lastSeen);
+    if (seen == null) return const [];
+    return [
+      for (final MapEntry(key: version, value: tour) in upgradeTours.entries)
+        if (Version.parse(version).compareTo(seen) > 0) tour,
+    ];
+  }
 }
 
 /// The tours: each spotlights a real screen one control at a time, and each
@@ -89,7 +116,29 @@ enum Tour {
 class AppTour {
   AppTour._();
 
-  static final instance = AppTour._();
+  static final instance = AppTour._().._attach();
+
+  /// Starts a running tour over when a switch between touch and a pointer
+  /// takes its step off the screen: the search field moves between the top of
+  /// the list and the bottom bar, and the bottom search button exists only on
+  /// touch. The tour on screen would otherwise wait on a target that is gone,
+  /// invisible, and hold back every other tour.
+  void _attach() => InputKindService.instance.addListener(() {
+    WidgetsBinding.instance.addPostFrameCallback((_) => _restartIfLost());
+  });
+
+  void _restartIfLost() {
+    final running = _running;
+    if (running == null || !isRunning) return;
+    final index = running.showcase.currentIndex;
+    if (index == null || index >= running.steps.length) return;
+    if (_keys[running.steps[index]]!.currentContext != null) return;
+    _restarting = true;
+    running.showcase.dismiss();
+    _restarting = false;
+    if (running.tour == Tour.list) _listPending = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) => _tryStart());
+  }
 
   final Map<TourStep, GlobalKey> _keys = {
     for (final step in TourStep.values)
@@ -97,7 +146,45 @@ class AppTour {
   };
 
   bool _listPending = false;
+  bool _held = false;
+  bool _restarting = false;
   ({Tour tour, List<TourStep> steps, ShowCaseWidgetState showcase})? _running;
+  final Map<TourStep, Future<void> Function()> _preparers = {};
+
+  /// Sets the screen up for [step] each time the tour moves to it, however it
+  /// got there: Next on the bottom search button has to open the field the
+  /// following step shows, and Back from that field has to put it away again.
+  /// A step with a preparer is never skipped for being off screen. Null takes
+  /// it back.
+  void prepareWith(TourStep step, Future<void> Function()? prepare) {
+    if (prepare == null) {
+      _preparers.remove(step);
+    } else {
+      _preparers[step] = prepare;
+    }
+  }
+
+  TourStep? _stepOf(GlobalKey key) {
+    for (final entry in _keys.entries) {
+      if (entry.value == key) return entry.key;
+    }
+    return null;
+  }
+
+  Future<void>? _beforeStep(GlobalKey key) {
+    final prepare = _preparers[_stepOf(key)];
+    if (prepare == null) return null;
+    return prepare().then((_) async {
+      // What the preparer changed builds on the next frame.
+      await WidgetsBinding.instance.endOfFrame;
+      // A target that still isn't there would hold the tour on an empty
+      // screen; move past it instead.
+      final showcase = _running?.showcase;
+      if (key.currentContext == null && showcase != null && showcase.mounted) {
+        showcase.next();
+      }
+    });
+  }
 
   /// Whether a tour is on screen.
   bool get isRunning {
@@ -128,8 +215,36 @@ class AppTour {
     request();
   }
 
+  /// Each upgrade tour for a version after [lastSeen], the next time its
+  /// screen shows.
+  void requestUpgradeTours(String lastSeen) {
+    final due = {
+      for (final tour in Tour.upgradeToursAfter(lastSeen)) tour.name,
+    };
+    if (due.isEmpty) return;
+    unawaited(
+      PrefsService.instance.setPendingTours({
+        ...PrefsService.instance.pendingTours,
+        ...due,
+      }),
+    );
+  }
+
+  /// Keeps every tour off the screen until [until] completes. What's new opens
+  /// a moment after home first builds, and a tour started in that moment would
+  /// run on under it, out of sight.
+  void holdUntil(Future<void> until) {
+    _held = true;
+    unawaited(
+      until.whenComplete(() {
+        _held = false;
+        _tryStart();
+      }),
+    );
+  }
+
   void _tryStart() {
-    if (isRunning) return;
+    if (_held || isRunning) return;
     final pending = PrefsService.instance.pendingTours;
     for (final tour in Tour.values) {
       final wanted = tour == Tour.list
@@ -146,8 +261,14 @@ class AppTour {
         if (_keys[step]!.currentContext != null) step,
     ];
     // The list tour opens on the switcher and its row steps can mount
-    // partway, after an item is added; a page tour shows what its row has.
-    final steps = tour == Tour.list ? tour.steps : mounted;
+    // partway, after an item is added. The search tour opens on whichever of
+    // its steps is on screen: the bottom button on touch, the field itself
+    // with a pointer. A page tour shows what its row has.
+    final steps = switch (tour) {
+      Tour.list => tour.steps,
+      Tour.search => tour.steps.skipWhile((s) => !mounted.contains(s)).toList(),
+      _ => mounted,
+    };
     if (mounted.isEmpty || !mounted.contains(steps.first)) return false;
     final context = _keys[steps.first]!.currentContext!;
     // A page under another screen, such as home under About, would run the
@@ -233,6 +354,7 @@ class _AppTourScopeState extends State<AppTourScope> {
   }
 
   void _ended() {
+    if (AppTour.instance._restarting) return;
     final tour = AppTour.instance._running?.tour;
     AppTour.instance._ended();
     if (tour != null) widget.onEnded?.call(tour);
@@ -281,8 +403,11 @@ class _AppTourScopeState extends State<AppTourScope> {
       // on; Next and Skip are right there.
       barrierInteraction: BarrierInteraction.none,
       backButtonInteraction: BackButtonInteraction.dismiss,
-      // An empty list has no row to show the row steps on.
-      autoSkipUnmountedSteps: true,
+      // An empty list has no row to show the row steps on; a step that can be
+      // brought on screen is prepared instead.
+      onShouldSkipUnmountedStep: (_, key) => !AppTour.instance._preparers
+          .containsKey(AppTour.instance._stepOf(key)),
+      onBeforeStep: (_, key) => AppTour.instance._beforeStep(key),
       onFinish: _ended,
       onDismiss: (_) => _ended(),
       builder: widget.child,
@@ -423,17 +548,27 @@ class TourTarget extends StatelessWidget {
   /// When false, [child] alone, as outside a tour.
   final bool enabled;
 
+  /// Like [enabled], asked on every build. A target in a child that is
+  /// animating out keeps the settings it was built with, so a fixed flag
+  /// would hold the step's key while its replacement is already showing.
+  final bool Function()? enabledWhen;
+
   const TourTarget({
     super.key,
     required this.step,
     required this.child,
     this.completesOnTap = false,
     this.enabled = true,
+    this.enabledWhen,
   });
 
   @override
   Widget build(BuildContext context) {
+    // Registered before any early return, so a change of input rebuilds a
+    // target that [enabledWhen] turned off.
+    final pointer = usesPointer(context);
     if (!enabled ||
+        !(enabledWhen?.call() ?? true) ||
         !TourActiveScope.of(context) ||
         context.findAncestorStateOfType<ShowCaseWidgetState>() == null) {
       return child;
@@ -446,7 +581,6 @@ class TourTarget extends StatelessWidget {
       );
     }
     final t = m.tour;
-    final pointer = usesPointer(context);
     final (title, body) = switch (step) {
       TourStep.switcher => (t.switcherTitle, t.switcherBody),
       TourStep.compose => (t.composeTitle, t.composeBody),
@@ -473,6 +607,8 @@ class TourTarget extends StatelessWidget {
         t.selectionTitle,
         pointer ? t.selectionBodyPointer : t.selectionBodyTouch,
       ),
+      TourStep.navSearch => (t.navSearchTitle, t.navSearchBody),
+      TourStep.searchField => (t.searchFieldTitle, t.searchFieldBody),
     };
     return Showcase(
       key: AppTour.instance._keys[step]!,
