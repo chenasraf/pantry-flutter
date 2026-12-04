@@ -1,5 +1,26 @@
 # Changelog
 
+## [0.41.0](https://github.com/chenasraf/pantry-flutter/compare/v0.40.0...v0.41.0) (2026-12-04)
+
+
+### Features
+
+* **lists:** allow syncing a list's items to Nextcloud Tasks ([#214](https://github.com/chenasraf/pantry-flutter/issues/214)) ([8c52262](https://github.com/chenasraf/pantry-flutter/commit/8c522626d85f4a7bf80f41818120257c67ceca11))
+* **lists:** suggest a template's amount for items a list has no amount for ([307fa51](https://github.com/chenasraf/pantry-flutter/commit/307fa518daf6d995892f14770ffe1494c297dca0))
+* refine layouts and interactions across the app, with a first-run tour ([#215](https://github.com/chenasraf/pantry-flutter/issues/215)) ([60e2cb3](https://github.com/chenasraf/pantry-flutter/commit/60e2cb32bb1d7f3fa8d37e59764b80954745f659))
+* **shopping:** fold the put away section of the trip review and group it by storage ([04ec663](https://github.com/chenasraf/pantry-flutter/commit/04ec66381d1eee48870eefe03bea2662edad69ea))
+* **shopping:** search shopping history for items you bought ([d0d9f5a](https://github.com/chenasraf/pantry-flutter/commit/d0d9f5ad561cf34e4da8809d8c1d297415fcd1cb))
+* **templates:** allow templates to keep their items up to date from their lists ([4f652a9](https://github.com/chenasraf/pantry-flutter/commit/4f652a9a977da943b10da807c64792ef0156d3e1))
+* **templates:** allow updating a template's item from a list item ([0c90b00](https://github.com/chenasraf/pantry-flutter/commit/0c90b003a04353b7e03932e735cb06c7ff2105b0))
+
+
+### Bug Fixes
+
+* **android:** signing in will now work on phones and watches restored from a backup ([7d47c7a](https://github.com/chenasraf/pantry-flutter/commit/7d47c7ac46134e048b5c192b7825c3cd7f6f310f))
+* houses shared with you will now load after previously having none ([17c5c87](https://github.com/chenasraf/pantry-flutter/commit/17c5c87059e62e69f937bb842b06d62408746a04))
+* **inventory:** amounts written like ".5" will now be read as half, not five ([7eb10b5](https://github.com/chenasraf/pantry-flutter/commit/7eb10b5050778a631f3d58a4f8f62eb3bce52aad))
+* **l10n:** add missing space (he) ([4e64714](https://github.com/chenasraf/pantry-flutter/commit/4e647145917a7733ceeb783818e8ef6ff0ffa501))
+
 ## [0.40.0](https://github.com/chenasraf/pantry-flutter/compare/v0.39.0...v0.40.0) (2026-11-22)
 
 
