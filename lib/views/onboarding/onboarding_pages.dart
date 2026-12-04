@@ -85,7 +85,7 @@ class OnboardingPageEntry {
 ///
 /// Fixes, speed and reliability, self-explanatory settings, and clearly
 /// labelled buttons where you'd look anyway never get one. A version adds at
-/// most two pages per platform; anything beyond waits or shares a page.
+/// most three pages per platform; anything beyond waits or shares a page.
 /// Release-note fragments flag candidates with `onboarding: yes`.
 ///
 /// Keys MUST be valid dotted versions parseable by [Version].
