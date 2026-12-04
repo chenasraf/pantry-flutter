@@ -1,0 +1,3 @@
+On the watch, signing in works after restoring from a backup, and the setting for which details rows show is called "Chips on this watch", so it's clear it only changes the watch. On your phone, items swipe both ways, search sits within thumb reach, and lists can sync with Nextcloud Tasks.
+
+Full notes: https://github.com/chenasraf/pantry-flutter/releases/tag/v0.41.0

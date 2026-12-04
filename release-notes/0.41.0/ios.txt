@@ -1,0 +1,33 @@
+Highlights:
+
+Swipe a list item right to check it off, or left to remove it, archive it or see everything else you can do. Swipe all the way across and it happens straight away, with Undo if you change your mind. Choose what each direction does in Settings → Interface.
+
+Search is within thumb reach: a search button sits at the bottom of every tab and opens the search bar right where your thumb already is. Choose what the two bottom buttons hold in Settings → Interface.
+
+Turn on Tasks sync for any list and its items show up in Nextcloud Tasks, Calendar and any CalDAV to-do app on your phone. Tick things off there and they're ticked in Pantry too. Each person turns it on for themselves, from the list's menu.
+
+Also new:
+
+• Long-press an item, note, photo, list or shopping trip to see everything you can do to it, the same as tapping its ⋮. Select is at the top of that menu.
+• Search is more forgiving: words in any order, no fuss over accents, and typed filters like label:urgent or store:costco. It also finds notes, photos, categories, stores and past shopping trips, including trips by what you bought on them.
+• Templates can keep their items up to date from their lists, and "Update template" while editing an item copies its details over by hand.
+• Your house's settings are in the app: rename it, set its timezone, choose when repeating items reopen and reminders go out, and how long the trash keeps things.
+• Categories, labels, custom fields, stores and shopping reminders have their own place in Settings → House, and a search field at the top of Settings finds any setting.
+• Set the order you walk a store's aisles, or fix it mid-trip with "Reorder aisles".
+• The add bar can expand into the full item form, keeping what you've typed so far.
+• The Put away step at the end of a trip folds into a short summary under the grand total. Open it to see what you bought grouped by where it goes.
+• Notifications moved into your profile menu, with the unread count on your picture.
+• New to Pantry? A short tour walks you through your own list, and inventories and shopping trips show their gestures the first time. After an update, What's new shows you what changed.
+• A cleaner, more consistent app: selecting, the trash and archive, sorting and settings work the same way everywhere, the item form stays short, and iPad gets a roomier layout with a side rail.
+
+Tasks sync, the house timezone, finding trips by what you bought and template updates need the Pantry server app 0.41.0 or newer.
+
+Smaller changes and fixes:
+
+• A house shared with you opens even if you had no houses when you first opened Pantry.
+• Amounts like ".5" are read as half, not five.
+• Notes and photos keep the order you drag them into.
+• Checklists and inventories keep their own filters, and one button clears them all.
+• A new item on a list starts from its template's amount.
+• Smoother all round: menus open next to the button you pressed, the search bar stays put while you scroll, and the add bar glides open.
+• Updated translations.
