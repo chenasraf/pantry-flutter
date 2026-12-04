@@ -19,6 +19,7 @@ import 'package:pantry_core/models/suggestion_rejected.dart';
 import 'package:pantry_core/services/prefs_service.dart';
 import 'package:pantry_core/services/server_version_service.dart';
 import 'package:pantry/services/barcode_service.dart';
+import 'package:pantry_core/utils/name_key.dart';
 import 'package:pantry_core/utils/platform_info.dart';
 import 'package:pantry_core/utils/quantity.dart';
 import 'package:pantry/theme/app_theme.dart';
@@ -370,8 +371,24 @@ class ItemComposeBarState extends State<ItemComposeBar> {
     houseId: widget.houseId,
     listId: _targetListId,
     usableCategoryIds: [for (final c in widget.categories) c.id],
+    templateQuantities: _templateQuantities,
     drops: drops,
   );
+
+  /// The amount of each template item the target list suggests, by name key;
+  /// the first suggestion of a name is the one its templates rank highest.
+  /// Only checklists take it: an inventory's amount is how much is on hand,
+  /// which a template never knows.
+  Map<String, String> get _templateQuantities {
+    if (widget.stockKind != null) return const {};
+    final quantities = <String, String>{};
+    for (final s in widget.templateSuggestions) {
+      final amount = s.item.quantity?.trim() ?? '';
+      if (amount.isNotEmpty)
+        quantities.putIfAbsent(nameKey(s.item.name), () => amount);
+    }
+    return quantities;
+  }
 
   /// The quantity [guess] puts on the item, or null when the draft's own
   /// stands. A quantity typed into the name beats a list default but not one
@@ -487,14 +504,19 @@ class ItemComposeBarState extends State<ItemComposeBar> {
   }
 
   /// Ask the host to lazily load the current target list's archived items and
-  /// template suggestions the first time the user searches it. Gated to
-  /// single-item mode with a resolved target and a non-empty query, so nothing
-  /// loads on screen open or in bulk mode. The host de-dupes the actual fetch.
+  /// template suggestions the first time the user searches it. Gated to a
+  /// resolved target and a non-empty query, so nothing loads on screen open.
+  /// In bulk mode only a checklist's templates load, for the amounts they
+  /// guess. The host de-dupes the actual fetch.
   void _maybeLoadSuggestions() {
-    if (_multiple) return;
     final listId = _targetListId;
     if (listId == null) return;
     if (_nameCtrl.text.trim().isEmpty) return;
+    if (_multiple) {
+      if (widget.stockKind == null)
+        widget.onTemplateSearchStarted?.call(listId);
+      return;
+    }
     widget.onArchivedSearchStarted?.call(listId);
     widget.onTemplateSearchStarted?.call(listId);
   }

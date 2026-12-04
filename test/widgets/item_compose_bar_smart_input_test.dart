@@ -5,6 +5,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:pantry_core/i18n.dart';
 import 'package:pantry_core/models/category.dart';
 import 'package:pantry_core/models/item_defaults.dart';
+import 'package:pantry_core/models/list_kind.dart';
+import 'package:pantry_core/models/list_template.dart';
 import 'package:pantry_core/services/item_memory_service.dart';
 import 'package:pantry_core/services/prefs_service.dart';
 import 'package:pantry_core/services/server_version_service.dart';
@@ -57,21 +59,43 @@ void main() {
     });
   }
 
-  Widget bar({List<Category>? categories, ItemDefaults? itemDefaults}) =>
-      wrapForTest(
-        ItemComposeBar(
-          listName: 'Groceries',
-          houseId: 1,
-          listId: 7,
-          categories: categories ?? [dairy, bakery],
-          itemDefaults: itemDefaults,
-          initiallyFocused: true,
-          onSubmit: (s) async {
-            submitted.add(s);
-            return true;
-          },
-        ),
-      );
+  /// Templates of list 7 saying "milk" comes in 4 and "eggs" in 12.
+  final templateItems = [
+    TemplateSuggestion(
+      item: makeListItem(id: 51, listId: 30, name: 'Milk', quantity: '4'),
+      templates: const [(id: 30, name: 'Weekly')],
+    ),
+    TemplateSuggestion(
+      item: makeListItem(id: 52, listId: 31, name: 'Milk', quantity: '6'),
+      templates: const [(id: 31, name: 'Every list')],
+    ),
+    TemplateSuggestion(
+      item: makeListItem(id: 53, listId: 30, name: 'Eggs', quantity: '12'),
+      templates: const [(id: 30, name: 'Weekly')],
+    ),
+  ];
+
+  Widget bar({
+    List<Category>? categories,
+    ItemDefaults? itemDefaults,
+    List<TemplateSuggestion> templateSuggestions = const [],
+    ListKind? stockKind,
+  }) => wrapForTest(
+    ItemComposeBar(
+      listName: 'Groceries',
+      houseId: 1,
+      listId: 7,
+      categories: categories ?? [dairy, bakery],
+      itemDefaults: itemDefaults,
+      templateSuggestions: templateSuggestions,
+      stockKind: stockKind,
+      initiallyFocused: true,
+      onSubmit: (s) async {
+        submitted.add(s);
+        return true;
+      },
+    ),
+  );
 
   Future<void> type(WidgetTester tester, String text) async {
     await tester.enterText(find.byType(TextField).first, text);
@@ -226,6 +250,69 @@ void main() {
 
     expect(submitted.single.quantity, '6');
     expect(submitted.single.categoryId, 13);
+  });
+
+  testWidgets('a template amount is offered when the list remembers none', (
+    tester,
+  ) async {
+    await tester.pumpWidget(bar(templateSuggestions: templateItems));
+    await tester.pumpAndSettle();
+    await type(tester, 'Milk');
+
+    expect(find.text('4'), findsOneWidget);
+    await submit(tester);
+
+    expect(submitted.single.quantity, '4');
+    expect(submitted.single.suggestionRejected, isNull);
+  });
+
+  testWidgets('a remembered amount beats the template one', (tester) async {
+    rememberMilk();
+    await tester.pumpWidget(bar(templateSuggestions: templateItems));
+    await tester.pumpAndSettle();
+    await type(tester, 'Milk');
+    await submit(tester);
+
+    expect(submitted.single.quantity, '1 L');
+  });
+
+  testWidgets('a typed amount beats the template one', (tester) async {
+    await tester.pumpWidget(bar(templateSuggestions: templateItems));
+    await tester.pumpAndSettle();
+    await type(tester, '2 milk');
+    await submit(tester);
+
+    expect(submitted.single.quantity, '2');
+  });
+
+  testWidgets('a dropped template amount is reported with the item', (
+    tester,
+  ) async {
+    rememberMilk();
+    await tester.pumpWidget(bar(templateSuggestions: templateItems));
+    await tester.pumpAndSettle();
+    await type(tester, 'Eggs');
+
+    expect(find.text('12'), findsOneWidget);
+    await tester.tap(dropButton());
+    await tester.pumpAndSettle();
+    await submit(tester);
+
+    expect(submitted.single.quantity, isNull);
+    expect(submitted.single.suggestionRejected?.toJson(), {'quantity': true});
+  });
+
+  testWidgets('an inventory takes no amount from its templates', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      bar(templateSuggestions: templateItems, stockKind: ListKind.inventory),
+    );
+    await tester.pumpAndSettle();
+    await type(tester, 'Milk');
+    await submit(tester);
+
+    expect(submitted.single.quantity, isNull);
   });
 
   testWidgets('each line of a batch is read on its own', (tester) async {

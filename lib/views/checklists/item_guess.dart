@@ -3,6 +3,7 @@ import 'package:pantry_core/services/item_memory_service.dart';
 import 'package:pantry_core/services/locale_service.dart';
 import 'package:pantry_core/services/prefs_service.dart';
 import 'package:pantry_core/utils/item_input.dart';
+import 'package:pantry_core/utils/name_key.dart';
 
 /// The guesses a person has dropped for one item being composed.
 class ItemGuessDrops {
@@ -10,7 +11,8 @@ class ItemGuessDrops {
   /// the name.
   bool parsedQuantity = false;
 
-  /// The amount remembered for the name on the target list.
+  /// The amount remembered for the name on the target list, or taken from its
+  /// template.
   bool rememberedQuantity = false;
 
   /// The remembered category that was dropped.
@@ -41,7 +43,8 @@ class ItemGuess {
   final String name;
   final String? quantity;
 
-  /// Whether [quantity] comes from item memory rather than the typed text.
+  /// Whether [quantity] comes from item memory or a template rather than the
+  /// typed text.
   final bool quantityRemembered;
 
   final int? categoryId;
@@ -55,12 +58,15 @@ class ItemGuess {
 
   /// Guesses for [text] added to [listId] in [houseId]. A category is only
   /// guessed among [usableCategoryIds], and nothing in [drops] is offered
-  /// again. With smart input off the text is the name, as typed.
+  /// again. A name the list remembers no amount for takes the amount in
+  /// [templateQuantities], keyed by [nameKey]. With smart input off the text
+  /// is the name, as typed.
   factory ItemGuess.of(
     String text, {
     required int houseId,
     required int? listId,
     required Iterable<int> usableCategoryIds,
+    Map<String, String> templateQuantities = const {},
     ItemGuessDrops? drops,
   }) {
     final typed = text.trim();
@@ -79,7 +85,9 @@ class ItemGuess {
     if (quantity == null &&
         listId != null &&
         drops?.rememberedQuantity != true) {
-      quantity = memory.guessQuantity(houseId, listId, parsed.name);
+      quantity =
+          memory.guessQuantity(houseId, listId, parsed.name) ??
+          templateQuantities[nameKey(parsed.name)];
       remembered = quantity != null;
     }
     final categoryId = memory.guessCategory(
