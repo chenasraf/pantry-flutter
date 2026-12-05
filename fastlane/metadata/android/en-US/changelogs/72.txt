@@ -1,0 +1,15 @@
+• Swipe items right to check off, left for more
+• Search within thumb reach
+• Sync lists with Nextcloud Tasks (needs server 0.41.0)
+
+More features:
+• Long-press for all actions
+• Smarter search and typed filters
+• Templates that stay up to date
+• House settings and timezone
+• Settings search
+• Store aisle order
+
+Also: fixes for signing in after a backup restore, shared houses and menu placement, and 5 smaller ones.
+
+Full notes: https://github.com/chenasraf/pantry-flutter/releases/tag/v0.41.0

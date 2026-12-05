@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.41.1](https://github.com/chenasraf/pantry-flutter/compare/v0.41.0...v0.41.1) (2026-12-05)
+
+
+### Bug Fixes
+
+* **android:** F-Droid builds will now get the right version code ([892ad9c](https://github.com/chenasraf/pantry-flutter/commit/892ad9c0a680247a1e17434bc3a4a7d78ffa4909))
+
 ## [0.41.0](https://github.com/chenasraf/pantry-flutter/compare/v0.40.0...v0.41.0) (2026-12-04)
 
 
