@@ -43,7 +43,22 @@ String onHandWith(ListItem item, num value) =>
 
 enum StockChipKind { stock, expiry, uncounted }
 
-typedef StockChipSpec = ({String label, StockTone? tone, StockChipKind kind});
+/// [hint] explains a chip whose label alone doesn't say what to do.
+typedef StockChipSpec = ({
+  String label,
+  StockTone? tone,
+  StockChipKind kind,
+  String? hint,
+});
+
+/// An uncounted count item lacks a numeric target, or, with one, a numeric
+/// on hand. The target is checked first, as on the web.
+bool _lacksTarget(StockFields fields) => firstNumber(fields.target) == null;
+
+/// What an uncounted item is missing and how to fix it.
+String uncountedHint(StockFields fields) => _lacksTarget(fields)
+    ? m.stock.card.noTargetHint
+    : m.stock.card.noAmountHint;
 
 /// The status chips of an inventory row, most urgent first. A null tone is a
 /// neutral chip.
@@ -63,6 +78,7 @@ List<StockChipSpec> stockStatusChips(ListItem item, {int? today}) {
       label: label,
       tone: low ? StockTone.warning : StockTone.error,
       kind: StockChipKind.stock,
+      hint: null,
     ));
   }
   final expiresAt = item.expiresAt;
@@ -77,6 +93,7 @@ List<StockChipSpec> stockStatusChips(ListItem item, {int? today}) {
               : m.stock.expiredOnBuy(date, amount),
           tone: StockTone.error,
           kind: StockChipKind.expiry,
+          hint: null,
         ));
       case ExpiryStatus.expiring:
         final days = daysUntil(expiresAt, today ?? todayEpoch());
@@ -98,12 +115,14 @@ List<StockChipSpec> stockStatusChips(ListItem item, {int? today}) {
           label: label,
           tone: StockTone.warning,
           kind: StockChipKind.expiry,
+          hint: null,
         ));
       case ExpiryStatus.ok:
         out.add((
           label: m.stock.goodUntil(date),
           tone: null,
           kind: StockChipKind.expiry,
+          hint: null,
         ));
       case ExpiryStatus.none:
         break;
@@ -111,9 +130,10 @@ List<StockChipSpec> stockStatusChips(ListItem item, {int? today}) {
   }
   if (stock == StockStatus.uncounted) {
     out.add((
-      label: m.stock.notCounted,
+      label: _lacksTarget(fields) ? m.stock.noTarget : m.stock.noAmount,
       tone: null,
       kind: StockChipKind.uncounted,
+      hint: uncountedHint(fields),
     ));
   }
   return out;
@@ -143,7 +163,9 @@ StockChipSpec? mostUrgentStockChip(ListItem item, {int? today}) {
 /// readers.
 String stockStatusDescription(ListItem item) {
   final chips = stockStatusChips(item);
-  return chips.isEmpty ? m.stock.inStock : chips.map((c) => c.label).join(', ');
+  return chips.isEmpty
+      ? m.stock.inStock
+      : chips.map((c) => c.hint ?? c.label).join(', ');
 }
 
 /// "4 / 12 eggs": on hand's number over the target's text.
@@ -191,12 +213,7 @@ StockStatusLine stockStatusLine(StockFields fields, int leadDays) {
     );
   }
   if (stock.status == StockStatus.uncounted) {
-    return (
-      text: firstNumber(fields.target) == null
-          ? c.statusUncountedTarget
-          : c.statusUncountedOnHand,
-      tone: null,
-    );
+    return (text: uncountedHint(fields), tone: null);
   }
   return (text: c.statusInStock, tone: null);
 }

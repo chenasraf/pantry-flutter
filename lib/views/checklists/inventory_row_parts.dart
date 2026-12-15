@@ -26,8 +26,11 @@ class InventoryRowActions {
     this.links,
     this.renewTo,
     this.onRenew,
+    this.onEdit,
   });
 
+  /// Opens the item editor, from a chip that says what the item is missing.
+  final VoidCallback? onEdit;
   final ValueChanged<String>? onSetOnHand;
   final ValueChanged<StockLevel>? onSetLevel;
   final StockLinkActions? links;
@@ -68,23 +71,33 @@ Color stockToneColor(BuildContext context, StockTone tone) {
 }
 
 class StockStatusChip extends StatelessWidget {
-  const StockStatusChip({super.key, required this.spec});
+  const StockStatusChip({super.key, required this.spec, this.onTap});
 
   final StockChipSpec spec;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
     final tone = spec.tone;
-    if (tone == null) {
-      return EntityChip(
-        label: spec.label,
-        textColor: cs.onSurfaceVariant,
-        background: cs.onSurface.withValues(alpha: 0.06),
-      );
-    }
-    final color = stockToneColor(context, tone);
-    return EntityChip(label: spec.label, textColor: color);
+    final chip = tone == null
+        ? EntityChip(
+            label: spec.label,
+            textColor: cs.onSurfaceVariant,
+            background: cs.onSurface.withValues(alpha: 0.06),
+            onTap: onTap,
+          )
+        : EntityChip(
+            label: spec.label,
+            textColor: stockToneColor(context, tone),
+            onTap: onTap,
+          );
+    final hint = spec.hint;
+    if (hint == null) return chip;
+    return Tooltip(
+      message: hint,
+      child: Semantics(label: hint, excludeSemantics: true, child: chip),
+    );
   }
 }
 

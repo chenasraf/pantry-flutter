@@ -6957,9 +6957,14 @@ class StockMessagesFr extends StockMessages {
   String outBuy(String amount) => """Épuisé · acheter $amount""";
 
   /// ```dart
-  /// "Non compté"
+  /// "Pas d’objectif"
   /// ```
-  String get notCounted => """Non compté""";
+  String get noTarget => """Pas d’objectif""";
+
+  /// ```dart
+  /// "Pas de quantité"
+  /// ```
+  String get noAmount => """Pas de quantité""";
 
   /// ```dart
   /// "Périmé le $date"
@@ -7362,16 +7367,16 @@ class CardStockMessagesFr extends CardStockMessages {
   String get statusOut => """Épuisé.""";
 
   /// ```dart
-  /// "Non compté : l’objectif n’a pas de nombre, il n’est donc jamais bas."
+  /// "Pas d’objectif : indiquez combien vous voulez en avoir, pour que Pantry sache quand il en manque."
   /// ```
-  String get statusUncountedTarget =>
-      """Non compté : l’objectif n’a pas de nombre, il n’est donc jamais bas.""";
+  String get noTargetHint =>
+      """Pas d’objectif : indiquez combien vous voulez en avoir, pour que Pantry sache quand il en manque.""";
 
   /// ```dart
-  /// "Non compté : la quantité disponible n’a pas de nombre, il n’est donc jamais bas."
+  /// "Pas de quantité : indiquez combien vous en avez, pour que Pantry sache quand il en manque."
   /// ```
-  String get statusUncountedOnHand =>
-      """Non compté : la quantité disponible n’a pas de nombre, il n’est donc jamais bas.""";
+  String get noAmountHint =>
+      """Pas de quantité : indiquez combien vous en avez, pour que Pantry sache quand il en manque.""";
 
   /// ```dart
   /// "En stock."
@@ -12537,7 +12542,8 @@ Mot de passe : pantry-rocks""",
   """stock.full""": """Plein""",
   """stock.low""": """Bas""",
   """stock.out""": """Épuisé""",
-  """stock.notCounted""": """Non compté""",
+  """stock.noTarget""": """Pas d’objectif""",
+  """stock.noAmount""": """Pas de quantité""",
   """stock.expiresToday""": """Périme aujourd’hui""",
   """stock.expiresTomorrow""": """Périme demain""",
   """stock.decrease""": """Diminuer la quantité disponible""",
@@ -12595,10 +12601,10 @@ Mot de passe : pantry-rocks""",
   """stock.card.statusExpiring""": """Bientôt périmé.""",
   """stock.card.statusLow""": """Bas.""",
   """stock.card.statusOut""": """Épuisé.""",
-  """stock.card.statusUncountedTarget""":
-      """Non compté : l’objectif n’a pas de nombre, il n’est donc jamais bas.""",
-  """stock.card.statusUncountedOnHand""":
-      """Non compté : la quantité disponible n’a pas de nombre, il n’est donc jamais bas.""",
+  """stock.card.noTargetHint""":
+      """Pas d’objectif : indiquez combien vous voulez en avoir, pour que Pantry sache quand il en manque.""",
+  """stock.card.noAmountHint""":
+      """Pas de quantité : indiquez combien vous en avez, pour que Pantry sache quand il en manque.""",
   """stock.card.statusInStock""": """En stock.""",
   """stock.card.templateDefaultMode""":
       """Sans mode de stock choisi, il utilise celui de l’inventaire par défaut.""",

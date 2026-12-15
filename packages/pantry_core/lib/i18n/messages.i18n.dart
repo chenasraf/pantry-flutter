@@ -6861,9 +6861,14 @@ class StockMessages {
   String outBuy(String amount) => """Out · buy $amount""";
 
   /// ```dart
-  /// "Not counted"
+  /// "No target"
   /// ```
-  String get notCounted => """Not counted""";
+  String get noTarget => """No target""";
+
+  /// ```dart
+  /// "No amount"
+  /// ```
+  String get noAmount => """No amount""";
 
   /// ```dart
   /// "Expired $date"
@@ -7260,16 +7265,16 @@ class CardStockMessages {
   String get statusOut => """Out.""";
 
   /// ```dart
-  /// "Not counted: the target has no number, so it never runs low."
+  /// "No target: set how many you want to have, so Pantry can tell when it runs low."
   /// ```
-  String get statusUncountedTarget =>
-      """Not counted: the target has no number, so it never runs low.""";
+  String get noTargetHint =>
+      """No target: set how many you want to have, so Pantry can tell when it runs low.""";
 
   /// ```dart
-  /// "Not counted: on hand has no number, so it never runs low."
+  /// "No amount: enter how many you have, so Pantry can tell when it runs low."
   /// ```
-  String get statusUncountedOnHand =>
-      """Not counted: on hand has no number, so it never runs low.""";
+  String get noAmountHint =>
+      """No amount: enter how many you have, so Pantry can tell when it runs low.""";
 
   /// ```dart
   /// "In stock."
@@ -12319,7 +12324,8 @@ Password: pantry-rocks""",
   """stock.full""": """Full""",
   """stock.low""": """Low""",
   """stock.out""": """Out""",
-  """stock.notCounted""": """Not counted""",
+  """stock.noTarget""": """No target""",
+  """stock.noAmount""": """No amount""",
   """stock.expiresToday""": """Expires today""",
   """stock.expiresTomorrow""": """Expires tomorrow""",
   """stock.decrease""": """Decrease the amount on hand""",
@@ -12374,10 +12380,10 @@ Password: pantry-rocks""",
   """stock.card.statusExpiring""": """Expiring soon.""",
   """stock.card.statusLow""": """Low.""",
   """stock.card.statusOut""": """Out.""",
-  """stock.card.statusUncountedTarget""":
-      """Not counted: the target has no number, so it never runs low.""",
-  """stock.card.statusUncountedOnHand""":
-      """Not counted: on hand has no number, so it never runs low.""",
+  """stock.card.noTargetHint""":
+      """No target: set how many you want to have, so Pantry can tell when it runs low.""",
+  """stock.card.noAmountHint""":
+      """No amount: enter how many you have, so Pantry can tell when it runs low.""",
   """stock.card.statusInStock""": """In stock.""",
   """stock.card.templateDefaultMode""":
       """With no stock mode picked, it uses the inventory's default.""",

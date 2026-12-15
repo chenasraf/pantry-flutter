@@ -59,6 +59,17 @@ void main() {
     }
   });
 
+  group('startingTarget', () {
+    for (final v in group_('startingTarget')) {
+      test(v['name'], () {
+        expect(
+          startingTarget(v['quantity'] as String?, v['target'] as String?),
+          v['result'],
+        );
+      });
+    }
+  });
+
   group('convert', () {
     for (final v in group_('convert')) {
       test(v['name'], () {

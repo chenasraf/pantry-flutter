@@ -6961,9 +6961,14 @@ class StockMessagesDe extends StockMessages {
   String outBuy(String amount) => """Leer · $amount kaufen""";
 
   /// ```dart
-  /// "Nicht gezählt"
+  /// "Kein Ziel"
   /// ```
-  String get notCounted => """Nicht gezählt""";
+  String get noTarget => """Kein Ziel""";
+
+  /// ```dart
+  /// "Keine Menge"
+  /// ```
+  String get noAmount => """Keine Menge""";
 
   /// ```dart
   /// "Abgelaufen am $date"
@@ -7363,16 +7368,16 @@ class CardStockMessagesDe extends CardStockMessages {
   String get statusOut => """Leer.""";
 
   /// ```dart
-  /// "Nicht gezählt: Das Ziel hat keine Zahl, daher wird es nie knapp."
+  /// "Kein Ziel: Lege fest, wie viel du haben möchtest, damit Pantry erkennt, wann es knapp wird."
   /// ```
-  String get statusUncountedTarget =>
-      """Nicht gezählt: Das Ziel hat keine Zahl, daher wird es nie knapp.""";
+  String get noTargetHint =>
+      """Kein Ziel: Lege fest, wie viel du haben möchtest, damit Pantry erkennt, wann es knapp wird.""";
 
   /// ```dart
-  /// "Nicht gezählt: Die vorhandene Menge hat keine Zahl, daher wird es nie knapp."
+  /// "Keine Menge: Gib ein, wie viel du hast, damit Pantry erkennt, wann es knapp wird."
   /// ```
-  String get statusUncountedOnHand =>
-      """Nicht gezählt: Die vorhandene Menge hat keine Zahl, daher wird es nie knapp.""";
+  String get noAmountHint =>
+      """Keine Menge: Gib ein, wie viel du hast, damit Pantry erkennt, wann es knapp wird.""";
 
   /// ```dart
   /// "Vorrätig."
@@ -12540,7 +12545,8 @@ Passwort: pantry-rocks""",
   """stock.full""": """Voll""",
   """stock.low""": """Knapp""",
   """stock.out""": """Leer""",
-  """stock.notCounted""": """Nicht gezählt""",
+  """stock.noTarget""": """Kein Ziel""",
+  """stock.noAmount""": """Keine Menge""",
   """stock.expiresToday""": """Läuft heute ab""",
   """stock.expiresTomorrow""": """Läuft morgen ab""",
   """stock.decrease""": """Vorhandene Menge verringern""",
@@ -12598,10 +12604,10 @@ Passwort: pantry-rocks""",
   """stock.card.statusExpiring""": """Läuft bald ab.""",
   """stock.card.statusLow""": """Knapp.""",
   """stock.card.statusOut""": """Leer.""",
-  """stock.card.statusUncountedTarget""":
-      """Nicht gezählt: Das Ziel hat keine Zahl, daher wird es nie knapp.""",
-  """stock.card.statusUncountedOnHand""":
-      """Nicht gezählt: Die vorhandene Menge hat keine Zahl, daher wird es nie knapp.""",
+  """stock.card.noTargetHint""":
+      """Kein Ziel: Lege fest, wie viel du haben möchtest, damit Pantry erkennt, wann es knapp wird.""",
+  """stock.card.noAmountHint""":
+      """Keine Menge: Gib ein, wie viel du hast, damit Pantry erkennt, wann es knapp wird.""",
   """stock.card.statusInStock""": """Vorrätig.""",
   """stock.card.templateDefaultMode""":
       """Ohne gewählten Bestandsmodus gilt die Vorgabe der Bestandsliste.""",

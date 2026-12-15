@@ -1307,7 +1307,8 @@ stock:
   out: Leer
   lowBuy(String amount): "Knapp · $amount kaufen"
   outBuy(String amount): "Leer · $amount kaufen"
-  notCounted: Nicht gezählt
+  noTarget: Kein Ziel
+  noAmount: Keine Menge
   expiredOn(String date): "Abgelaufen am $date"
   expiredOnBuy(String date, String amount): "Abgelaufen am $date · $amount kaufen"
   expiresToday: Läuft heute ab
@@ -1376,8 +1377,8 @@ stock:
     statusLow: Knapp.
     statusOutBuy(String amount): "Leer: $amount kaufen."
     statusOut: Leer.
-    statusUncountedTarget: "Nicht gezählt: Das Ziel hat keine Zahl, daher wird es nie knapp."
-    statusUncountedOnHand: "Nicht gezählt: Die vorhandene Menge hat keine Zahl, daher wird es nie knapp."
+    noTargetHint: "Kein Ziel: Lege fest, wie viel du haben möchtest, damit Pantry erkennt, wann es knapp wird."
+    noAmountHint: "Keine Menge: Gib ein, wie viel du hast, damit Pantry erkennt, wann es knapp wird."
     statusInStock: Vorrätig.
     templateDefaultMode: Ohne gewählten Bestandsmodus gilt die Vorgabe der Bestandsliste.
     templateStartsCount(String amount): "In eine Bestandsliste übernommen, startet es voll mit $amount vorhanden."

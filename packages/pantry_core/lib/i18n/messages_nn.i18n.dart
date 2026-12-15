@@ -6901,9 +6901,14 @@ class StockMessagesNn extends StockMessages {
   String outBuy(String amount) => """Tom · kjøp $amount""";
 
   /// ```dart
-  /// "Ikkje talt"
+  /// "Inkje mål"
   /// ```
-  String get notCounted => """Ikkje talt""";
+  String get noTarget => """Inkje mål""";
+
+  /// ```dart
+  /// "Inga mengd"
+  /// ```
+  String get noAmount => """Inga mengd""";
 
   /// ```dart
   /// "Gjekk ut $date"
@@ -7301,16 +7306,16 @@ class CardStockMessagesNn extends CardStockMessages {
   String get statusOut => """Tom.""";
 
   /// ```dart
-  /// "Ikkje talt: målet har ikkje noko tal, så det blir aldri lite."
+  /// "Inkje mål: set kor mykje du vil ha, så Pantry veit når det blir lite."
   /// ```
-  String get statusUncountedTarget =>
-      """Ikkje talt: målet har ikkje noko tal, så det blir aldri lite.""";
+  String get noTargetHint =>
+      """Inkje mål: set kor mykje du vil ha, så Pantry veit når det blir lite.""";
 
   /// ```dart
-  /// "Ikkje talt: mengda på lager har ikkje noko tal, så det blir aldri lite."
+  /// "Inga mengd: skriv inn kor mykje du har, så Pantry veit når det blir lite."
   /// ```
-  String get statusUncountedOnHand =>
-      """Ikkje talt: mengda på lager har ikkje noko tal, så det blir aldri lite.""";
+  String get noAmountHint =>
+      """Inga mengd: skriv inn kor mykje du har, så Pantry veit når det blir lite.""";
 
   /// ```dart
   /// "På lager."
@@ -12405,7 +12410,8 @@ Passord: pantry""",
   """stock.full""": """Full""",
   """stock.low""": """Lite""",
   """stock.out""": """Tom""",
-  """stock.notCounted""": """Ikkje talt""",
+  """stock.noTarget""": """Inkje mål""",
+  """stock.noAmount""": """Inga mengd""",
   """stock.expiresToday""": """Går ut i dag""",
   """stock.expiresTomorrow""": """Går ut i morgon""",
   """stock.decrease""": """Minsk mengda på lager""",
@@ -12462,10 +12468,10 @@ Passord: pantry""",
   """stock.card.statusExpiring""": """Går snart ut.""",
   """stock.card.statusLow""": """Lite.""",
   """stock.card.statusOut""": """Tom.""",
-  """stock.card.statusUncountedTarget""":
-      """Ikkje talt: målet har ikkje noko tal, så det blir aldri lite.""",
-  """stock.card.statusUncountedOnHand""":
-      """Ikkje talt: mengda på lager har ikkje noko tal, så det blir aldri lite.""",
+  """stock.card.noTargetHint""":
+      """Inkje mål: set kor mykje du vil ha, så Pantry veit når det blir lite.""",
+  """stock.card.noAmountHint""":
+      """Inga mengd: skriv inn kor mykje du har, så Pantry veit når det blir lite.""",
   """stock.card.statusInStock""": """På lager.""",
   """stock.card.templateDefaultMode""":
       """Utan vald lagermodus blir standarden til lagerlista brukt.""",

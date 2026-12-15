@@ -594,7 +594,12 @@ class _MetaRow extends StatelessWidget {
           if (narrow && item.stockMode != StockMode.level)
             StockAmountChip(item: item, onSetOnHand: stock!.onSetOnHand),
           for (final spec in stockStatusChips(item))
-            StockStatusChip(spec: spec),
+            StockStatusChip(
+              spec: spec,
+              onTap: spec.kind == StockChipKind.uncounted
+                  ? stock!.onEdit
+                  : null,
+            ),
           if (stock!.renewTo != null)
             RenewExpiryChip(date: stock!.renewTo!, onTap: stock!.onRenew),
           if (narrow && StockLinkChip.showsFor(item)) StockLinkChip(item: item),

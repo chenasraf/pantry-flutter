@@ -111,6 +111,16 @@ String? startingOnHand(String? quantity, String? target) {
   return target!.trim();
 }
 
+/// A count item's target when it is added: its on hand, so an item added with
+/// only an amount starts full instead of never running low. A given target is
+/// kept.
+String? startingTarget(String? quantity, String? target) {
+  if ((target ?? '').trim().isNotEmpty || firstNumber(quantity) == null) {
+    return target;
+  }
+  return quantity!.trim();
+}
+
 /// What replaces an item from empty: a count item's target, a level item's
 /// restock amount.
 String? fullAmount(StockFields item) =>

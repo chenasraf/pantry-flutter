@@ -735,6 +735,9 @@ class _ChecklistItemListState extends State<ChecklistItemList> {
               onRenew: writable && controller.permissions.canEditLists
                   ? () => controller.renewExpiry(item)
                   : null,
+              onEdit: writable && controller.permissions.canEditLists
+                  ? () => _openEdit(context, controller, item)
+                  : null,
             )
           : null,
       onUnpinQuantity:

@@ -6877,9 +6877,14 @@ class StockMessagesHe extends StockMessages {
   String outBuy(String amount) => """אזל · לקנות $amount""";
 
   /// ```dart
-  /// "לא נספר"
+  /// "אין יעד"
   /// ```
-  String get notCounted => """לא נספר""";
+  String get noTarget => """אין יעד""";
+
+  /// ```dart
+  /// "אין כמות"
+  /// ```
+  String get noAmount => """אין כמות""";
 
   /// ```dart
   /// "פג תוקף ב-$date"
@@ -7272,16 +7277,16 @@ class CardStockMessagesHe extends CardStockMessages {
   String get statusOut => """אזל.""";
 
   /// ```dart
-  /// "לא נספר: ליעד אין מספר, ולכן הוא אף פעם לא נמוך."
+  /// "אין יעד: יש להגדיר כמה רוצים שיהיה, כדי ש־Pantry ידע מתי זה עומד להיגמר."
   /// ```
-  String get statusUncountedTarget =>
-      """לא נספר: ליעד אין מספר, ולכן הוא אף פעם לא נמוך.""";
+  String get noTargetHint =>
+      """אין יעד: יש להגדיר כמה רוצים שיהיה, כדי ש־Pantry ידע מתי זה עומד להיגמר.""";
 
   /// ```dart
-  /// "לא נספר: לכמות הקיימת אין מספר, ולכן הוא אף פעם לא נמוך."
+  /// "אין כמות: יש להזין כמה יש, כדי ש־Pantry ידע מתי זה עומד להיגמר."
   /// ```
-  String get statusUncountedOnHand =>
-      """לא נספר: לכמות הקיימת אין מספר, ולכן הוא אף פעם לא נמוך.""";
+  String get noAmountHint =>
+      """אין כמות: יש להזין כמה יש, כדי ש־Pantry ידע מתי זה עומד להיגמר.""";
 
   /// ```dart
   /// "במלאי."
@@ -12289,7 +12294,8 @@ Map<String, String> get messagesHeMap => {
   """stock.full""": """מלא""",
   """stock.low""": """נמוך""",
   """stock.out""": """אזל""",
-  """stock.notCounted""": """לא נספר""",
+  """stock.noTarget""": """אין יעד""",
+  """stock.noAmount""": """אין כמות""",
   """stock.expiresToday""": """פג תוקף היום""",
   """stock.expiresTomorrow""": """פג תוקף מחר""",
   """stock.decrease""": """הפחתת הכמות הקיימת""",
@@ -12345,10 +12351,10 @@ Map<String, String> get messagesHeMap => {
   """stock.card.statusExpiring""": """תוקף עומד לפוג.""",
   """stock.card.statusLow""": """נמוך.""",
   """stock.card.statusOut""": """אזל.""",
-  """stock.card.statusUncountedTarget""":
-      """לא נספר: ליעד אין מספר, ולכן הוא אף פעם לא נמוך.""",
-  """stock.card.statusUncountedOnHand""":
-      """לא נספר: לכמות הקיימת אין מספר, ולכן הוא אף פעם לא נמוך.""",
+  """stock.card.noTargetHint""":
+      """אין יעד: יש להגדיר כמה רוצים שיהיה, כדי ש־Pantry ידע מתי זה עומד להיגמר.""",
+  """stock.card.noAmountHint""":
+      """אין כמות: יש להזין כמה יש, כדי ש־Pantry ידע מתי זה עומד להיגמר.""",
   """stock.card.statusInStock""": """במלאי.""",
   """stock.card.templateDefaultMode""":
       """כשלא נבחר מצב מלאי, נעשה שימוש בברירת המחדל של רשימת המלאי.""",

@@ -6950,9 +6950,14 @@ class StockMessagesEs extends StockMessages {
   String outBuy(String amount) => """Agotado · comprar $amount""";
 
   /// ```dart
-  /// "Sin contar"
+  /// "Sin objetivo"
   /// ```
-  String get notCounted => """Sin contar""";
+  String get noTarget => """Sin objetivo""";
+
+  /// ```dart
+  /// "Sin cantidad"
+  /// ```
+  String get noAmount => """Sin cantidad""";
 
   /// ```dart
   /// "Caducó el $date"
@@ -7351,16 +7356,16 @@ class CardStockMessagesEs extends CardStockMessages {
   String get statusOut => """Agotado.""";
 
   /// ```dart
-  /// "Sin contar: el objetivo no tiene número, así que nunca baja."
+  /// "Sin objetivo: indica cuánto quieres tener para que Pantry sepa cuándo se está acabando."
   /// ```
-  String get statusUncountedTarget =>
-      """Sin contar: el objetivo no tiene número, así que nunca baja.""";
+  String get noTargetHint =>
+      """Sin objetivo: indica cuánto quieres tener para que Pantry sepa cuándo se está acabando.""";
 
   /// ```dart
-  /// "Sin contar: la cantidad disponible no tiene número, así que nunca baja."
+  /// "Sin cantidad: indica cuánto tienes para que Pantry sepa cuándo se está acabando."
   /// ```
-  String get statusUncountedOnHand =>
-      """Sin contar: la cantidad disponible no tiene número, así que nunca baja.""";
+  String get noAmountHint =>
+      """Sin cantidad: indica cuánto tienes para que Pantry sepa cuándo se está acabando.""";
 
   /// ```dart
   /// "En existencia."
@@ -12504,7 +12509,8 @@ Contraseña: pantry-rocks""",
   """stock.full""": """Lleno""",
   """stock.low""": """Bajo""",
   """stock.out""": """Agotado""",
-  """stock.notCounted""": """Sin contar""",
+  """stock.noTarget""": """Sin objetivo""",
+  """stock.noAmount""": """Sin cantidad""",
   """stock.expiresToday""": """Caduca hoy""",
   """stock.expiresTomorrow""": """Caduca mañana""",
   """stock.decrease""": """Reducir la cantidad disponible""",
@@ -12562,10 +12568,10 @@ Contraseña: pantry-rocks""",
   """stock.card.statusExpiring""": """Caduca pronto.""",
   """stock.card.statusLow""": """Bajo.""",
   """stock.card.statusOut""": """Agotado.""",
-  """stock.card.statusUncountedTarget""":
-      """Sin contar: el objetivo no tiene número, así que nunca baja.""",
-  """stock.card.statusUncountedOnHand""":
-      """Sin contar: la cantidad disponible no tiene número, así que nunca baja.""",
+  """stock.card.noTargetHint""":
+      """Sin objetivo: indica cuánto quieres tener para que Pantry sepa cuándo se está acabando.""",
+  """stock.card.noAmountHint""":
+      """Sin cantidad: indica cuánto tienes para que Pantry sepa cuándo se está acabando.""",
   """stock.card.statusInStock""": """En existencia.""",
   """stock.card.templateDefaultMode""":
       """Si no se elige un modo de existencias, se usa el predeterminado del inventario.""",

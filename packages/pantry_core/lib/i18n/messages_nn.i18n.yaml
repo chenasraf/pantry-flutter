@@ -1422,7 +1422,8 @@ stock:
   out: Tom
   lowBuy(String amount): "Lite · kjøp $amount"
   outBuy(String amount): "Tom · kjøp $amount"
-  notCounted: Ikkje talt
+  noTarget: Inkje mål
+  noAmount: Inga mengd
   expiredOn(String date): "Gjekk ut $date"
   expiredOnBuy(String date, String amount): "Gjekk ut $date · kjøp $amount"
   expiresToday: Går ut i dag
@@ -1491,8 +1492,8 @@ stock:
     statusLow: Lite.
     statusOutBuy(String amount): "Tom: kjøp $amount."
     statusOut: Tom.
-    statusUncountedTarget: "Ikkje talt: målet har ikkje noko tal, så det blir aldri lite."
-    statusUncountedOnHand: "Ikkje talt: mengda på lager har ikkje noko tal, så det blir aldri lite."
+    noTargetHint: "Inkje mål: set kor mykje du vil ha, så Pantry veit når det blir lite."
+    noAmountHint: "Inga mengd: skriv inn kor mykje du har, så Pantry veit når det blir lite."
     statusInStock: På lager.
     templateDefaultMode: Utan vald lagermodus blir standarden til lagerlista brukt.
     templateStartsCount(String amount): "Når han blir lagd i ei lagerliste, startar han full med $amount på lager."

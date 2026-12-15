@@ -566,6 +566,76 @@ void main() {
     ]);
   });
 
+  testWidgets('an item added with only an amount starts at that target', (
+    tester,
+  ) async {
+    await withServer(() async {
+      ServerVersionService.instance.debugSeed(
+        pantryVersion: Version.parse('0.41.1'),
+      );
+      final controller = await opened(tester);
+      final added = await controller.addItemTo(
+        targetListId: shelf,
+        name: 'Bread',
+        quantity: '1',
+      );
+      expect(added.target, '1');
+      expect(added.stockStatus, StockStatus.ok);
+      await quiesce(tester);
+    });
+  });
+
+  testWidgets('older servers keep an added item without a target', (
+    tester,
+  ) async {
+    await withServer(() async {
+      ServerVersionService.instance.debugSeed(
+        pantryVersion: Version.parse('0.41.0'),
+      );
+      final controller = await opened(tester);
+      final added = await controller.addItemTo(
+        targetListId: shelf,
+        name: 'Bread',
+        quantity: '1',
+      );
+      expect(added.target, isNull);
+      expect(added.stockStatus, StockStatus.uncounted);
+      await quiesce(tester);
+    });
+  });
+
+  test('an uncounted chip names what is missing', () {
+    final noTarget = ListItem.fromJson(
+      item(eggs, 'Eggs', quantity: '1'),
+    ).withLocalStock(leadDays: 2);
+    final chip = stockStatusChips(noTarget).single;
+    expect(chip.label, m.stock.noTarget);
+    expect(chip.hint, m.stock.card.noTargetHint);
+
+    final noAmount = ListItem.fromJson(
+      item(eggs, 'Eggs', quantity: 'some', target: '12 eggs'),
+    ).withLocalStock(leadDays: 2);
+    expect(stockStatusChips(noAmount).single.label, m.stock.noAmount);
+    expect(
+      stockStatusLine(noAmount.stockFields, 2).text,
+      m.stock.card.noAmountHint,
+    );
+  });
+
+  testWidgets('tapping an uncounted chip opens the editor', (tester) async {
+    final spec = stockStatusChips(
+      ListItem.fromJson(
+        item(eggs, 'Eggs', quantity: '1'),
+      ).withLocalStock(leadDays: 2),
+    ).single;
+    var edited = false;
+    await tester.pumpWidget(
+      wrapForTest(StockStatusChip(spec: spec, onTap: () => edited = true)),
+    );
+    await tester.tap(find.text(m.stock.noTarget));
+    expect(edited, isTrue);
+  });
+
   test('the list pane is narrow up to 600 logical pixels', () {
     expect(isNarrowListPane(600), isTrue);
     expect(isNarrowListPane(601), isFalse);

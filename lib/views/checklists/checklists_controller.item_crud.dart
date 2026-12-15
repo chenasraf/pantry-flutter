@@ -164,6 +164,8 @@ extension ChecklistsControllerItemCrud on ChecklistsController {
     final loginName = AuthService.instance.credentials?.loginName;
     final inventory = _isInventoryList(listId);
     final mode = stockMode ?? StockMode.count;
+    final counted = inventory && mode == StockMode.count;
+    final onHand = counted ? startingOnHand(quantity, target) : quantity;
     var synthetic = ListItem(
       id: tempId,
       listId: listId,
@@ -172,9 +174,7 @@ extension ChecklistsControllerItemCrud on ChecklistsController {
       categoryId: categoryId,
       storeIds: storeIds ?? const [],
       labelIds: labelIds ?? const [],
-      quantity: inventory && mode == StockMode.count
-          ? startingOnHand(quantity, target)
-          : quantity,
+      quantity: onHand,
       done: false,
       rrule: rrule,
       repeatFromCompletion: repeatFromCompletion ?? false,
@@ -185,7 +185,11 @@ extension ChecklistsControllerItemCrud on ChecklistsController {
       customFields: customFields ?? const [],
       stockMode: inventory ? mode : stockMode,
       stockLevel: inventory ? (stockLevel ?? StockLevel.full) : null,
-      target: target,
+      // Older servers keep the target empty; the optimistic item matches
+      // whichever the server saves.
+      target: counted && ServerFeature.inventoryStartingTarget
+          ? startingTarget(onHand, target)
+          : target,
       reorderPoint: reorderPoint,
       expiresAt: expiresAt,
       shelfLifeDays: shelfLifeDays,

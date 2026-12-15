@@ -1307,7 +1307,8 @@ stock:
   out: Agotado
   lowBuy(String amount): "Bajo · comprar $amount"
   outBuy(String amount): "Agotado · comprar $amount"
-  notCounted: Sin contar
+  noTarget: Sin objetivo
+  noAmount: Sin cantidad
   expiredOn(String date): "Caducó el $date"
   expiredOnBuy(String date, String amount): "Caducó el $date · comprar $amount"
   expiresToday: Caduca hoy
@@ -1376,8 +1377,8 @@ stock:
     statusLow: Bajo.
     statusOutBuy(String amount): "Agotado: comprar $amount."
     statusOut: Agotado.
-    statusUncountedTarget: "Sin contar: el objetivo no tiene número, así que nunca baja."
-    statusUncountedOnHand: "Sin contar: la cantidad disponible no tiene número, así que nunca baja."
+    noTargetHint: "Sin objetivo: indica cuánto quieres tener para que Pantry sepa cuándo se está acabando."
+    noAmountHint: "Sin cantidad: indica cuánto tienes para que Pantry sepa cuándo se está acabando."
     statusInStock: En existencia.
     templateDefaultMode: Si no se elige un modo de existencias, se usa el predeterminado del inventario.
     templateStartsCount(String amount): "Al añadirse a un inventario, empieza lleno con $amount disponible."

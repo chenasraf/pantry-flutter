@@ -1307,7 +1307,8 @@ stock:
   out: אזל
   lowBuy(String amount): "נמוך · לקנות $amount"
   outBuy(String amount): "אזל · לקנות $amount"
-  notCounted: לא נספר
+  noTarget: אין יעד
+  noAmount: אין כמות
   expiredOn(String date): "פג תוקף ב-$date"
   expiredOnBuy(String date, String amount): "פג תוקף ב-$date · לקנות $amount"
   expiresToday: פג תוקף היום
@@ -1376,8 +1377,8 @@ stock:
     statusLow: נמוך.
     statusOutBuy(String amount): "אזל: לקנות $amount."
     statusOut: אזל.
-    statusUncountedTarget: "לא נספר: ליעד אין מספר, ולכן הוא אף פעם לא נמוך."
-    statusUncountedOnHand: "לא נספר: לכמות הקיימת אין מספר, ולכן הוא אף פעם לא נמוך."
+    noTargetHint: "אין יעד: יש להגדיר כמה רוצים שיהיה, כדי ש־Pantry ידע מתי זה עומד להיגמר."
+    noAmountHint: "אין כמות: יש להזין כמה יש, כדי ש־Pantry ידע מתי זה עומד להיגמר."
     statusInStock: במלאי.
     templateDefaultMode: כשלא נבחר מצב מלאי, נעשה שימוש בברירת המחדל של רשימת המלאי.
     templateStartsCount(String amount): "כשהוא נוסף לרשימת מלאי, הוא מתחיל מלא עם $amount קיים."
