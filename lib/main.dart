@@ -18,6 +18,7 @@ import 'package:pantry_core/services/locale_service.dart';
 import 'services/localizations_delegates.dart';
 import 'package:pantry_core/services/category_service.dart';
 import 'package:pantry_core/services/checklist_service.dart';
+import 'package:pantry_core/services/custom_field_service.dart';
 import 'package:pantry_core/services/house_service.dart';
 import 'package:pantry_core/services/item_memory_service.dart';
 import 'services/image_cache_service.dart';
@@ -25,6 +26,7 @@ import 'package:pantry_core/services/label_service.dart';
 import 'services/list_link_service.dart';
 import 'services/local_notifications_service.dart';
 import 'package:pantry_core/services/nn_localizations.dart';
+import 'package:pantry_core/services/shopping_service.dart';
 import 'package:pantry_core/services/store_service.dart';
 import 'package:pantry_core/services/note_service.dart';
 import 'package:pantry_core/services/photo_service.dart';
@@ -170,7 +172,10 @@ void main(List<String> args) async {
       CategoryService.instance.cache.load(),
       ItemMemoryService.instance.cache.load(),
       StoreService.instance.cache.load(),
+      LabelService.instance.cache.load(),
+      CustomFieldService.instance.cache.load(),
       ChecklistService.instance.cache.load(),
+      ShoppingService.instance.cache.load(),
       PhotoService.instance.cache.load(),
       NoteService.instance.cache.load(),
       ServerVersionService.instance.loadCached(),
