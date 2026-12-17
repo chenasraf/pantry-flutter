@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.41.2](https://github.com/chenasraf/pantry-flutter/compare/v0.41.1...v0.41.2) (2026-12-17)
+
+
+### Bug Fixes
+
+* **account:** signing out will now also clear labels, custom fields and shopping trips ([d28735d](https://github.com/chenasraf/pantry-flutter/commit/d28735d15a234511fae46b9c52485ce4c83bda28))
+* **inventory:** items will now explain what is missing instead of saying "Not counted" ([1b9fa4b](https://github.com/chenasraf/pantry-flutter/commit/1b9fa4b6676572c1013805123cffa5a191c94049))
+* **offline:** labels and custom fields will now show offline after reopening the app ([75c4ead](https://github.com/chenasraf/pantry-flutter/commit/75c4ead8938124a9e8fc166b3a880349c5d2b81f))
+
 ## [0.41.1](https://github.com/chenasraf/pantry-flutter/compare/v0.41.0...v0.41.1) (2026-12-05)
 
 
