@@ -384,8 +384,9 @@ class ItemComposeBarState extends State<ItemComposeBar> {
     final quantities = <String, String>{};
     for (final s in widget.templateSuggestions) {
       final amount = s.item.quantity?.trim() ?? '';
-      if (amount.isNotEmpty)
+      if (amount.isNotEmpty) {
         quantities.putIfAbsent(nameKey(s.item.name), () => amount);
+      }
     }
     return quantities;
   }
@@ -513,8 +514,9 @@ class ItemComposeBarState extends State<ItemComposeBar> {
     if (listId == null) return;
     if (_nameCtrl.text.trim().isEmpty) return;
     if (_multiple) {
-      if (widget.stockKind == null)
+      if (widget.stockKind == null) {
         widget.onTemplateSearchStarted?.call(listId);
+      }
       return;
     }
     widget.onArchivedSearchStarted?.call(listId);
