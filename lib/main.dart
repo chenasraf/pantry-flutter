@@ -18,7 +18,6 @@ import 'package:pantry_core/services/locale_service.dart';
 import 'services/localizations_delegates.dart';
 import 'package:pantry_core/services/category_service.dart';
 import 'package:pantry_core/services/checklist_service.dart';
-import 'package:pantry_core/services/custom_field_service.dart';
 import 'package:pantry_core/services/house_service.dart';
 import 'package:pantry_core/services/item_memory_service.dart';
 import 'services/image_cache_service.dart';
@@ -26,10 +25,8 @@ import 'package:pantry_core/services/label_service.dart';
 import 'services/list_link_service.dart';
 import 'services/local_notifications_service.dart';
 import 'package:pantry_core/services/nn_localizations.dart';
-import 'package:pantry_core/services/shopping_service.dart';
 import 'package:pantry_core/services/store_service.dart';
-import 'package:pantry_core/services/note_service.dart';
-import 'package:pantry_core/services/photo_service.dart';
+import 'services/startup_caches.dart';
 import 'package:pantry_core/services/prefs_service.dart';
 import 'package:pantry_core/services/reachability_service.dart';
 import 'package:pantry_core/services/server_version_service.dart';
@@ -168,16 +165,7 @@ void main(List<String> args) async {
   if (AuthService.instance.isLoggedIn) {
     // Awaited: the home view needs these on first frame to avoid an empty flash.
     await Future.wait([
-      HouseService.instance.cache.load(),
-      CategoryService.instance.cache.load(),
-      ItemMemoryService.instance.cache.load(),
-      StoreService.instance.cache.load(),
-      LabelService.instance.cache.load(),
-      CustomFieldService.instance.cache.load(),
-      ChecklistService.instance.cache.load(),
-      ShoppingService.instance.cache.load(),
-      PhotoService.instance.cache.load(),
-      NoteService.instance.cache.load(),
+      loadStartupCaches(),
       ServerVersionService.instance.loadCached(),
       SyncManager.instance.init(),
     ]);
@@ -484,16 +472,9 @@ class PantryAppState extends State<PantryApp> with WidgetsBindingObserver {
     WearMirrorHost.instance.forget();
     await Future.wait([
       PrefsService.instance.clear(),
-      HouseService.instance.cache.clear(),
-      CategoryService.instance.cache.clear(),
+      clearStartupCaches(),
+      // Also drops the in-memory copy, which outlives its cache file.
       ItemMemoryService.instance.clear(),
-      StoreService.instance.cache.clear(),
-      LabelService.instance.cache.clear(),
-      CustomFieldService.instance.cache.clear(),
-      ChecklistService.instance.cache.clear(),
-      ShoppingService.instance.cache.clear(),
-      PhotoService.instance.cache.clear(),
-      NoteService.instance.cache.clear(),
       ImageCacheService.instance.manager.emptyCache(),
       SyncManager.instance.reset(),
     ]);
