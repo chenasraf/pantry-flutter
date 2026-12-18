@@ -1,0 +1,10 @@
+What's better:
+
+• Inventory items that are only missing a target no longer say "Not counted". The chip says what is missing, "No target" or "No amount", explains itself when you long-press it, and opens the item when you tap it. An item added with just an amount uses that amount as its target, so it starts out in stock.
+• Labels and custom fields on your items stay visible after you close and reopen the app, even with no connection to your server. A shopping trip in progress is kept too.
+
+Starting an item's target from its amount needs the Pantry server app 0.41.2 or newer.
+
+Smaller changes and fixes:
+
+• Signing out also removes your labels, custom fields and any shopping trip in progress from the device, so the next person to sign in starts fresh.

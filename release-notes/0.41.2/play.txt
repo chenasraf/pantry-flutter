@@ -1,0 +1,3 @@
+Inventory items that are only missing a target or an amount say which one, instead of "Not counted". Labels and custom fields stay visible offline after you reopen the app, and signing out clears them from the device.
+
+Full notes: https://github.com/chenasraf/pantry-flutter/releases/tag/v0.41.2

@@ -1,0 +1,3 @@
+Nothing changes on the watch in this update. On your phone, inventory items say what they are missing instead of "Not counted", and labels and custom fields stay visible offline after you reopen the app.
+
+Full notes: https://github.com/chenasraf/pantry-flutter/releases/tag/v0.41.2
