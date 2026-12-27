@@ -7,9 +7,11 @@ import 'package:provider/provider.dart';
 import 'package:pantry_core/i18n.dart';
 import 'package:pantry_core/models/checklist.dart';
 import 'package:pantry_core/services/prefs_service.dart';
+import 'package:pantry_core/sync/sync_op.dart';
 import 'package:pantry_core/sync/sync_manager.dart';
 import 'package:pantry_core/widgets/legacy_material_bridge.dart';
 import 'package:pantry/views/checklists/checklists_controller.dart';
+import 'package:pantry/views/checklists/item_form_fields.dart';
 import 'package:pantry/views/checklists/item_form_view.dart';
 import 'package:pantry/widgets/markdown_editor.dart';
 
@@ -97,5 +99,93 @@ void main() {
 
     expect(find.byType(MarkdownEditor), findsOneWidget);
     expect(chip(m.checklists.itemForm.description), findsNothing);
+  });
+
+  group('barcode', () {
+    Finder barcodeField() => find.descendant(
+      of: find.ancestor(
+        of: find.text(m.checklists.itemForm.barcode.toUpperCase()),
+        matching: find.byType(LabeledField),
+      ),
+      matching: find.byType(TextField),
+    );
+
+    /// The barcode the last queued item update carries, and whether it
+    /// carries one at all.
+    (bool, Object?) lastSentBarcode() {
+      final op = SyncManager.instance.queuedOps.lastWhere(
+        (o) =>
+            o.entity == SyncEntity.checklistItem && o.op == SyncOpKind.update,
+      );
+      return (op.body.containsKey('barcode'), op.body['barcode']);
+    }
+
+    Future<void> save(WidgetTester tester) async {
+      await tester.tap(find.text(m.checklists.itemForm.save));
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('an item without a barcode offers it as a chip', (
+      tester,
+    ) async {
+      await pumpForm(tester, item: makeListItem(name: 'Milk'));
+
+      expect(chip(m.checklists.itemForm.barcode), findsOneWidget);
+      expect(barcodeField(), findsNothing);
+    });
+
+    testWidgets('an item with a barcode shows it straight away', (
+      tester,
+    ) async {
+      await pumpForm(
+        tester,
+        item: makeListItem(name: 'Milk', barcode: '4001724819103'),
+      );
+
+      expect(chip(m.checklists.itemForm.barcode), findsNothing);
+      expect(
+        tester.widget<TextField>(barcodeField()).controller!.text,
+        '4001724819103',
+      );
+    });
+
+    testWidgets('saving a changed barcode sends it trimmed', (tester) async {
+      await pumpForm(
+        tester,
+        item: makeListItem(id: 501, name: 'Milk', barcode: '4001724819103'),
+      );
+
+      await tester.enterText(barcodeField(), '012345678905');
+      await save(tester);
+
+      expect(lastSentBarcode(), (true, '012345678905'));
+    });
+
+    testWidgets('clearing the barcode sends an empty one to remove it', (
+      tester,
+    ) async {
+      await pumpForm(
+        tester,
+        item: makeListItem(id: 502, name: 'Milk', barcode: '4001724819103'),
+      );
+
+      await tester.enterText(barcodeField(), '');
+      await save(tester);
+
+      expect(lastSentBarcode(), (true, ''));
+    });
+
+    testWidgets('an untouched barcode is left out of the update', (
+      tester,
+    ) async {
+      await pumpForm(
+        tester,
+        item: makeListItem(id: 503, name: 'Milk', barcode: '4001724819103'),
+      );
+
+      await save(tester);
+
+      expect(lastSentBarcode().$1, isFalse);
+    });
   });
 }

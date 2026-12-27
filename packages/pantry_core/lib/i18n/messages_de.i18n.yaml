@@ -731,7 +731,7 @@ checklists:
     manualHint: Barcode-Nummer
     invalidBarcode: Das sieht nicht nach einem gültigen Barcode aus
     notFound: Für diesen Barcode wurden keine Produktinfos gefunden
-    disclaimer(String linkStart, String linkEnd): "Produkte bereitgestellt von ${linkStart}Open Food Facts${linkEnd}, einer externen Community-Datenbank, die Pantry nicht besitzt oder kontrolliert."
+    disclaimer(String linkStart, String linkEnd): "Produkte bereitgestellt von ${linkStart}Open Food Facts${linkEnd}, ${linkStart}Open Beauty Facts${linkEnd} und ${linkStart}Open Products Facts${linkEnd}, externen Community-Datenbanken, die Pantry nicht besitzt oder kontrolliert."
   allCategories: Alle
   allListsChip: Alle
   filterByList: Nach Liste filtern
@@ -911,6 +911,7 @@ checklists:
     quantityLabel: Menge
     typeLabel: Wiederholung
     priceLabel: Preis
+    barcodeLabel: Strichcode
     descriptionLabel: Beschreibung
     noDescription: Keine Beschreibung hinzugefügt.
     addedByMeta(String name, String time): "Hinzugefügt von $name · $time"
@@ -956,6 +957,8 @@ checklists:
     once: Einmalig
     onceDescription: Diesen Eintrag löschen, sobald er als erledigt markiert ist.
     image: Bild
+    barcode: Strichcode
+    barcodeHint: "z. B. 0062338016108"
     addImage: Bild hinzufügen
     takePhoto: Foto aufnehmen
     fromDevice: "Vom Gerät"

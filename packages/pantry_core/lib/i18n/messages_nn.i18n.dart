@@ -4633,10 +4633,10 @@ class BarcodeChecklistsMessagesNn extends BarcodeChecklistsMessages {
   String get notFound => """Fann ikkje produktinfo for den strekkoden""";
 
   /// ```dart
-  /// "Produkt levert av ${linkStart}Open Food Facts${linkEnd}, ein ekstern fellesskapsdatabase som Pantry ikkje eig eller kontrollerer."
+  /// "Produkt levert av ${linkStart}Open Food Facts${linkEnd}, ${linkStart}Open Beauty Facts${linkEnd} og ${linkStart}Open Products Facts${linkEnd}, eksterne fellesskapsdatabasar som Pantry ikkje eig eller kontrollerer."
   /// ```
   String disclaimer(String linkStart, String linkEnd) =>
-      """Produkt levert av ${linkStart}Open Food Facts${linkEnd}, ein ekstern fellesskapsdatabase som Pantry ikkje eig eller kontrollerer.""";
+      """Produkt levert av ${linkStart}Open Food Facts${linkEnd}, ${linkStart}Open Beauty Facts${linkEnd} og ${linkStart}Open Products Facts${linkEnd}, eksterne fellesskapsdatabasar som Pantry ikkje eig eller kontrollerer.""";
 }
 
 class FiltersChecklistsMessagesNn extends FiltersChecklistsMessages {
@@ -5121,6 +5121,11 @@ class ViewItemChecklistsMessagesNn extends ViewItemChecklistsMessages {
   String get priceLabel => """Pris""";
 
   /// ```dart
+  /// "Strekkode"
+  /// ```
+  String get barcodeLabel => """Strekkode""";
+
+  /// ```dart
   /// "Skildring"
   /// ```
   String get descriptionLabel => """Skildring""";
@@ -5350,6 +5355,16 @@ class ItemFormChecklistsMessagesNn extends ItemFormChecklistsMessages {
   /// "Bilete"
   /// ```
   String get image => """Bilete""";
+
+  /// ```dart
+  /// "Strekkode"
+  /// ```
+  String get barcode => """Strekkode""";
+
+  /// ```dart
+  /// "t.d. 0062338016108"
+  /// ```
+  String get barcodeHint => """t.d. 0062338016108""";
 
   /// ```dart
   /// "Legg til bilete"
@@ -12026,6 +12041,7 @@ Passord: pantry""",
   """checklists.viewItem.quantityLabel""": """Tal""",
   """checklists.viewItem.typeLabel""": """Gjentaking""",
   """checklists.viewItem.priceLabel""": """Pris""",
+  """checklists.viewItem.barcodeLabel""": """Strekkode""",
   """checklists.viewItem.descriptionLabel""": """Skildring""",
   """checklists.viewItem.noDescription""": """Inga skildring lagt til.""",
   """checklists.viewItem.relJustNow""": """nett no""",
@@ -12062,6 +12078,8 @@ Passord: pantry""",
   """checklists.itemForm.onceDescription""":
       """Slett denne oppføringa når den er markert som fullført.""",
   """checklists.itemForm.image""": """Bilete""",
+  """checklists.itemForm.barcode""": """Strekkode""",
+  """checklists.itemForm.barcodeHint""": """t.d. 0062338016108""",
   """checklists.itemForm.addImage""": """Legg til bilete""",
   """checklists.itemForm.takePhoto""": """Ta bilete""",
   """checklists.itemForm.fromDevice""": """Frå eininga""",

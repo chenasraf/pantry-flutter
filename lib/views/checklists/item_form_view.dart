@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:mime/mime.dart';
@@ -70,7 +71,16 @@ class ItemFormView extends StatefulWidget {
 
 /// The parts of the item form shown only once they hold something or are
 /// asked for from the "Add details" chips.
-enum _Detail { description, expiry, price, stores, customFields, type, image }
+enum _Detail {
+  description,
+  expiry,
+  price,
+  stores,
+  customFields,
+  type,
+  image,
+  barcode,
+}
 
 class _ItemFormViewState extends State<ItemFormView> {
   /// The optional sections on show. Seeded with those the item already fills,
@@ -90,6 +100,7 @@ class _ItemFormViewState extends State<ItemFormView> {
 
   late final TextEditingController _nameController;
   late final TextEditingController _quantityController;
+  late final TextEditingController _barcodeController;
 
   /// Item description as markdown, driven by the WYSIWYG editor.
   late String _description;
@@ -128,8 +139,18 @@ class _ItemFormViewState extends State<ItemFormView> {
   final _nameFocus = FocusNode();
   final _descFocus = FocusNode();
   final _qtyFocus = FocusNode();
+  final _barcodeFocus = FocusNode();
 
   bool get _isEditing => widget.item != null;
+
+  /// The barcode as typed, or null when the field is empty.
+  String? get _barcodeText => _trimmedOrNull(_barcodeController.text);
+
+  static String? _trimmedOrNull(String? value) {
+    final text = value?.trim() ?? '';
+    return text.isEmpty ? null : text;
+  }
+
   bool get _hasExistingImage =>
       (widget.item?.imageFileId != null || _queuedImage != null) &&
       !_removeExistingImage;
@@ -202,6 +223,7 @@ class _ItemFormViewState extends State<ItemFormView> {
     _nameController = TextEditingController(text: item?.name ?? '');
     _description = item?.description ?? '';
     _quantityController = TextEditingController(text: item?.quantity ?? '');
+    _barcodeController = TextEditingController(text: item?.barcode ?? '');
     _selectedCategoryId = item?.categoryId;
     _selectedStoreIds.addAll(item?.storeIds ?? const []);
     _selectedLabelIds.addAll(item?.labelIds ?? const []);
@@ -277,6 +299,7 @@ class _ItemFormViewState extends State<ItemFormView> {
       _nameFocus: 'name',
       _descFocus: 'desc',
       _qtyFocus: 'qty',
+      _barcodeFocus: 'barcode',
     }.entries) {
       entry.key.addListener(() {
         final hasFocus = entry.key.hasFocus;
@@ -317,7 +340,7 @@ class _ItemFormViewState extends State<ItemFormView> {
 
   /// Whether [detail] applies to this item at all.
   bool _offers(_Detail detail) => switch (detail) {
-    _Detail.description || _Detail.image => true,
+    _Detail.description || _Detail.image || _Detail.barcode => true,
     _Detail.expiry => _stock != null,
     _Detail.price => _priceEnabled,
     _Detail.stores => _storesEnabled,
@@ -335,6 +358,7 @@ class _ItemFormViewState extends State<ItemFormView> {
     _Detail.type => _lifecycle != ItemLifecycle.staple,
     _Detail.image =>
       _hasExistingImage || _pickedImage != null || _pickedRemote != null,
+    _Detail.barcode => _barcodeController.text.trim().isNotEmpty,
   };
 
   bool _showing(_Detail detail) => detail == _Detail.customFields
@@ -344,6 +368,7 @@ class _ItemFormViewState extends State<ItemFormView> {
   void _reveal(_Detail detail) {
     setState(() => _shown.add(detail));
     if (detail == _Detail.description) _descFocus.requestFocus();
+    if (detail == _Detail.barcode) _barcodeFocus.requestFocus();
   }
 
   String _detailLabel(_Detail detail) => switch (detail) {
@@ -354,6 +379,7 @@ class _ItemFormViewState extends State<ItemFormView> {
     _Detail.customFields => m.customFields.manageTitle,
     _Detail.type => m.checklists.itemTypes.label,
     _Detail.image => m.checklists.itemForm.image,
+    _Detail.barcode => m.checklists.itemForm.barcode,
   };
 
   /// The chips that add each optional section not on show yet.
@@ -410,6 +436,7 @@ class _ItemFormViewState extends State<ItemFormView> {
     _nameController.text = expanded.name;
     _description = draft.description;
     _quantityController.text = expanded.quantity ?? draft.quantity;
+    _barcodeController.text = draft.barcode ?? '';
     _selectedCategoryId = draft.categoryId ?? expanded.categoryId;
     _selectedStoreIds
       ..clear()
@@ -437,6 +464,7 @@ class _ItemFormViewState extends State<ItemFormView> {
       ..name = _nameController.text.trim()
       ..description = _description.trim()
       ..quantity = _quantityController.text.trim()
+      ..barcode = _barcodeText
       ..categoryId = _selectedCategoryId
       ..storeIds = {..._selectedStoreIds}
       ..labelIds = {..._selectedLabelIds}
@@ -460,9 +488,11 @@ class _ItemFormViewState extends State<ItemFormView> {
   void dispose() {
     _nameController.dispose();
     _quantityController.dispose();
+    _barcodeController.dispose();
     _nameFocus.dispose();
     _descFocus.dispose();
     _qtyFocus.dispose();
+    _barcodeFocus.dispose();
     super.dispose();
   }
 
@@ -524,6 +554,11 @@ class _ItemFormViewState extends State<ItemFormView> {
           rrule: effectiveRrule,
           repeatFromCompletion: effectiveRepeatFromCompletion,
           deleteOnDone: isOnce,
+          // Sent only when changed; "" removes the barcode, as null would
+          // leave it.
+          barcode: _barcodeText == _trimmedOrNull(item.barcode)
+              ? null
+              : _barcodeText ?? '',
           // Always send the full price set on edit (an empty list clears).
           // Omitted entirely when the server lacks the capability.
           prices: _priceEnabled ? _prices.toItemPrices() : null,
@@ -554,6 +589,7 @@ class _ItemFormViewState extends State<ItemFormView> {
           rrule: isRecurring ? effectiveRrule : null,
           repeatFromCompletion: effectiveRepeatFromCompletion,
           deleteOnDone: isOnce,
+          barcode: _barcodeText,
           prices: _priceEnabled && _prices.hasAnyPrice
               ? _prices.toItemPrices()
               : null,
@@ -953,6 +989,35 @@ class _ItemFormViewState extends State<ItemFormView> {
                   SectionLabel(text: f.image),
                   const SizedBox(height: 10),
                   _buildImageSection(theme),
+                ],
+                if (_showing(_Detail.barcode)) ...[
+                  const SizedBox(height: 16),
+                  LabeledField(
+                    label: f.barcode,
+                    focused: _focusedField == 'barcode',
+                    child: TextField(
+                      controller: _barcodeController,
+                      focusNode: _barcodeFocus,
+                      keyboardType: TextInputType.number,
+                      inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                      // Digits read left to right in every locale.
+                      textDirection: TextDirection.ltr,
+                      autocorrect: false,
+                      enableSuggestions: false,
+                      decoration: InputDecoration(
+                        isCollapsed: true,
+                        border: InputBorder.none,
+                        contentPadding: EdgeInsets.zero,
+                        hintText: f.barcodeHint,
+                      ),
+                      style: const TextStyle(
+                        fontFamily: 'monospace',
+                        fontFamilyFallback: ['Menlo', 'Courier New'],
+                        fontSize: 16,
+                        letterSpacing: 0.6,
+                      ),
+                    ),
+                  ),
                 ],
                 _addDetails(),
                 const SizedBox(height: 8),

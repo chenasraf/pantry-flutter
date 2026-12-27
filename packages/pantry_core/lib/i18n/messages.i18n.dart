@@ -4613,10 +4613,10 @@ class BarcodeChecklistsMessages {
   String get notFound => """Couldn't find product info for that barcode""";
 
   /// ```dart
-  /// "Products provided by ${linkStart}Open Food Facts${linkEnd}, an external community database that Pantry does not own or control."
+  /// "Products provided by ${linkStart}Open Food Facts${linkEnd}, ${linkStart}Open Beauty Facts${linkEnd} and ${linkStart}Open Products Facts${linkEnd}, external community databases that Pantry does not own or control."
   /// ```
   String disclaimer(String linkStart, String linkEnd) =>
-      """Products provided by ${linkStart}Open Food Facts${linkEnd}, an external community database that Pantry does not own or control.""";
+      """Products provided by ${linkStart}Open Food Facts${linkEnd}, ${linkStart}Open Beauty Facts${linkEnd} and ${linkStart}Open Products Facts${linkEnd}, external community databases that Pantry does not own or control.""";
 }
 
 class FiltersChecklistsMessages {
@@ -5097,6 +5097,11 @@ class ViewItemChecklistsMessages {
   String get priceLabel => """Price""";
 
   /// ```dart
+  /// "Barcode"
+  /// ```
+  String get barcodeLabel => """Barcode""";
+
+  /// ```dart
   /// "Description"
   /// ```
   String get descriptionLabel => """Description""";
@@ -5324,6 +5329,16 @@ class ItemFormChecklistsMessages {
   /// "Image"
   /// ```
   String get image => """Image""";
+
+  /// ```dart
+  /// "Barcode"
+  /// ```
+  String get barcode => """Barcode""";
+
+  /// ```dart
+  /// "e.g. 0062338016108"
+  /// ```
+  String get barcodeHint => """e.g. 0062338016108""";
 
   /// ```dart
   /// "Add image"
@@ -11956,6 +11971,7 @@ Password: pantry-rocks""",
   """checklists.viewItem.quantityLabel""": """Quantity""",
   """checklists.viewItem.typeLabel""": """Recurrence""",
   """checklists.viewItem.priceLabel""": """Price""",
+  """checklists.viewItem.barcodeLabel""": """Barcode""",
   """checklists.viewItem.descriptionLabel""": """Description""",
   """checklists.viewItem.noDescription""": """No description added.""",
   """checklists.viewItem.relJustNow""": """just now""",
@@ -11992,6 +12008,8 @@ Password: pantry-rocks""",
   """checklists.itemForm.onceDescription""":
       """Delete this item once it is marked as done.""",
   """checklists.itemForm.image""": """Image""",
+  """checklists.itemForm.barcode""": """Barcode""",
+  """checklists.itemForm.barcodeHint""": """e.g. 0062338016108""",
   """checklists.itemForm.addImage""": """Add image""",
   """checklists.itemForm.takePhoto""": """Take photo""",
   """checklists.itemForm.fromDevice""": """From device""",

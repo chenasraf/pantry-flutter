@@ -193,6 +193,39 @@ class PriceTile extends StatelessWidget {
   }
 }
 
+class BarcodeTile extends StatelessWidget {
+  final String barcode;
+
+  const BarcodeTile({super.key, required this.barcode});
+
+  @override
+  Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
+    return _FactTile(
+      label: m.checklists.viewItem.barcodeLabel,
+      child: Row(
+        children: [
+          Icon(Icons.qr_code_scanner, size: 18, color: cs.primary),
+          const SizedBox(width: 8),
+          Flexible(
+            child: SelectableText(
+              barcode,
+              textDirection: TextDirection.ltr,
+              style: const TextStyle(
+                fontFamily: 'monospace',
+                fontFamilyFallback: ['Menlo', 'Courier New'],
+                fontSize: 18,
+                fontWeight: FontWeight.w600,
+                letterSpacing: 0.7,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 class _TypeValue extends StatelessWidget {
   final ListItem item;
   final ItemLifecycle lifecycle;

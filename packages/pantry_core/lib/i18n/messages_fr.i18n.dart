@@ -4679,10 +4679,10 @@ class BarcodeChecklistsMessagesFr extends BarcodeChecklistsMessages {
   String get notFound => """Aucune info produit trouvée pour ce code-barres""";
 
   /// ```dart
-  /// "Produits fournis par ${linkStart}Open Food Facts${linkEnd}, une base de données communautaire externe que Pantry ne possède ni ne contrôle."
+  /// "Produits fournis par ${linkStart}Open Food Facts${linkEnd}, ${linkStart}Open Beauty Facts${linkEnd} et ${linkStart}Open Products Facts${linkEnd}, des bases de données communautaires externes que Pantry ne possède ni ne contrôle."
   /// ```
   String disclaimer(String linkStart, String linkEnd) =>
-      """Produits fournis par ${linkStart}Open Food Facts${linkEnd}, une base de données communautaire externe que Pantry ne possède ni ne contrôle.""";
+      """Produits fournis par ${linkStart}Open Food Facts${linkEnd}, ${linkStart}Open Beauty Facts${linkEnd} et ${linkStart}Open Products Facts${linkEnd}, des bases de données communautaires externes que Pantry ne possède ni ne contrôle.""";
 }
 
 class FiltersChecklistsMessagesFr extends FiltersChecklistsMessages {
@@ -5166,6 +5166,11 @@ class ViewItemChecklistsMessagesFr extends ViewItemChecklistsMessages {
   String get priceLabel => """Prix""";
 
   /// ```dart
+  /// "Code-barres"
+  /// ```
+  String get barcodeLabel => """Code-barres""";
+
+  /// ```dart
   /// "Description"
   /// ```
   String get descriptionLabel => """Description""";
@@ -5395,6 +5400,16 @@ class ItemFormChecklistsMessagesFr extends ItemFormChecklistsMessages {
   /// "Image"
   /// ```
   String get image => """Image""";
+
+  /// ```dart
+  /// "Code-barres"
+  /// ```
+  String get barcode => """Code-barres""";
+
+  /// ```dart
+  /// "ex. 0062338016108"
+  /// ```
+  String get barcodeHint => """ex. 0062338016108""";
 
   /// ```dart
   /// "Ajouter une image"
@@ -12148,6 +12163,7 @@ Mot de passe : pantry-rocks""",
   """checklists.viewItem.quantityLabel""": """Quantité""",
   """checklists.viewItem.typeLabel""": """Récurrence""",
   """checklists.viewItem.priceLabel""": """Prix""",
+  """checklists.viewItem.barcodeLabel""": """Code-barres""",
   """checklists.viewItem.descriptionLabel""": """Description""",
   """checklists.viewItem.noDescription""": """Aucune description ajoutée.""",
   """checklists.viewItem.relJustNow""": """à l'instant""",
@@ -12184,6 +12200,8 @@ Mot de passe : pantry-rocks""",
   """checklists.itemForm.onceDescription""":
       """Supprimer cet article une fois qu'il est marqué comme fait.""",
   """checklists.itemForm.image""": """Image""",
+  """checklists.itemForm.barcode""": """Code-barres""",
+  """checklists.itemForm.barcodeHint""": """ex. 0062338016108""",
   """checklists.itemForm.addImage""": """Ajouter une image""",
   """checklists.itemForm.takePhoto""": """Prendre une photo""",
   """checklists.itemForm.fromDevice""": """De l'appareil""",

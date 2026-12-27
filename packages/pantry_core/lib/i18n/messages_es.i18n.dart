@@ -4671,10 +4671,10 @@ class BarcodeChecklistsMessagesEs extends BarcodeChecklistsMessages {
       """No se encontró información de producto para ese código de barras""";
 
   /// ```dart
-  /// "Productos proporcionados por ${linkStart}Open Food Facts${linkEnd}, una base de datos comunitaria externa que Pantry no posee ni controla."
+  /// "Productos proporcionados por ${linkStart}Open Food Facts${linkEnd}, ${linkStart}Open Beauty Facts${linkEnd} y ${linkStart}Open Products Facts${linkEnd}, bases de datos comunitarias externas que Pantry no posee ni controla."
   /// ```
   String disclaimer(String linkStart, String linkEnd) =>
-      """Productos proporcionados por ${linkStart}Open Food Facts${linkEnd}, una base de datos comunitaria externa que Pantry no posee ni controla.""";
+      """Productos proporcionados por ${linkStart}Open Food Facts${linkEnd}, ${linkStart}Open Beauty Facts${linkEnd} y ${linkStart}Open Products Facts${linkEnd}, bases de datos comunitarias externas que Pantry no posee ni controla.""";
 }
 
 class FiltersChecklistsMessagesEs extends FiltersChecklistsMessages {
@@ -5158,6 +5158,11 @@ class ViewItemChecklistsMessagesEs extends ViewItemChecklistsMessages {
   String get priceLabel => """Precio""";
 
   /// ```dart
+  /// "Código de barras"
+  /// ```
+  String get barcodeLabel => """Código de barras""";
+
+  /// ```dart
   /// "Descripción"
   /// ```
   String get descriptionLabel => """Descripción""";
@@ -5387,6 +5392,16 @@ class ItemFormChecklistsMessagesEs extends ItemFormChecklistsMessages {
   /// "Imagen"
   /// ```
   String get image => """Imagen""";
+
+  /// ```dart
+  /// "Código de barras"
+  /// ```
+  String get barcode => """Código de barras""";
+
+  /// ```dart
+  /// "p. ej. 0062338016108"
+  /// ```
+  String get barcodeHint => """p. ej. 0062338016108""";
 
   /// ```dart
   /// "Agregar imagen"
@@ -12111,6 +12126,7 @@ Contraseña: pantry-rocks""",
   """checklists.viewItem.quantityLabel""": """Cantidad""",
   """checklists.viewItem.typeLabel""": """Recurrencia""",
   """checklists.viewItem.priceLabel""": """Precio""",
+  """checklists.viewItem.barcodeLabel""": """Código de barras""",
   """checklists.viewItem.descriptionLabel""": """Descripción""",
   """checklists.viewItem.noDescription""": """Sin descripción.""",
   """checklists.viewItem.relJustNow""": """ahora mismo""",
@@ -12147,6 +12163,8 @@ Contraseña: pantry-rocks""",
   """checklists.itemForm.onceDescription""":
       """Eliminar este artículo cuando se marque como hecho.""",
   """checklists.itemForm.image""": """Imagen""",
+  """checklists.itemForm.barcode""": """Código de barras""",
+  """checklists.itemForm.barcodeHint""": """p. ej. 0062338016108""",
   """checklists.itemForm.addImage""": """Agregar imagen""",
   """checklists.itemForm.takePhoto""": """Tomar foto""",
   """checklists.itemForm.fromDevice""": """Del dispositivo""",

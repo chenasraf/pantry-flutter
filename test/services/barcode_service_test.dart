@@ -1,4 +1,8 @@
+import 'dart:convert';
+
 import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
 import 'package:pantry/services/barcode_service.dart';
 
 void main() {
@@ -138,6 +142,141 @@ void main() {
       expect(json.containsKey('imageUrl'), isFalse);
       expect(json['ean'], '12345678');
       expect(json['name'], 'Generic');
+    });
+  });
+
+  group('BarcodeService.codeVariants', () {
+    test('a 12-digit UPC-A code also tries its EAN-13 form', () {
+      expect(BarcodeService.codeVariants('012345678905'), [
+        '012345678905',
+        '0012345678905',
+      ]);
+    });
+
+    test('a 13-digit code with a leading zero also tries its UPC-A form', () {
+      expect(BarcodeService.codeVariants('0012345678905'), [
+        '0012345678905',
+        '012345678905',
+      ]);
+    });
+
+    test('other codes are tried as they are', () {
+      expect(BarcodeService.codeVariants('4001724819103'), ['4001724819103']);
+      expect(BarcodeService.codeVariants('12345678'), ['12345678']);
+    });
+  });
+
+  group('BarcodeService.resolveExternally', () {
+    /// Serves [products] (keyed by `host/code`) and records every request.
+    (BarcodeService, List<String>) serviceWith(
+      Map<String, Map<String, dynamic>> products, {
+      Set<String> failing = const {},
+    }) {
+      final requests = <String>[];
+      final client = MockClient((request) async {
+        final code = request.url.pathSegments.last.replaceAll('.json', '');
+        final key = '${request.url.host}/$code';
+        requests.add(key);
+        if (failing.contains(request.url.host)) {
+          throw http.ClientException('offline', request.url);
+        }
+        final product = products[key];
+        return http.Response(
+          jsonEncode(
+            product == null ? {'status': 0} : {'status': 1, 'product': product},
+          ),
+          200,
+        );
+      });
+      return (BarcodeService.forTesting(client: client), requests);
+    }
+
+    const off = 'world.openfoodfacts.org';
+    const obf = 'world.openbeautyfacts.org';
+    const opf = 'world.openproductsfacts.org';
+
+    test('stops at Open Food Facts when it knows the product', () async {
+      final (svc, requests) = serviceWith({
+        '$off/4001724819103': {'product_name': 'Cola'},
+      });
+
+      final r = (await svc.resolveExternally('4001724819103'))!;
+
+      expect(r.name, 'Cola');
+      expect(r.provider, 'openfoodfacts');
+      expect(requests, ['$off/4001724819103']);
+    });
+
+    test('falls back to Open Beauty Facts and credits it', () async {
+      final (svc, requests) = serviceWith({
+        '$obf/3600523614455': {'product_name': 'Shampoo'},
+      });
+
+      final r = (await svc.resolveExternally('3600523614455'))!;
+
+      expect(r.name, 'Shampoo');
+      expect(r.provider, 'openbeautyfacts');
+      expect(requests, ['$off/3600523614455', '$obf/3600523614455']);
+    });
+
+    test('falls back to Open Products Facts last', () async {
+      final (svc, _) = serviceWith({
+        '$opf/5000000000001': {'product_name': 'Dish soap'},
+      });
+
+      final r = (await svc.resolveExternally('5000000000001'))!;
+
+      expect(r.provider, 'openproductsfacts');
+    });
+
+    test('a failing database is skipped, not fatal', () async {
+      final (svc, _) = serviceWith(
+        {
+          '$obf/3600523614455': {'product_name': 'Shampoo'},
+        },
+        failing: {off},
+      );
+
+      final r = (await svc.resolveExternally('3600523614455'))!;
+
+      expect(r.provider, 'openbeautyfacts');
+    });
+
+    test('tries the UPC-A variant on a database before the next one', () async {
+      final (svc, requests) = serviceWith({
+        '$off/0012345678905': {'product_name': 'Peanut butter'},
+      });
+
+      final r = (await svc.resolveExternally('012345678905'))!;
+
+      expect(r.name, 'Peanut butter');
+      expect(requests, ['$off/012345678905', '$off/0012345678905']);
+    });
+
+    test('keeps the scanned code when found under its variant', () async {
+      final (svc, _) = serviceWith({
+        '$obf/012345678905': {'product_name': 'Lotion'},
+      });
+
+      final r = (await svc.resolveExternally('0012345678905'))!;
+
+      expect(r.ean, '0012345678905');
+      expect(r.toJson()['ean'], '0012345678905');
+      expect(r.provider, 'openbeautyfacts');
+    });
+
+    test('an unknown code asks each database for each variant once', () async {
+      final (svc, requests) = serviceWith({});
+
+      expect(await svc.resolveExternally('012345678905'), isNull);
+      expect(requests, [
+        '$off/012345678905',
+        '$off/0012345678905',
+        '$obf/012345678905',
+        '$obf/0012345678905',
+        '$opf/012345678905',
+        '$opf/0012345678905',
+      ]);
     });
   });
 }
