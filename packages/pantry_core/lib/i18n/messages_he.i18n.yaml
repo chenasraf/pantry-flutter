@@ -731,7 +731,7 @@ checklists:
     manualHint: מספר ברקוד
     invalidBarcode: זה לא נראה כמו ברקוד תקין
     notFound: לא נמצא מידע על מוצר עבור ברקוד זה
-    disclaimer(String linkStart, String linkEnd): "המוצרים מסופקים על ידי ${linkStart}Open Food Facts${linkEnd}, מסד נתונים קהילתי חיצוני ש-Pantry אינה הבעלים שלו ואינה שולטת בו."
+    disclaimer(String linkStart, String linkEnd): "המוצרים מסופקים על ידי ${linkStart}Open Food Facts${linkEnd}, ${linkStart}Open Beauty Facts${linkEnd} ו-${linkStart}Open Products Facts${linkEnd}, מסדי נתונים קהילתיים חיצוניים ש-Pantry אינה הבעלים שלהם ואינה שולטת בהם."
   allCategories: הכל
   allListsChip: הכל
   filterByList: סינון לפי רשימה
@@ -911,6 +911,7 @@ checklists:
     quantityLabel: כמות
     typeLabel: חזרתיות
     priceLabel: מחיר
+    barcodeLabel: ברקוד
     descriptionLabel: תיאור
     noDescription: לא נוסף תיאור.
     addedByMeta(String name, String time): "נוסף על-ידי $name · $time"
@@ -956,6 +957,8 @@ checklists:
     once: פעם אחת
     onceDescription: מחק את הפריט ברגע שהוא מסומן כבוצע.
     image: תמונה
+    barcode: ברקוד
+    barcodeHint: "לדוגמה 0062338016108"
     addImage: הוסף תמונה
     takePhoto: צלם תמונה
     fromDevice: "מהמכשיר"

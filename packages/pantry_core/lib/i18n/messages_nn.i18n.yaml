@@ -806,7 +806,7 @@ checklists:
     manualHint: Strekkodenummer
     invalidBarcode: Det ser ikkje ut som ein gyldig strekkode
     notFound: Fann ikkje produktinfo for den strekkoden
-    disclaimer(String linkStart, String linkEnd): "Produkt levert av ${linkStart}Open Food Facts${linkEnd}, ein ekstern fellesskapsdatabase som Pantry ikkje eig eller kontrollerer."
+    disclaimer(String linkStart, String linkEnd): "Produkt levert av ${linkStart}Open Food Facts${linkEnd}, ${linkStart}Open Beauty Facts${linkEnd} og ${linkStart}Open Products Facts${linkEnd}, eksterne fellesskapsdatabasar som Pantry ikkje eig eller kontrollerer."
   allCategories: Alle
   allListsChip: Alle
   filterByList: Filter etter liste
@@ -1011,6 +1011,7 @@ checklists:
     quantityLabel: Tal
     typeLabel: Gjentaking
     priceLabel: Pris
+    barcodeLabel: Strekkode
     descriptionLabel: Skildring
     noDescription: Inga skildring lagt til.
     addedByMeta(String name, String time): Lagt til av $name · $time
@@ -1057,6 +1058,8 @@ checklists:
     once: Ein gang
     onceDescription: Slett denne oppføringa når den er markert som fullført.
     image: Bilete
+    barcode: Strekkode
+    barcodeHint: "t.d. 0062338016108"
     addImage: Legg til bilete
     takePhoto: Ta bilete
     fromDevice: "Frå eininga"

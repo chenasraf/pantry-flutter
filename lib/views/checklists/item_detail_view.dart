@@ -103,6 +103,10 @@ class ItemDetailView extends StatelessWidget {
                         const SizedBox(height: 12),
                         PriceTile(item: item),
                       ],
+                      if (item.barcode?.trim().isNotEmpty == true) ...[
+                        const SizedBox(height: 12),
+                        BarcodeTile(barcode: item.barcode!.trim()),
+                      ],
                       if (ServerFeature.customFields &&
                           item.customFields.isNotEmpty) ...[
                         const SizedBox(height: 12),

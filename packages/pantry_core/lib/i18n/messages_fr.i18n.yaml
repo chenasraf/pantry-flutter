@@ -731,7 +731,7 @@ checklists:
     manualHint: Numéro de code-barres
     invalidBarcode: Cela ne ressemble pas à un code-barres valide
     notFound: Aucune info produit trouvée pour ce code-barres
-    disclaimer(String linkStart, String linkEnd): "Produits fournis par ${linkStart}Open Food Facts${linkEnd}, une base de données communautaire externe que Pantry ne possède ni ne contrôle."
+    disclaimer(String linkStart, String linkEnd): "Produits fournis par ${linkStart}Open Food Facts${linkEnd}, ${linkStart}Open Beauty Facts${linkEnd} et ${linkStart}Open Products Facts${linkEnd}, des bases de données communautaires externes que Pantry ne possède ni ne contrôle."
   allCategories: Tout
   allListsChip: Tout
   filterByList: Filtrer par liste
@@ -911,6 +911,7 @@ checklists:
     quantityLabel: Quantité
     typeLabel: "Récurrence"
     priceLabel: Prix
+    barcodeLabel: Code-barres
     descriptionLabel: Description
     noDescription: Aucune description ajoutée.
     addedByMeta(String name, String time): "Ajouté par $name · $time"
@@ -956,6 +957,8 @@ checklists:
     once: "Une fois"
     onceDescription: "Supprimer cet article une fois qu'il est marqué comme fait."
     image: Image
+    barcode: Code-barres
+    barcodeHint: "ex. 0062338016108"
     addImage: Ajouter une image
     takePhoto: Prendre une photo
     fromDevice: "De l'appareil"

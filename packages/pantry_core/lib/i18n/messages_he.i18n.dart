@@ -4626,10 +4626,10 @@ class BarcodeChecklistsMessagesHe extends BarcodeChecklistsMessages {
   String get notFound => """לא נמצא מידע על מוצר עבור ברקוד זה""";
 
   /// ```dart
-  /// "המוצרים מסופקים על ידי ${linkStart}Open Food Facts${linkEnd}, מסד נתונים קהילתי חיצוני ש-Pantry אינה הבעלים שלו ואינה שולטת בו."
+  /// "המוצרים מסופקים על ידי ${linkStart}Open Food Facts${linkEnd}, ${linkStart}Open Beauty Facts${linkEnd} ו-${linkStart}Open Products Facts${linkEnd}, מסדי נתונים קהילתיים חיצוניים ש-Pantry אינה הבעלים שלהם ואינה שולטת בהם."
   /// ```
   String disclaimer(String linkStart, String linkEnd) =>
-      """המוצרים מסופקים על ידי ${linkStart}Open Food Facts${linkEnd}, מסד נתונים קהילתי חיצוני ש-Pantry אינה הבעלים שלו ואינה שולטת בו.""";
+      """המוצרים מסופקים על ידי ${linkStart}Open Food Facts${linkEnd}, ${linkStart}Open Beauty Facts${linkEnd} ו-${linkStart}Open Products Facts${linkEnd}, מסדי נתונים קהילתיים חיצוניים ש-Pantry אינה הבעלים שלהם ואינה שולטת בהם.""";
 }
 
 class FiltersChecklistsMessagesHe extends FiltersChecklistsMessages {
@@ -5110,6 +5110,11 @@ class ViewItemChecklistsMessagesHe extends ViewItemChecklistsMessages {
   String get priceLabel => """מחיר""";
 
   /// ```dart
+  /// "ברקוד"
+  /// ```
+  String get barcodeLabel => """ברקוד""";
+
+  /// ```dart
   /// "תיאור"
   /// ```
   String get descriptionLabel => """תיאור""";
@@ -5338,6 +5343,16 @@ class ItemFormChecklistsMessagesHe extends ItemFormChecklistsMessages {
   /// "תמונה"
   /// ```
   String get image => """תמונה""";
+
+  /// ```dart
+  /// "ברקוד"
+  /// ```
+  String get barcode => """ברקוד""";
+
+  /// ```dart
+  /// "לדוגמה 0062338016108"
+  /// ```
+  String get barcodeHint => """לדוגמה 0062338016108""";
 
   /// ```dart
   /// "הוסף תמונה"
@@ -12036,6 +12051,7 @@ Map<String, String> get messagesHeMap => {
   """checklists.viewItem.quantityLabel""": """כמות""",
   """checklists.viewItem.typeLabel""": """חזרתיות""",
   """checklists.viewItem.priceLabel""": """מחיר""",
+  """checklists.viewItem.barcodeLabel""": """ברקוד""",
   """checklists.viewItem.descriptionLabel""": """תיאור""",
   """checklists.viewItem.noDescription""": """לא נוסף תיאור.""",
   """checklists.viewItem.relJustNow""": """ממש עכשיו""",
@@ -12071,6 +12087,8 @@ Map<String, String> get messagesHeMap => {
   """checklists.itemForm.onceDescription""":
       """מחק את הפריט ברגע שהוא מסומן כבוצע.""",
   """checklists.itemForm.image""": """תמונה""",
+  """checklists.itemForm.barcode""": """ברקוד""",
+  """checklists.itemForm.barcodeHint""": """לדוגמה 0062338016108""",
   """checklists.itemForm.addImage""": """הוסף תמונה""",
   """checklists.itemForm.takePhoto""": """צלם תמונה""",
   """checklists.itemForm.fromDevice""": """מהמכשיר""",

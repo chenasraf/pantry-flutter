@@ -731,7 +731,7 @@ checklists:
     manualHint: Barcode number
     invalidBarcode: That doesn't look like a valid barcode
     notFound: Couldn't find product info for that barcode
-    disclaimer(String linkStart, String linkEnd): "Products provided by ${linkStart}Open Food Facts${linkEnd}, an external community database that Pantry does not own or control."
+    disclaimer(String linkStart, String linkEnd): "Products provided by ${linkStart}Open Food Facts${linkEnd}, ${linkStart}Open Beauty Facts${linkEnd} and ${linkStart}Open Products Facts${linkEnd}, external community databases that Pantry does not own or control."
   allCategories: All
   allListsChip: All
   filterByList: Filter by list
@@ -911,6 +911,7 @@ checklists:
     quantityLabel: Quantity
     typeLabel: Recurrence
     priceLabel: Price
+    barcodeLabel: Barcode
     descriptionLabel: Description
     noDescription: No description added.
     addedByMeta(String name, String time): "Added by $name · $time"
@@ -956,6 +957,8 @@ checklists:
     once: Once
     onceDescription: Delete this item once it is marked as done.
     image: Image
+    barcode: Barcode
+    barcodeHint: "e.g. 0062338016108"
     addImage: Add image
     takePhoto: Take photo
     fromDevice: "From device"

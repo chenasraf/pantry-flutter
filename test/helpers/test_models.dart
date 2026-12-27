@@ -193,9 +193,11 @@ ListItem makeListItem({
   int? updatedAt,
   int? deletedAt,
   int? archivedAt,
+  String? barcode,
 }) => ListItem(
   id: id,
   listId: listId,
+  barcode: barcode,
   name: name,
   description: description,
   categoryId: categoryId,
