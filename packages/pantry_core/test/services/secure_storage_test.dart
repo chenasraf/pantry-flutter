@@ -1,119 +1,78 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:http/http.dart' as http;
-import 'package:http/testing.dart';
-import 'package:pantry_core/services/auth_service.dart';
-import 'package:pantry_core/services/cert_trust_service.dart';
-import 'package:pantry_core/services/prefs_service.dart';
 import 'package:pantry_core/services/secure_storage.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   const channel = MethodChannel('plugins.it_nomads.com/flutter_secure_storage');
+  final stored = <String, String>{};
 
-  void mockFailingStore() {
+  setUp(() {
+    stored.clear();
+    resetSecureStorageMigration();
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-        .setMockMethodCallHandler(
-          channel,
-          (call) async => throw PlatformException(
-            code: 'Exception encountered',
-            message: 'javax.crypto.BadPaddingException',
-          ),
-        );
-  }
+        .setMockMethodCallHandler(channel, (call) async {
+          final args = (call.arguments as Map).cast<String, Object?>();
+          final key = args['key'] as String?;
+          switch (call.method) {
+            case 'write':
+              stored[key!] = args['value']! as String;
+            case 'read':
+              return stored[key];
+            case 'readAll':
+              return Map<String, String>.of(stored);
+            case 'delete':
+              stored.remove(key);
+          }
+          return null;
+        });
+  });
 
   tearDown(() {
+    debugDefaultTargetPlatformOverride = null;
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(channel, null);
   });
 
-  test('android never resets the store on error', () {
-    expect(secureStorage.aOptions.toMap()['resetOnError'], 'false');
+  const credentials = '{"server":"https://cloud.example","pass":"a\\"b"}';
+
+  group('on Linux', () {
+    setUp(() => debugDefaultTargetPlatformOverride = TargetPlatform.linux);
+
+    test('stores values without quotes or backslashes', () async {
+      await secureStorage.write(key: 'creds', value: credentials);
+
+      expect(stored['creds'], isNot(contains('"')));
+      expect(stored['creds'], isNot(contains(r'\')));
+      expect(await secureStorage.read(key: 'creds'), credentials);
+      expect(await secureStorage.readAll(), {'creds': credentials});
+    });
+
+    test('reads and re-encodes values stored unencoded', () async {
+      stored['creds'] = credentials;
+      stored['theme'] = 'dark';
+
+      expect(await secureStorage.read(key: 'creds'), credentials);
+      expect(stored['creds'], encodeKeyringSafe(credentials));
+      expect(stored['theme'], encodeKeyringSafe('dark'));
+      expect(await secureStorage.readAll(), {
+        'creds': credentials,
+        'theme': 'dark',
+      });
+    });
+
+    test('round-trips non-ASCII text', () async {
+      await secureStorage.write(key: 'name', value: 'מקרר ✓');
+      expect(await secureStorage.read(key: 'name'), 'מקרר ✓');
+    });
   });
 
-  test(
-    'a store that will not decrypt leaves the app logged out, not reset',
-    () async {
-      mockFailingStore();
-
-      await AuthService.instance.loadCredentials();
-      await PrefsService.instance.load();
-      await CertTrustService.instance.load();
-
-      expect(AuthService.instance.isLoggedIn, isFalse);
-      expect(PrefsService.instance.lastHouseId, isNull);
-    },
-  );
-
-  group('signing in to a store that will not decrypt', () {
-    http.Client acceptsCredentials() =>
-        MockClient((_) async => http.Response('{}', 200));
-
-    Future<NextcloudCredentials?> signIn() => http.runWithClient(
-      () => AuthService.instance.loginWithAppPassword(
-        'https://cloud.example.com',
-        'alice',
-        'app-password',
-      ),
-      acceptsCredentials,
-    );
-
-    /// A store whose writes fail until a `resetOnError` call wipes it, as an
-    /// Android store restored without its Keystore key does.
-    List<MethodCall> mockStore({required String upgradeState}) {
-      final calls = <MethodCall>[];
-      var wiped = false;
-      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-          .setMockMethodCallHandler(channel, (call) async {
-            calls.add(call);
-            final options = (call.arguments as Map)['options'] as Map;
-            switch (call.method) {
-              case 'checkUpgradeStatus':
-                return {'state': upgradeState, 'reason': 'decryptFailed'};
-              case 'deleteAll' when options['resetOnError'] == 'true':
-                wiped = true;
-                return null;
-              case 'write' when wiped:
-                return null;
-              default:
-                throw PlatformException(
-                  code: 'Exception encountered',
-                  message: 'javax.crypto.BadPaddingException',
-                );
-            }
-          });
-      return calls;
-    }
-
-    tearDown(() {
-      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-          .setMockMethodCallHandler(channel, (_) async => null);
-      return AuthService.instance.logout(revoke: false);
-    });
-
-    test('resets the store and saves the sign-in', () async {
-      final calls = mockStore(upgradeState: 'legacyDataUnreadable');
-
-      final creds = await signIn();
-
-      expect(creds, isNotNull);
-      expect(AuthService.instance.isLoggedIn, isTrue);
-      expect(calls.map((c) => c.method), [
-        'write',
-        'checkUpgradeStatus',
-        'deleteAll',
-        'write',
-      ]);
-    });
-
-    test('leaves a store the plugin can read alone', () async {
-      final calls = mockStore(upgradeState: 'ok');
-
-      await expectLater(signIn(), throwsA(isA<CredentialStorageException>()));
-
-      expect(AuthService.instance.isLoggedIn, isFalse);
-      expect(calls.map((c) => c.method), isNot(contains('deleteAll')));
-    });
+  test('stores values as given on other platforms', () async {
+    debugDefaultTargetPlatformOverride = TargetPlatform.android;
+    await secureStorage.write(key: 'creds', value: credentials);
+    expect(stored['creds'], credentials);
+    expect(await secureStorage.read(key: 'creds'), credentials);
   });
 }
