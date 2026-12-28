@@ -19,6 +19,7 @@ import 'package:pantry/views/notes/note_form_view.dart';
 import 'package:pantry/views/notes/notes_controller.dart';
 import 'package:pantry/widgets/markdown_task_checkbox.dart';
 import 'package:pantry/widgets/note_sync.dart';
+import 'package:pantry/widgets/spaced_markdown.dart';
 
 class NoteDetailView extends StatefulWidget {
   final Note note;
@@ -225,7 +226,7 @@ class _NoteDetailViewState extends State<NoteDetailView> {
                     onPointerUp: hasEditButton ? _onPointerUp : null,
                     child: Directionality(
                       textDirection: contentDir,
-                      child: Markdown(
+                      child: SpacedMarkdown(
                         data: note.content!,
                         padding: EdgeInsets.fromLTRB(16, 16, 16, bottomPadding),
                         selectable: true,

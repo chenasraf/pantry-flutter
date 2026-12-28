@@ -52,14 +52,14 @@ void main() {
     await tester.pumpAndSettle();
 
     // Two rendered checkboxes, both unchecked.
-    expect(find.byIcon(Icons.check_box_outline_blank), findsNWidgets(2));
+    expect(_unchecked, findsNWidgets(2));
 
     // Tap the second checkbox.
-    await tester.tap(find.byIcon(Icons.check_box_outline_blank).last);
+    await tester.tap(_unchecked.last);
     await tester.pumpAndSettle();
 
     expect(controller.lastTick, (ordinal: 1, text: 'Bread', checked: true));
-    expect(find.byIcon(Icons.check_box), findsOneWidget);
+    expect(_checked, findsOneWidget);
   });
 
   testWidgets('a checkbox still ticks its line after the hero flight in', (
@@ -92,7 +92,7 @@ void main() {
     await tester.tap(find.text('Open'));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.byIcon(Icons.check_box_outline_blank).last);
+    await tester.tap(_unchecked.last);
     await tester.pumpAndSettle();
 
     expect(controller.lastTick, (ordinal: 1, text: 'Bread', checked: true));
@@ -134,7 +134,7 @@ void main() {
       await tester.pumpWidget(_wrap(note, controller));
       await tester.pumpAndSettle();
 
-      await tester.tap(find.byIcon(Icons.check_box_outline_blank).last);
+      await tester.tap(_unchecked.last);
       await tester.pumpAndSettle();
 
       expect(controller.lastTick, (ordinal: 1, text: 'Flour', checked: true));
@@ -191,7 +191,7 @@ void main() {
       await tester.pumpWidget(_wrap(note, controller));
       await tester.pumpAndSettle();
 
-      await tester.tap(find.byIcon(Icons.check_box_outline_blank).first);
+      await tester.tap(_unchecked.first);
       await tester.pumpAndSettle();
 
       expect(controller.lastTick, (ordinal: 0, text: 'Milk', checked: true));
@@ -209,9 +209,15 @@ void main() {
     await tester.pumpWidget(_wrap(note, controller));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.byIcon(Icons.check_box_outline_blank));
+    await tester.tap(_unchecked);
     await tester.pumpAndSettle();
 
     expect(controller.lastTick, isNull);
   });
 }
+
+Finder get _unchecked =>
+    find.byWidgetPredicate((w) => w is Checkbox && w.value == false);
+
+Finder get _checked =>
+    find.byWidgetPredicate((w) => w is Checkbox && w.value == true);

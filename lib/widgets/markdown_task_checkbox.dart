@@ -24,23 +24,65 @@ class MarkdownTaskCheckbox extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final icon = Icon(
-      checked ? Icons.check_box : Icons.check_box_outline_blank,
-      size: 20,
-      color: color,
-    );
     final onTap = this.onTap;
     return Text.rich(
       WidgetSpan(
         alignment: PlaceholderAlignment.middle,
         child: Padding(
           padding: padding,
-          child: onTap == null
-              ? icon
-              : InkResponse(onTap: onTap, radius: 20, child: icon),
+          child: TaskCheckbox(
+            checked: checked,
+            color: color,
+            onChanged: onTap == null ? null : (_) => onTap(),
+          ),
         ),
       ),
       style: style,
+    );
+  }
+}
+
+/// A standard Material checkbox sized to sit in a line of body text, for task
+/// lists in both the markdown views and the editor.
+///
+/// With [onChanged] null it keeps its enabled look but ignores taps: a
+/// disabled checkbox greys out, which would read as "can't be done" rather
+/// than "not editable here".
+class TaskCheckbox extends StatelessWidget {
+  final bool checked;
+
+  /// Border and fill color, for content drawn on a colored note background.
+  /// Null uses the theme's checkbox colors.
+  final Color? color;
+  final ValueChanged<bool>? onChanged;
+
+  const TaskCheckbox({
+    super.key,
+    required this.checked,
+    this.color,
+    this.onChanged,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final color = this.color;
+    final onChanged = this.onChanged;
+    final checkbox = Checkbox(
+      value: checked,
+      onChanged: (value) => onChanged?.call(value ?? false),
+      materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+      visualDensity: VisualDensity.compact,
+      activeColor: color,
+      checkColor: color == null
+          ? null
+          : ThemeData.estimateBrightnessForColor(color) == Brightness.dark
+          ? Colors.white
+          : Colors.black,
+      side: color == null ? null : BorderSide(color: color, width: 2),
+    );
+    return SizedBox.square(
+      dimension: 22,
+      child: onChanged == null ? IgnorePointer(child: checkbox) : checkbox,
     );
   }
 }

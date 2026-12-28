@@ -20,6 +20,7 @@ import 'package:pantry/views/notes/notes_controller.dart';
 import 'package:pantry/widgets/context_menu.dart';
 import 'package:pantry/widgets/note_sync.dart';
 import 'package:pantry/widgets/search_highlight.dart';
+import 'package:pantry/widgets/spaced_markdown.dart';
 
 /// The ground a note is drawn on and the ink that reads over it.
 ///
@@ -183,7 +184,7 @@ class NoteTile extends StatelessWidget {
                   blendMode: BlendMode.dstIn,
                   child: Directionality(
                     textDirection: contentDir,
-                    child: Markdown(
+                    child: SpacedMarkdown(
                       data: note.content!,
                       shrinkWrap: false,
                       softLineBreak: true,

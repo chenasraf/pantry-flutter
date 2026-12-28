@@ -8,6 +8,8 @@ import 'package:markdown_quill/markdown_quill.dart';
 import 'package:pantry_core/i18n.dart';
 import 'package:pantry/utils/markdown_delta.dart';
 import 'package:pantry/widgets/markdown_table_embed.dart';
+import 'package:pantry/widgets/markdown_task_checkbox.dart';
+import 'package:pantry/widgets/spaced_markdown.dart';
 import 'package:pantry_core/utils/text_direction.dart';
 
 /// A markdown editor with two synced views: a rich WYSIWYG surface
@@ -301,33 +303,66 @@ class _MarkdownEditorState extends State<MarkdownEditor> {
       child: Listener(
         behavior: HitTestBehavior.translucent,
         onPointerDown: _onEditorPointerDown,
-        child: QuillEditor(
-          controller: _controller,
-          focusNode: _focusNode,
-          scrollController: _scrollController,
-          config: QuillEditorConfig(
-            editorKey: _editorKey,
-            enableInteractiveSelection: !_tableActive,
-            placeholder: widget.placeholder,
-            padding: widget.contentPadding,
-            autoFocus: widget.autofocus,
-            expands: widget.expands,
-            scrollable: true,
-            // The persistent toolbar sits above the editor, so the OS selection
-            // popover covers it for selections near the top — hiding formatting when
-            // the user wants it. Fold the inline formats into the popover so they
-            // stay reachable.
-            contextMenuBuilder: _buildSelectionMenu,
-            linkActionPickerDelegate: _pickLinkAction,
-            embedBuilders: [TableEmbedBuilder(_embedHost)],
-            // A tap released before the gesture layer is torn down still
-            // reaches Quill, which would pull focus back from the cell.
-            onTapUp: (details, _) => _embedHost.covers(details.globalPosition),
+        child: Builder(
+          builder: (context) => QuillEditor(
+            controller: _controller,
+            focusNode: _focusNode,
+            scrollController: _scrollController,
+            config: QuillEditorConfig(
+              editorKey: _editorKey,
+              customStyles: _editorStyles(context),
+              enableInteractiveSelection: !_tableActive,
+              placeholder: widget.placeholder,
+              padding: widget.contentPadding,
+              autoFocus: widget.autofocus,
+              expands: widget.expands,
+              scrollable: true,
+              // The persistent toolbar sits above the editor, so the OS selection
+              // popover covers it for selections near the top — hiding formatting when
+              // the user wants it. Fold the inline formats into the popover so they
+              // stay reachable.
+              contextMenuBuilder: _buildSelectionMenu,
+              linkActionPickerDelegate: _pickLinkAction,
+              embedBuilders: [TableEmbedBuilder(_embedHost)],
+              // A tap released before the gesture layer is torn down still
+              // reaches Quill, which would pull focus back from the cell.
+              onTapUp: (details, _) =>
+                  _embedHost.covers(details.globalPosition),
+            ),
           ),
         ),
       ),
     ),
   );
+
+  /// flutter_quill leaves no space below a heading, so it sits as close to the
+  /// line after it as to unrelated text. Its own checkbox is a small square
+  /// that matches neither the platform nor the read-only views.
+  DefaultStyles _editorStyles(BuildContext context) {
+    final base = DefaultStyles.getInstance(context);
+    DefaultTextBlockStyle? spaced(DefaultTextBlockStyle? block) {
+      if (block == null) return null;
+      final size = block.style.fontSize ?? 16;
+      return block.copyWith(
+        verticalSpacing: VerticalSpacing(
+          size * headingSpaceAbove,
+          size * headingSpaceBelow,
+        ),
+      );
+    }
+
+    return DefaultStyles(
+      h1: spaced(base.h1),
+      h2: spaced(base.h2),
+      h3: spaced(base.h3),
+      h4: spaced(base.h4),
+      h5: spaced(base.h5),
+      h6: spaced(base.h6),
+      lists: base.lists?.copyWith(
+        checkboxUIBuilder: _TaskCheckboxBuilder(widget.foregroundColor),
+      ),
+    );
+  }
 
   /// The link menu, with "remove" handled here rather than by flutter_quill.
   ///
@@ -528,6 +563,24 @@ class _MarkdownEditorState extends State<MarkdownEditor> {
       null,
     );
   }
+}
+
+class _TaskCheckboxBuilder extends QuillCheckboxBuilder {
+  final Color? color;
+
+  _TaskCheckboxBuilder(this.color);
+
+  @override
+  Widget build({
+    required BuildContext context,
+    required bool isChecked,
+    required ValueChanged<bool> onChanged,
+  }) => Container(
+    // Pinned to the item's first line rather than centred on a wrapped item.
+    alignment: AlignmentDirectional.topEnd,
+    padding: const EdgeInsetsDirectional.only(end: 6),
+    child: TaskCheckbox(checked: isChecked, color: color, onChanged: onChanged),
+  );
 }
 
 /// The "Rich text" switch flipping a [MarkdownEditor] between rich and source

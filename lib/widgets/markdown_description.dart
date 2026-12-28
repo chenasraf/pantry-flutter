@@ -6,6 +6,7 @@ import 'package:pantry_core/utils/markdown_list.dart';
 import 'package:pantry_core/utils/text_direction.dart';
 import 'package:pantry_core/widgets/legacy_material_bridge.dart';
 import 'package:pantry/widgets/markdown_task_checkbox.dart';
+import 'package:pantry/widgets/spaced_markdown.dart';
 
 /// Matches a GitHub-style task-list checkbox at the start of a list item
 /// (`- [ ]`, `* [x]`, `1. [ ]`, …). Group 1 is the bullet marker plus spacing,
@@ -47,8 +48,9 @@ class MarkdownDescription extends StatelessWidget {
     final onChanged = this.onChanged;
     final theme = Theme.of(context);
     final cs = theme.colorScheme;
-    final paragraphStyle =
-        (styleSheet ?? MarkdownStyleSheet.fromTheme(legacyThemeOf(context))).p;
+    final styleSheet =
+        this.styleSheet ?? MarkdownStyleSheet.fromTheme(legacyThemeOf(context));
+    final paragraphStyle = styleSheet.p;
     // The renderer invokes the checkbox builder once per checkbox, a parent
     // after its sub-items; this counter, through the build order, maps each
     // one back to its `- [ ]` line in the source.
@@ -56,7 +58,7 @@ class MarkdownDescription extends StatelessWidget {
     final buildOrder = taskLinesInBuildOrder(description);
     return Directionality(
       textDirection: detectTextDirection(description),
-      child: MarkdownBody(
+      child: SpacedMarkdownBody(
         data: description,
         shrinkWrap: true,
         softLineBreak: true,
@@ -69,7 +71,7 @@ class MarkdownDescription extends StatelessWidget {
           return MarkdownTaskCheckbox(
             checked: checked,
             style: paragraphStyle,
-            color: interactive && checked ? cs.primary : cs.onSurfaceVariant,
+            color: interactive ? null : cs.onSurfaceVariant,
             padding: const EdgeInsetsDirectional.only(end: 6),
             onTap: interactive
                 ? () => onChanged(toggleTaskCheckbox(description, index))

@@ -16,7 +16,7 @@ void main() {
       ),
     );
 
-    await tester.tap(find.byIcon(Icons.check_box_outline_blank).last);
+    await tester.tap(_unchecked.last);
 
     expect(changed, '- [ ] Milk\n- [x] Bread');
   });
@@ -34,7 +34,7 @@ void main() {
       ),
     );
 
-    await tester.tap(find.byIcon(Icons.check_box_outline_blank).last);
+    await tester.tap(_unchecked.last);
 
     expect(changed, '- [ ] Bake\n  - [x] Flour');
   });
@@ -44,6 +44,17 @@ void main() {
       wrapForTest(const MarkdownDescription(description: '- [ ] Milk')),
     );
 
-    expect(find.byType(InkResponse), findsNothing);
+    expect(
+      find.ancestor(
+        of: find.byType(Checkbox),
+        matching: find.byWidgetPredicate(
+          (w) => w is IgnorePointer && w.ignoring,
+        ),
+      ),
+      findsOneWidget,
+    );
   });
 }
+
+Finder get _unchecked =>
+    find.byWidgetPredicate((w) => w is Checkbox && w.value == false);
