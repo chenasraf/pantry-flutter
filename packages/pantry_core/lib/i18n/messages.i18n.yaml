@@ -2124,3 +2124,10 @@ tour:
   navSearchBody: "Search sits at the bottom, within thumb reach. Tap it to search this list. You can choose what these buttons hold in Settings."
   searchFieldTitle: "Search and filter"
   searchFieldBody: "Type words in any order, with or without accents. Type a filter like label:urgent or store:costco and press space to turn it into a filter."
+imageActions:
+  download: "Download"
+  share: "Share"
+  preparing: "Getting the image…"
+  saved: "Image saved"
+  saveFailed: "Couldn't save the image"
+  shareFailed: "Couldn't share the image"

@@ -93,6 +93,7 @@ class MessagesEs extends Messages {
   WatchMessagesEs get watch => WatchMessagesEs(this);
   WatchTipsMessagesEs get watchTips => WatchTipsMessagesEs(this);
   TourMessagesEs get tour => TourMessagesEs(this);
+  ImageActionsMessagesEs get imageActions => ImageActionsMessagesEs(this);
 }
 
 class CommonMessagesEs extends CommonMessages {
@@ -11118,6 +11119,41 @@ class TourMessagesEs extends TourMessages {
       """Escribe palabras en cualquier orden, con o sin acentos. Escribe un filtro como etiqueta:urgente o tienda:mercadona y pulsa espacio para convertirlo en filtro.""";
 }
 
+class ImageActionsMessagesEs extends ImageActionsMessages {
+  final MessagesEs _parent;
+  const ImageActionsMessagesEs(this._parent) : super(_parent);
+
+  /// ```dart
+  /// "Descargar"
+  /// ```
+  String get download => """Descargar""";
+
+  /// ```dart
+  /// "Compartir"
+  /// ```
+  String get share => """Compartir""";
+
+  /// ```dart
+  /// "Obteniendo la imagen…"
+  /// ```
+  String get preparing => """Obteniendo la imagen…""";
+
+  /// ```dart
+  /// "Imagen guardada"
+  /// ```
+  String get saved => """Imagen guardada""";
+
+  /// ```dart
+  /// "No se pudo guardar la imagen"
+  /// ```
+  String get saveFailed => """No se pudo guardar la imagen""";
+
+  /// ```dart
+  /// "No se pudo compartir la imagen"
+  /// ```
+  String get shareFailed => """No se pudo compartir la imagen""";
+}
+
 Map<String, String> get messagesEsMap => {
   """common.scopeFilter""": """Mostrar""",
   """common.scopeEverything""": """Todo""",
@@ -13276,4 +13312,10 @@ Contraseña: pantry-rocks""",
   """tour.searchFieldTitle""": """Busca y filtra""",
   """tour.searchFieldBody""":
       """Escribe palabras en cualquier orden, con o sin acentos. Escribe un filtro como etiqueta:urgente o tienda:mercadona y pulsa espacio para convertirlo en filtro.""",
+  """imageActions.download""": """Descargar""",
+  """imageActions.share""": """Compartir""",
+  """imageActions.preparing""": """Obteniendo la imagen…""",
+  """imageActions.saved""": """Imagen guardada""",
+  """imageActions.saveFailed""": """No se pudo guardar la imagen""",
+  """imageActions.shareFailed""": """No se pudo compartir la imagen""",
 };

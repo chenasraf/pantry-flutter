@@ -2114,3 +2114,10 @@ tour:
   navSearchBody: "La recherche se trouve en bas, à portée de pouce. Touche-la pour chercher dans cette liste. Tu peux choisir ce que contiennent ces boutons dans les Réglages."
   searchFieldTitle: "Cherche et filtre"
   searchFieldBody: "Tape des mots dans n'importe quel ordre, avec ou sans accents. Tape un filtre comme étiquette:urgent ou magasin:carrefour et appuie sur espace pour en faire un filtre."
+imageActions:
+  download: "Télécharger"
+  share: "Partager"
+  preparing: "Récupération de l'image…"
+  saved: "Image enregistrée"
+  saveFailed: "Impossible d'enregistrer l'image"
+  shareFailed: "Impossible de partager l'image"

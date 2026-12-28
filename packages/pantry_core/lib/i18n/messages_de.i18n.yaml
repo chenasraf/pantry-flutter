@@ -2114,3 +2114,10 @@ tour:
   navSearchBody: "Die Suche sitzt unten, in Reichweite deines Daumens. Tippe darauf, um diese Liste zu durchsuchen. Was diese Schaltflächen enthalten, legst du in den Einstellungen fest."
   searchFieldTitle: "Suchen und filtern"
   searchFieldBody: "Gib Wörter in beliebiger Reihenfolge ein, mit oder ohne Akzente. Tippe einen Filter wie etikett:dringend oder laden:aldi und drücke die Leertaste, um ihn zum Filter zu machen."
+imageActions:
+  download: "Herunterladen"
+  share: "Teilen"
+  preparing: "Bild wird geladen…"
+  saved: "Bild gespeichert"
+  saveFailed: "Bild konnte nicht gespeichert werden"
+  shareFailed: "Bild konnte nicht geteilt werden"

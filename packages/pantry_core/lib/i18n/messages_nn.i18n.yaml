@@ -2241,3 +2241,10 @@ tour:
   navSearchBody: "Søket ligg nedst, innan rekkjevidd for tommelen. Trykk på det for å søkje i denne lista. Du kan velje kva desse knappane held i Innstillingar."
   searchFieldTitle: "Søk og filtrer"
   searchFieldBody: "Skriv ord i kva rekkjefølgje du vil, med eller utan aksentar. Skriv eit filter som etikett:viktig eller butikk:rema og trykk mellomrom for å gjere det til eit filter."
+imageActions:
+  download: "Last ned"
+  share: "Del"
+  preparing: "Hentar biletet…"
+  saved: "Biletet er lagra"
+  saveFailed: "Klarte ikkje å lagre biletet"
+  shareFailed: "Klarte ikkje å dele biletet"

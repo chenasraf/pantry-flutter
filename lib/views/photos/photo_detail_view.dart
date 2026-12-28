@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
+import 'package:pantry/utils/image_actions.dart';
+import 'package:pantry_core/i18n.dart';
 import 'package:pantry_core/models/photo.dart';
 import 'package:pantry_core/services/photo_service.dart';
 import 'package:pantry/utils/form_factor.dart';
@@ -94,6 +96,9 @@ class _PhotoDetailViewState extends State<PhotoDetailView> {
     }
   }
 
+  ImageSource _sourceFor(Photo photo) =>
+      () => PhotoService.instance.downloadPhoto(widget.houseId, photo.id);
+
   bool get _isCurrentZoomed => _zoomedByIndex[_currentIndex] ?? false;
 
   void _goTo(int index) {
@@ -132,7 +137,25 @@ class _PhotoDetailViewState extends State<PhotoDetailView> {
     final hasNext = _currentIndex < _photos.length - 1;
 
     return Scaffold(
-      appBar: AppBar(title: Text(currentPhoto.caption ?? '')),
+      appBar: AppBar(
+        title: Text(currentPhoto.caption ?? ''),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.download_outlined),
+            tooltip: m.imageActions.download,
+            onPressed: () => saveImage(_sourceFor(currentPhoto)),
+          ),
+          if (canShareImages)
+            Builder(
+              builder: (anchor) => IconButton(
+                icon: Icon(Icons.adaptive.share),
+                tooltip: m.imageActions.share,
+                onPressed: () =>
+                    shareImage(_sourceFor(currentPhoto), anchor: anchor),
+              ),
+            ),
+        ],
+      ),
       body: Focus(
         focusNode: _focusNode,
         autofocus: true,

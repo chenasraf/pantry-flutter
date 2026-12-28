@@ -93,6 +93,7 @@ class MessagesNn extends Messages {
   WatchMessagesNn get watch => WatchMessagesNn(this);
   WatchTipsMessagesNn get watchTips => WatchTipsMessagesNn(this);
   TourMessagesNn get tour => TourMessagesNn(this);
+  ImageActionsMessagesNn get imageActions => ImageActionsMessagesNn(this);
 }
 
 class CommonMessagesNn extends CommonMessages {
@@ -11058,6 +11059,41 @@ class TourMessagesNn extends TourMessages {
       """Skriv ord i kva rekkjefølgje du vil, med eller utan aksentar. Skriv eit filter som etikett:viktig eller butikk:rema og trykk mellomrom for å gjere det til eit filter.""";
 }
 
+class ImageActionsMessagesNn extends ImageActionsMessages {
+  final MessagesNn _parent;
+  const ImageActionsMessagesNn(this._parent) : super(_parent);
+
+  /// ```dart
+  /// "Last ned"
+  /// ```
+  String get download => """Last ned""";
+
+  /// ```dart
+  /// "Del"
+  /// ```
+  String get share => """Del""";
+
+  /// ```dart
+  /// "Hentar biletet…"
+  /// ```
+  String get preparing => """Hentar biletet…""";
+
+  /// ```dart
+  /// "Biletet er lagra"
+  /// ```
+  String get saved => """Biletet er lagra""";
+
+  /// ```dart
+  /// "Klarte ikkje å lagre biletet"
+  /// ```
+  String get saveFailed => """Klarte ikkje å lagre biletet""";
+
+  /// ```dart
+  /// "Klarte ikkje å dele biletet"
+  /// ```
+  String get shareFailed => """Klarte ikkje å dele biletet""";
+}
+
 Map<String, String> get messagesNnMap => {
   """common.scopeFilter""": """Vis""",
   """common.scopeEverything""": """Alt""",
@@ -13162,4 +13198,10 @@ Passord: pantry""",
   """tour.searchFieldTitle""": """Søk og filtrer""",
   """tour.searchFieldBody""":
       """Skriv ord i kva rekkjefølgje du vil, med eller utan aksentar. Skriv eit filter som etikett:viktig eller butikk:rema og trykk mellomrom for å gjere det til eit filter.""",
+  """imageActions.download""": """Last ned""",
+  """imageActions.share""": """Del""",
+  """imageActions.preparing""": """Hentar biletet…""",
+  """imageActions.saved""": """Biletet er lagra""",
+  """imageActions.saveFailed""": """Klarte ikkje å lagre biletet""",
+  """imageActions.shareFailed""": """Klarte ikkje å dele biletet""",
 };

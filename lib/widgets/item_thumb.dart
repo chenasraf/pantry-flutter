@@ -93,6 +93,13 @@ class ItemThumb extends StatelessWidget {
         file: file,
         heroTag: heroTag,
         headers: headers,
+        source: file != null
+            ? null
+            : () => ChecklistService.instance.downloadItemImage(
+                houseId,
+                fileId!,
+                owner,
+              ),
       ),
       child: Hero(tag: heroTag, child: clipped),
     );

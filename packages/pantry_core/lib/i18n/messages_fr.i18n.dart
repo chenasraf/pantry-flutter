@@ -93,6 +93,7 @@ class MessagesFr extends Messages {
   WatchMessagesFr get watch => WatchMessagesFr(this);
   WatchTipsMessagesFr get watchTips => WatchTipsMessagesFr(this);
   TourMessagesFr get tour => TourMessagesFr(this);
+  ImageActionsMessagesFr get imageActions => ImageActionsMessagesFr(this);
 }
 
 class CommonMessagesFr extends CommonMessages {
@@ -11135,6 +11136,41 @@ class TourMessagesFr extends TourMessages {
       """Tape des mots dans n'importe quel ordre, avec ou sans accents. Tape un filtre comme étiquette:urgent ou magasin:carrefour et appuie sur espace pour en faire un filtre.""";
 }
 
+class ImageActionsMessagesFr extends ImageActionsMessages {
+  final MessagesFr _parent;
+  const ImageActionsMessagesFr(this._parent) : super(_parent);
+
+  /// ```dart
+  /// "Télécharger"
+  /// ```
+  String get download => """Télécharger""";
+
+  /// ```dart
+  /// "Partager"
+  /// ```
+  String get share => """Partager""";
+
+  /// ```dart
+  /// "Récupération de l'image…"
+  /// ```
+  String get preparing => """Récupération de l'image…""";
+
+  /// ```dart
+  /// "Image enregistrée"
+  /// ```
+  String get saved => """Image enregistrée""";
+
+  /// ```dart
+  /// "Impossible d'enregistrer l'image"
+  /// ```
+  String get saveFailed => """Impossible d'enregistrer l'image""";
+
+  /// ```dart
+  /// "Impossible de partager l'image"
+  /// ```
+  String get shareFailed => """Impossible de partager l'image""";
+}
+
 Map<String, String> get messagesFrMap => {
   """common.scopeFilter""": """Afficher""",
   """common.scopeEverything""": """Tout""",
@@ -13319,4 +13355,10 @@ Mot de passe : pantry-rocks""",
   """tour.searchFieldTitle""": """Cherche et filtre""",
   """tour.searchFieldBody""":
       """Tape des mots dans n'importe quel ordre, avec ou sans accents. Tape un filtre comme étiquette:urgent ou magasin:carrefour et appuie sur espace pour en faire un filtre.""",
+  """imageActions.download""": """Télécharger""",
+  """imageActions.share""": """Partager""",
+  """imageActions.preparing""": """Récupération de l'image…""",
+  """imageActions.saved""": """Image enregistrée""",
+  """imageActions.saveFailed""": """Impossible d'enregistrer l'image""",
+  """imageActions.shareFailed""": """Impossible de partager l'image""",
 };

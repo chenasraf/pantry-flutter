@@ -93,6 +93,7 @@ class MessagesHe extends Messages {
   WatchMessagesHe get watch => WatchMessagesHe(this);
   WatchTipsMessagesHe get watchTips => WatchTipsMessagesHe(this);
   TourMessagesHe get tour => TourMessagesHe(this);
+  ImageActionsMessagesHe get imageActions => ImageActionsMessagesHe(this);
 }
 
 class CommonMessagesHe extends CommonMessages {
@@ -10997,6 +10998,41 @@ class TourMessagesHe extends TourMessages {
       """הקלד מילים בכל סדר. הקלד מסנן כמו תווית:דחוף או חנות:שופרסל ולחץ על רווח כדי להפוך אותו למסנן.""";
 }
 
+class ImageActionsMessagesHe extends ImageActionsMessages {
+  final MessagesHe _parent;
+  const ImageActionsMessagesHe(this._parent) : super(_parent);
+
+  /// ```dart
+  /// "הורדה"
+  /// ```
+  String get download => """הורדה""";
+
+  /// ```dart
+  /// "שיתוף"
+  /// ```
+  String get share => """שיתוף""";
+
+  /// ```dart
+  /// "מוריד את התמונה…"
+  /// ```
+  String get preparing => """מוריד את התמונה…""";
+
+  /// ```dart
+  /// "התמונה נשמרה"
+  /// ```
+  String get saved => """התמונה נשמרה""";
+
+  /// ```dart
+  /// "לא ניתן לשמור את התמונה"
+  /// ```
+  String get saveFailed => """לא ניתן לשמור את התמונה""";
+
+  /// ```dart
+  /// "לא ניתן לשתף את התמונה"
+  /// ```
+  String get shareFailed => """לא ניתן לשתף את התמונה""";
+}
+
 Map<String, String> get messagesHeMap => {
   """common.scopeFilter""": """הצגה""",
   """common.scopeEverything""": """הכול""",
@@ -13017,4 +13053,10 @@ Map<String, String> get messagesHeMap => {
   """tour.searchFieldTitle""": """חיפוש וסינון""",
   """tour.searchFieldBody""":
       """הקלד מילים בכל סדר. הקלד מסנן כמו תווית:דחוף או חנות:שופרסל ולחץ על רווח כדי להפוך אותו למסנן.""",
+  """imageActions.download""": """הורדה""",
+  """imageActions.share""": """שיתוף""",
+  """imageActions.preparing""": """מוריד את התמונה…""",
+  """imageActions.saved""": """התמונה נשמרה""",
+  """imageActions.saveFailed""": """לא ניתן לשמור את התמונה""",
+  """imageActions.shareFailed""": """לא ניתן לשתף את התמונה""",
 };

@@ -2114,3 +2114,10 @@ tour:
   navSearchBody: "La búsqueda está abajo, al alcance del pulgar. Tócala para buscar en esta lista. Puedes elegir qué contienen estos botones en Ajustes."
   searchFieldTitle: "Busca y filtra"
   searchFieldBody: "Escribe palabras en cualquier orden, con o sin acentos. Escribe un filtro como etiqueta:urgente o tienda:mercadona y pulsa espacio para convertirlo en filtro."
+imageActions:
+  download: "Descargar"
+  share: "Compartir"
+  preparing: "Obteniendo la imagen…"
+  saved: "Imagen guardada"
+  saveFailed: "No se pudo guardar la imagen"
+  shareFailed: "No se pudo compartir la imagen"

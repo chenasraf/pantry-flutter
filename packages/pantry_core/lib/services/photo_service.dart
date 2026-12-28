@@ -1,7 +1,9 @@
+import 'package:pantry_core/models/downloaded_image.dart';
 import 'package:pantry_core/models/file_attach.dart';
 import 'package:pantry_core/models/photo.dart';
 import 'package:pantry_core/services/api_client.dart';
 import 'package:pantry_core/services/cache_store.dart';
+import 'package:pantry_core/services/server_version_service.dart';
 
 class PhotoService {
   PhotoService._();
@@ -170,6 +172,20 @@ class PhotoService {
       '/houses/$houseId/photos/$photoId/preview',
       {'size': '$size'},
     );
+  }
+
+  /// The photo's original file, or its largest preview on servers that only
+  /// serve previews.
+  Future<DownloadedImage> downloadPhoto(int houseId, int photoId) async {
+    final response = ServerFeature.imageDownload
+        ? await ApiClient.instance.download(
+            '/houses/$houseId/photos/$photoId/download',
+          )
+        : await ApiClient.instance.download(
+            '/houses/$houseId/photos/$photoId/preview',
+            query: {'size': '2048'},
+          );
+    return DownloadedImage.fromResponse(response, baseName: 'photo-$photoId');
   }
 
   // -- Folders --
