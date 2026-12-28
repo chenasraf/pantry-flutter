@@ -47,6 +47,7 @@ platforms:
   apple: [ios, macos]
   macos: [macos]
   desktop: [macos]
+  linux: []
 
 # The other Pantry repo. A change people see in both gets matching fragments on
 # both sides.
