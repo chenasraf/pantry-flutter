@@ -92,6 +92,7 @@ class Messages {
   WatchMessages get watch => WatchMessages(this);
   WatchTipsMessages get watchTips => WatchTipsMessages(this);
   TourMessages get tour => TourMessages(this);
+  ImageActionsMessages get imageActions => ImageActionsMessages(this);
 }
 
 class CommonMessages {
@@ -11004,6 +11005,41 @@ class TourMessages {
       """Type words in any order, with or without accents. Type a filter like label:urgent or store:costco and press space to turn it into a filter.""";
 }
 
+class ImageActionsMessages {
+  final Messages _parent;
+  const ImageActionsMessages(this._parent);
+
+  /// ```dart
+  /// "Download"
+  /// ```
+  String get download => """Download""";
+
+  /// ```dart
+  /// "Share"
+  /// ```
+  String get share => """Share""";
+
+  /// ```dart
+  /// "Getting the image…"
+  /// ```
+  String get preparing => """Getting the image…""";
+
+  /// ```dart
+  /// "Image saved"
+  /// ```
+  String get saved => """Image saved""";
+
+  /// ```dart
+  /// "Couldn't save the image"
+  /// ```
+  String get saveFailed => """Couldn't save the image""";
+
+  /// ```dart
+  /// "Couldn't share the image"
+  /// ```
+  String get shareFailed => """Couldn't share the image""";
+}
+
 Map<String, String> get messagesMap => {
   """common.scopeFilter""": """Show""",
   """common.scopeEverything""": """Everything""",
@@ -13065,4 +13101,10 @@ Password: pantry-rocks""",
   """tour.searchFieldTitle""": """Search and filter""",
   """tour.searchFieldBody""":
       """Type words in any order, with or without accents. Type a filter like label:urgent or store:costco and press space to turn it into a filter.""",
+  """imageActions.download""": """Download""",
+  """imageActions.share""": """Share""",
+  """imageActions.preparing""": """Getting the image…""",
+  """imageActions.saved""": """Image saved""",
+  """imageActions.saveFailed""": """Couldn't save the image""",
+  """imageActions.shareFailed""": """Couldn't share the image""",
 };

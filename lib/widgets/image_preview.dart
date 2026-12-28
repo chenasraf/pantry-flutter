@@ -2,6 +2,9 @@ import 'dart:io';
 
 import 'package:material_ui/material_ui.dart';
 
+import 'package:pantry/utils/image_actions.dart';
+import 'package:pantry_core/i18n.dart';
+import 'package:pantry_core/models/downloaded_image.dart';
 import 'package:pantry_core/widgets/avif_image.dart';
 
 class ImagePreview extends StatelessWidget {
@@ -15,12 +18,17 @@ class ImagePreview extends StatelessWidget {
 
   final String heroTag;
 
+  /// Where Download and Share get the full image from. A local [file] is
+  /// used as-is when this is null.
+  final ImageSource? source;
+
   const ImagePreview({
     super.key,
     this.imageUrl,
     this.file,
     required this.heroTag,
     this.headers = const {},
+    this.source,
   }) : assert(imageUrl != null || file != null, 'nothing to show');
 
   static void show(
@@ -29,6 +37,7 @@ class ImagePreview extends StatelessWidget {
     File? file,
     required String heroTag,
     Map<String, String> headers = const {},
+    ImageSource? source,
   }) {
     Navigator.of(context).push(
       PageRouteBuilder(
@@ -42,9 +51,32 @@ class ImagePreview extends StatelessWidget {
           file: file,
           heroTag: heroTag,
           headers: headers,
+          source: source,
         ),
       ),
     );
+  }
+
+  ImageSource? get _source {
+    if (source case final s?) return s;
+    final local = file;
+    if (local == null) return null;
+    return () async {
+      final name = local.uri.pathSegments.last;
+      final ext = name.contains('.') ? name.split('.').last.toLowerCase() : '';
+      return DownloadedImage(
+        bytes: await local.readAsBytes(),
+        fileName: name,
+        mimeType: switch (ext) {
+          'png' => 'image/png',
+          'gif' => 'image/gif',
+          'webp' => 'image/webp',
+          'avif' => 'image/avif',
+          'heic' => 'image/heic',
+          _ => 'image/jpeg',
+        },
+      );
+    };
   }
 
   @override
@@ -55,6 +87,7 @@ class ImagePreview extends StatelessWidget {
       color: Colors.white54,
     );
     final local = file;
+    final source = _source;
     return GestureDetector(
       onTap: () => Navigator.of(context).pop(),
       child: Scaffold(
@@ -63,6 +96,22 @@ class ImagePreview extends StatelessWidget {
           backgroundColor: Colors.transparent,
           foregroundColor: Colors.white,
           elevation: 0,
+          actions: [
+            if (source != null)
+              IconButton(
+                icon: const Icon(Icons.download_outlined),
+                tooltip: m.imageActions.download,
+                onPressed: () => saveImage(source),
+              ),
+            if (source != null && canShareImages)
+              Builder(
+                builder: (anchor) => IconButton(
+                  icon: Icon(Icons.adaptive.share),
+                  tooltip: m.imageActions.share,
+                  onPressed: () => shareImage(source, anchor: anchor),
+                ),
+              ),
+          ],
         ),
         body: InteractiveViewer(
           minScale: 0.5,

@@ -1,5 +1,6 @@
 import 'package:pantry_core/models/checklist.dart';
 import 'package:pantry_core/models/custom_field.dart';
+import 'package:pantry_core/models/downloaded_image.dart';
 import 'package:pantry_core/models/file_attach.dart';
 import 'package:pantry_core/models/item_defaults.dart';
 import 'package:pantry_core/models/list_kind.dart';
@@ -423,5 +424,25 @@ class ChecklistService {
       'owner': owner,
       'size': size.toString(),
     });
+  }
+
+  /// An item image's original file, or its largest preview on servers that
+  /// only serve previews.
+  Future<DownloadedImage> downloadItemImage(
+    int houseId,
+    int fileId,
+    String owner,
+  ) async {
+    final query = {'fileId': '$fileId', 'owner': owner};
+    final response = ServerFeature.imageDownload
+        ? await ApiClient.instance.download(
+            '/houses/$houseId/image-download',
+            query: query,
+          )
+        : await ApiClient.instance.download(
+            '/houses/$houseId/image-preview',
+            query: {...query, 'size': '2048'},
+          );
+    return DownloadedImage.fromResponse(response, baseName: 'image-$fileId');
   }
 }

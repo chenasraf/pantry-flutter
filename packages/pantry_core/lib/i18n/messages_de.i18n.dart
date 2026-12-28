@@ -93,6 +93,7 @@ class MessagesDe extends Messages {
   WatchMessagesDe get watch => WatchMessagesDe(this);
   WatchTipsMessagesDe get watchTips => WatchTipsMessagesDe(this);
   TourMessagesDe get tour => TourMessagesDe(this);
+  ImageActionsMessagesDe get imageActions => ImageActionsMessagesDe(this);
 }
 
 class CommonMessagesDe extends CommonMessages {
@@ -11144,6 +11145,41 @@ class TourMessagesDe extends TourMessages {
       """Gib Wörter in beliebiger Reihenfolge ein, mit oder ohne Akzente. Tippe einen Filter wie etikett:dringend oder laden:aldi und drücke die Leertaste, um ihn zum Filter zu machen.""";
 }
 
+class ImageActionsMessagesDe extends ImageActionsMessages {
+  final MessagesDe _parent;
+  const ImageActionsMessagesDe(this._parent) : super(_parent);
+
+  /// ```dart
+  /// "Herunterladen"
+  /// ```
+  String get download => """Herunterladen""";
+
+  /// ```dart
+  /// "Teilen"
+  /// ```
+  String get share => """Teilen""";
+
+  /// ```dart
+  /// "Bild wird geladen…"
+  /// ```
+  String get preparing => """Bild wird geladen…""";
+
+  /// ```dart
+  /// "Bild gespeichert"
+  /// ```
+  String get saved => """Bild gespeichert""";
+
+  /// ```dart
+  /// "Bild konnte nicht gespeichert werden"
+  /// ```
+  String get saveFailed => """Bild konnte nicht gespeichert werden""";
+
+  /// ```dart
+  /// "Bild konnte nicht geteilt werden"
+  /// ```
+  String get shareFailed => """Bild konnte nicht geteilt werden""";
+}
+
 Map<String, String> get messagesDeMap => {
   """common.scopeFilter""": """Anzeigen""",
   """common.scopeEverything""": """Alles""",
@@ -13328,4 +13364,10 @@ Passwort: pantry-rocks""",
   """tour.searchFieldTitle""": """Suchen und filtern""",
   """tour.searchFieldBody""":
       """Gib Wörter in beliebiger Reihenfolge ein, mit oder ohne Akzente. Tippe einen Filter wie etikett:dringend oder laden:aldi und drücke die Leertaste, um ihn zum Filter zu machen.""",
+  """imageActions.download""": """Herunterladen""",
+  """imageActions.share""": """Teilen""",
+  """imageActions.preparing""": """Bild wird geladen…""",
+  """imageActions.saved""": """Bild gespeichert""",
+  """imageActions.saveFailed""": """Bild konnte nicht gespeichert werden""",
+  """imageActions.shareFailed""": """Bild konnte nicht geteilt werden""",
 };

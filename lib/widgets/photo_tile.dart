@@ -9,6 +9,7 @@ import 'package:pantry_core/services/photo_service.dart';
 import 'package:pantry_core/services/prefs_service.dart';
 import 'package:pantry_core/services/server_version_service.dart';
 import 'package:pantry/utils/app_toast.dart';
+import 'package:pantry/utils/image_actions.dart';
 import 'package:pantry/views/photos/photo_board_controller.dart';
 import 'package:pantry/views/photos/photo_detail_view.dart';
 import 'package:pantry_core/widgets/avif_image.dart';
@@ -243,6 +244,17 @@ class PhotoTile extends StatelessWidget {
       label: m.common.select,
       onSelected: () => controller.selectAll([photo.id]),
     ),
+    ContextMenuAction(
+      icon: Icons.download_outlined,
+      label: m.imageActions.download,
+      onSelected: () => saveImage(_source),
+    ),
+    if (canShareImages)
+      ContextMenuAction(
+        icon: Icons.adaptive.share,
+        label: m.imageActions.share,
+        onSelected: () => shareImage(_source, anchor: context),
+      ),
     if (photo.canEditWith(controller.permissions.canUpdatePhotos))
       ContextMenuAction(
         icon: Icons.edit_outlined,
@@ -257,6 +269,9 @@ class PhotoTile extends StatelessWidget {
         onSelected: () => _confirmDelete(context),
       ),
   ];
+
+  ImageSource get _source =>
+      () => PhotoService.instance.downloadPhoto(houseId, photo.id);
 
   String get _softDeleteLabel =>
       ServerFeature.photoTrash ? m.common.remove : m.common.delete;

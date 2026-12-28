@@ -82,6 +82,13 @@ class PhotoHeader extends StatelessWidget {
               file: pending,
               heroTag: heroTag,
               headers: headers,
+              source: pending != null
+                  ? null
+                  : () => ChecklistService.instance.downloadItemImage(
+                      houseId,
+                      item.imageFileId!,
+                      item.imageUploadedBy ?? '',
+                    ),
             ),
             child: Hero(
               tag: heroTag,

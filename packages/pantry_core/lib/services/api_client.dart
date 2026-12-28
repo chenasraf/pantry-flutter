@@ -693,6 +693,27 @@ class ApiClient {
     return response;
   }
 
+  /// GET a file's raw bytes, with the upload budget since a full-size image
+  /// can take as long to come down as it took to go up.
+  Future<http.Response> download(
+    String path, {
+    Map<String, String>? query,
+  }) async {
+    final response = await _send(
+      ApiRequest(
+        method: 'GET',
+        uri: _uri(path, query),
+        headers: _credentials.basicAuthHeaders,
+        timeout: _uploadTimeout,
+      ),
+    );
+    _notify(response.statusCode);
+    if (response.statusCode >= 400) {
+      throw ApiException(response.statusCode, response.body);
+    }
+    return response;
+  }
+
   Uri buildUri(String path, [Map<String, String>? query]) => _uri(path, query);
 
   Map<String, String> get authHeaders => _credentials.basicAuthHeaders;
