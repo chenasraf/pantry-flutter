@@ -4,7 +4,6 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:pantry_core/i18n.dart';
 import 'package:pantry_core/services/auth_service.dart';
-import 'package:pantry/services/auth_session_macos.dart';
 import 'package:pantry_core/services/cert_trust_service.dart';
 import 'package:pantry_core/services/server_version_service.dart';
 import 'package:pantry_core/utils/platform_info.dart';
@@ -106,23 +105,16 @@ class LoginController extends ChangeNotifier {
       unawaited(ServerVersionService.instance.fetch(serverUrl: normalizedUrl));
       _loginFlow = await AuthService.instance.initiateLoginFlow(normalizedUrl);
 
-      if (PlatformInfo.isMacOS) {
-        // Nextcloud login flow v2 has no callback URL — the placeholder scheme
-        // below satisfies ASWebAuthenticationSession but is never reached.
-        // Polling drives completion; we dismiss the sheet ourselves once we
-        // have credentials.
-        unawaited(
-          AuthSessionMacOS.start(
-            url: _loginFlow!.loginUrl,
-            callbackScheme: 'pantry',
-          ).catchError((_) => null),
-        );
-      } else {
-        await launchUrl(
-          Uri.parse(_loginFlow!.loginUrl),
-          mode: LaunchMode.inAppBrowserView,
-        );
-      }
+      // On desktop the page opens in the user's own browser, where they are
+      // likely signed in to Nextcloud already. macOS's ASWebAuthenticationSession
+      // can end on its own without ever showing its sheet, and the login flow
+      // has no callback for it to return to anyway: polling completes it.
+      await launchUrl(
+        Uri.parse(_loginFlow!.loginUrl),
+        mode: PlatformInfo.isDesktop
+            ? LaunchMode.externalApplication
+            : LaunchMode.inAppBrowserView,
+      );
 
       _isLoading = false;
       _isPolling = true;
@@ -302,16 +294,10 @@ class LoginController extends ChangeNotifier {
           timer.cancel();
           _isPolling = false;
           notifyListeners();
-          if (PlatformInfo.isMacOS) {
-            unawaited(AuthSessionMacOS.cancel());
-          }
           _onLoginSuccess?.call();
         }
       } on CredentialStorageException catch (e, st) {
         timer.cancel();
-        if (PlatformInfo.isMacOS) {
-          unawaited(AuthSessionMacOS.cancel());
-        }
         _failWith(e, st);
       } catch (e, st) {
         debugPrint('[LoginController] Poll error: $e\n$st');
@@ -326,9 +312,6 @@ class LoginController extends ChangeNotifier {
 
   void cancelLogin() {
     _pollTimer?.cancel();
-    if (PlatformInfo.isMacOS) {
-      unawaited(AuthSessionMacOS.cancel());
-    }
     _isPolling = false;
     _isLoading = false;
     _loginFlow = null;
