@@ -6,7 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 /// Give `path_provider` a real directory to hand out for the whole suite.
 ///
-/// `CacheStore` resolves its file through `getApplicationDocumentsDirectory`,
+/// `CacheStore` resolves its file through `getApplicationSupportDirectory`,
 /// so any test that builds a widget owning a store reaches the channel
 /// transitively. Unanswered it throws `MissingPluginException`, which the store
 /// catches and reports through `debugPrint` — the test still passes and the

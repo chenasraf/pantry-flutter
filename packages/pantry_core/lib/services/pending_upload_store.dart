@@ -1,7 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
-import 'package:path_provider/path_provider.dart';
+import 'package:pantry_core/services/app_data_dir.dart';
 
 /// On-disk holding area for image bytes whose upload is waiting in the sync
 /// queue, addressed by the uuid of the op that owes them.
@@ -13,7 +13,7 @@ import 'package:path_provider/path_provider.dart';
 /// reclaims, and the point of queueing is to survive until the connection comes
 /// back, which may be days.
 ///
-/// Blobs are named relative to the app documents directory rather than by
+/// Blobs are named relative to the app data directory rather than by
 /// absolute path: an iOS container path changes across reinstalls and app
 /// updates, and a stale absolute path would lose bytes that are still sitting
 /// right there.
@@ -24,8 +24,7 @@ class PendingUploadStore {
   static const _dirName = 'pending_uploads';
 
   Future<Directory> _dir() async {
-    final docs = await getApplicationDocumentsDirectory();
-    final dir = Directory('${docs.path}/$_dirName');
+    final dir = Directory(await AppDataDir.path(_dirName));
     if (!await dir.exists()) await dir.create(recursive: true);
     return dir;
   }
