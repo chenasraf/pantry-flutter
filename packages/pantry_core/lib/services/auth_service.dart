@@ -565,14 +565,10 @@ class AuthService {
     String serverUrl,
     LoginFlowResult flow,
   ) async {
-    debugPrint('[AuthService] Polling ${flow.pollEndpoint}');
     final response = await HttpPool.shared.client.post(
       Uri.parse(flow.pollEndpoint),
       body: {'token': flow.pollToken},
     );
-
-    debugPrint('[AuthService] Poll response: ${response.statusCode}');
-    debugPrint('[AuthService] Poll body: ${response.body}');
 
     if (response.statusCode == 404) {
       return null; // Not yet authenticated
@@ -583,7 +579,6 @@ class AuthService {
     }
 
     final data = jsonDecode(response.body) as Map<String, dynamic>;
-    debugPrint('[AuthService] Poll data keys: ${data.keys.toList()}');
     // The address is the one the browser signed in through, which a server
     // behind a proxy can report as one it then redirects away from.
     final creds = NextcloudCredentials(
