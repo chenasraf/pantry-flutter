@@ -5,6 +5,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:pantry_core/i18n.dart';
 import 'package:pantry_core/models/checklist.dart';
 import 'package:pantry_core/models/list_recurrence.dart';
+import 'package:pantry_core/models/member.dart';
+import 'package:pantry_core/services/auth_service.dart';
 import 'package:pantry_core/services/server_version_service.dart';
 import 'package:pantry_core/sync/sync_manager.dart';
 import 'package:pantry_core/utils/checklist_icons.dart';
@@ -19,6 +21,12 @@ import 'form_components.dart';
 import 'list_settings_view.dart';
 import 'switcher_widgets.dart';
 import 'template_attachments_field.dart';
+
+/// What the give-to picker returned: a member, or none to keep the owner.
+class _GiveToChoice {
+  final Member? member;
+  const _GiveToChoice([this.member]);
+}
 
 class ListFormStage extends StatefulWidget {
   final ChecklistsController controller;
@@ -49,6 +57,10 @@ class _ListFormStageState extends State<ListFormStage> {
   late ListRecurrenceMode _recurrenceMode;
   late RecurrenceState _recurrence;
   bool _saving = false;
+  late bool _isPrivate;
+
+  /// The member the list is given to on save, or null to keep its owner.
+  Member? _giveTo;
 
   /// Whether the attachments section shows: once loaded when editing, right
   /// away when creating. Attaching happens on the server, so offline it stays
@@ -83,12 +95,48 @@ class _ListFormStageState extends State<ListFormStage> {
 
   bool get _recurringDefault => _recurrenceMode == ListRecurrenceMode.recurring;
 
+  /// Anyone creating a list may make it private, even offline: the create is
+  /// queued. Changing an existing list's privacy or owner happens on the
+  /// server, so offline it stays hidden.
+  bool get _showsPrivacy {
+    final existing = widget.existing;
+    if (existing == null) return ServerFeature.privateLists;
+    return SyncManager.instance.isOnline &&
+        widget.controller.canManagePrivacy(existing);
+  }
+
+  /// Who owns the list once saved, or null for a house list. Decides which
+  /// templates and lists it can be attached to.
+  String? get _ownerUid {
+    if (_giveTo case final member?) return member.userId;
+    if (!_isPrivate) return null;
+    final existing = widget.existing;
+    return existing != null && existing.isPrivate
+        ? existing.ownerUid
+        : AuthService.instance.knownUserId;
+  }
+
+  /// Members the list can be given to: everyone but its current owner and the
+  /// signed-in user, who keeps it with the switch instead.
+  List<Member> get _giveToCandidates {
+    final me = AuthService.instance.knownUserId;
+    final owner = widget.existing?.ownerUid;
+    return widget.controller.members.values
+        .where((mm) => mm.userId != me && mm.userId != owner)
+        .toList()
+      ..sort(
+        (a, b) =>
+            a.displayName.toLowerCase().compareTo(b.displayName.toLowerCase()),
+      );
+  }
+
   @override
   void initState() {
     super.initState();
     final existing = widget.existing;
     _nameCtrl = TextEditingController(text: existing?.name ?? '');
     _icon = existing?.icon ?? 'cart';
+    _isPrivate = existing?.isPrivate ?? false;
     final fromExisting = existing?.color;
     _color = (fromExisting != null && kListColorSwatches.contains(fromExisting))
         ? fromExisting
@@ -161,6 +209,55 @@ class _ListFormStageState extends State<ListFormStage> {
     }
   }
 
+  /// Gives [list] away or changes its privacy when either was changed. The
+  /// rest of the form is already saved, so a failure only reports this part.
+  /// Returns false when it failed and the form should stay open.
+  Future<bool> _saveOwnership(ChecklistList list) async {
+    if (!_showsPrivacy) return true;
+    final giveTo = _giveTo;
+    try {
+      if (giveTo != null) {
+        await widget.controller.giveList(list, giveTo.userId);
+        showAppToast(message: m.checklists.privacy.given(giveTo.displayName));
+      } else if (_isPrivate != list.isPrivate) {
+        await widget.controller.setListPrivacy(list, _isPrivate);
+      }
+      return true;
+    } catch (e) {
+      debugPrint('[ListFormStage] Failed to change ownership: $e');
+      showAppToast(
+        message: giveTo != null
+            ? m.checklists.privacy.giveFailed
+            : m.checklists.privacy.changeFailed,
+        kind: ToastKind.error,
+      );
+      return false;
+    }
+  }
+
+  Future<void> _pickGiveTo() async {
+    final candidates = _giveToCandidates;
+    final picked = await showDialog<_GiveToChoice>(
+      context: context,
+      builder: (context) => SimpleDialog(
+        title: Text(m.checklists.privacy.giveTo),
+        children: [
+          SimpleDialogOption(
+            onPressed: () => Navigator.of(context).pop(const _GiveToChoice()),
+            child: Text(m.checklists.privacy.keepOwner),
+          ),
+          for (final mm in candidates)
+            SimpleDialogOption(
+              onPressed: () => Navigator.of(context).pop(_GiveToChoice(mm)),
+              child: Text(mm.displayName),
+            ),
+        ],
+      ),
+    );
+    if (picked == null || !mounted) return;
+    setState(() => _giveTo = picked.member);
+  }
+
   static bool _sameEntries<T>(List<T> a, List<T> b) =>
       a.length == b.length && a.toSet().containsAll(b);
 
@@ -205,6 +302,7 @@ class _ListFormStageState extends State<ListFormStage> {
           defaultRepeatFromCompletion: repeatFromCompletion,
         );
         await _saveAttachments(existing);
+        if (!await _saveOwnership(existing)) return;
       } else {
         final fresh = await widget.controller.createList(
           kind: widget.kind,
@@ -214,6 +312,7 @@ class _ListFormStageState extends State<ListFormStage> {
           defaultRecurrenceMode: mode,
           defaultRrule: rrule,
           defaultRepeatFromCompletion: repeatFromCompletion,
+          isPrivate: _showsPrivacy && _isPrivate,
         );
         unawaited(_saveAttachments(fresh));
         if (!mounted) return;
@@ -233,6 +332,118 @@ class _ListFormStageState extends State<ListFormStage> {
     } finally {
       if (mounted) setState(() => _saving = false);
     }
+  }
+
+  Widget _privacyCard(ColorScheme cs, AppSurfaces surfaces) {
+    final existing = widget.existing;
+    // An admin taking a house list private becomes its owner.
+    final takesOver = existing != null && !existing.isPrivate && _isPrivate;
+    final enabled = _giveTo == null;
+    return InkWell(
+      borderRadius: BorderRadius.circular(SurfaceRadius.card),
+      onTap: enabled ? () => setState(() => _isPrivate = !_isPrivate) : null,
+      child: Ink(
+        padding: const EdgeInsetsDirectional.fromSTEB(14, 10, 8, 10),
+        decoration: surfaces.card(),
+        child: Row(
+          children: [
+            Icon(
+              Icons.lock_outline,
+              color: enabled ? cs.primary : cs.onSurfaceVariant,
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    m.checklists.privacy.label,
+                    style: const TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    takesOver
+                        ? m.checklists.privacy.takeoverHint
+                        : m.checklists.privacy.hint,
+                    style: TextStyle(
+                      fontSize: 11.5,
+                      color: takesOver ? cs.error : cs.onSurfaceVariant,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            Switch(
+              value: _isPrivate,
+              onChanged: enabled ? (v) => setState(() => _isPrivate = v) : null,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _giveToCard(ColorScheme cs, AppSurfaces surfaces) {
+    final giveTo = _giveTo;
+    final hint = widget.existing!.isPrivate
+        ? m.checklists.privacy.giveToPrivateHint
+        : m.checklists.privacy.giveToHouseHint;
+    return InkWell(
+      borderRadius: BorderRadius.circular(SurfaceRadius.card),
+      onTap: _pickGiveTo,
+      child: Ink(
+        padding: const EdgeInsetsDirectional.fromSTEB(14, 12, 10, 12),
+        decoration: surfaces.card(),
+        child: Row(
+          children: [
+            Icon(Icons.person_outline, color: cs.primary),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    m.checklists.privacy.giveTo,
+                    style: const TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    giveTo?.displayName ??
+                        m.checklists.privacy.giveToPlaceholder,
+                    style: TextStyle(
+                      fontSize: 12.5,
+                      fontWeight: giveTo == null ? null : FontWeight.w600,
+                      color: giveTo == null ? cs.onSurfaceVariant : cs.primary,
+                    ),
+                  ),
+                  if (giveTo != null) ...[
+                    const SizedBox(height: 2),
+                    Text(
+                      hint,
+                      style: TextStyle(fontSize: 11.5, color: cs.error),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+            if (giveTo != null)
+              IconButton(
+                icon: const Icon(Icons.close),
+                tooltip: m.checklists.privacy.keepOwner,
+                onPressed: () => setState(() => _giveTo = null),
+              )
+            else
+              Icon(Icons.chevron_right, color: cs.onSurfaceVariant),
+          ],
+        ),
+      ),
+    );
   }
 
   @override
@@ -395,18 +606,28 @@ class _ListFormStageState extends State<ListFormStage> {
                         ),
                       ],
                     ],
+                    if (_showsPrivacy) ...[
+                      const SizedBox(height: 16),
+                      _privacyCard(cs, surfaces),
+                      if (_isEdit && _giveToCandidates.isNotEmpty) ...[
+                        const SizedBox(height: 10),
+                        _giveToCard(cs, surfaces),
+                      ],
+                    ],
                     if (_attachmentsReady) ...[
                       const SizedBox(height: 16),
                       if ((widget.existing?.kind ?? widget.kind) ==
                           ListKind.template)
                         TemplateListsField(
                           controller: widget.controller,
+                          ownerUid: _ownerUid,
                           value: _templateLists,
                           onChanged: (v) => setState(() => _templateLists = v),
                         )
                       else
                         ListTemplatesField(
                           controller: widget.controller,
+                          ownerUid: _ownerUid,
                           templateIds: _templateIds,
                           everyListTemplateIds: _everyListTemplateIds,
                           onChanged: (ids) =>

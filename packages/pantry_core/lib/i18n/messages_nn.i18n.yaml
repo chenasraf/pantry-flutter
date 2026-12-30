@@ -1158,6 +1158,19 @@ checklists:
     recurringHint: Nye element kjem tilbake basert på tidsplanen nedanfor.
   listSettingsTitle: "Listeinnstillingar"
   listSettingsBody: "Innstillingane for denne lista og verdiane nye oppføringar startar med"
+  privacy:
+    label: Privat
+    hint: "Berre du og dei du deler ho med kan sjå ho. Heller ikkje husadministratorar kan sjå ho."
+    takeoverHint: "Lista blir di. Alle andre mistar tilgangen med mindre du deler ho med dei."
+    badge: "Privat: berre eigaren og dei eigaren deler ho med kan sjå ho"
+    giveTo: Gje til
+    giveToPlaceholder: Vel eit medlem
+    giveToPrivateHint: "Dei blir eigar. Du mistar tilgangen med mindre dei deler ho med deg."
+    giveToHouseHint: "Lista blir privat for dei. Alle andre, du òg, mistar tilgangen med mindre dei deler ho."
+    keepOwner: "Ikkje gje ho bort"
+    changeFailed: "Klarte ikkje endre kven som kan sjå denne lista"
+    giveFailed: "Klarte ikkje gje bort denne lista"
+    given(String name): "${name} eig no denne lista"
   itemDefaults:
     title: Standardverdiar for element
     intro: Nye element på denne lista startar med desse verdiane.

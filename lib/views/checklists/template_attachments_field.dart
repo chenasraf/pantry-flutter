@@ -16,19 +16,24 @@ class ListTemplatesField extends StatelessWidget {
   final List<int> everyListTemplateIds;
   final ValueChanged<List<int>> onChanged;
 
+  /// The owner of the list being edited, or null for a house list. A private
+  /// template only fits lists private to its own owner.
+  final String? ownerUid;
+
   const ListTemplatesField({
     super.key,
     required this.controller,
     required this.templateIds,
     required this.everyListTemplateIds,
     required this.onChanged,
+    this.ownerUid,
   });
 
   @override
   Widget build(BuildContext context) {
     final templates = [
       for (final t in controller.sortedListsOfKind(ListKind.template))
-        if (t.id > 0) t,
+        if (t.id > 0 && (!t.isPrivate || t.ownerUid == ownerUid)) t,
     ];
     final everyListNames = [
       for (final t in templates)
@@ -57,11 +62,17 @@ class TemplateListsField extends StatelessWidget {
   final TemplateLists value;
   final ValueChanged<TemplateLists> onChanged;
 
+  /// The owner of the template being edited, or null for a house template,
+  /// which fits every list. A private one only fits lists private to its own
+  /// owner.
+  final String? ownerUid;
+
   const TemplateListsField({
     super.key,
     required this.controller,
     required this.value,
     required this.onChanged,
+    this.ownerUid,
   });
 
   @override
@@ -71,7 +82,8 @@ class TemplateListsField extends StatelessWidget {
     final options = [
       for (final kind in [ListKind.checklist, ListKind.inventory])
         for (final l in controller.sortedListsOfKind(kind))
-          if (l.id > 0)
+          if (l.id > 0 &&
+              (ownerUid == null || (l.isPrivate && l.ownerUid == ownerUid)))
             (
               id: l.id,
               label: m.templates.listWithKind(l.name, kind.strings.name),

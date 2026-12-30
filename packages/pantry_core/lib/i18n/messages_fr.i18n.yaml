@@ -1050,6 +1050,19 @@ checklists:
     recurringHint: "Les nouveaux articles reviennent selon l'horaire ci-dessous."
   listSettingsTitle: "Réglages de la liste"
   listSettingsBody: "Les réglages de cette liste et les valeurs de départ des nouveaux éléments"
+  privacy:
+    label: Privée
+    hint: "Seuls vous et les personnes avec qui vous la partagez pouvez la voir. Les administrateurs du foyer non plus ne la voient pas."
+    takeoverHint: "La liste devient la vôtre. Les autres perdent l'accès sauf si vous la partagez avec eux."
+    badge: "Privée : seuls son propriétaire et les personnes avec qui il la partage peuvent la voir"
+    giveTo: Donner à
+    giveToPlaceholder: Choisir un membre
+    giveToPrivateHint: "Cette personne en devient propriétaire. Vous perdez l'accès sauf si elle la partage avec vous."
+    giveToHouseHint: "La liste devient privée pour cette personne. Tous les autres, vous compris, perdent l'accès sauf si elle la partage."
+    keepOwner: "Ne pas la donner"
+    changeFailed: "Impossible de changer qui peut voir cette liste"
+    giveFailed: "Impossible de donner cette liste"
+    given(String name): "${name} est maintenant propriétaire de cette liste"
   itemDefaults:
     title: "Valeurs par défaut des articles"
     intro: "Les nouveaux articles de cette liste démarrent avec ces valeurs."

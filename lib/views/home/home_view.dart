@@ -684,6 +684,7 @@ class _HomeViewBodyState extends State<_HomeViewBody>
     selected: active && spec.currentListId == list.id,
     counter: list.kind == ListKind.inventory ? list.needsRestock ?? 0 : 0,
     counterLabel: m.stock.needsRestockCount(list.needsRestock ?? 0),
+    locked: list.showsAsPrivate,
     onTap: () {
       spec.onSelect(list);
       _goToTab(index);

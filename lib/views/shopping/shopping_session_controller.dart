@@ -823,13 +823,20 @@ class ShoppingSessionController extends ChangeNotifier {
             ?.effectivePermissions ??
         HousePermissions.unrestricted;
     if (!permissions.canEditLists) return false;
-    final lists = _lists ??= {
-      for (final l
-          in ChecklistService.instance.getCachedLists(houseId) ?? const [])
-        l.id: l,
-    };
-    return lists[item.listId]?.isWritable ?? true;
+    return _cachedLists[item.listId]?.isWritable ?? true;
   }
+
+  Map<int, ChecklistList> get _cachedLists => _lists ??= {
+    for (final l
+        in ChecklistService.instance.getCachedLists(houseId) ?? const [])
+      l.id: l,
+  };
+
+  /// Whether the trip shops a private list, which keeps it private: the
+  /// server refuses to share it with the house.
+  bool get staysPrivate =>
+      ServerFeature.privateLists &&
+      session.listIds.any((id) => _cachedLists[id]?.isPrivate ?? false);
 
   /// The latest amount sent per item and what it replaced, so the answer to
   /// an earlier tap cannot overwrite a later one.

@@ -104,6 +104,10 @@ class AuthService {
   NextcloudCredentials? get credentials => _credentials;
   bool get isLoggedIn => _credentials != null;
 
+  /// The signed-in account's user id as far as it is known: the id the server
+  /// named, else the login name, which is the same for ordinary logins.
+  String? get knownUserId => _credentials?.userId ?? _credentials?.loginName;
+
   /// How long a `401` must stand before it is shown. A proxy, a server
   /// misconfiguration or a mid-request upgrade can produce a single one, and a
   /// banner that appears and vanishes is worse than one that never appeared.

@@ -4465,6 +4465,7 @@ class ChecklistsMessagesNn extends ChecklistsMessages {
   /// ```
   String get listSettingsBody =>
       """Innstillingane for denne lista og verdiane nye oppføringar startar med""";
+  PrivacyChecklistsMessagesNn get privacy => PrivacyChecklistsMessagesNn(this);
   ItemDefaultsChecklistsMessagesNn get itemDefaults =>
       ItemDefaultsChecklistsMessagesNn(this);
   ItemTypesChecklistsMessagesNn get itemTypes =>
@@ -5593,6 +5594,77 @@ class ListRecurrenceChecklistsMessagesNn
   /// ```
   String get recurringHint =>
       """Nye element kjem tilbake basert på tidsplanen nedanfor.""";
+}
+
+class PrivacyChecklistsMessagesNn extends PrivacyChecklistsMessages {
+  final ChecklistsMessagesNn _parent;
+  const PrivacyChecklistsMessagesNn(this._parent) : super(_parent);
+
+  /// ```dart
+  /// "Privat"
+  /// ```
+  String get label => """Privat""";
+
+  /// ```dart
+  /// "Berre du og dei du deler ho med kan sjå ho. Heller ikkje husadministratorar kan sjå ho."
+  /// ```
+  String get hint =>
+      """Berre du og dei du deler ho med kan sjå ho. Heller ikkje husadministratorar kan sjå ho.""";
+
+  /// ```dart
+  /// "Lista blir di. Alle andre mistar tilgangen med mindre du deler ho med dei."
+  /// ```
+  String get takeoverHint =>
+      """Lista blir di. Alle andre mistar tilgangen med mindre du deler ho med dei.""";
+
+  /// ```dart
+  /// "Privat: berre eigaren og dei eigaren deler ho med kan sjå ho"
+  /// ```
+  String get badge =>
+      """Privat: berre eigaren og dei eigaren deler ho med kan sjå ho""";
+
+  /// ```dart
+  /// "Gje til"
+  /// ```
+  String get giveTo => """Gje til""";
+
+  /// ```dart
+  /// "Vel eit medlem"
+  /// ```
+  String get giveToPlaceholder => """Vel eit medlem""";
+
+  /// ```dart
+  /// "Dei blir eigar. Du mistar tilgangen med mindre dei deler ho med deg."
+  /// ```
+  String get giveToPrivateHint =>
+      """Dei blir eigar. Du mistar tilgangen med mindre dei deler ho med deg.""";
+
+  /// ```dart
+  /// "Lista blir privat for dei. Alle andre, du òg, mistar tilgangen med mindre dei deler ho."
+  /// ```
+  String get giveToHouseHint =>
+      """Lista blir privat for dei. Alle andre, du òg, mistar tilgangen med mindre dei deler ho.""";
+
+  /// ```dart
+  /// "Ikkje gje ho bort"
+  /// ```
+  String get keepOwner => """Ikkje gje ho bort""";
+
+  /// ```dart
+  /// "Klarte ikkje endre kven som kan sjå denne lista"
+  /// ```
+  String get changeFailed =>
+      """Klarte ikkje endre kven som kan sjå denne lista""";
+
+  /// ```dart
+  /// "Klarte ikkje gje bort denne lista"
+  /// ```
+  String get giveFailed => """Klarte ikkje gje bort denne lista""";
+
+  /// ```dart
+  /// "${name} eig no denne lista"
+  /// ```
+  String given(String name) => """${name} eig no denne lista""";
 }
 
 class ItemDefaultsChecklistsMessagesNn extends ItemDefaultsChecklistsMessages {
@@ -12194,6 +12266,23 @@ Passord: pantry""",
   """checklists.listSettingsTitle""": """Listeinnstillingar""",
   """checklists.listSettingsBody""":
       """Innstillingane for denne lista og verdiane nye oppføringar startar med""",
+  """checklists.privacy.label""": """Privat""",
+  """checklists.privacy.hint""":
+      """Berre du og dei du deler ho med kan sjå ho. Heller ikkje husadministratorar kan sjå ho.""",
+  """checklists.privacy.takeoverHint""":
+      """Lista blir di. Alle andre mistar tilgangen med mindre du deler ho med dei.""",
+  """checklists.privacy.badge""":
+      """Privat: berre eigaren og dei eigaren deler ho med kan sjå ho""",
+  """checklists.privacy.giveTo""": """Gje til""",
+  """checklists.privacy.giveToPlaceholder""": """Vel eit medlem""",
+  """checklists.privacy.giveToPrivateHint""":
+      """Dei blir eigar. Du mistar tilgangen med mindre dei deler ho med deg.""",
+  """checklists.privacy.giveToHouseHint""":
+      """Lista blir privat for dei. Alle andre, du òg, mistar tilgangen med mindre dei deler ho.""",
+  """checklists.privacy.keepOwner""": """Ikkje gje ho bort""",
+  """checklists.privacy.changeFailed""":
+      """Klarte ikkje endre kven som kan sjå denne lista""",
+  """checklists.privacy.giveFailed""": """Klarte ikkje gje bort denne lista""",
   """checklists.itemDefaults.title""": """Standardverdiar for element""",
   """checklists.itemDefaults.intro""":
       """Nye element på denne lista startar med desse verdiane.""",

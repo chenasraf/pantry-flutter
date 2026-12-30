@@ -432,7 +432,9 @@ class _SessionBodyState extends State<_SessionBody> {
                   tooltip: session.isPrivate
                       ? m.shopping.makePublic
                       : m.shopping.makePrivate,
-                  onPressed: _togglePrivacy,
+                  onPressed: session.isPrivate && controller.staysPrivate
+                      ? null
+                      : _togglePrivacy,
                 )
               else
                 IconButton(

@@ -11,6 +11,7 @@ import 'package:pantry/theme/app_theme.dart';
 import 'package:pantry/utils/app_toast.dart';
 import 'package:pantry/views/checklists/checklists_controller.dart';
 import 'package:pantry/widgets/context_menu.dart';
+import 'package:pantry/widgets/private_list_lock.dart';
 import 'package:pantry/widgets/sort_picker.dart';
 
 import 'apply_template_view.dart';
@@ -491,14 +492,24 @@ class _ListTile extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  list.name,
-                  style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w700,
-                    color: cs.onSurface,
-                  ),
-                  overflow: TextOverflow.ellipsis,
+                Row(
+                  children: [
+                    Flexible(
+                      child: Text(
+                        list.name,
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w700,
+                          color: cs.onSurface,
+                        ),
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                    if (list.showsAsPrivate) ...[
+                      const SizedBox(width: 6),
+                      const PrivateListLock(),
+                    ],
+                  ],
                 ),
                 const SizedBox(height: 2),
                 FutureBuilder<int>(

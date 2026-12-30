@@ -44,6 +44,7 @@ import 'package:pantry/views/stores/stores_view.dart';
 import 'package:pantry/widgets/auto_refresh.dart';
 import 'package:pantry/views/labels/label_form_view.dart';
 import 'package:pantry/widgets/catalog_form.dart';
+import 'package:pantry/widgets/private_list_lock.dart';
 import 'package:pantry/views/stores/store_form_view.dart';
 import 'package:pantry/main.dart' show appVersion;
 import 'package:pantry/views/onboarding/onboarding_pages.dart';

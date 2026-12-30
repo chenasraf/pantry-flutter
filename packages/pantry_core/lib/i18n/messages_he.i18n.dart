@@ -4456,6 +4456,7 @@ class ChecklistsMessagesHe extends ChecklistsMessages {
   /// ```
   String get listSettingsBody =>
       """ההגדרות של הרשימה הזו והערכים שאיתם פריטים חדשים מתחילים""";
+  PrivacyChecklistsMessagesHe get privacy => PrivacyChecklistsMessagesHe(this);
   ItemDefaultsChecklistsMessagesHe get itemDefaults =>
       ItemDefaultsChecklistsMessagesHe(this);
   ItemTypesChecklistsMessagesHe get itemTypes =>
@@ -5578,6 +5579,76 @@ class ListRecurrenceChecklistsMessagesHe
   /// "פריטים חדשים חוזרים לפי לוח הזמנים שלמטה."
   /// ```
   String get recurringHint => """פריטים חדשים חוזרים לפי לוח הזמנים שלמטה.""";
+}
+
+class PrivacyChecklistsMessagesHe extends PrivacyChecklistsMessages {
+  final ChecklistsMessagesHe _parent;
+  const PrivacyChecklistsMessagesHe(this._parent) : super(_parent);
+
+  /// ```dart
+  /// "פרטית"
+  /// ```
+  String get label => """פרטית""";
+
+  /// ```dart
+  /// "רק את/ה והאנשים שתשתף/י איתם יכולים לראות אותה. גם מנהלי הבית לא יכולים לראות אותה."
+  /// ```
+  String get hint =>
+      """רק את/ה והאנשים שתשתף/י איתם יכולים לראות אותה. גם מנהלי הבית לא יכולים לראות אותה.""";
+
+  /// ```dart
+  /// "הרשימה תהיה שלך. כל השאר יאבדו גישה אלא אם תשתף/י אותה איתם."
+  /// ```
+  String get takeoverHint =>
+      """הרשימה תהיה שלך. כל השאר יאבדו גישה אלא אם תשתף/י אותה איתם.""";
+
+  /// ```dart
+  /// "פרטית: רק הבעלים והאנשים שהם משתפים איתם יכולים לראות אותה"
+  /// ```
+  String get badge =>
+      """פרטית: רק הבעלים והאנשים שהם משתפים איתם יכולים לראות אותה""";
+
+  /// ```dart
+  /// "העבר ל"
+  /// ```
+  String get giveTo => """העבר ל""";
+
+  /// ```dart
+  /// "בחר/י חבר/ה בבית"
+  /// ```
+  String get giveToPlaceholder => """בחר/י חבר/ה בבית""";
+
+  /// ```dart
+  /// "הם יהפכו לבעלים. תאבד/י גישה אלא אם ישתפו אותה איתך."
+  /// ```
+  String get giveToPrivateHint =>
+      """הם יהפכו לבעלים. תאבד/י גישה אלא אם ישתפו אותה איתך.""";
+
+  /// ```dart
+  /// "הרשימה תהפוך לפרטית שלהם. כל השאר, כולל אותך, יאבדו גישה אלא אם ישתפו אותה."
+  /// ```
+  String get giveToHouseHint =>
+      """הרשימה תהפוך לפרטית שלהם. כל השאר, כולל אותך, יאבדו גישה אלא אם ישתפו אותה.""";
+
+  /// ```dart
+  /// "אל תעביר/י"
+  /// ```
+  String get keepOwner => """אל תעביר/י""";
+
+  /// ```dart
+  /// "לא ניתן לשנות מי יכול לראות את הרשימה"
+  /// ```
+  String get changeFailed => """לא ניתן לשנות מי יכול לראות את הרשימה""";
+
+  /// ```dart
+  /// "לא ניתן להעביר את הרשימה"
+  /// ```
+  String get giveFailed => """לא ניתן להעביר את הרשימה""";
+
+  /// ```dart
+  /// "הרשימה שייכת עכשיו ל${name}"
+  /// ```
+  String given(String name) => """הרשימה שייכת עכשיו ל${name}""";
 }
 
 class ItemDefaultsChecklistsMessagesHe extends ItemDefaultsChecklistsMessages {
@@ -12094,6 +12165,23 @@ Map<String, String> get messagesHeMap => {
   """checklists.listSettingsTitle""": """הגדרות הרשימה""",
   """checklists.listSettingsBody""":
       """ההגדרות של הרשימה הזו והערכים שאיתם פריטים חדשים מתחילים""",
+  """checklists.privacy.label""": """פרטית""",
+  """checklists.privacy.hint""":
+      """רק את/ה והאנשים שתשתף/י איתם יכולים לראות אותה. גם מנהלי הבית לא יכולים לראות אותה.""",
+  """checklists.privacy.takeoverHint""":
+      """הרשימה תהיה שלך. כל השאר יאבדו גישה אלא אם תשתף/י אותה איתם.""",
+  """checklists.privacy.badge""":
+      """פרטית: רק הבעלים והאנשים שהם משתפים איתם יכולים לראות אותה""",
+  """checklists.privacy.giveTo""": """העבר ל""",
+  """checklists.privacy.giveToPlaceholder""": """בחר/י חבר/ה בבית""",
+  """checklists.privacy.giveToPrivateHint""":
+      """הם יהפכו לבעלים. תאבד/י גישה אלא אם ישתפו אותה איתך.""",
+  """checklists.privacy.giveToHouseHint""":
+      """הרשימה תהפוך לפרטית שלהם. כל השאר, כולל אותך, יאבדו גישה אלא אם ישתפו אותה.""",
+  """checklists.privacy.keepOwner""": """אל תעביר/י""",
+  """checklists.privacy.changeFailed""":
+      """לא ניתן לשנות מי יכול לראות את הרשימה""",
+  """checklists.privacy.giveFailed""": """לא ניתן להעביר את הרשימה""",
   """checklists.itemDefaults.title""": """ברירות מחדל לפריטים""",
   """checklists.itemDefaults.intro""":
       """פריטים חדשים ברשימה הזו מתחילים עם הערכים האלה.""",

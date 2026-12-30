@@ -4447,6 +4447,7 @@ class ChecklistsMessages {
   /// ```
   String get listSettingsBody =>
       """This list's own settings and the values new items start with""";
+  PrivacyChecklistsMessages get privacy => PrivacyChecklistsMessages(this);
   ItemDefaultsChecklistsMessages get itemDefaults =>
       ItemDefaultsChecklistsMessages(this);
   ItemTypesChecklistsMessages get itemTypes =>
@@ -5565,6 +5566,76 @@ class ListRecurrenceChecklistsMessages {
   /// "New items come back on the schedule below."
   /// ```
   String get recurringHint => """New items come back on the schedule below.""";
+}
+
+class PrivacyChecklistsMessages {
+  final ChecklistsMessages _parent;
+  const PrivacyChecklistsMessages(this._parent);
+
+  /// ```dart
+  /// "Private"
+  /// ```
+  String get label => """Private""";
+
+  /// ```dart
+  /// "Only you and the people you share it with can see it. House admins can't see it either."
+  /// ```
+  String get hint =>
+      """Only you and the people you share it with can see it. House admins can't see it either.""";
+
+  /// ```dart
+  /// "The list becomes yours. Everyone else loses access unless you share it with them."
+  /// ```
+  String get takeoverHint =>
+      """The list becomes yours. Everyone else loses access unless you share it with them.""";
+
+  /// ```dart
+  /// "Private: only its owner and the people they share it with can see it"
+  /// ```
+  String get badge =>
+      """Private: only its owner and the people they share it with can see it""";
+
+  /// ```dart
+  /// "Give to"
+  /// ```
+  String get giveTo => """Give to""";
+
+  /// ```dart
+  /// "Choose a member"
+  /// ```
+  String get giveToPlaceholder => """Choose a member""";
+
+  /// ```dart
+  /// "They become the owner. You lose access unless they share it with you."
+  /// ```
+  String get giveToPrivateHint =>
+      """They become the owner. You lose access unless they share it with you.""";
+
+  /// ```dart
+  /// "The list becomes private to them. Everyone else, you included, loses access unless they share it."
+  /// ```
+  String get giveToHouseHint =>
+      """The list becomes private to them. Everyone else, you included, loses access unless they share it.""";
+
+  /// ```dart
+  /// "Don't give it away"
+  /// ```
+  String get keepOwner => """Don't give it away""";
+
+  /// ```dart
+  /// "Couldn't change who can see this list"
+  /// ```
+  String get changeFailed => """Couldn't change who can see this list""";
+
+  /// ```dart
+  /// "Couldn't give this list away"
+  /// ```
+  String get giveFailed => """Couldn't give this list away""";
+
+  /// ```dart
+  /// "${name} now owns this list"
+  /// ```
+  String given(String name) => """${name} now owns this list""";
 }
 
 class ItemDefaultsChecklistsMessages {
@@ -12121,6 +12192,23 @@ Password: pantry-rocks""",
   """checklists.listSettingsTitle""": """List settings""",
   """checklists.listSettingsBody""":
       """This list's own settings and the values new items start with""",
+  """checklists.privacy.label""": """Private""",
+  """checklists.privacy.hint""":
+      """Only you and the people you share it with can see it. House admins can't see it either.""",
+  """checklists.privacy.takeoverHint""":
+      """The list becomes yours. Everyone else loses access unless you share it with them.""",
+  """checklists.privacy.badge""":
+      """Private: only its owner and the people they share it with can see it""",
+  """checklists.privacy.giveTo""": """Give to""",
+  """checklists.privacy.giveToPlaceholder""": """Choose a member""",
+  """checklists.privacy.giveToPrivateHint""":
+      """They become the owner. You lose access unless they share it with you.""",
+  """checklists.privacy.giveToHouseHint""":
+      """The list becomes private to them. Everyone else, you included, loses access unless they share it.""",
+  """checklists.privacy.keepOwner""": """Don't give it away""",
+  """checklists.privacy.changeFailed""":
+      """Couldn't change who can see this list""",
+  """checklists.privacy.giveFailed""": """Couldn't give this list away""",
   """checklists.itemDefaults.title""": """Item defaults""",
   """checklists.itemDefaults.intro""":
       """New items on this list start with these values.""",

@@ -151,7 +151,10 @@ class _InventorySettingsViewState extends State<InventorySettingsView> {
           if (ServerFeature.inventoryStock) ...[
             const SizedBox(height: 12),
             _RestockChecklistCard(
-              checklists: widget.controller.listsOfKind(ListKind.checklist),
+              checklists: widget.controller
+                  .listsOfKind(ListKind.checklist)
+                  .where((c) => c.sharesOwnerWith(widget.list))
+                  .toList(),
               value: _restockChecklistId,
               hintStyle: hintStyle,
               onChanged: (id) => setState(() => _restockChecklistId = id),
