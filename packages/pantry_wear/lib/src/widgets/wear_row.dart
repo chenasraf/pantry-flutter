@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:pantry_core/i18n.dart';
 import 'package:pantry_core/utils/text_direction.dart';
 
 import '../wear_shape.dart';
@@ -69,6 +70,9 @@ class WearRow extends StatelessWidget {
   final String? badge;
   final String? badgeLabel;
 
+  /// Draws a lock on the trailing edge, for a private list.
+  final bool locked;
+
   final VoidCallback? onTap;
 
   const WearRow({
@@ -87,6 +91,7 @@ class WearRow extends StatelessWidget {
     this.reason,
     this.badge,
     this.badgeLabel,
+    this.locked = false,
     this.onTap,
   });
 
@@ -189,8 +194,22 @@ class WearRow extends StatelessWidget {
                   ],
                 ),
               ),
-              if (badge != null) ...[
+              if (locked) ...[
                 const SizedBox(width: 6),
+                Semantics(
+                  label: m.checklists.privacy.badge,
+                  excludeSemantics: true,
+                  child: const Icon(
+                    Icons.lock,
+                    size: 12,
+                    color: Colors.white54,
+                  ),
+                ),
+                if (badge != null || selected || checkbox || toggled != null)
+                  const SizedBox(width: 6),
+              ],
+              if (badge != null) ...[
+                if (!locked) const SizedBox(width: 6),
                 _Badge(text: badge!, label: badgeLabel),
                 if (selected || checkbox || toggled != null)
                   const SizedBox(width: 6),

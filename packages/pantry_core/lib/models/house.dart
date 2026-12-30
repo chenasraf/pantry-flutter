@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:pantry_core/services/server_version_service.dart';
 
 /// Effective per-house capabilities as computed and merged server-side (the OR
@@ -28,6 +29,10 @@ class HousePermissions {
   final bool canDeleteNotes;
   final bool canEditFields;
 
+  /// Whether the user is an admin of the house. Taken from the house rather
+  /// than the permissions block, so it is not part of [toJson].
+  final bool isAdmin;
+
   const HousePermissions({
     this.canViewLists = true,
     this.canCreateLists = true,
@@ -48,6 +53,7 @@ class HousePermissions {
     this.canUpdateNotes = true,
     this.canDeleteNotes = true,
     this.canEditFields = true,
+    this.isAdmin = false,
   });
 
   /// Every capability granted — used as the default for pre-roles servers and
@@ -55,6 +61,41 @@ class HousePermissions {
   static const HousePermissions unrestricted = HousePermissions();
 
   /// Each missing key defaults to `true` (see class doc).
+  HousePermissions withAdmin(bool isAdmin) => HousePermissions(
+    canViewLists: canViewLists,
+    canCreateLists: canCreateLists,
+    canEditLists: canEditLists,
+    canDeleteLists: canDeleteLists,
+    canAddItems: canAddItems,
+    canDeleteItems: canDeleteItems,
+    canCopyItems: canCopyItems,
+    canMoveItems: canMoveItems,
+    canCheckItems: canCheckItems,
+    canViewPhotos: canViewPhotos,
+    canUploadPhotos: canUploadPhotos,
+    canUpdatePhotos: canUpdatePhotos,
+    canDeletePhotos: canDeletePhotos,
+    canMovePhotos: canMovePhotos,
+    canViewNotes: canViewNotes,
+    canCreateNotes: canCreateNotes,
+    canUpdateNotes: canUpdateNotes,
+    canDeleteNotes: canDeleteNotes,
+    canEditFields: canEditFields,
+    isAdmin: isAdmin,
+  );
+
+  // Compared by value: [HouseEffectivePermissions.effectivePermissions] builds
+  // a fresh instance on every read, and the provider it feeds would otherwise
+  // rebuild its dependents each time.
+  @override
+  bool operator ==(Object other) =>
+      other is HousePermissions &&
+      other.isAdmin == isAdmin &&
+      mapEquals(other.toJson(), toJson());
+
+  @override
+  int get hashCode => Object.hash(isAdmin, Object.hashAll(toJson().values));
+
   factory HousePermissions.fromJson(Map<String, dynamic> json) {
     bool read(String key) => json[key] as bool? ?? true;
     return HousePermissions(
@@ -186,6 +227,7 @@ extension HouseEffectivePermissions on House {
   /// off entirely and every action is allowed — preserving today's behavior
   /// against un-upgraded servers regardless of what the `permissions` block
   /// happens to contain.
-  HousePermissions get effectivePermissions =>
-      ServerFeature.roles ? permissions : HousePermissions.unrestricted;
+  HousePermissions get effectivePermissions => ServerFeature.roles
+      ? permissions.withAdmin(isAdmin)
+      : HousePermissions.unrestricted;
 }

@@ -6,6 +6,7 @@ import 'package:pantry_core/models/shopping_session.dart';
 import 'package:pantry_core/models/store.dart';
 import 'package:pantry_core/services/checklist_service.dart';
 import 'package:pantry_core/services/prefs_service.dart';
+import 'package:pantry_core/services/server_version_service.dart';
 import 'package:pantry_core/services/shopping_service.dart';
 import 'package:pantry_core/services/store_service.dart';
 import 'package:pantry_core/sync/sync_manager.dart';
@@ -86,10 +87,16 @@ class StartTripController extends ChangeNotifier {
   ];
 
   var _private = false;
-  bool get isPrivate => _private;
+  bool get isPrivate => _private || staysPrivate;
+
+  /// Whether a selected list is private, which the server keeps the trip
+  /// private for.
+  bool get staysPrivate =>
+      ServerFeature.privateLists &&
+      _lists.any((l) => l.isPrivate && _selectedListIds.contains(l.id));
 
   void setPrivate(bool value) {
-    if (_private == value) return;
+    if (staysPrivate || _private == value) return;
     _private = value;
     notifyListeners();
   }

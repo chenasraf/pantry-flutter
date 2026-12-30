@@ -4509,6 +4509,7 @@ class ChecklistsMessagesFr extends ChecklistsMessages {
   /// ```
   String get listSettingsBody =>
       """Les réglages de cette liste et les valeurs de départ des nouveaux éléments""";
+  PrivacyChecklistsMessagesFr get privacy => PrivacyChecklistsMessagesFr(this);
   ItemDefaultsChecklistsMessagesFr get itemDefaults =>
       ItemDefaultsChecklistsMessagesFr(this);
   ItemTypesChecklistsMessagesFr get itemTypes =>
@@ -5638,6 +5639,78 @@ class ListRecurrenceChecklistsMessagesFr
   /// ```
   String get recurringHint =>
       """Les nouveaux articles reviennent selon l'horaire ci-dessous.""";
+}
+
+class PrivacyChecklistsMessagesFr extends PrivacyChecklistsMessages {
+  final ChecklistsMessagesFr _parent;
+  const PrivacyChecklistsMessagesFr(this._parent) : super(_parent);
+
+  /// ```dart
+  /// "Privée"
+  /// ```
+  String get label => """Privée""";
+
+  /// ```dart
+  /// "Seuls vous et les personnes avec qui vous la partagez pouvez la voir. Les administrateurs du foyer non plus ne la voient pas."
+  /// ```
+  String get hint =>
+      """Seuls vous et les personnes avec qui vous la partagez pouvez la voir. Les administrateurs du foyer non plus ne la voient pas.""";
+
+  /// ```dart
+  /// "La liste devient la vôtre. Les autres perdent l'accès sauf si vous la partagez avec eux."
+  /// ```
+  String get takeoverHint =>
+      """La liste devient la vôtre. Les autres perdent l'accès sauf si vous la partagez avec eux.""";
+
+  /// ```dart
+  /// "Privée : seuls son propriétaire et les personnes avec qui il la partage peuvent la voir"
+  /// ```
+  String get badge =>
+      """Privée : seuls son propriétaire et les personnes avec qui il la partage peuvent la voir""";
+
+  /// ```dart
+  /// "Donner à"
+  /// ```
+  String get giveTo => """Donner à""";
+
+  /// ```dart
+  /// "Choisir un membre"
+  /// ```
+  String get giveToPlaceholder => """Choisir un membre""";
+
+  /// ```dart
+  /// "Cette personne en devient propriétaire. Vous perdez l'accès sauf si elle la partage avec vous."
+  /// ```
+  String get giveToPrivateHint =>
+      """Cette personne en devient propriétaire. Vous perdez l'accès sauf si elle la partage avec vous.""";
+
+  /// ```dart
+  /// "La liste devient privée pour cette personne. Tous les autres, vous compris, perdent l'accès sauf si elle la partage."
+  /// ```
+  String get giveToHouseHint =>
+      """La liste devient privée pour cette personne. Tous les autres, vous compris, perdent l'accès sauf si elle la partage.""";
+
+  /// ```dart
+  /// "Ne pas la donner"
+  /// ```
+  String get keepOwner => """Ne pas la donner""";
+
+  /// ```dart
+  /// "Impossible de changer qui peut voir cette liste"
+  /// ```
+  String get changeFailed =>
+      """Impossible de changer qui peut voir cette liste""";
+
+  /// ```dart
+  /// "Impossible de donner cette liste"
+  /// ```
+  String get giveFailed => """Impossible de donner cette liste""";
+
+  /// ```dart
+  /// "${name} est maintenant propriétaire de cette liste"
+  /// ```
+  String given(String name) =>
+      """${name} est maintenant propriétaire de cette liste""";
 }
 
 class ItemDefaultsChecklistsMessagesFr extends ItemDefaultsChecklistsMessages {
@@ -12319,6 +12392,23 @@ Mot de passe : pantry-rocks""",
   """checklists.listSettingsTitle""": """Réglages de la liste""",
   """checklists.listSettingsBody""":
       """Les réglages de cette liste et les valeurs de départ des nouveaux éléments""",
+  """checklists.privacy.label""": """Privée""",
+  """checklists.privacy.hint""":
+      """Seuls vous et les personnes avec qui vous la partagez pouvez la voir. Les administrateurs du foyer non plus ne la voient pas.""",
+  """checklists.privacy.takeoverHint""":
+      """La liste devient la vôtre. Les autres perdent l'accès sauf si vous la partagez avec eux.""",
+  """checklists.privacy.badge""":
+      """Privée : seuls son propriétaire et les personnes avec qui il la partage peuvent la voir""",
+  """checklists.privacy.giveTo""": """Donner à""",
+  """checklists.privacy.giveToPlaceholder""": """Choisir un membre""",
+  """checklists.privacy.giveToPrivateHint""":
+      """Cette personne en devient propriétaire. Vous perdez l'accès sauf si elle la partage avec vous.""",
+  """checklists.privacy.giveToHouseHint""":
+      """La liste devient privée pour cette personne. Tous les autres, vous compris, perdent l'accès sauf si elle la partage.""",
+  """checklists.privacy.keepOwner""": """Ne pas la donner""",
+  """checklists.privacy.changeFailed""":
+      """Impossible de changer qui peut voir cette liste""",
+  """checklists.privacy.giveFailed""": """Impossible de donner cette liste""",
   """checklists.itemDefaults.title""": """Valeurs par défaut des articles""",
   """checklists.itemDefaults.intro""":
       """Les nouveaux articles de cette liste démarrent avec ces valeurs.""",

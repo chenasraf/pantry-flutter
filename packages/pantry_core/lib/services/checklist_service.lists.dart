@@ -50,12 +50,14 @@ extension ChecklistServiceLists on ChecklistService {
     ListRecurrenceMode? defaultRecurrenceMode,
     String? defaultRrule,
     bool? defaultRepeatFromCompletion,
+    bool isPrivate = false,
   }) async {
     return _remember(
       await ApiClient.instance.post<Map<String, dynamic>, ChecklistList>(
         kindPath(houseId, kind),
         body: {
           'name': name,
+          if (isPrivate) 'private': true,
           if (description != null && description.isNotEmpty)
             'description': description,
           if (icon != null && icon.isNotEmpty) 'icon': icon,
@@ -209,6 +211,37 @@ extension ChecklistServiceLists on ChecklistService {
           'stockSummary': ?stockSummary,
         },
       },
+      fromJson: (data) => ChecklistList.fromJson(data),
+    );
+  }
+
+  /// Makes a house list private to the caller (admins only), or a private
+  /// list a house list again (its owner only). Needs
+  /// [ServerFeature.privateLists].
+  Future<ChecklistList> setListPrivacy(
+    int houseId,
+    int listId, {
+    required bool isPrivate,
+  }) async {
+    return _remember(
+      await ApiClient.instance.put<Map<String, dynamic>, ChecklistList>(
+        '${listPath(houseId, listId)}/privacy',
+        body: {'private': isPrivate},
+        fromJson: (data) => ChecklistList.fromJson(data),
+      ),
+    );
+  }
+
+  /// Gives a list to [ownerUid] as their private list: a private list by its
+  /// owner, a house list by an admin. Needs [ServerFeature.privateLists].
+  Future<ChecklistList> setListOwner(
+    int houseId,
+    int listId, {
+    required String ownerUid,
+  }) async {
+    return ApiClient.instance.put<Map<String, dynamic>, ChecklistList>(
+      '${listPath(houseId, listId)}/owner',
+      body: {'ownerUid': ownerUid},
       fromJson: (data) => ChecklistList.fromJson(data),
     );
   }

@@ -1050,6 +1050,19 @@ checklists:
     recurringHint: New items come back on the schedule below.
   listSettingsTitle: "List settings"
   listSettingsBody: "This list's own settings and the values new items start with"
+  privacy:
+    label: Private
+    hint: "Only you and the people you share it with can see it. House admins can't see it either."
+    takeoverHint: "The list becomes yours. Everyone else loses access unless you share it with them."
+    badge: "Private: only its owner and the people they share it with can see it"
+    giveTo: Give to
+    giveToPlaceholder: Choose a member
+    giveToPrivateHint: "They become the owner. You lose access unless they share it with you."
+    giveToHouseHint: "The list becomes private to them. Everyone else, you included, loses access unless they share it."
+    keepOwner: "Don't give it away"
+    changeFailed: "Couldn't change who can see this list"
+    giveFailed: "Couldn't give this list away"
+    given(String name): "${name} now owns this list"
   itemDefaults:
     title: Item defaults
     intro: New items on this list start with these values.

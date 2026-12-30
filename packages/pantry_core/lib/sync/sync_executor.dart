@@ -223,6 +223,7 @@ class SyncExecutor {
           defaultRrule: op.body['defaultRrule'] as String?,
           defaultRepeatFromCompletion:
               op.body['defaultRepeatFromCompletion'] as bool?,
+          isPrivate: op.body['private'] as bool? ?? false,
         );
         return SyncResult(list);
       case SyncOpKind.update:

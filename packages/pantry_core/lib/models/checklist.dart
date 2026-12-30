@@ -111,6 +111,14 @@ class ChecklistList {
   /// low or started expiring here.
   final bool? stockSummary;
 
+  /// Whether only [ownerUid] and the people they share it with can see the
+  /// list, house admins included. False from servers without
+  /// [ServerFeature.privateLists].
+  final bool isPrivate;
+
+  /// The account a private list belongs to; null for a house list.
+  final String? ownerUid;
+
   const ChecklistList({
     required this.id,
     required this.houseId,
@@ -138,6 +146,8 @@ class ChecklistList {
     this.expiryLeadDays,
     this.restockChecklistId,
     this.stockSummary,
+    this.isPrivate = false,
+    this.ownerUid,
   });
 
   factory ChecklistList.fromJson(Map<String, dynamic> json) => ChecklistList(
@@ -180,6 +190,8 @@ class ChecklistList {
     expiryLeadDays: json['expiryLeadDays'] as int?,
     restockChecklistId: json['restockChecklistId'] as int?,
     stockSummary: json['stockSummary'] as bool?,
+    isPrivate: json['isPrivate'] as bool? ?? false,
+    ownerUid: json['ownerUid'] as String?,
   );
 
   Map<String, dynamic> toJson() => {
@@ -210,6 +222,8 @@ class ChecklistList {
     'expiryLeadDays': ?expiryLeadDays,
     'restockChecklistId': ?restockChecklistId,
     'stockSummary': ?stockSummary,
+    if (isPrivate) 'isPrivate': true,
+    'ownerUid': ?ownerUid,
   };
 
   ChecklistList copyWith({
@@ -239,6 +253,8 @@ class ChecklistList {
     bool clearRestockChecklistId = false,
     bool? stockSummary,
   }) => ChecklistList(
+    isPrivate: isPrivate,
+    ownerUid: ownerUid,
     id: id ?? this.id,
     houseId: houseId,
     name: name ?? this.name,
@@ -289,6 +305,28 @@ extension ChecklistSharing on ChecklistList {
   /// `share-users`; otherwise falls back to the house-level [houseCanEdit].
   bool canEditSettingsWith(bool houseCanEdit) =>
       ServerFeature.shareUsers ? (canEdit ?? houseCanEdit) : houseCanEdit;
+}
+
+extension ChecklistPrivacy on ChecklistList {
+  /// Whether the list is marked private on a server that has private lists.
+  bool get showsAsPrivate => ServerFeature.privateLists && isPrivate;
+
+  /// Whether [uid] owns this private list.
+  bool isOwnedBy(String? uid) => isPrivate && uid != null && ownerUid == uid;
+
+  /// Whether this list and [other] may be linked (restock, stock and template
+  /// links): both house lists, or both private to the same account.
+  bool sharesOwnerWith(ChecklistList other) =>
+      (isPrivate ? ownerUid : null) ==
+      (other.isPrivate ? other.ownerUid : null);
+
+  /// Whether [uid] may switch the list between private and shared with the
+  /// house, or give it to another member: the owner of a private list, or an
+  /// admin on a house list.
+  bool canManagePrivacy({required String? uid, required bool isAdmin}) =>
+      ServerFeature.privateLists &&
+      id > 0 &&
+      (isPrivate ? isOwnedBy(uid) : isAdmin);
 }
 
 extension ChecklistRecurrence on ChecklistList {

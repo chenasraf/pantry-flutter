@@ -418,6 +418,7 @@ abstract final class ServerFeature {
   static bool get inventoryStartingTarget => _since('0.41.1');
 
   static bool get imageDownload => _since('0.42.0');
+  static bool get privateLists => _since('0.42.0');
 
   // House settings, by the release that added each to the house payload.
   static bool get houseTrashRetention => _since('0.17.0');

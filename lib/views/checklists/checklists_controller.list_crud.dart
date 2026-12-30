@@ -55,7 +55,9 @@ extension ChecklistsControllerListCrud on ChecklistsController {
     ListRecurrenceMode? defaultRecurrenceMode,
     String? defaultRrule,
     bool defaultRepeatFromCompletion = false,
+    bool isPrivate = false,
   }) async {
+    isPrivate = isPrivate && ServerFeature.privateLists;
     final tempId = _sync.newTempId();
     final mode = defaultRecurrenceMode ?? ListRecurrenceMode.remember;
     final recurrence = normalizeRecurrenceDefault(
@@ -79,6 +81,8 @@ extension ChecklistsControllerListCrud on ChecklistsController {
       defaultRepeatFromCompletion: recurrence.repeatFromCompletion,
       createdAt: _now(),
       updatedAt: _now(),
+      isPrivate: isPrivate,
+      ownerUid: isPrivate ? AuthService.instance.knownUserId : null,
     );
     _lists = [..._lists, synthetic];
     _checklistService.cacheListsOfEveryKind(houseId, _lists);
@@ -93,6 +97,7 @@ extension ChecklistsControllerListCrud on ChecklistsController {
         body: {
           'kind': kind.wire,
           'name': name,
+          if (isPrivate) 'private': true,
           'description': ?description,
           'icon': ?icon,
           'color': ?color,
@@ -569,5 +574,58 @@ extension ChecklistsControllerListCrud on ChecklistsController {
       notifyListeners();
       rethrow;
     }
+  }
+
+  // -- Privacy and ownership --
+  //
+  // Online only: the server decides who ends up owning the list and drops the
+  // restock, stock and template links that no longer join lists with the same
+  // owner, so there is nothing to apply optimistically. A reload afterwards
+  // picks up the links it dropped on other lists and items.
+
+  /// Whether the signed-in user may switch [list] between private and shared
+  /// with the house, or give it to another member.
+  bool canManagePrivacy(ChecklistList list) => list.canManagePrivacy(
+    uid: AuthService.instance.knownUserId,
+    isAdmin: permissions.isAdmin,
+  );
+
+  /// Makes [list] private to the signed-in user, or a house list again.
+  Future<void> setListPrivacy(ChecklistList list, bool isPrivate) async {
+    if (list.isPrivate == isPrivate) return;
+    final updated = _withLocalListPrefs(
+      await _checklistService.setListPrivacy(
+        houseId,
+        list.id,
+        isPrivate: isPrivate,
+      ),
+    );
+    _lists = [for (final l in _lists) l.id == list.id ? updated : l];
+    if (_currentList?.id == list.id) _currentList = updated;
+    _checklistService.cacheListsOfEveryKind(houseId, _lists);
+    notifyListeners();
+    await poll();
+  }
+
+  /// Gives [list] to [ownerUid] as their private list. The signed-in user
+  /// loses access unless the new owner shares it back, so the list leaves
+  /// every local view.
+  Future<void> giveList(ChecklistList list, String ownerUid) async {
+    await _checklistService.setListOwner(houseId, list.id, ownerUid: ownerUid);
+    _lists.removeWhere((l) => l.id == list.id);
+    _checklistService.cacheListsOfEveryKind(houseId, _lists);
+    if (_currentList?.id == list.id) {
+      final next = _nextAfterRemoving(list);
+      if (next != null) {
+        await selectList(next);
+      } else {
+        _currentList = null;
+        _items = [];
+        notifyListeners();
+      }
+    } else {
+      notifyListeners();
+    }
+    await poll();
   }
 }

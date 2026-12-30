@@ -1050,6 +1050,19 @@ checklists:
     recurringHint: Neue Einträge kommen nach dem Zeitplan unten zurück.
   listSettingsTitle: "Listeneinstellungen"
   listSettingsBody: "Die Einstellungen dieser Liste und die Werte, mit denen neue Einträge beginnen"
+  privacy:
+    label: Privat
+    hint: "Nur du und die Personen, mit denen du sie teilst, können sie sehen. Auch Haus-Admins können sie nicht sehen."
+    takeoverHint: "Die Liste gehört dann dir. Alle anderen verlieren den Zugriff, sofern du sie nicht mit ihnen teilst."
+    badge: "Privat: Nur die Besitzerin oder der Besitzer und die Personen, mit denen sie geteilt ist, können sie sehen"
+    giveTo: Übergeben an
+    giveToPlaceholder: Mitglied auswählen
+    giveToPrivateHint: "Diese Person wird Besitzer. Du verlierst den Zugriff, sofern sie die Liste nicht mit dir teilt."
+    giveToHouseHint: "Die Liste wird privat für diese Person. Alle anderen, auch du, verlieren den Zugriff, sofern sie sie nicht teilt."
+    keepOwner: "Nicht übergeben"
+    changeFailed: "Konnte nicht ändern, wer diese Liste sehen kann"
+    giveFailed: "Konnte diese Liste nicht übergeben"
+    given(String name): "${name} gehört jetzt diese Liste"
   itemDefaults:
     title: Eintragsvorgaben
     intro: Neue Einträge auf dieser Liste starten mit diesen Werten.

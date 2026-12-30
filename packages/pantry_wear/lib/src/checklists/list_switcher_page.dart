@@ -56,6 +56,7 @@ class ListSwitcherPage extends StatelessWidget {
             icon: checklistIcon(list.icon),
             tint: parseHexColor(list.color) ?? Colors.white70,
             section: checklistSection,
+            locked: list.showsAsPrivate,
           ),
         if (allInventories)
           WearChoice(
@@ -71,6 +72,7 @@ class ListSwitcherPage extends StatelessWidget {
             icon: checklistIcon(list.icon),
             tint: parseHexColor(list.color) ?? Colors.white70,
             section: inventorySection,
+            locked: list.showsAsPrivate,
             badge: (list.needsRestock ?? 0) > 0 ? '${list.needsRestock}' : null,
             badgeLabel: (list.needsRestock ?? 0) > 0
                 ? m.stock.needsRestockCount(list.needsRestock!)

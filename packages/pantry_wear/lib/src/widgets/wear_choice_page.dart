@@ -26,6 +26,9 @@ class WearChoice<T> {
   /// differs from the choice before.
   final String? section;
 
+  /// Marks the choice with a lock, for a private list.
+  final bool locked;
+
   const WearChoice({
     required this.value,
     required this.label,
@@ -34,6 +37,7 @@ class WearChoice<T> {
     this.badge,
     this.badgeLabel,
     this.section,
+    this.locked = false,
   });
 }
 
@@ -284,6 +288,7 @@ class _ChoiceList<T> extends StatelessWidget {
                           selected: isSelected(choices[i]),
                           badge: choices[i].badge,
                           badgeLabel: choices[i].badgeLabel,
+                          locked: choices[i].locked,
                           distance: d,
                           onTap: () => onTap(choices[i]),
                         ),

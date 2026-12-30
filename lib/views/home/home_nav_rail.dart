@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:pantry_core/models/checklist.dart';
 import 'package:pantry_core/models/list_kind.dart';
 import 'package:pantry_core/utils/color.dart';
+import 'package:pantry/widgets/private_list_lock.dart';
 
 import 'home_floating_nav.dart' show NavDestination;
 
@@ -47,7 +48,8 @@ class HomeNavListsSpec {
             other.lists[i].name == lists[i].name &&
             other.lists[i].icon == lists[i].icon &&
             other.lists[i].color == lists[i].color &&
-            other.lists[i].needsRestock == lists[i].needsRestock,
+            other.lists[i].needsRestock == lists[i].needsRestock &&
+            other.lists[i].isPrivate == lists[i].isPrivate,
       );
 
   @override
@@ -56,7 +58,7 @@ class HomeNavListsSpec {
     Object.hashAll(kinds),
     Object.hashAll([
       for (final l in lists)
-        Object.hash(l.id, l.name, l.icon, l.color, l.needsRestock),
+        Object.hash(l.id, l.name, l.icon, l.color, l.needsRestock, l.isPrivate),
     ]),
   );
 }
@@ -78,6 +80,9 @@ class NavRailNested {
   final int counter;
   final String? counterLabel;
 
+  /// Marks the entry's icon with a lock, for a private list.
+  final bool locked;
+
   const NavRailNested({
     required this.icon,
     required this.color,
@@ -86,6 +91,7 @@ class NavRailNested {
     required this.onTap,
     this.counter = 0,
     this.counterLabel,
+    this.locked = false,
   }) : header = false;
 
   const NavRailNested.header({
@@ -96,7 +102,8 @@ class NavRailNested {
        selected = false,
        header = true,
        counter = 0,
-       counterLabel = null;
+       counterLabel = null,
+       locked = false;
 }
 
 /// Vertical navigation rail for the wide layout: the sections, each with the
@@ -330,7 +337,7 @@ class _RailNestedEntry extends StatelessWidget {
     if (entry.header) return _buildHeader(context);
     final cs = Theme.of(context).colorScheme;
     final tint = entry.color ?? cs.primary;
-    final badge = Container(
+    final tile = Container(
       width: 28,
       height: 28,
       decoration: BoxDecoration(
@@ -339,6 +346,26 @@ class _RailNestedEntry extends StatelessWidget {
       ),
       child: Icon(entry.icon, size: 16, color: noteInk(tint)),
     );
+    final badge = entry.locked
+        ? Stack(
+            clipBehavior: Clip.none,
+            children: [
+              tile,
+              PositionedDirectional(
+                end: -4,
+                bottom: -4,
+                child: Container(
+                  padding: const EdgeInsets.all(1.5),
+                  decoration: BoxDecoration(
+                    color: cs.surface,
+                    shape: BoxShape.circle,
+                  ),
+                  child: PrivateListLock(size: 10, color: cs.onSurface),
+                ),
+              ),
+            ],
+          )
+        : tile;
     final counter = entry.counter > 0
         ? Tooltip(
             message: entry.counterLabel ?? '',

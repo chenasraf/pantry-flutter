@@ -102,6 +102,10 @@ extension ChecklistsBodyMenus on ChecklistsBodyController {
                           overflow: TextOverflow.ellipsis,
                         ),
                       ),
+                      if (!isMeta && list.showsAsPrivate) ...[
+                        const SizedBox(width: 6),
+                        const PrivateListLock(size: 16),
+                      ],
                       const SizedBox(width: 4),
                       Icon(
                         Icons.keyboard_arrow_down,
