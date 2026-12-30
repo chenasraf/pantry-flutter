@@ -94,6 +94,7 @@ class MessagesNn extends Messages {
   WatchTipsMessagesNn get watchTips => WatchTipsMessagesNn(this);
   TourMessagesNn get tour => TourMessagesNn(this);
   ImageActionsMessagesNn get imageActions => ImageActionsMessagesNn(this);
+  SharingMessagesNn get sharing => SharingMessagesNn(this);
 }
 
 class CommonMessagesNn extends CommonMessages {
@@ -11181,6 +11182,93 @@ class ImageActionsMessagesNn extends ImageActionsMessages {
   String get shareFailed => """Klarte ikkje å dele biletet""";
 }
 
+class SharingMessagesNn extends SharingMessages {
+  final MessagesNn _parent;
+  const SharingMessagesNn(this._parent) : super(_parent);
+
+  /// ```dart
+  /// "Del med folk"
+  /// ```
+  String get action => """Del med folk""";
+
+  /// ```dart
+  /// "Delt med"
+  /// ```
+  String get title => """Delt med""";
+
+  /// ```dart
+  /// "Folk du deler med, kan sjå dette sjølv om dei elles ikkje kunne. Berre folk i dette huset kan leggjast til."
+  /// ```
+  String get hint =>
+      """Folk du deler med, kan sjå dette sjølv om dei elles ikkje kunne. Berre folk i dette huset kan leggjast til.""";
+
+  /// ```dart
+  /// "Vel kven i huset som kan sjå denne lista, og om dei kan endre ho"
+  /// ```
+  String get listHint =>
+      """Vel kven i huset som kan sjå denne lista, og om dei kan endre ho""";
+
+  /// ```dart
+  /// "Ikkje delt med nokon"
+  /// ```
+  String get empty => """Ikkje delt med nokon""";
+
+  /// ```dart
+  /// "Legg til ein person"
+  /// ```
+  String get add => """Legg til ein person""";
+
+  /// ```dart
+  /// "Del med"
+  /// ```
+  String get addTitle => """Del med""";
+
+  /// ```dart
+  /// "Ingen andre i huset å dele med"
+  /// ```
+  String get noOneToAdd => """Ingen andre i huset å dele med""";
+
+  /// ```dart
+  /// "Kan sjå"
+  /// ```
+  String get canView => """Kan sjå""";
+
+  /// ```dart
+  /// "Kan endre"
+  /// ```
+  String get canEdit => """Kan endre""";
+
+  /// ```dart
+  /// "Slutt å dele med ${name}"
+  /// ```
+  String remove(String name) => """Slutt å dele med ${name}""";
+
+  /// ```dart
+  /// "Delinga er oppdatert"
+  /// ```
+  String get saved => """Delinga er oppdatert""";
+
+  /// ```dart
+  /// "Klarte ikkje å hente kven dette er delt med"
+  /// ```
+  String get loadFailed => """Klarte ikkje å hente kven dette er delt med""";
+
+  /// ```dart
+  /// "Klarte ikkje å endre kven dette er delt med"
+  /// ```
+  String get saveFailed => """Klarte ikkje å endre kven dette er delt med""";
+
+  /// ```dart
+  /// "Du kan ikkje endre kven dette er delt med"
+  /// ```
+  String get notAllowed => """Du kan ikkje endre kven dette er delt med""";
+
+  /// ```dart
+  /// "Du kan berre dele med folk i dette huset"
+  /// ```
+  String get notMember => """Du kan berre dele med folk i dette huset""";
+}
+
 Map<String, String> get messagesNnMap => {
   """common.scopeFilter""": """Vis""",
   """common.scopeEverything""": """Alt""",
@@ -13311,4 +13399,21 @@ Passord: pantry""",
   """imageActions.saved""": """Biletet er lagra""",
   """imageActions.saveFailed""": """Klarte ikkje å lagre biletet""",
   """imageActions.shareFailed""": """Klarte ikkje å dele biletet""",
+  """sharing.action""": """Del med folk""",
+  """sharing.title""": """Delt med""",
+  """sharing.hint""":
+      """Folk du deler med, kan sjå dette sjølv om dei elles ikkje kunne. Berre folk i dette huset kan leggjast til.""",
+  """sharing.listHint""":
+      """Vel kven i huset som kan sjå denne lista, og om dei kan endre ho""",
+  """sharing.empty""": """Ikkje delt med nokon""",
+  """sharing.add""": """Legg til ein person""",
+  """sharing.addTitle""": """Del med""",
+  """sharing.noOneToAdd""": """Ingen andre i huset å dele med""",
+  """sharing.canView""": """Kan sjå""",
+  """sharing.canEdit""": """Kan endre""",
+  """sharing.saved""": """Delinga er oppdatert""",
+  """sharing.loadFailed""": """Klarte ikkje å hente kven dette er delt med""",
+  """sharing.saveFailed""": """Klarte ikkje å endre kven dette er delt med""",
+  """sharing.notAllowed""": """Du kan ikkje endre kven dette er delt med""",
+  """sharing.notMember""": """Du kan berre dele med folk i dette huset""",
 };

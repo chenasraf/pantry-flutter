@@ -6,7 +6,10 @@ import 'package:url_launcher/url_launcher.dart';
 
 import 'package:pantry_core/i18n.dart';
 import 'package:pantry_core/models/note.dart';
+import 'package:pantry_core/models/share.dart';
+import 'package:pantry_core/services/auth_service.dart';
 import 'package:pantry_core/services/prefs_service.dart';
+import 'package:pantry_core/sync/sync_manager.dart';
 import 'package:pantry_core/widgets/legacy_material_bridge.dart';
 import 'package:pantry_core/utils/color.dart';
 import 'package:pantry_core/services/server_version_service.dart';
@@ -20,6 +23,7 @@ import 'package:pantry/views/notes/notes_controller.dart';
 import 'package:pantry/widgets/context_menu.dart';
 import 'package:pantry/widgets/note_sync.dart';
 import 'package:pantry/widgets/search_highlight.dart';
+import 'package:pantry/widgets/share_editor_dialog.dart';
 import 'package:pantry/widgets/spaced_markdown.dart';
 
 /// The ground a note is drawn on and the ink that reads over it.
@@ -310,6 +314,21 @@ class NoteTile extends StatelessWidget {
             context,
             houseId: note.houseId,
             markdown: note.content!,
+          ),
+        ),
+      if (SyncManager.instance.isOnline &&
+          note.canManageShares(
+            uid: AuthService.instance.knownUserId,
+            isAdmin: controller.permissions.isAdmin,
+          ))
+        ContextMenuAction(
+          icon: Icons.group_add_outlined,
+          label: m.sharing.action,
+          onSelected: () => showShareEditor(
+            context,
+            houseId: note.houseId,
+            entity: ShareEntity.note,
+            entityId: note.id,
           ),
         ),
       if (controller.permissions.canDeleteNotes)

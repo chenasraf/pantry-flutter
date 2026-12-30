@@ -93,6 +93,7 @@ class Messages {
   WatchTipsMessages get watchTips => WatchTipsMessages(this);
   TourMessages get tour => TourMessages(this);
   ImageActionsMessages get imageActions => ImageActionsMessages(this);
+  SharingMessages get sharing => SharingMessages(this);
 }
 
 class CommonMessages {
@@ -11126,6 +11127,93 @@ class ImageActionsMessages {
   String get shareFailed => """Couldn't share the image""";
 }
 
+class SharingMessages {
+  final Messages _parent;
+  const SharingMessages(this._parent);
+
+  /// ```dart
+  /// "Share with people"
+  /// ```
+  String get action => """Share with people""";
+
+  /// ```dart
+  /// "Shared with"
+  /// ```
+  String get title => """Shared with""";
+
+  /// ```dart
+  /// "People you share with can see this even when they couldn't otherwise. Only people in this house can be added."
+  /// ```
+  String get hint =>
+      """People you share with can see this even when they couldn't otherwise. Only people in this house can be added.""";
+
+  /// ```dart
+  /// "Choose who in the house can see this list, and whether they can edit it"
+  /// ```
+  String get listHint =>
+      """Choose who in the house can see this list, and whether they can edit it""";
+
+  /// ```dart
+  /// "Not shared with anyone"
+  /// ```
+  String get empty => """Not shared with anyone""";
+
+  /// ```dart
+  /// "Add a person"
+  /// ```
+  String get add => """Add a person""";
+
+  /// ```dart
+  /// "Share with"
+  /// ```
+  String get addTitle => """Share with""";
+
+  /// ```dart
+  /// "No one else in the house to share with"
+  /// ```
+  String get noOneToAdd => """No one else in the house to share with""";
+
+  /// ```dart
+  /// "Can view"
+  /// ```
+  String get canView => """Can view""";
+
+  /// ```dart
+  /// "Can edit"
+  /// ```
+  String get canEdit => """Can edit""";
+
+  /// ```dart
+  /// "Stop sharing with ${name}"
+  /// ```
+  String remove(String name) => """Stop sharing with ${name}""";
+
+  /// ```dart
+  /// "Sharing updated"
+  /// ```
+  String get saved => """Sharing updated""";
+
+  /// ```dart
+  /// "Couldn't load who this is shared with"
+  /// ```
+  String get loadFailed => """Couldn't load who this is shared with""";
+
+  /// ```dart
+  /// "Couldn't change who this is shared with"
+  /// ```
+  String get saveFailed => """Couldn't change who this is shared with""";
+
+  /// ```dart
+  /// "You can't change who this is shared with"
+  /// ```
+  String get notAllowed => """You can't change who this is shared with""";
+
+  /// ```dart
+  /// "You can only share with people in this house"
+  /// ```
+  String get notMember => """You can only share with people in this house""";
+}
+
 Map<String, String> get messagesMap => {
   """common.scopeFilter""": """Show""",
   """common.scopeEverything""": """Everything""",
@@ -13213,4 +13301,21 @@ Password: pantry-rocks""",
   """imageActions.saved""": """Image saved""",
   """imageActions.saveFailed""": """Couldn't save the image""",
   """imageActions.shareFailed""": """Couldn't share the image""",
+  """sharing.action""": """Share with people""",
+  """sharing.title""": """Shared with""",
+  """sharing.hint""":
+      """People you share with can see this even when they couldn't otherwise. Only people in this house can be added.""",
+  """sharing.listHint""":
+      """Choose who in the house can see this list, and whether they can edit it""",
+  """sharing.empty""": """Not shared with anyone""",
+  """sharing.add""": """Add a person""",
+  """sharing.addTitle""": """Share with""",
+  """sharing.noOneToAdd""": """No one else in the house to share with""",
+  """sharing.canView""": """Can view""",
+  """sharing.canEdit""": """Can edit""",
+  """sharing.saved""": """Sharing updated""",
+  """sharing.loadFailed""": """Couldn't load who this is shared with""",
+  """sharing.saveFailed""": """Couldn't change who this is shared with""",
+  """sharing.notAllowed""": """You can't change who this is shared with""",
+  """sharing.notMember""": """You can only share with people in this house""",
 };

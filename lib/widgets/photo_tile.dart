@@ -4,10 +4,12 @@ import 'package:provider/provider.dart';
 
 import 'package:pantry_core/i18n.dart';
 import 'package:pantry_core/models/photo.dart';
+import 'package:pantry_core/models/share.dart';
 import 'package:pantry_core/services/auth_service.dart';
 import 'package:pantry_core/services/photo_service.dart';
 import 'package:pantry_core/services/prefs_service.dart';
 import 'package:pantry_core/services/server_version_service.dart';
+import 'package:pantry_core/sync/sync_manager.dart';
 import 'package:pantry/utils/app_toast.dart';
 import 'package:pantry/utils/image_actions.dart';
 import 'package:pantry/views/photos/photo_board_controller.dart';
@@ -15,6 +17,7 @@ import 'package:pantry/views/photos/photo_detail_view.dart';
 import 'package:pantry_core/widgets/avif_image.dart';
 import 'package:pantry/widgets/context_menu.dart';
 import 'package:pantry/widgets/search_highlight.dart';
+import 'package:pantry/widgets/share_editor_dialog.dart';
 
 class PhotoTile extends StatelessWidget {
   final Photo photo;
@@ -260,6 +263,21 @@ class PhotoTile extends StatelessWidget {
         icon: Icons.edit_outlined,
         label: m.photoBoard.caption,
         onSelected: () => _editCaption(context),
+      ),
+    if (SyncManager.instance.isOnline &&
+        photo.canManageShares(
+          uid: AuthService.instance.knownUserId,
+          isAdmin: controller.permissions.isAdmin,
+        ))
+      ContextMenuAction(
+        icon: Icons.group_add_outlined,
+        label: m.sharing.action,
+        onSelected: () => showShareEditor(
+          context,
+          houseId: houseId,
+          entity: ShareEntity.photo,
+          entityId: photo.id,
+        ),
       ),
     if (controller.permissions.canDeletePhotos)
       ContextMenuAction(

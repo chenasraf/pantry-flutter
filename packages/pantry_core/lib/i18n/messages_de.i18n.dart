@@ -94,6 +94,7 @@ class MessagesDe extends Messages {
   WatchTipsMessagesDe get watchTips => WatchTipsMessagesDe(this);
   TourMessagesDe get tour => TourMessagesDe(this);
   ImageActionsMessagesDe get imageActions => ImageActionsMessagesDe(this);
+  SharingMessagesDe get sharing => SharingMessagesDe(this);
 }
 
 class CommonMessagesDe extends CommonMessages {
@@ -11267,6 +11268,96 @@ class ImageActionsMessagesDe extends ImageActionsMessages {
   String get shareFailed => """Bild konnte nicht geteilt werden""";
 }
 
+class SharingMessagesDe extends SharingMessages {
+  final MessagesDe _parent;
+  const SharingMessagesDe(this._parent) : super(_parent);
+
+  /// ```dart
+  /// "Mit Personen teilen"
+  /// ```
+  String get action => """Mit Personen teilen""";
+
+  /// ```dart
+  /// "Geteilt mit"
+  /// ```
+  String get title => """Geteilt mit""";
+
+  /// ```dart
+  /// "Personen, mit denen du teilst, sehen dies auch dann, wenn sie es sonst nicht könnten. Nur Personen aus diesem Haushalt können hinzugefügt werden."
+  /// ```
+  String get hint =>
+      """Personen, mit denen du teilst, sehen dies auch dann, wenn sie es sonst nicht könnten. Nur Personen aus diesem Haushalt können hinzugefügt werden.""";
+
+  /// ```dart
+  /// "Wähle, wer im Haushalt diese Liste sehen kann und ob er sie bearbeiten darf"
+  /// ```
+  String get listHint =>
+      """Wähle, wer im Haushalt diese Liste sehen kann und ob er sie bearbeiten darf""";
+
+  /// ```dart
+  /// "Mit niemandem geteilt"
+  /// ```
+  String get empty => """Mit niemandem geteilt""";
+
+  /// ```dart
+  /// "Person hinzufügen"
+  /// ```
+  String get add => """Person hinzufügen""";
+
+  /// ```dart
+  /// "Teilen mit"
+  /// ```
+  String get addTitle => """Teilen mit""";
+
+  /// ```dart
+  /// "Sonst niemand im Haushalt, mit dem du teilen kannst"
+  /// ```
+  String get noOneToAdd =>
+      """Sonst niemand im Haushalt, mit dem du teilen kannst""";
+
+  /// ```dart
+  /// "Kann ansehen"
+  /// ```
+  String get canView => """Kann ansehen""";
+
+  /// ```dart
+  /// "Kann bearbeiten"
+  /// ```
+  String get canEdit => """Kann bearbeiten""";
+
+  /// ```dart
+  /// "Nicht mehr mit ${name} teilen"
+  /// ```
+  String remove(String name) => """Nicht mehr mit ${name} teilen""";
+
+  /// ```dart
+  /// "Freigabe aktualisiert"
+  /// ```
+  String get saved => """Freigabe aktualisiert""";
+
+  /// ```dart
+  /// "Konnte nicht laden, mit wem dies geteilt ist"
+  /// ```
+  String get loadFailed => """Konnte nicht laden, mit wem dies geteilt ist""";
+
+  /// ```dart
+  /// "Konnte nicht ändern, mit wem dies geteilt ist"
+  /// ```
+  String get saveFailed => """Konnte nicht ändern, mit wem dies geteilt ist""";
+
+  /// ```dart
+  /// "Du kannst nicht ändern, mit wem dies geteilt ist"
+  /// ```
+  String get notAllowed =>
+      """Du kannst nicht ändern, mit wem dies geteilt ist""";
+
+  /// ```dart
+  /// "Du kannst nur mit Personen aus diesem Haushalt teilen"
+  /// ```
+  String get notMember =>
+      """Du kannst nur mit Personen aus diesem Haushalt teilen""";
+}
+
 Map<String, String> get messagesDeMap => {
   """common.scopeFilter""": """Anzeigen""",
   """common.scopeEverything""": """Alles""",
@@ -13477,4 +13568,24 @@ Passwort: pantry-rocks""",
   """imageActions.saved""": """Bild gespeichert""",
   """imageActions.saveFailed""": """Bild konnte nicht gespeichert werden""",
   """imageActions.shareFailed""": """Bild konnte nicht geteilt werden""",
+  """sharing.action""": """Mit Personen teilen""",
+  """sharing.title""": """Geteilt mit""",
+  """sharing.hint""":
+      """Personen, mit denen du teilst, sehen dies auch dann, wenn sie es sonst nicht könnten. Nur Personen aus diesem Haushalt können hinzugefügt werden.""",
+  """sharing.listHint""":
+      """Wähle, wer im Haushalt diese Liste sehen kann und ob er sie bearbeiten darf""",
+  """sharing.empty""": """Mit niemandem geteilt""",
+  """sharing.add""": """Person hinzufügen""",
+  """sharing.addTitle""": """Teilen mit""",
+  """sharing.noOneToAdd""":
+      """Sonst niemand im Haushalt, mit dem du teilen kannst""",
+  """sharing.canView""": """Kann ansehen""",
+  """sharing.canEdit""": """Kann bearbeiten""",
+  """sharing.saved""": """Freigabe aktualisiert""",
+  """sharing.loadFailed""": """Konnte nicht laden, mit wem dies geteilt ist""",
+  """sharing.saveFailed""": """Konnte nicht ändern, mit wem dies geteilt ist""",
+  """sharing.notAllowed""":
+      """Du kannst nicht ändern, mit wem dies geteilt ist""",
+  """sharing.notMember""":
+      """Du kannst nur mit Personen aus diesem Haushalt teilen""",
 };

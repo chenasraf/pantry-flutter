@@ -16,6 +16,7 @@ import 'package:pantry_core/models/list_kind.dart';
 import 'package:pantry_core/models/list_recurrence.dart';
 import 'package:pantry_core/models/list_template.dart';
 import 'package:pantry_core/models/member.dart';
+import 'package:pantry_core/models/share.dart';
 import 'package:pantry_core/models/stock.dart';
 import 'package:pantry_core/models/suggestion_rejected.dart';
 import 'package:pantry_core/models/task_sync.dart';
