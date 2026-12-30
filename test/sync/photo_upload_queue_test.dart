@@ -22,7 +22,7 @@ SyncOp _photoOp(String uuid, {int houseId = 1}) => SyncOp(
 );
 
 Future<File> _blob(String uuid) async {
-  final docs = await getApplicationDocumentsDirectory();
+  final docs = await getApplicationSupportDirectory();
   return File('${docs.path}/pending_uploads/$uuid');
 }
 

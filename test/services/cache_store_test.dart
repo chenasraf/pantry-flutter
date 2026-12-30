@@ -8,7 +8,7 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   // path_provider's default implementation talks to this channel; point
-  // `getApplicationDocumentsDirectory` at a real temp dir so the store writes
+  // `getApplicationSupportDirectory` at a real temp dir so the store writes
   // to disk during the test.
   const channel = MethodChannel('plugins.flutter.io/path_provider');
   final messenger =
@@ -19,7 +19,7 @@ void main() {
   setUp(() {
     tmp = Directory.systemTemp.createTempSync('cache_store_test');
     messenger.setMockMethodCallHandler(channel, (call) async {
-      if (call.method == 'getApplicationDocumentsDirectory') return tmp.path;
+      if (call.method == 'getApplicationSupportDirectory') return tmp.path;
       return null;
     });
   });

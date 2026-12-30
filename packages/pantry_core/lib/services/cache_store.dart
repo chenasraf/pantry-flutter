@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/widgets.dart';
-import 'package:path_provider/path_provider.dart';
+import 'package:pantry_core/services/app_data_dir.dart';
 
 /// How much a store owes the user if the process dies before its next write.
 enum CacheDurability {
@@ -64,10 +64,7 @@ class CacheStore {
 
   // -- Disk I/O --
 
-  Future<File> get _file async {
-    final dir = await getApplicationDocumentsDirectory();
-    return File('${dir.path}/$fileName');
-  }
+  Future<File> get _file async => File(await AppDataDir.path(fileName));
 
   Future<void> load() async {
     try {
