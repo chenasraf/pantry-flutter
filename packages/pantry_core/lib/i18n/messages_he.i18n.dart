@@ -94,6 +94,7 @@ class MessagesHe extends Messages {
   WatchTipsMessagesHe get watchTips => WatchTipsMessagesHe(this);
   TourMessagesHe get tour => TourMessagesHe(this);
   ImageActionsMessagesHe get imageActions => ImageActionsMessagesHe(this);
+  SharingMessagesHe get sharing => SharingMessagesHe(this);
 }
 
 class CommonMessagesHe extends CommonMessages {
@@ -11104,6 +11105,93 @@ class ImageActionsMessagesHe extends ImageActionsMessages {
   String get shareFailed => """לא ניתן לשתף את התמונה""";
 }
 
+class SharingMessagesHe extends SharingMessages {
+  final MessagesHe _parent;
+  const SharingMessagesHe(this._parent) : super(_parent);
+
+  /// ```dart
+  /// "שיתוף עם אנשים"
+  /// ```
+  String get action => """שיתוף עם אנשים""";
+
+  /// ```dart
+  /// "משותף עם"
+  /// ```
+  String get title => """משותף עם""";
+
+  /// ```dart
+  /// "מי שמשתפים איתו יכול לראות את זה גם אם אחרת לא היה יכול. אפשר להוסיף רק אנשים מהבית הזה."
+  /// ```
+  String get hint =>
+      """מי שמשתפים איתו יכול לראות את זה גם אם אחרת לא היה יכול. אפשר להוסיף רק אנשים מהבית הזה.""";
+
+  /// ```dart
+  /// "בחירה מי בבית יכול לראות את הרשימה, והאם יוכל לערוך אותה"
+  /// ```
+  String get listHint =>
+      """בחירה מי בבית יכול לראות את הרשימה, והאם יוכל לערוך אותה""";
+
+  /// ```dart
+  /// "לא משותף עם אף אחד"
+  /// ```
+  String get empty => """לא משותף עם אף אחד""";
+
+  /// ```dart
+  /// "הוספת אדם"
+  /// ```
+  String get add => """הוספת אדם""";
+
+  /// ```dart
+  /// "שיתוף עם"
+  /// ```
+  String get addTitle => """שיתוף עם""";
+
+  /// ```dart
+  /// "אין אנשים נוספים בבית לשתף איתם"
+  /// ```
+  String get noOneToAdd => """אין אנשים נוספים בבית לשתף איתם""";
+
+  /// ```dart
+  /// "צפייה"
+  /// ```
+  String get canView => """צפייה""";
+
+  /// ```dart
+  /// "עריכה"
+  /// ```
+  String get canEdit => """עריכה""";
+
+  /// ```dart
+  /// "הפסקת השיתוף עם ${name}"
+  /// ```
+  String remove(String name) => """הפסקת השיתוף עם ${name}""";
+
+  /// ```dart
+  /// "השיתוף עודכן"
+  /// ```
+  String get saved => """השיתוף עודכן""";
+
+  /// ```dart
+  /// "לא ניתן לטעון עם מי זה משותף"
+  /// ```
+  String get loadFailed => """לא ניתן לטעון עם מי זה משותף""";
+
+  /// ```dart
+  /// "לא ניתן לשנות עם מי זה משותף"
+  /// ```
+  String get saveFailed => """לא ניתן לשנות עם מי זה משותף""";
+
+  /// ```dart
+  /// "אין לך הרשאה לשנות עם מי זה משותף"
+  /// ```
+  String get notAllowed => """אין לך הרשאה לשנות עם מי זה משותף""";
+
+  /// ```dart
+  /// "אפשר לשתף רק עם אנשים מהבית הזה"
+  /// ```
+  String get notMember => """אפשר לשתף רק עם אנשים מהבית הזה""";
+}
+
 Map<String, String> get messagesHeMap => {
   """common.scopeFilter""": """הצגה""",
   """common.scopeEverything""": """הכול""",
@@ -13147,4 +13235,21 @@ Map<String, String> get messagesHeMap => {
   """imageActions.saved""": """התמונה נשמרה""",
   """imageActions.saveFailed""": """לא ניתן לשמור את התמונה""",
   """imageActions.shareFailed""": """לא ניתן לשתף את התמונה""",
+  """sharing.action""": """שיתוף עם אנשים""",
+  """sharing.title""": """משותף עם""",
+  """sharing.hint""":
+      """מי שמשתפים איתו יכול לראות את זה גם אם אחרת לא היה יכול. אפשר להוסיף רק אנשים מהבית הזה.""",
+  """sharing.listHint""":
+      """בחירה מי בבית יכול לראות את הרשימה, והאם יוכל לערוך אותה""",
+  """sharing.empty""": """לא משותף עם אף אחד""",
+  """sharing.add""": """הוספת אדם""",
+  """sharing.addTitle""": """שיתוף עם""",
+  """sharing.noOneToAdd""": """אין אנשים נוספים בבית לשתף איתם""",
+  """sharing.canView""": """צפייה""",
+  """sharing.canEdit""": """עריכה""",
+  """sharing.saved""": """השיתוף עודכן""",
+  """sharing.loadFailed""": """לא ניתן לטעון עם מי זה משותף""",
+  """sharing.saveFailed""": """לא ניתן לשנות עם מי זה משותף""",
+  """sharing.notAllowed""": """אין לך הרשאה לשנות עם מי זה משותף""",
+  """sharing.notMember""": """אפשר לשתף רק עם אנשים מהבית הזה""",
 };

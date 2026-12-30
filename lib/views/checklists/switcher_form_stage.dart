@@ -6,6 +6,7 @@ import 'package:pantry_core/i18n.dart';
 import 'package:pantry_core/models/checklist.dart';
 import 'package:pantry_core/models/list_recurrence.dart';
 import 'package:pantry_core/models/member.dart';
+import 'package:pantry_core/models/share.dart';
 import 'package:pantry_core/services/auth_service.dart';
 import 'package:pantry_core/services/server_version_service.dart';
 import 'package:pantry_core/sync/sync_manager.dart';
@@ -16,6 +17,7 @@ import 'package:pantry/utils/form_factor.dart';
 import 'package:pantry/theme/app_theme.dart';
 import 'package:pantry/utils/app_toast.dart';
 import 'package:pantry/views/checklists/checklists_controller.dart';
+import 'package:pantry/widgets/share_editor_dialog.dart';
 
 import 'form_components.dart';
 import 'list_settings_view.dart';
@@ -103,6 +105,18 @@ class _ListFormStageState extends State<ListFormStage> {
     if (existing == null) return ServerFeature.privateLists;
     return SyncManager.instance.isOnline &&
         widget.controller.canManagePrivacy(existing);
+  }
+
+  /// Sharing is saved on its own, right away, against who may share the list
+  /// now. A pending change of privacy or owner would change that, so the row
+  /// waits until it is saved.
+  bool get _showsSharing {
+    final existing = widget.existing;
+    return existing != null &&
+        SyncManager.instance.isOnline &&
+        widget.controller.canManageShares(existing) &&
+        _giveTo == null &&
+        _isPrivate == existing.isPrivate;
   }
 
   /// Who owns the list once saved, or null for a house list. Decides which
@@ -446,6 +460,53 @@ class _ListFormStageState extends State<ListFormStage> {
     );
   }
 
+  Widget _sharingCard(ColorScheme cs, AppSurfaces surfaces) {
+    final list = widget.existing!;
+    return InkWell(
+      borderRadius: BorderRadius.circular(SurfaceRadius.card),
+      onTap: () => showShareEditor(
+        context,
+        houseId: list.houseId,
+        entity: ShareEntity.checklist,
+        entityId: list.id,
+        ownerUid: list.isPrivate ? list.ownerUid : null,
+      ),
+      child: Ink(
+        padding: const EdgeInsetsDirectional.fromSTEB(14, 12, 10, 12),
+        decoration: surfaces.card(),
+        child: Row(
+          children: [
+            Icon(Icons.group_add_outlined, color: cs.primary),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    m.sharing.title,
+                    style: const TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    m.sharing.listHint,
+                    style: TextStyle(
+                      fontSize: 11.5,
+                      color: cs.onSurfaceVariant,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            Icon(Icons.chevron_right, color: cs.onSurfaceVariant),
+          ],
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
@@ -613,6 +674,10 @@ class _ListFormStageState extends State<ListFormStage> {
                         const SizedBox(height: 10),
                         _giveToCard(cs, surfaces),
                       ],
+                    ],
+                    if (_showsSharing) ...[
+                      const SizedBox(height: 10),
+                      _sharingCard(cs, surfaces),
                     ],
                     if (_attachmentsReady) ...[
                       const SizedBox(height: 16),

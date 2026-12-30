@@ -3,12 +3,15 @@ import 'package:pantry/theme/app_theme.dart';
 
 import 'package:pantry_core/i18n.dart';
 import 'package:pantry_core/models/photo.dart';
+import 'package:pantry_core/models/share.dart';
 import 'package:pantry_core/services/auth_service.dart';
 import 'package:pantry_core/services/photo_service.dart';
+import 'package:pantry_core/sync/sync_manager.dart';
 import 'package:pantry/views/photos/photo_board_controller.dart';
 import 'package:pantry_core/widgets/avif_image.dart';
 import 'package:pantry/widgets/context_menu.dart';
 import 'package:pantry/widgets/search_highlight.dart';
+import 'package:pantry/widgets/share_editor_dialog.dart';
 
 class FolderTile extends StatelessWidget {
   final PhotoFolder folder;
@@ -162,6 +165,18 @@ class FolderTile extends StatelessWidget {
           icon: Icons.edit_outlined,
           label: m.photoBoard.renameFolder,
           onSelected: () => _renameFolder(context),
+        ),
+      if (SyncManager.instance.isOnline &&
+          folder.canManageShares(isAdmin: controller.permissions.isAdmin))
+        ContextMenuAction(
+          icon: Icons.group_add_outlined,
+          label: m.sharing.action,
+          onSelected: () => showShareEditor(
+            context,
+            houseId: houseId,
+            entity: ShareEntity.photoFolder,
+            entityId: folder.id,
+          ),
         ),
       if (canDeleteFolder)
         ContextMenuAction(

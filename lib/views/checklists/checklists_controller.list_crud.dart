@@ -590,6 +590,11 @@ extension ChecklistsControllerListCrud on ChecklistsController {
     isAdmin: permissions.isAdmin,
   );
 
+  bool canManageShares(ChecklistList list) => list.canManageShares(
+    uid: AuthService.instance.knownUserId,
+    isAdmin: permissions.isAdmin,
+  );
+
   /// Makes [list] private to the signed-in user, or a house list again.
   Future<void> setListPrivacy(ChecklistList list, bool isPrivate) async {
     if (list.isPrivate == isPrivate) return;

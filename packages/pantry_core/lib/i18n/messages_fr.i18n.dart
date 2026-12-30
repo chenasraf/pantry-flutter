@@ -94,6 +94,7 @@ class MessagesFr extends Messages {
   WatchTipsMessagesFr get watchTips => WatchTipsMessagesFr(this);
   TourMessagesFr get tour => TourMessagesFr(this);
   ImageActionsMessagesFr get imageActions => ImageActionsMessagesFr(this);
+  SharingMessagesFr get sharing => SharingMessagesFr(this);
 }
 
 class CommonMessagesFr extends CommonMessages {
@@ -11244,6 +11245,98 @@ class ImageActionsMessagesFr extends ImageActionsMessages {
   String get shareFailed => """Impossible de partager l'image""";
 }
 
+class SharingMessagesFr extends SharingMessages {
+  final MessagesFr _parent;
+  const SharingMessagesFr(this._parent) : super(_parent);
+
+  /// ```dart
+  /// "Partager avec des personnes"
+  /// ```
+  String get action => """Partager avec des personnes""";
+
+  /// ```dart
+  /// "Partagé avec"
+  /// ```
+  String get title => """Partagé avec""";
+
+  /// ```dart
+  /// "Les personnes avec qui vous partagez peuvent voir ceci même si elles ne le pourraient pas autrement. Seules les personnes de ce foyer peuvent être ajoutées."
+  /// ```
+  String get hint =>
+      """Les personnes avec qui vous partagez peuvent voir ceci même si elles ne le pourraient pas autrement. Seules les personnes de ce foyer peuvent être ajoutées.""";
+
+  /// ```dart
+  /// "Choisissez qui dans le foyer peut voir cette liste, et s'il peut la modifier"
+  /// ```
+  String get listHint =>
+      """Choisissez qui dans le foyer peut voir cette liste, et s'il peut la modifier""";
+
+  /// ```dart
+  /// "Partagé avec personne"
+  /// ```
+  String get empty => """Partagé avec personne""";
+
+  /// ```dart
+  /// "Ajouter une personne"
+  /// ```
+  String get add => """Ajouter une personne""";
+
+  /// ```dart
+  /// "Partager avec"
+  /// ```
+  String get addTitle => """Partager avec""";
+
+  /// ```dart
+  /// "Personne d'autre dans le foyer avec qui partager"
+  /// ```
+  String get noOneToAdd =>
+      """Personne d'autre dans le foyer avec qui partager""";
+
+  /// ```dart
+  /// "Peut voir"
+  /// ```
+  String get canView => """Peut voir""";
+
+  /// ```dart
+  /// "Peut modifier"
+  /// ```
+  String get canEdit => """Peut modifier""";
+
+  /// ```dart
+  /// "Ne plus partager avec ${name}"
+  /// ```
+  String remove(String name) => """Ne plus partager avec ${name}""";
+
+  /// ```dart
+  /// "Partage mis à jour"
+  /// ```
+  String get saved => """Partage mis à jour""";
+
+  /// ```dart
+  /// "Impossible de charger avec qui ceci est partagé"
+  /// ```
+  String get loadFailed =>
+      """Impossible de charger avec qui ceci est partagé""";
+
+  /// ```dart
+  /// "Impossible de changer avec qui ceci est partagé"
+  /// ```
+  String get saveFailed =>
+      """Impossible de changer avec qui ceci est partagé""";
+
+  /// ```dart
+  /// "Vous ne pouvez pas changer avec qui ceci est partagé"
+  /// ```
+  String get notAllowed =>
+      """Vous ne pouvez pas changer avec qui ceci est partagé""";
+
+  /// ```dart
+  /// "Vous ne pouvez partager qu'avec des personnes de ce foyer"
+  /// ```
+  String get notMember =>
+      """Vous ne pouvez partager qu'avec des personnes de ce foyer""";
+}
+
 Map<String, String> get messagesFrMap => {
   """common.scopeFilter""": """Afficher""",
   """common.scopeEverything""": """Tout""",
@@ -13451,4 +13544,26 @@ Mot de passe : pantry-rocks""",
   """imageActions.saved""": """Image enregistrée""",
   """imageActions.saveFailed""": """Impossible d'enregistrer l'image""",
   """imageActions.shareFailed""": """Impossible de partager l'image""",
+  """sharing.action""": """Partager avec des personnes""",
+  """sharing.title""": """Partagé avec""",
+  """sharing.hint""":
+      """Les personnes avec qui vous partagez peuvent voir ceci même si elles ne le pourraient pas autrement. Seules les personnes de ce foyer peuvent être ajoutées.""",
+  """sharing.listHint""":
+      """Choisissez qui dans le foyer peut voir cette liste, et s'il peut la modifier""",
+  """sharing.empty""": """Partagé avec personne""",
+  """sharing.add""": """Ajouter une personne""",
+  """sharing.addTitle""": """Partager avec""",
+  """sharing.noOneToAdd""":
+      """Personne d'autre dans le foyer avec qui partager""",
+  """sharing.canView""": """Peut voir""",
+  """sharing.canEdit""": """Peut modifier""",
+  """sharing.saved""": """Partage mis à jour""",
+  """sharing.loadFailed""":
+      """Impossible de charger avec qui ceci est partagé""",
+  """sharing.saveFailed""":
+      """Impossible de changer avec qui ceci est partagé""",
+  """sharing.notAllowed""":
+      """Vous ne pouvez pas changer avec qui ceci est partagé""",
+  """sharing.notMember""":
+      """Vous ne pouvez partager qu'avec des personnes de ce foyer""",
 };

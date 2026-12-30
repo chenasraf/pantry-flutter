@@ -94,6 +94,7 @@ class MessagesEs extends Messages {
   WatchTipsMessagesEs get watchTips => WatchTipsMessagesEs(this);
   TourMessagesEs get tour => TourMessagesEs(this);
   ImageActionsMessagesEs get imageActions => ImageActionsMessagesEs(this);
+  SharingMessagesEs get sharing => SharingMessagesEs(this);
 }
 
 class CommonMessagesEs extends CommonMessages {
@@ -11226,6 +11227,94 @@ class ImageActionsMessagesEs extends ImageActionsMessages {
   String get shareFailed => """No se pudo compartir la imagen""";
 }
 
+class SharingMessagesEs extends SharingMessages {
+  final MessagesEs _parent;
+  const SharingMessagesEs(this._parent) : super(_parent);
+
+  /// ```dart
+  /// "Compartir con personas"
+  /// ```
+  String get action => """Compartir con personas""";
+
+  /// ```dart
+  /// "Compartido con"
+  /// ```
+  String get title => """Compartido con""";
+
+  /// ```dart
+  /// "Las personas con quienes compartes pueden ver esto aunque de otro modo no podrían. Solo se puede añadir a personas de esta casa."
+  /// ```
+  String get hint =>
+      """Las personas con quienes compartes pueden ver esto aunque de otro modo no podrían. Solo se puede añadir a personas de esta casa.""";
+
+  /// ```dart
+  /// "Elige quién de la casa puede ver esta lista y si puede editarla"
+  /// ```
+  String get listHint =>
+      """Elige quién de la casa puede ver esta lista y si puede editarla""";
+
+  /// ```dart
+  /// "No se comparte con nadie"
+  /// ```
+  String get empty => """No se comparte con nadie""";
+
+  /// ```dart
+  /// "Añadir a una persona"
+  /// ```
+  String get add => """Añadir a una persona""";
+
+  /// ```dart
+  /// "Compartir con"
+  /// ```
+  String get addTitle => """Compartir con""";
+
+  /// ```dart
+  /// "No hay nadie más en la casa con quien compartir"
+  /// ```
+  String get noOneToAdd =>
+      """No hay nadie más en la casa con quien compartir""";
+
+  /// ```dart
+  /// "Puede ver"
+  /// ```
+  String get canView => """Puede ver""";
+
+  /// ```dart
+  /// "Puede editar"
+  /// ```
+  String get canEdit => """Puede editar""";
+
+  /// ```dart
+  /// "Dejar de compartir con ${name}"
+  /// ```
+  String remove(String name) => """Dejar de compartir con ${name}""";
+
+  /// ```dart
+  /// "Uso compartido actualizado"
+  /// ```
+  String get saved => """Uso compartido actualizado""";
+
+  /// ```dart
+  /// "No se pudo cargar con quién se comparte"
+  /// ```
+  String get loadFailed => """No se pudo cargar con quién se comparte""";
+
+  /// ```dart
+  /// "No se pudo cambiar con quién se comparte"
+  /// ```
+  String get saveFailed => """No se pudo cambiar con quién se comparte""";
+
+  /// ```dart
+  /// "No puedes cambiar con quién se comparte"
+  /// ```
+  String get notAllowed => """No puedes cambiar con quién se comparte""";
+
+  /// ```dart
+  /// "Solo puedes compartir con personas de esta casa"
+  /// ```
+  String get notMember => """Solo puedes compartir con personas de esta casa""";
+}
+
 Map<String, String> get messagesEsMap => {
   """common.scopeFilter""": """Mostrar""",
   """common.scopeEverything""": """Todo""",
@@ -13407,4 +13496,23 @@ Contraseña: pantry-rocks""",
   """imageActions.saved""": """Imagen guardada""",
   """imageActions.saveFailed""": """No se pudo guardar la imagen""",
   """imageActions.shareFailed""": """No se pudo compartir la imagen""",
+  """sharing.action""": """Compartir con personas""",
+  """sharing.title""": """Compartido con""",
+  """sharing.hint""":
+      """Las personas con quienes compartes pueden ver esto aunque de otro modo no podrían. Solo se puede añadir a personas de esta casa.""",
+  """sharing.listHint""":
+      """Elige quién de la casa puede ver esta lista y si puede editarla""",
+  """sharing.empty""": """No se comparte con nadie""",
+  """sharing.add""": """Añadir a una persona""",
+  """sharing.addTitle""": """Compartir con""",
+  """sharing.noOneToAdd""":
+      """No hay nadie más en la casa con quien compartir""",
+  """sharing.canView""": """Puede ver""",
+  """sharing.canEdit""": """Puede editar""",
+  """sharing.saved""": """Uso compartido actualizado""",
+  """sharing.loadFailed""": """No se pudo cargar con quién se comparte""",
+  """sharing.saveFailed""": """No se pudo cambiar con quién se comparte""",
+  """sharing.notAllowed""": """No puedes cambiar con quién se comparte""",
+  """sharing.notMember""":
+      """Solo puedes compartir con personas de esta casa""",
 };
