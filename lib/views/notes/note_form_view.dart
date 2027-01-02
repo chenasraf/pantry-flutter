@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:pantry_core/i18n.dart';
 import 'package:pantry_core/models/note.dart';
+import 'package:pantry_core/utils/note_title.dart';
 import 'package:pantry/utils/app_toast.dart';
 import 'package:pantry/utils/markdown_delta.dart';
 import 'package:pantry_core/utils/text_direction.dart';
@@ -93,7 +94,7 @@ class _NoteFormViewState extends State<NoteFormView> {
   }
 
   Future<void> _save() async {
-    final title = _titleController.text.trim();
+    final title = deriveNoteTitle(_titleController.text, _content);
     if (title.isEmpty) return;
 
     setState(() => _saving = true);
