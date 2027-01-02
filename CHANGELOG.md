@@ -1,5 +1,26 @@
 # Changelog
 
+## [0.42.0](https://github.com/chenasraf/pantry-flutter/compare/v0.41.2...v0.42.0) (2027-01-02)
+
+
+### Features
+
+* **checklists:** allow scanning beauty and household products, and viewing or editing an item's barcode ([c9f1a38](https://github.com/chenasraf/pantry-flutter/commit/c9f1a38f9b41258207e92d2cf52f86b87431bef2))
+* **lists:** allow lists to be private to the person who made them ([16f8350](https://github.com/chenasraf/pantry-flutter/commit/16f835074806307ef0f0891f8c79a811de7fda92))
+* **photos:** allow downloading and sharing photos and item images ([c4d50f3](https://github.com/chenasraf/pantry-flutter/commit/c4d50f30646c9493c0693c556b3f32066f0b706e))
+* **sharing:** allow choosing who a list, note or photo is shared with ([8b84e42](https://github.com/chenasraf/pantry-flutter/commit/8b84e42f2462ecff74ae1085dac3bd18cc593de4))
+
+
+### Bug Fixes
+
+* **linux:** sign-in will now be kept after a restart when the login keyring has no password ([2d329ed](https://github.com/chenasraf/pantry-flutter/commit/2d329ed0087dcfaf1ab4bf61c2f59dc1313bf093))
+* **linux:** the app will no longer keep its files in your Documents folder ([75915ff](https://github.com/chenasraf/pantry-flutter/commit/75915ff2027c808380331dc6aa26b2ded014d3ae)), closes [#234](https://github.com/chenasraf/pantry-flutter/issues/234)
+* **linux:** the window will now update right away on Wayland with NVIDIA graphics ([fd70b34](https://github.com/chenasraf/pantry-flutter/commit/fd70b34def9ee50e2e159740d30767eaa61f2c5c))
+* **macos:** signing in will now open the login page in your browser ([0eb9256](https://github.com/chenasraf/pantry-flutter/commit/0eb9256d7849689620cc94c6b93276db1270970e))
+* **notes:** headings will now be spaced properly and checkboxes will show at their normal size ([9ed379d](https://github.com/chenasraf/pantry-flutter/commit/9ed379d934ba436b3976007892be977d496120e1))
+* **notes:** notes written without a title will now be saved, titled by their first line ([e6b9ec5](https://github.com/chenasraf/pantry-flutter/commit/e6b9ec5f32755928c8c75bfedad05781d1dbac53))
+* signing in will no longer write your app password to the device log ([6851c43](https://github.com/chenasraf/pantry-flutter/commit/6851c430efd9536bfcefa57705f66f02b2f40763))
+
 ## [0.41.2](https://github.com/chenasraf/pantry-flutter/compare/v0.41.1...v0.41.2) (2026-12-18)
 
 
